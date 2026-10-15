@@ -136,7 +136,7 @@ The [public evidence package](artifacts/original_benchmark_public/) contains the
 The original benchmark notebook contains credential and model configuration cells. For local credential storage, copy the example file and enter your values in the copy:
 
 ```bash
-cp api_keys.env.example api_keys.env
+test -e api_keys.env || cp api_keys.env.example api_keys.env
 chmod 600 api_keys.env
 ```
 
