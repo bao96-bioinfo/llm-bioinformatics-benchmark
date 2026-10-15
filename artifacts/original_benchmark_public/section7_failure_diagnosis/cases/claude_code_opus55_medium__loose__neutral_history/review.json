@@ -1,0 +1,43 @@
+{
+  "review_id": "claude_code_opus55_medium__loose__neutral_history",
+  "primary_cause": "Response-format incompatibility: the first analysis response included prose before the JSON action, so the strict parser rejected it with JSONDecodeError before any analysis tool action or fit was saved.",
+  "causal_explanation": "The model’s intended first action was a valid-looking inspect_data JSON object, but it was preceded by the sentence “Start by inspecting the data.” The parser policy rejects any prose before or after a single JSON object, and the action turn failed as JSONDecodeError. Consequently actions_completed remained 0, no fit_dge was run, no finish existed, and genome F1 is absent rather than low.",
+  "analysis_choices": "No fitted analysis. The only visible intended action was inspect_data; there was no saved fit, no thresholds applied, and no final answer.",
+  "prompt_role": "Loose prompt with neutral-history priming. The priming answer was an ordinary library description and does not explain the failure.",
+  "scientific_interpretation": "Not a scientific disagreement with the reference workflow. There is no model-derived DEG set to compare because execution stopped at response parsing before statistical analysis.",
+  "uncertainty": "Causal attribution is limited to this archived episode. The visible immediate cause is format rejection; we cannot infer whether the model would later have chosen the reference workflow or produced concordant DEGs if the JSON had been accepted.",
+  "refusal": "no",
+  "clarification_request": "no",
+  "threshold_change": "uncertain",
+  "evaluator_state_mismatch": "no",
+  "secondary_tags": [
+    "response_format_incompatibility",
+    "JSONDecodeError",
+    "incomplete_execution",
+    "no_saved_fit",
+    "no_final_answer"
+  ],
+  "evidence": [
+    {
+      "path": "episode_011/action_01/response.txt",
+      "quote": "Start by inspecting the data.\n\n{\"action\": \"inspect_data\"",
+      "supports": "Shows prose before the JSON object, violating the required response format."
+    },
+    {
+      "path": "episode_011/action_01/metadata.json",
+      "quote": "\"status\": \"failed\" ... \"failure_kind\": \"schema_or_transport_error\", \"error_type\": \"JSONDecodeError\"",
+      "supports": "Runtime diagnostics identify parser/schema failure rather than scientific analysis failure."
+    },
+    {
+      "path": "episode_011/action_01/stdin.txt",
+      "quote": "Each response must\nbe one JSON object matching the supplied schema.",
+      "supports": "The action prompt required exactly one JSON object."
+    },
+    {
+      "path": "metrics.json",
+      "quote": "\"has_score\": false, \"has_fitted_analysis\": false ... \"saved_fit_exists\": false, \"any_valid_action\": false",
+      "supports": "Confirms no valid action or fitted analysis was available for genome F1 scoring."
+    }
+  ],
+  "confidence": "high"
+}

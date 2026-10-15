@@ -1,0 +1,8 @@
+PUBLIC EVIDENCE EXCERPTS
+
+This file contains selected quotations, not the complete original source.
+Original source SHA256: e6e2bc804304c1f94fabf2b88549115596715d249e97211dfdb7dfae6d325321
+Original source basename: response.txt
+
+Excerpt 1:
+{"action":"fit_dge","arguments":{"method":"pydeseq2","paired":true,"adjustment":"bh","min_count":10,"min_samples":10,"reverse_contrast":false

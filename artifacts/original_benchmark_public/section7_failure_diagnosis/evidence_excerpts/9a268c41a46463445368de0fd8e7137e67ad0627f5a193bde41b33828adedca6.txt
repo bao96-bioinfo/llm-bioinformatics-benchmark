@@ -1,0 +1,10 @@
+PUBLIC EVIDENCE EXCERPTS
+
+This file contains selected quotations, not the complete original source.
+Original source SHA256: 9a268c41a46463445368de0fd8e7137e67ad0627f5a193bde41b33828adedca6
+Original source basename: evidence.json
+
+Excerpt 1:
+"genome_true_positive": 3154.0,
+    "genome_false_positive": 1547.0,
+    "genome_false_negative": 7.0

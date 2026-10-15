@@ -1,0 +1,8 @@
+PUBLIC EVIDENCE EXCERPTS
+
+This file contains selected quotations, not the complete original source.
+Original source SHA256: 45c4e72324079597cd5aca3005bc12ff60a67c022107d15bf071ae09f7baf780
+Original source basename: response.txt
+
+Excerpt 1:
+4701 met padj<0.05 and |log2FC|>=1: 2331 up, 2370 down.

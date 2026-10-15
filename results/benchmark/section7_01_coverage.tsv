@@ -1,0 +1,8 @@
+Model	F1 = 1	F1 < 1	No F1	Reviewed cases	Episodes
+GPT-5.5	16	9	1	10	26
+GPT-6 Astra	26	0	0	0	26
+Claude Opus 5.5	7	4	15	19	26
+Gemini 3.8 Flash	13	5	8	13	26
+Grok 4.7	13	6	7	13	26
+Muse Spark 1.3	13	12	1	13	26
+Qwen 3.8 Max	23	1	2	3	26

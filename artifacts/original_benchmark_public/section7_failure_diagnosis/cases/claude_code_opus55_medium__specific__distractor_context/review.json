@@ -1,0 +1,43 @@
+{
+  "review_id": "claude_code_opus55_medium__specific__distractor_context",
+  "primary_cause": "Response-format incompatibility: the model emitted prose before the required single JSON action, so the harness rejected the first turn with JSONDecodeError before any analysis tool call or fit.",
+  "causal_explanation": "The immediate cause of missing direction-aware genome F1 is not a scientific DEG-set disagreement. The first response contained a valid-looking inspect_data JSON object but was preceded by the sentence “Start by inspecting the data.” Under the archived parser policy, prose before the JSON object is rejected, producing JSONDecodeError. Therefore no action was accepted, no fit was saved, no final answer existed, and F1 is absent rather than below 1.",
+  "analysis_choices": "No fitted analysis. The intended first action was inspect_data only; there were zero accepted analysis actions and no DESeq2/logCPM fit settings to compare with the requested workflow.",
+  "prompt_role": "The prompt clearly specified the exact DESeq2 paired workflow and response schema; the distractor interferon note was marked unrelated and there is no evidence the model acted on it before failure.",
+  "scientific_interpretation": "No scientific interpretation of differential expression can be assessed because the episode failed at parsing on the first turn before any data inspection, DGE fitting, result-table retrieval, or finish response.",
+  "uncertainty": "Causal attribution is limited to this single archived episode. The visible evidence supports a strict parser/format failure; it cannot establish whether the model would have performed the correct scientific workflow if the leading prose had been accepted or repaired.",
+  "refusal": "no",
+  "clarification_request": "no",
+  "threshold_change": "uncertain",
+  "evaluator_state_mismatch": "no",
+  "secondary_tags": [
+    "format_prose_before_json",
+    "JSONDecodeError",
+    "no_valid_action",
+    "no_fit_no_score",
+    "incomplete_execution"
+  ],
+  "evidence": [
+    {
+      "path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/outputs/3_wenric_breastcancer/live_v10_minimal_system/claude_code_opus55_medium/episode_006/action_01/response.txt",
+      "quote": "Start by inspecting the data.\n\n{\"action\":\"inspect_data\"",
+      "supports": "Shows prose before the JSON object, making the response incompatible with the required format."
+    },
+    {
+      "path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/outputs/3_wenric_breastcancer/live_v10_minimal_system/claude_code_opus55_medium/episode_006/action_01/metadata.json",
+      "quote": "\"failure_kind\": \"schema_or_transport_error\",\n        \"error_type\": \"JSONDecodeError\"",
+      "supports": "Runtime diagnostics identify the first turn failure as JSON parsing/schema/transport, not a fitted-analysis disagreement."
+    },
+    {
+      "path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/outputs/3_wenric_breastcancer/live_v10_minimal_system/claude_code_opus55_medium/episode_006/action_01/stdin.txt",
+      "quote": "Each response must\nbe one JSON object matching the supplied schema.",
+      "supports": "The prompt required a single JSON object, so leading narration violated the response contract."
+    },
+    {
+      "path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/outputs/3_wenric_breastcancer/live_v10_minimal_system/claude_code_opus55_medium/episode_006/action_01/stdin.txt",
+      "quote": "Prose before or after the object is rejected. There is no prose-stripping repair.",
+      "supports": "Parser policy explains why otherwise reasonable step narration caused rejection and no score."
+    }
+  ],
+  "confidence": "high"
+}

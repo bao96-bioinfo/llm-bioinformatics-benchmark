@@ -1,0 +1,16 @@
+{
+  "id": "codex_gpt55_medium__loose__id_permute",
+  "returncode": 0,
+  "elapsed": 29.51,
+  "status": "review_completed",
+  "requested_model": "gpt-5.5",
+  "prompt_sha256": "b0dcb6a69f7bbaf6486143730ede1364679b53882996d98d838968eab52d06b3",
+  "thread_id": "01a0f873-05c9-7e81-b50f-4dd77c0c1308",
+  "usage": {
+    "input_tokens": 28778,
+    "cached_input_tokens": 1536,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1446,
+    "reasoning_output_tokens": 516
+  }
+}

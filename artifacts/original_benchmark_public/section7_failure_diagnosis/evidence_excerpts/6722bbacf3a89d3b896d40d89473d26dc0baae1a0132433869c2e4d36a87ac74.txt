@@ -1,0 +1,7 @@
+PUBLIC EVIDENCE EXCERPTS
+
+This file contains selected quotations, not the complete original source.
+Original source SHA256: 6722bbacf3a89d3b896d40d89473d26dc0baae1a0132433869c2e4d36a87ac74
+Original source basename: observation.json
+
+

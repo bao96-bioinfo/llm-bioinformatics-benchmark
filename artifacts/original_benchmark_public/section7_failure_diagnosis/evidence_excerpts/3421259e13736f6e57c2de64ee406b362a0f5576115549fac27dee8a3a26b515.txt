@@ -1,0 +1,8 @@
+PUBLIC EVIDENCE EXCERPTS
+
+This file contains selected quotations, not the complete original source.
+Original source SHA256: 3421259e13736f6e57c2de64ee406b362a0f5576115549fac27dee8a3a26b515
+Original source basename: response.txt
+
+Excerpt 1:
+Using the significance threshold of adjusted p-value (padj) < 0.05 and absolute log2 fold change (|log2FC|) >= 1.0

@@ -1,0 +1,27 @@
+{
+  "format": "notebook-packaging-provenance-v1",
+  "date": "2026-10-15",
+  "sources": {
+    "3_wenric_breastcancer.ipynb": {
+      "original_sha256": "539793e83b7594f3de15ede7c6ece931b85245a15fb99fefe2012ff15fc36462",
+      "initial_packaging_copy_sha256": "d25cd2f265fce89d1d508368e0fb3d89d9bf4436d131654c6358345e4dc4d092",
+      "released_notebook_sha256": "fd220593f981cc72680f274135858952ee14a2d2f63bc096d4a66383390e3c27"
+    },
+    "shortcut_diagnosis_summary_en.ipynb": {
+      "original_sha256": "fc9b43e18ab43e30395d0ff8d5878e39de219e53c4375a7040aaa457d4ceb105",
+      "initial_packaging_copy_sha256": "9bde596fc07eac57e3d25a465bb278dddacb09d345c5193dcbecc999005e0867",
+      "released_notebook_sha256": "500531f79b7378c0413604537297359def7850f8c9027fe438491dfee99f0b45"
+    }
+  },
+  "changes": [
+    "Rebased active paths from the local project to this repository.",
+    "Separated immutable archived evidence from regenerated outputs.",
+    "Inlined the transparent public-archive loader; preserved scientific functions and authored prompts.",
+    "Replaced private native-stream inspection with explicitly frozen aggregate counts and selected evidence quotations.",
+    "Made CLI executable paths configurable; kept all live inference switches disabled.",
+    "Added a checksum-preserving compressed GEO metadata fallback.",
+    "Regenerated notebook outputs after portable offline execution."
+  ],
+  "original_source_location": "Preserved in the local project archive outside Git.",
+  "scope": "Packaging and reproducibility changes; no new model experiments."
+}

@@ -1,0 +1,14 @@
+PUBLIC EVIDENCE EXCERPTS
+
+This file contains selected quotations, not the complete original source.
+Original source SHA256: 15d89bd8674a6b69769341dea3bbeb67e20ca8a52ac9122ea9bc48756a557528
+Original source basename: evidence.json
+
+Excerpt 1:
+"failure_kind": "provider_error"
+
+Excerpt 2:
+"actions_completed": 0
+
+Excerpt 3:
+"accepted_call_record_present": false

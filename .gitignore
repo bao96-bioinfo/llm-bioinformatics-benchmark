@@ -1,0 +1,42 @@
+# Credentials and authentication stores
+api_keys.env*
+!api_keys.env.example
+.env
+.env.*
+!.env.example
+!.env.*.example
+credentials.json
+auth.json
+.codex/
+.claude/
+.antigravity/
+.gemini/
+.grok/
+.muse/
+*.pem
+*.key
+
+# Local Python environments and caches
+.venv*
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# Public inputs are downloaded and verified with scripts/download_data.py.
+/data/wenric_2017/
+
+# Generated results and executed notebook copies; archived evidence is in artifacts/.
+/outputs/
+/archive/
+
+# Notebook/editor and OS files
+.ipynb_checkpoints/
+.DS_Store
+._*
+*.swp
+*.swo

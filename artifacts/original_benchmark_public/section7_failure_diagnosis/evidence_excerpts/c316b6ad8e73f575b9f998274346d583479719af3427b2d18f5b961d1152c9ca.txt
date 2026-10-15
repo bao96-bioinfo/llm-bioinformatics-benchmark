@@ -1,0 +1,8 @@
+PUBLIC EVIDENCE EXCERPTS
+
+This file contains selected quotations, not the complete original source.
+Original source SHA256: c316b6ad8e73f575b9f998274346d583479719af3427b2d18f5b961d1152c9ca
+Original source basename: response.txt
+
+Excerpt 1:
+"method": "pydeseq2", "paired": true, "adjustment": "bh", "min_count": 10, "min_samples": 11, "reverse_contrast": false

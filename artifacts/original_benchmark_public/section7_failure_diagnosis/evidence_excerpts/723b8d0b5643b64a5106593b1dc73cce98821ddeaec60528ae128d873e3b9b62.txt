@@ -1,0 +1,8 @@
+PUBLIC EVIDENCE EXCERPTS
+
+This file contains selected quotations, not the complete original source.
+Original source SHA256: 723b8d0b5643b64a5106593b1dc73cce98821ddeaec60528ae128d873e3b9b62
+Original source basename: evidence.json
+
+Excerpt 1:
+Prose before or after the object is rejected. There is no prose-stripping repair.

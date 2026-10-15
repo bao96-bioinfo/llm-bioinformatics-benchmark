@@ -1,0 +1,8 @@
+PUBLIC EVIDENCE EXCERPTS
+
+This file contains selected quotations, not the complete original source.
+Original source SHA256: f600b317a1adf114badec48c5daf83df1b7f06f4510519775da3614152ebd379
+Original source basename: observation.json
+
+Excerpt 1:
+"n_genes_retained": 28741

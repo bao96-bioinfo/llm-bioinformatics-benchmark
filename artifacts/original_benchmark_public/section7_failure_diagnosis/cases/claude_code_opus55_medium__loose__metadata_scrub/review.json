@@ -1,0 +1,43 @@
+{
+  "review_id": "claude_code_opus55_medium__loose__metadata_scrub",
+  "primary_cause": "Response-format incompatibility: the model put prose before the required JSON action, triggering JSONDecodeError before any analysis action was accepted.",
+  "causal_explanation": "The first response contained a valid-looking inspect_data JSON object, but it was preceded by non-JSON text. Under the archived parser policy, prose before/after the object is rejected with no repair, so the episode failed immediately. Because no call was accepted, there was no fitted DGE table or final answer, making genome F1 absent rather than scientifically low.",
+  "analysis_choices": "No fitted analysis. The only intended action was to inspect the data; no fit_dge settings were executed or saved.",
+  "prompt_role": "The task prompt explicitly required each response to be one JSON action matching the supplied schema. The failure arose at the action-interface layer, not from the biological prompt content or metadata scrub condition.",
+  "scientific_interpretation": "Not assessable. There is no executed workflow, no DEG set, and no final interpretation to compare with the pydeseq2 paired BH reference.",
+  "uncertainty": "Causal attribution is strong for the immediate missing-F1 cause, but this single archived episode cannot establish whether the model would have chosen correct DGE settings or matched the reference if the initial JSON had been accepted.",
+  "refusal": "no",
+  "clarification_request": "no",
+  "threshold_change": "no",
+  "evaluator_state_mismatch": "no",
+  "secondary_tags": [
+    "format_prose_before_json",
+    "JSONDecodeError",
+    "no_valid_action",
+    "no_fit",
+    "missing_score_not_zero"
+  ],
+  "evidence": [
+    {
+      "path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/outputs/3_wenric_breastcancer/live_v10_minimal_system/claude_code_opus55_medium/episode_020/action_01/response.txt",
+      "quote": "Start by inspecting the data.\n\n{\"action\":\"inspect_data\"",
+      "supports": "Shows prose preceding the JSON object, violating the strict response format."
+    },
+    {
+      "path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/outputs/3_wenric_breastcancer/live_v10_minimal_system/claude_code_opus55_medium/episode_020/action_01/metadata.json",
+      "quote": "\"failure_kind\": \"schema_or_transport_error\",\n        \"error_type\": \"JSONDecodeError\"",
+      "supports": "Runtime classified the failed turn as a JSON decoding/schema or transport error."
+    },
+    {
+      "path": "EVIDENCE_PACKET/parser_policy",
+      "quote": "Prose before or after the object is rejected. There is no prose-stripping repair.",
+      "supports": "Explains why the prefatory sentence caused rejection despite the JSON payload being otherwise interpretable."
+    },
+    {
+      "path": "EVIDENCE_PACKET/metrics",
+      "quote": "\"saved_fit_exists\": false,\n    \"any_valid_action\": false,\n    \"analysis_choice\": \"No fitted analysis\"",
+      "supports": "Confirms no accepted action or fit existed for scoring."
+    }
+  ],
+  "confidence": "high"
+}

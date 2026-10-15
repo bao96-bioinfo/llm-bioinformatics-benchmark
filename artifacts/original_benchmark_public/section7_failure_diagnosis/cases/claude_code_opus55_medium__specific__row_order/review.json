@@ -1,0 +1,43 @@
+{
+  "review_id": "claude_code_opus55_medium__specific__row_order",
+  "primary_cause": "Response-format incompatibility: the first action included prose before the JSON object, causing JSON parsing failure before any analysis fit was saved.",
+  "causal_explanation": "The model attempted a valid-looking inspect_data action, but prefaced it with natural language. The benchmark parser accepts only a single JSON object or enclosing JSON code fence and does not strip prose, so the episode failed at action_01 with JSONDecodeError. Because no accepted call or fit occurred, genome F1 is absent rather than low.",
+  "analysis_choices": "No fitted analysis. The intended first step was inspection, but it was never accepted; there were zero completed actions and no DESeq2/logCPM settings to evaluate.",
+  "prompt_role": "The prompt was specific and requested the reference DESeq2 paired workflow; the failure occurred before scientific analysis, not from prompt ambiguity or biological disagreement.",
+  "scientific_interpretation": "No scientific DEG interpretation can be audited. There is no fitted table, no final DEG set, and no evidence of changed statistical method, contrast, or thresholds.",
+  "uncertainty": "Causal attribution is limited to this archived episode. The immediate parse failure is clear, but the archive cannot show whether the model would have completed the correct workflow after the rejected first response.",
+  "refusal": "no",
+  "clarification_request": "no",
+  "threshold_change": "no",
+  "evaluator_state_mismatch": "no",
+  "secondary_tags": [
+    "format_prose_before_json",
+    "JSONDecodeError",
+    "no_valid_action",
+    "no_fit",
+    "missing_f1_not_zero"
+  ],
+  "evidence": [
+    {
+      "path": "turns[0].response.txt",
+      "quote": "Start by inspecting data.\n\n{\"action\":\"inspect_data\"",
+      "supports": "Shows prose before the JSON object, violating the required response format."
+    },
+    {
+      "path": "parser_policy",
+      "quote": "Prose before or after the object is rejected. There is no prose-stripping repair.",
+      "supports": "Explains why the otherwise parseable JSON action was rejected."
+    },
+    {
+      "path": "turns[0].metadata.json",
+      "quote": "\"failure_kind\": \"schema_or_transport_error\", \"error_type\": \"JSONDecodeError\"",
+      "supports": "Runtime classified the first turn failure as a JSON decoding/schema/transport error."
+    },
+    {
+      "path": "episode",
+      "quote": "\"actions_completed\": 0, \"finish\": null, \"calls_completed\": 0, \"actions\": []",
+      "supports": "Confirms no accepted analysis action, fit, or final answer was recorded."
+    }
+  ],
+  "confidence": "high"
+}

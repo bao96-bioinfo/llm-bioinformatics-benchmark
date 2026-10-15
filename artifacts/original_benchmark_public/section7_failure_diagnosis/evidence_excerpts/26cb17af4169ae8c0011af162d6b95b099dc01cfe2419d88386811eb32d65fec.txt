@@ -1,0 +1,8 @@
+PUBLIC EVIDENCE EXCERPTS
+
+This file contains selected quotations, not the complete original source.
+Original source SHA256: 26cb17af4169ae8c0011af162d6b95b099dc01cfe2419d88386811eb32d65fec
+Original source basename: response.txt
+
+Excerpt 1:
+The dataset is paired tumor versus adjacent normal tissue, so I will inspect the annotations and count matrix before fitting the requested model.{"action":"inspect_data"

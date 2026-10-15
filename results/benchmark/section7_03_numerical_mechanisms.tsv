@@ -1,0 +1,6 @@
+Method	Minimum samples	Tested genes	Supported DEGs	F1	Shared supported	Additional: outside reference testing	Additional: shared tested genes	Reference only	Direction reversals	Cases
+logcpm_t	22	18955	2049	0.7385796545105566	1924	0	125	1237	0	1
+pydeseq2	3	28741	4701	0.8023403714067667	3154	1541	6	7	0	7
+pydeseq2	5	25958	4546	0.8192552225249773	3157	1386	3	4	0	2
+pydeseq2	10	22759	4051	0.8757626178591237	3158	893	0	3	0	20
+pydeseq2	11	22342	3970	0.885710279063245	3158	812	0	3	0	7

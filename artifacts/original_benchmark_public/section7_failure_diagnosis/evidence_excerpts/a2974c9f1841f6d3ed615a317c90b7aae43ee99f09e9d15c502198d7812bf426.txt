@@ -1,0 +1,8 @@
+PUBLIC EVIDENCE EXCERPTS
+
+This file contains selected quotations, not the complete original source.
+Original source SHA256: a2974c9f1841f6d3ed615a317c90b7aae43ee99f09e9d15c502198d7812bf426
+Original source basename: response.txt
+
+Excerpt 1:
+"action": "fit_dge"

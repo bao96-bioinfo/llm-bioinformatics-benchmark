@@ -1,0 +1,16 @@
+{
+  "id": "claude_code_opus55_medium__loose__metadata_scrub",
+  "returncode": 0,
+  "elapsed": 17.16,
+  "status": "review_completed",
+  "requested_model": "gpt-5.5",
+  "prompt_sha256": "11004ce1c8bfc875e8c014a1cb152fff12d9bfb77585e2570761ae527e6b4ae5",
+  "thread_id": "01a0f871-5383-7850-9eef-743629e14233",
+  "usage": {
+    "input_tokens": 9549,
+    "cached_input_tokens": 1536,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 814,
+    "reasoning_output_tokens": 151
+  }
+}

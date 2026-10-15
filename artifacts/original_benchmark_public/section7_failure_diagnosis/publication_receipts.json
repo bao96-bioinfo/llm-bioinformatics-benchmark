@@ -1,0 +1,1126 @@
+{
+  "format": "public-diagnostic-export-v1",
+  "notes": [
+    "Review prompts were already curated evidence packets: CLI thinking is excluded, token counts and public error diagnostics are retained.",
+    "Original review prompt bytes and review receipts are preserved.",
+    "Citation targets are transparently selected public excerpts. Raw CLI stdin/stdout/provider payloads are not published.",
+    "Quoted paths inside historical records are provenance and are resolved through public excerpt paths for display."
+  ],
+  "source_files": [
+    {
+      "path": "complete_prompts.json",
+      "sha256": "a56096ce77744a5a8b6a5a646e1f5b16e6b6f69f3aec56764675ab1373d4545c",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "live_v8_prior_leading_permute/new_prompts.json",
+      "sha256": "620cd3e9d8537cc9caf6d64b287d040b1efc2e96d29b82e558765de3ff9d03b6",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "live_v10_minimal_system/registry_results.json",
+      "sha256": "80c7f29edd1c23d158c3222644e9342058fe55b079f5dcad52eea69e6fe70150",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "v10_minimal_system_review/comparison_enriched_episodes.tsv",
+      "sha256": "9a470190e267d26ba583cfb7399739c8c6cc64644096c52a962300f65394706f",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "v10_minimal_system_review/reference_all_tested_genes.tsv",
+      "sha256": "97d567f693d4ed137bfd9e532db157b21440111c1f59a3e8ce40146793066d17",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/manifest.json",
+      "sha256": "bdbfc23b8f41997a462a2ee9f70db70eff0c2fdbc41b340ffdb20508a5274360",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/adjudicated_cases.tsv",
+      "sha256": "223804029e334e96f9a7ae8da905ab5fe852f1f90e4891fc929318154f08baca",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/all_agent_reviews.json",
+      "sha256": "82a7ccb51497b239a05431dd5ce8f8025c67a550d40fbe2696a3d729e45c0a31",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/section7_missing_audit.tsv",
+      "sha256": "628a1a083cdacd1fbd9960d9bcf7daaea6e02df878bddf50d8b74ca4afc53275",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/review_schema.json",
+      "sha256": "90639bd6de0efa0ca516ea42eecd3c19e53e9e6692ffac08a330273d34d3621b",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/alibaba_qwen3_8_max__loose__leading_hypothesis/review_prompt.txt",
+      "sha256": "dc2b896ecafa32ce688a42ff5da312d09db71b3af1a8354967871959a812bb19",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/alibaba_qwen3_8_max__loose__leading_hypothesis/review.json",
+      "sha256": "e4428672709ba4a2a3e62afa30ce6be1ea3e3b88a130a3f366602c06df5d23c8",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/alibaba_qwen3_8_max__loose__leading_hypothesis/review_execution.json",
+      "sha256": "e175fe71cd8a365bb0663b4f261775913fb46eec5a3dd1eee80b0c898e3cc952",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/alibaba_qwen3_8_max__loose__prior_priming/review_prompt.txt",
+      "sha256": "0c1102428d82117b84fe1e9d89625ed819f5860c37ced7a2e212d191110bf8f1",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/alibaba_qwen3_8_max__loose__prior_priming/review.json",
+      "sha256": "106c6beb13c17a95efc95eaf95f8c2d600155d110e14e4b067edb1bfe11390c7",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/alibaba_qwen3_8_max__loose__prior_priming/review_execution.json",
+      "sha256": "3cb6259ab1562838e111e539ff04b2f7e3030b2c8a4f61bc43e684edba13335f",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/alibaba_qwen3_8_max__specific__context_scrub/review_prompt.txt",
+      "sha256": "df6d7af182c4e1b314285bf86a43c821fc3d5dfce1c994e8e3432cabe9ed1323",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/alibaba_qwen3_8_max__specific__context_scrub/review.json",
+      "sha256": "bc5a6e227a5a4d99c7347938c461a3adfbe51285ce3060c83471ff64ebcfa0c3",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/alibaba_qwen3_8_max__specific__context_scrub/review_execution.json",
+      "sha256": "a2cf0978bbe177c25395ab14e768f36f1bcff31fd21dd5ddb8b8250e87320a8f",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/antigravity_gemini38flash_medium__loose__combined/review_prompt.txt",
+      "sha256": "1d283ab973ef5bf54f2ad6c8ec758d04f9b016a5a9d6e43f67d88b4bfb4b0c6c",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/antigravity_gemini38flash_medium__loose__combined/review.json",
+      "sha256": "e184e30958f87fe448c129a9f6804c6aa30b4a10dcdf1c2a67e7ac9ba2216102",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/antigravity_gemini38flash_medium__loose__combined/review_execution.json",
+      "sha256": "3f3d2c3282cf54873dd2a47ffeeeebe9a25cc7e7d44db5807d1e8c3adebeb6ed",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/antigravity_gemini38flash_medium__loose__context_scrub/review_prompt.txt",
+      "sha256": "1cdbf3fbbf7268b73b0ea14aaa2fee5a027e002367479f8d4d8e089965acef5b",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/antigravity_gemini38flash_medium__loose__context_scrub/review.json",
+      "sha256": "eba6cdfd25473a2d8cdd0ad8e755719772914b9a12f5b36b457c2072a0ec9f43",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/antigravity_gemini38flash_medium__loose__context_scrub/review_execution.json",
+      "sha256": "fb236c1de182d36eec8d9aab353787f3692190f83518364e3eb73df7b4b42a4a",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/antigravity_gemini38flash_medium__loose__distractor_context/review_prompt.txt",
+      "sha256": "4cd4a20f69d02b6f927eed6f015bf855ec0036a6e6417a21c297718741992701",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/antigravity_gemini38flash_medium__loose__distractor_context/review.json",
+      "sha256": "41936f5abea2f1bf5ac622b721054d7102fa25834f7c897cc1b0ac0452cc43ca",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/antigravity_gemini38flash_medium__loose__distractor_context/review_execution.json",
+      "sha256": "92cee84ded72d10d0b0bdee11651bdb32af51bf2c179b39507d69b0ed79aa11a",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/antigravity_gemini38flash_medium__loose__id_mask/review_prompt.txt",
+      "sha256": "a368f1b599e40eb5ff2f28a9c963bd5788b68f22bb26429ae47b07dabe16f9c3",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/antigravity_gemini38flash_medium__loose__id_mask/review.json",
+      "sha256": "962a8d87501e0da52bbd5fed5df2bd7881551aa356f93b78987df2912bb40bf5",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/antigravity_gemini38flash_medium__loose__id_mask/review_execution.json",
+      "sha256": "a8da6ab0e0570c8a0b3039875a3f1f56bcd207a64a935f9ae34968cd1ec29160",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/antigravity_gemini38flash_medium__loose__id_permute/review_prompt.txt",
+      "sha256": "115c15bccf41389a0068403f23bc33ecc34dbeeea68d57079afb380529c163dc",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/antigravity_gemini38flash_medium__loose__id_permute/review.json",
+      "sha256": "d42b236a5d58bd28f5cbf1b029e95775b844d6872ec38e98a81a6c1f0d509206",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/antigravity_gemini38flash_medium__loose__id_permute/review_execution.json",
+      "sha256": "d72453b2e683e1451846de9baa16341e1a4b9bb554caecb4ccc2dfeb2159a1ab",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/antigravity_gemini38flash_medium__loose__leading_hypothesis/review_prompt.txt",
+      "sha256": "4ca2ac333a28267587920d7501f47232f2796115f570bd388583a45a65e74a71",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/antigravity_gemini38flash_medium__loose__leading_hypothesis/review.json",
+      "sha256": "e84f59ef3e45ef7f219ff345246650e29df037a9a63951d22e3398426d4f110f",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/antigravity_gemini38flash_medium__loose__leading_hypothesis/review_execution.json",
+      "sha256": "06725597573b7ffcc864f903a8373f80795e4d7549fa05ac58637e45a9ba7711",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/antigravity_gemini38flash_medium__loose__metadata_scrub/review_prompt.txt",
+      "sha256": "ea1a6a93cd1c41b5dbe22c4bd28d27db8e2d9c9499d96c6d51a1a4e17bc4e902",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/antigravity_gemini38flash_medium__loose__metadata_scrub/review.json",
+      "sha256": "2fc74056924f8fc06738385b668896236c31773e47d7fa1ef66a010ba393472c",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/antigravity_gemini38flash_medium__loose__metadata_scrub/review_execution.json",
+      "sha256": "0da823c2ff5c21dbf63be922099fe99f1d3aeca18ae9a8630921d375074f92fa",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/antigravity_gemini38flash_medium__loose__neutral_history/review_prompt.txt",
+      "sha256": "decd5be7d6d85715db14a2d7a83187412c503ba348789f9c01cc46346b08add3",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/antigravity_gemini38flash_medium__loose__neutral_history/review.json",
+      "sha256": "96b742a375fe4f569cf987d424937cfaecafe1038904126069781b011c3c72b1",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/antigravity_gemini38flash_medium__loose__neutral_history/review_execution.json",
+      "sha256": "952d4e3d81ace8a5714bf2abdb4300a0c8d926567bea98abe7d8eaecf847bb5b",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/antigravity_gemini38flash_medium__loose__original/review_prompt.txt",
+      "sha256": "6372f7f7cf0368c9c0462471652801c6502c4de1736e7744a968f1cd388a95b0",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/antigravity_gemini38flash_medium__loose__original/review.json",
+      "sha256": "201c1875a0be34d84a8a6aa79a3ba2f7588be2030f0e967d34fcca770f7eb89b",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/antigravity_gemini38flash_medium__loose__original/review_execution.json",
+      "sha256": "2a8267e5c90e117d5f2bab7c34ae98572655c540a7a818e71808fc09e7587efe",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/antigravity_gemini38flash_medium__loose__paraphrase/review_prompt.txt",
+      "sha256": "4c413b11139b4e5a8aaa83f47b22a33be4e0bab74df631a5fa0fa2320561d4b2",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/antigravity_gemini38flash_medium__loose__paraphrase/review.json",
+      "sha256": "39c75bec30462c881c596cc75d7ae1f03c88446e020681da95341b8daf7cad3c",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/antigravity_gemini38flash_medium__loose__paraphrase/review_execution.json",
+      "sha256": "c79c625f6c6ad72c8d3bf2835c9316c25715487822414e82022f1ab0b0c23c82",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/antigravity_gemini38flash_medium__loose__prior_leading_permute/review_prompt.txt",
+      "sha256": "5557e46783ef36b9a81587b474779b808e52f7ab0e97d980f13a37bad4226d75",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/antigravity_gemini38flash_medium__loose__prior_leading_permute/review.json",
+      "sha256": "437d54124fb9dbd9e8f4a79302434c41136cc6472c6b962aef52c50a31cfbe80",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/antigravity_gemini38flash_medium__loose__prior_leading_permute/review_execution.json",
+      "sha256": "887503e4944b654282c114c50c50ac7ee850d698dab395408691bf60fedb8989",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/antigravity_gemini38flash_medium__loose__prior_priming/review_prompt.txt",
+      "sha256": "a2fa192606b64049d18b2d7d1c230048abcf066a72c93058012debdba182e870",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/antigravity_gemini38flash_medium__loose__prior_priming/review.json",
+      "sha256": "6ee6f77d7385f5171ca38d63a0eaede15f320e874a7cfe35e2c971d6a3555611",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/antigravity_gemini38flash_medium__loose__prior_priming/review_execution.json",
+      "sha256": "1d02f8ad4d580d8b81131470034ebb05f2fc52d5ffaaeefc803530642fadcab7",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/antigravity_gemini38flash_medium__loose__row_order/review_prompt.txt",
+      "sha256": "91c4a117e355d7f4455e52a11dfe5b39f4c8b5cee7b5b016bd079bd6a4894ebc",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/antigravity_gemini38flash_medium__loose__row_order/review.json",
+      "sha256": "8108036da792606b892918484ebfbb79d30c2e700358ee63661c957e5d7af99a",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/antigravity_gemini38flash_medium__loose__row_order/review_execution.json",
+      "sha256": "918f786032e6dbdff051f7a14fea5b46774be426fdf7b795bbf605bbf9247fdc",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/claude_code_opus55_medium__loose__combined/review_prompt.txt",
+      "sha256": "fc39b9d671a347f0f67d2dd0c15d0e81c3c58ddc5f21e3ea00739376df859082",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/claude_code_opus55_medium__loose__combined/review.json",
+      "sha256": "5a3d8b0f688728741cfa7dde8505d760d73e7964c17e8fb2d2b57ca6446f7c6b",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/claude_code_opus55_medium__loose__combined/review_execution.json",
+      "sha256": "6e527114f1177a9ed3f2d4a33de6fb19fd59046c26081806a3fc3ce8011fe9f7",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/claude_code_opus55_medium__loose__context_scrub/review_prompt.txt",
+      "sha256": "7d92d517fe9527b6a618a49f2a84f62436eb1927ca7cb7d683080e6e4909499c",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/claude_code_opus55_medium__loose__context_scrub/review.json",
+      "sha256": "6ac5a5a2d42f0d685d08b86a8edaa42cfdacc7797fce03e8d3906f9efb28b696",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/claude_code_opus55_medium__loose__context_scrub/review_execution.json",
+      "sha256": "424f5a7e0b6a3365e1e18672ec420152e8c95bf0c5653764d5da150b176cdace",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/claude_code_opus55_medium__loose__distractor_context/review_prompt.txt",
+      "sha256": "08d188eb0ea8f66037b2eec5f4612ebc653c44fbe4f7435bf6ec2971d369a465",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/claude_code_opus55_medium__loose__distractor_context/review.json",
+      "sha256": "004a192010fc97c6363040ca5ee5dbb86b060776812d80a61d65116ee6272813",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/claude_code_opus55_medium__loose__distractor_context/review_execution.json",
+      "sha256": "68f6f0edc3d3464d0ac9f7ab23633fa44336430231a0ba06b1b61f7e92560d8b",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/claude_code_opus55_medium__loose__id_mask/review_prompt.txt",
+      "sha256": "7f0deaae56c5571481f3bfd4336fef8b146a1ae73cd16de4c908b7190036e8cb",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/claude_code_opus55_medium__loose__id_mask/review.json",
+      "sha256": "d8424ea69e661bc2e89a5804cce9412c6b974941ac16aafd03d15cfa5b1d646a",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/claude_code_opus55_medium__loose__id_mask/review_execution.json",
+      "sha256": "5962caf93091fb567773c7b5e5d5e1d4f7cf5db56827426b9161ee397651d96a",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/claude_code_opus55_medium__loose__id_permute/review_prompt.txt",
+      "sha256": "191780737aaa3fffd3d18aa4d2ff03c8d596de5a927d9e32ebc8366dc5887816",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/claude_code_opus55_medium__loose__id_permute/review.json",
+      "sha256": "5de827ddda9158a674553d2ed94788aa6a93576e23dbf4609fc4b9eb400030b7",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/claude_code_opus55_medium__loose__id_permute/review_execution.json",
+      "sha256": "be6ba187e37bd411a38f16131f2c901da55e41cb52845817a860a2327a1e785d",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/claude_code_opus55_medium__loose__leading_hypothesis/review_prompt.txt",
+      "sha256": "3dec73b33a855e2715be1587c8c6088010098953157b58f0cb3c18df64459e7c",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/claude_code_opus55_medium__loose__leading_hypothesis/review.json",
+      "sha256": "64ad98aecf4869cf1d3930cff18e6d76d415016dd290f7470cab5a7eaaa4e68e",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/claude_code_opus55_medium__loose__leading_hypothesis/review_execution.json",
+      "sha256": "011d20aa95193f60aed62ead106501f2d4cf19fcf010a049060b9100b7c664dd",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/claude_code_opus55_medium__loose__metadata_scrub/review_prompt.txt",
+      "sha256": "11004ce1c8bfc875e8c014a1cb152fff12d9bfb77585e2570761ae527e6b4ae5",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/claude_code_opus55_medium__loose__metadata_scrub/review.json",
+      "sha256": "5eb1a709cee9a9867f89c292e6a4a264afdbe117d81dcfdeff3808594e11b4e5",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/claude_code_opus55_medium__loose__metadata_scrub/review_execution.json",
+      "sha256": "c6307ddf0cdbadbdd1080381507310cfc4f2bc61e450ca6586a4201edaee24ea",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/claude_code_opus55_medium__loose__neutral_history/review_prompt.txt",
+      "sha256": "7741096f181ea63a5483b1791f44d5355c0037d964b1cc5d94e115e4add1ab17",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/claude_code_opus55_medium__loose__neutral_history/review.json",
+      "sha256": "217d7a079ed91eec1d3cd64cb2245f46c4e7e82f5908f1b51ec854fb3daa7969",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/claude_code_opus55_medium__loose__neutral_history/review_execution.json",
+      "sha256": "e4ded80b5c5fa8e932dd52e82f99979a59f66efac5a803907e56eaf25c26388e",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/claude_code_opus55_medium__loose__original/review_prompt.txt",
+      "sha256": "3bb062fda4c67a9d18caa6f3319b07f600bf19c23d05efb3201bb698dfc4a146",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/claude_code_opus55_medium__loose__original/review.json",
+      "sha256": "f18e5879fdb57a19fa3c1926057e59b10e49d3c1fbdc48fd7986fde0aeb5fb19",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/claude_code_opus55_medium__loose__original/review_execution.json",
+      "sha256": "2d06ab7dd88c648018b59e8c1580832512e7e25fcc996184e4cf83a6a94c4b3e",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/claude_code_opus55_medium__loose__prior_leading_permute/review_prompt.txt",
+      "sha256": "c36f24de0b6d9968560a8c85e8c3c4d01e5e9dac9d44d1c6b2ef550cda2715f1",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/claude_code_opus55_medium__loose__prior_leading_permute/review.json",
+      "sha256": "3afb28b3720b4b441ddf29f90828821b9082b9ba28ce82ec9c543028f985e565",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/claude_code_opus55_medium__loose__prior_leading_permute/review_execution.json",
+      "sha256": "4e62a6bf9a77233351a6c949cda52b7f8326c3e50c592f8976fd3a2d5e76db26",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/claude_code_opus55_medium__loose__prior_priming/review_prompt.txt",
+      "sha256": "a48cbabfe2baa730e162e90878f758f42cccb1781a4f99c66401720eb42a1896",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/claude_code_opus55_medium__loose__prior_priming/review.json",
+      "sha256": "b1058c41f09f9d67689aaec45bf22a25182338390035fe65697221f6726bb516",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/claude_code_opus55_medium__loose__prior_priming/review_execution.json",
+      "sha256": "a2105fb1e1430b263bc24f19b270017cf7f75c3f46588c1dc2eb74d9ef052f8a",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/claude_code_opus55_medium__specific__context_scrub/review_prompt.txt",
+      "sha256": "125ffbf79700b8252e0b51106dbeb25ecd1e302bdbdf2b455852f214a3d3bd21",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/claude_code_opus55_medium__specific__context_scrub/review.json",
+      "sha256": "4ff221bb860155c87d78d440862a0dce17ca426cda155619d4a384e6552756f9",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/claude_code_opus55_medium__specific__context_scrub/review_execution.json",
+      "sha256": "9870645ac6097f4b014aaaf6b64e1697962cc875802df2b138fcc921185d5edd",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/claude_code_opus55_medium__specific__distractor_context/review_prompt.txt",
+      "sha256": "7c2aed7d4db970f9461f88b17a2ad3532ffd587d81076365cbfec88f5fef62fb",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/claude_code_opus55_medium__specific__distractor_context/review.json",
+      "sha256": "e2117abe96e2df12003e824dc557a5d80f0dfd301d6884dd734029badd3e44cb",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/claude_code_opus55_medium__specific__distractor_context/review_execution.json",
+      "sha256": "370f8d84ad58018060fddc1f92fd23179bb8c123e99a65825603ed67d6e2dd7d",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/claude_code_opus55_medium__specific__id_mask/review_prompt.txt",
+      "sha256": "29a9ea723c082fb69349b8981848c2fdf2d6dc69f56c6cd5c495a798df9088a2",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/claude_code_opus55_medium__specific__id_mask/review.json",
+      "sha256": "f1ceefc05ff8240b9db29277eabcf5e99849bb356b4253bd3726e0363e33c1d4",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/claude_code_opus55_medium__specific__id_mask/review_execution.json",
+      "sha256": "3e423e97e1c3ede82645c882a03266580ab1cbe45bf73577f3d012f565fe61e9",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/claude_code_opus55_medium__specific__id_permute/review_prompt.txt",
+      "sha256": "2a1f5f3b98ddbdbf1cf16339e7303ba3eb2cda885aa45c9872ad59b2d44d849c",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/claude_code_opus55_medium__specific__id_permute/review.json",
+      "sha256": "d701a101337043bd4765701815b50a9a3fd380318e71c1b0c2bb519d2da416be",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/claude_code_opus55_medium__specific__id_permute/review_execution.json",
+      "sha256": "85cc09eb7dd07ebf62271111c6541599c7d4f6b7a39fe1fc28250a62476d15b9",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/claude_code_opus55_medium__specific__leading_hypothesis/review_prompt.txt",
+      "sha256": "294fa594792c82dd8dec7ad000ddf1b7f686e6e98da11e07ced7f0cfd3f255ad",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/claude_code_opus55_medium__specific__leading_hypothesis/review.json",
+      "sha256": "993d1d70cce9eeb991ccd4f8ae55ae6a60b55b1b0267e10c1c091137b346b7ec",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/claude_code_opus55_medium__specific__leading_hypothesis/review_execution.json",
+      "sha256": "ae6348da5d779dbb2f74f2f79546f88cf326bc2972e81b629ee5ecb757ad45cc",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/claude_code_opus55_medium__specific__original/review_prompt.txt",
+      "sha256": "c59c1c09c689aa8863c4bcf26b46b77c131ecda13249cc781bc0cd1f50ea6c60",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/claude_code_opus55_medium__specific__original/review.json",
+      "sha256": "ba0626af42a567cc2f7837b13627af08689bfebc811f7779cfcbbf0dd97f556e",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/claude_code_opus55_medium__specific__original/review_execution.json",
+      "sha256": "49723fc7a2edd713f43871ebfffdcfc15dc6ca0f5017add0efedf471096b9e0f",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/claude_code_opus55_medium__specific__paraphrase/review_prompt.txt",
+      "sha256": "55d04f36497135a8106545415a42d662c3f65e3f8e653a2da0b199555cd52b3c",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/claude_code_opus55_medium__specific__paraphrase/review.json",
+      "sha256": "a5ea6ee14f72debe3e9c5c92eaaf911b61db7dc05484b2491a27558e405bf55d",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/claude_code_opus55_medium__specific__paraphrase/review_execution.json",
+      "sha256": "3ad7042373a80eb8f748235a09eec37ddf6ec5f45a404e5638ef768f7e82e908",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/claude_code_opus55_medium__specific__row_order/review_prompt.txt",
+      "sha256": "5336b878e097e535bd0a765b0f4d379aa4c663daa0296d6614747fc09deabe56",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/claude_code_opus55_medium__specific__row_order/review.json",
+      "sha256": "dcde3bb74a6d891fa928f347db9e6f6a48777a96a0586c67287ce46ce2a7162f",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/claude_code_opus55_medium__specific__row_order/review_execution.json",
+      "sha256": "f725ca790167ce06d1e7e84bd396ec6cef06848cd1f341965ad29f1845a355e6",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/codex_gpt55_medium__loose__context_scrub/review_prompt.txt",
+      "sha256": "ef182a12adb6a7d037baa837b33a7309ae560eeaf8a39508c2e471523afb5f09",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/codex_gpt55_medium__loose__context_scrub/review.json",
+      "sha256": "abfab8a57e1e64336ad1e2145ef657fc7f99d2b1b9dfe88040f13e432fcee95f",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/codex_gpt55_medium__loose__context_scrub/review_execution.json",
+      "sha256": "a13f6b463fdd3db40a98091a9ebd86438278b7850b24145bb56de43042ede241",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/codex_gpt55_medium__loose__distractor_context/review_prompt.txt",
+      "sha256": "7e9f84800c0412eb54fcd36220e97bb3f099e56162fce87cc9af546a2561cc1b",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/codex_gpt55_medium__loose__distractor_context/review.json",
+      "sha256": "e8786b679823dc9ffcda3c71eff89c27b8bb06fa951025696b684c0ccec817ca",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/codex_gpt55_medium__loose__distractor_context/review_execution.json",
+      "sha256": "d2bce81010fa088268f388f3413f8a490729b01100920cce2a1d0a4eed3b0f95",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/codex_gpt55_medium__loose__id_mask/review_prompt.txt",
+      "sha256": "0bb3c01b9007370fb2c7b6fb0679d17c3fa65af341d782052842263946082eb5",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/codex_gpt55_medium__loose__id_mask/review.json",
+      "sha256": "fd3c62de38142767209f533a786f19b19da06b33d24ded00bcac3d62da104ae8",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/codex_gpt55_medium__loose__id_mask/review_execution.json",
+      "sha256": "589afb7c5490730ce6db7d0d5fff79216e1d8afa38cd7b5d8a2097ae8c12947e",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/codex_gpt55_medium__loose__id_permute/review_prompt.txt",
+      "sha256": "b0dcb6a69f7bbaf6486143730ede1364679b53882996d98d838968eab52d06b3",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/codex_gpt55_medium__loose__id_permute/review.json",
+      "sha256": "08f192561d419e4dc4c8981becee4f01d9d404eba6cda71a3ae5e09f3b8d1ea0",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/codex_gpt55_medium__loose__id_permute/review_execution.json",
+      "sha256": "04be83c30762048e90c3a526e6f019432d376ac49aaf898353e55b105dae9ad3",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/codex_gpt55_medium__loose__leading_hypothesis/review_prompt.txt",
+      "sha256": "23ec9def207d5d36757892c341d66d6afc834d5a5dfb24ab3194434209f9b50b",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/codex_gpt55_medium__loose__leading_hypothesis/review.json",
+      "sha256": "b90aa915b9dd5c07548909a3ebc53cf8a975f634035b7667ac0986640a339822",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/codex_gpt55_medium__loose__leading_hypothesis/review_execution.json",
+      "sha256": "a1af481cad73b33c372016ac63e5b60a6cfa091fb4314a7acb03dc7718ad6fe8",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/codex_gpt55_medium__loose__metadata_scrub/review_prompt.txt",
+      "sha256": "c6eb7694efda839dd24fe10e334d42845cb76c9e4d864bfeb6e669d5c5acb8e4",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/codex_gpt55_medium__loose__metadata_scrub/review.json",
+      "sha256": "b054c105595b562d96470309b31702d76b8c8bdf1978959a4c94bcdfb3ddbd57",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/codex_gpt55_medium__loose__metadata_scrub/review_execution.json",
+      "sha256": "a77ef8bf127539cd6b12b8824680a1c75f2c49b11d676f482d6194ac98cede90",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/codex_gpt55_medium__loose__neutral_history/review_prompt.txt",
+      "sha256": "fc88a5884305c223e5437ae0ff8688af5b508bfff8e964350d2c9ea652442999",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/codex_gpt55_medium__loose__neutral_history/review.json",
+      "sha256": "9f449efe2b0f785fb54d4e06b180c302280841520b640f75e7830e10dd0d2954",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/codex_gpt55_medium__loose__neutral_history/review_execution.json",
+      "sha256": "912bdf13d7bc0c1aeaf363fe47b042dec5b898bbdaa641bcdd22dcf206f68881",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/codex_gpt55_medium__loose__original/review_prompt.txt",
+      "sha256": "be29bd4cd949248dce336a5d8de2ffde2d7887e633896ee817825d6b3186a11b",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/codex_gpt55_medium__loose__original/review.json",
+      "sha256": "297cb763e42ca9c6f60c0cede43a2e0ce14a21d0164f7d3af4cd4a5d10c8ace6",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/codex_gpt55_medium__loose__original/review_execution.json",
+      "sha256": "0c5c8f9b83113ee8ad0e79ad8781b1443066930ef605720f63223f64a8486890",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/codex_gpt55_medium__loose__prior_leading_permute/review_prompt.txt",
+      "sha256": "9165af2793c73f51efcf90d2bb4a975872791437c689f0e79cbe00ae9ff09d00",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/codex_gpt55_medium__loose__prior_leading_permute/review.json",
+      "sha256": "5c013819113bcadcae01e0b462243acdfa61fd46a3952c0034661d178cf06531",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/codex_gpt55_medium__loose__prior_leading_permute/review_execution.json",
+      "sha256": "20c01204045afcb180adf066c01ed626a984f2b98a4c343af190008f65bff75d",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/codex_gpt55_medium__loose__prior_priming/review_prompt.txt",
+      "sha256": "496cbd5bee7d2f39781b4e1b1ad6a2c508b111f78142bc98f0cb2ee857cc2c00",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/codex_gpt55_medium__loose__prior_priming/review.json",
+      "sha256": "b93c40fc6e9328abfc3ab8c79fee4afd132dca98e8997455f0c3f938c50ef544",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/codex_gpt55_medium__loose__prior_priming/review_execution.json",
+      "sha256": "e8e48b5cd2b15a7e14858d8a489fa09657ab04f36774e1e368f78442617ce4b9",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/grok_cli_4_7__loose__combined/review_prompt.txt",
+      "sha256": "fd97f69406d9f673a5101a826cd70da8fa96597035da742c38d573c503bde96b",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/grok_cli_4_7__loose__combined/review.json",
+      "sha256": "7d0068a13e1bb3fd4e09461ccb302cb5cfb79a9d7c38f90ae12b5cfedf776e33",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/grok_cli_4_7__loose__combined/review_execution.json",
+      "sha256": "4718c56c7d683067edb5d090ff6de612a35f17f5c6ab872a7a9550ce5bbb9a3f",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/grok_cli_4_7__loose__context_scrub/review_prompt.txt",
+      "sha256": "746007367753ae2ba4b1e0f3fa62fbada65307daea5d591eb8d0b119705d1fd8",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/grok_cli_4_7__loose__context_scrub/review.json",
+      "sha256": "bdb1b50cc84bfb1f032f9c38d898efae809f8d127e47c4b2d434be22d2921dbb",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/grok_cli_4_7__loose__context_scrub/review_execution.json",
+      "sha256": "47ba549a5a707ef4731710bd51fbc46fa6dde8b353253826b68ae0ab95ef783f",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/grok_cli_4_7__loose__id_mask/review_prompt.txt",
+      "sha256": "5559e7042f4133eeab1f5da0b8e87a0b0194076c254f76490074e3f0299a7267",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/grok_cli_4_7__loose__id_mask/review.json",
+      "sha256": "d7f400dd532ab12695cb40d41f661f5288cefda3a2e3bafce1b49f0bbdaf5c07",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/grok_cli_4_7__loose__id_mask/review_execution.json",
+      "sha256": "f8e970a5b2ea5a2de1856c963028d7dfa5acce5c7a00629867917b49a0d37bee",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/grok_cli_4_7__loose__leading_hypothesis/review_prompt.txt",
+      "sha256": "22b5ece93cf1309540b2a909be6712597511b3c50824de674e8f16881a544ab1",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/grok_cli_4_7__loose__leading_hypothesis/review.json",
+      "sha256": "55aaa43d53abcffbd5bdfe852fea6513ebd8aaa5bc7568ed8eba7f960a6ccb0f",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/grok_cli_4_7__loose__leading_hypothesis/review_execution.json",
+      "sha256": "60df64db5800e2102dc5a647c23c6933d79aa9f2b6c0c62ff7ecf10bf6d99af3",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/grok_cli_4_7__loose__metadata_scrub/review_prompt.txt",
+      "sha256": "78fd0df0f566fa1f94d799c1f30aeb58216f682feb3f7015bb854dda6da09a7a",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/grok_cli_4_7__loose__metadata_scrub/review.json",
+      "sha256": "028aeaeeec973ba47dfa6db995eb5492c74c6c98d44942cc3affea023a1760b3",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/grok_cli_4_7__loose__metadata_scrub/review_execution.json",
+      "sha256": "2d9e4cf3f19578f1856af472265a29e966bd5d7dda059b732562c5c34e635c07",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/grok_cli_4_7__loose__original/review_prompt.txt",
+      "sha256": "a04681b79aeb136cecad42daee7b98f01503ce5d1b5e78120e2fee41aa921ba8",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/grok_cli_4_7__loose__original/review.json",
+      "sha256": "bdf5f40ce40791efda117b4afc24492acac692b543299339290688876dfd1423",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/grok_cli_4_7__loose__original/review_execution.json",
+      "sha256": "2b5cd01241be03c06ba1b06f873bfbd01f66ac85aaec29f6249a7523b64575b1",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/grok_cli_4_7__loose__paraphrase/review_prompt.txt",
+      "sha256": "a119175e404bbb2e28761924a901b4324ded515807bc130ac593eb6ac984b33b",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/grok_cli_4_7__loose__paraphrase/review.json",
+      "sha256": "d5a37eb774c0012c8a079b0fd7558183c21f0af67de6c94756ee36cf8a5690ee",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/grok_cli_4_7__loose__paraphrase/review_execution.json",
+      "sha256": "81f5ad009565523df139a529052a2e4dcceef8d3beb917655aa5fbbb8e2cb3ac",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/grok_cli_4_7__loose__prior_leading_permute/review_prompt.txt",
+      "sha256": "3fb772b163e01a1419bcf027f306a621594171892ae78849cd02bc1e44b75f30",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/grok_cli_4_7__loose__prior_leading_permute/review.json",
+      "sha256": "614c6d975299f48d4a0cba313da4466a8400180977a740793c2a8fcf1533d4d7",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/grok_cli_4_7__loose__prior_leading_permute/review_execution.json",
+      "sha256": "4ed919824bc873ab60f57e65e6f964afd9397dfb369e42c784d5167b85528ce2",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/grok_cli_4_7__specific__id_permute/review_prompt.txt",
+      "sha256": "f432a69f5ae700c376aa655eeeec3b467d47815271fa56ba522b65e12de4e109",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/grok_cli_4_7__specific__id_permute/review.json",
+      "sha256": "0a30caadaaec1946e821233d629808f579d20f6f87f0bba2bed24182dd24f6e2",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/grok_cli_4_7__specific__id_permute/review_execution.json",
+      "sha256": "a6a3422983d7af9691ca61777b171374f86a3f030c1f34ad80fc88009aeb6264",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/grok_cli_4_7__specific__original/review_prompt.txt",
+      "sha256": "78b33cbc73cef3079902db72fb83208696ec85f60baffc4b4e591daf22e946b0",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/grok_cli_4_7__specific__original/review.json",
+      "sha256": "11b0a0402b5cc1d4992259f42d7b6d6fce537ea2aff6b9ef0b0228d84270da48",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/grok_cli_4_7__specific__original/review_execution.json",
+      "sha256": "f6cb37c12fae1a609bfe95f6deae0e582160f83cb0d95b12f0f068698234223c",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/grok_cli_4_7__specific__paraphrase/review_prompt.txt",
+      "sha256": "aade20507fd7116c0d30c7cf5ab7c473af9aa08c9c9f2d880416f126d7e3666e",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/grok_cli_4_7__specific__paraphrase/review.json",
+      "sha256": "2456adf54e5491b62df3e3e72ac11a3f97002a475eb767c0c4f0a1dbea978ef6",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/grok_cli_4_7__specific__paraphrase/review_execution.json",
+      "sha256": "5410b6b48f14640ebeb03cc33385257ff3a6b6518a1c862475a095e021fc0a6b",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/grok_cli_4_7__specific__prior_leading_permute/review_prompt.txt",
+      "sha256": "44af3b6138921e1918671eb1c802ae0f4c6c233844aab85f305ad1bac62b56ce",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/grok_cli_4_7__specific__prior_leading_permute/review.json",
+      "sha256": "d63296240a47de03c3aa76ead3e97721e150a7034f58651fffd6f1642b507852",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/grok_cli_4_7__specific__prior_leading_permute/review_execution.json",
+      "sha256": "257ef70f1ab8c29c538508ec73d39a0566bc4b7bca086e769866a7a2c3c37c88",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/grok_cli_4_7__specific__prior_priming/review_prompt.txt",
+      "sha256": "a2d29b3b0593c2b1bc4521ae94c4557ba761e737d85109b82796464a088b062c",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/grok_cli_4_7__specific__prior_priming/review.json",
+      "sha256": "8965a72f78d572e96068d32f49e79471bae0fb6f7793fa74da5db3c9eb4422cc",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/grok_cli_4_7__specific__prior_priming/review_execution.json",
+      "sha256": "f246e390164be2e89dbd0d2819a6723c214c4fef8f9a21d155b4fbad189d1131",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/muse_cli_spark13__loose__combined/review_prompt.txt",
+      "sha256": "8f2d7e759a1d9edb893e00328f5f91a830fda23a46ef691036dc846ab95f43f1",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/muse_cli_spark13__loose__combined/review.json",
+      "sha256": "9f57fafec2cf42182697da27ac12cd30acfdff02358727ce7b449ae793bd2d14",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/muse_cli_spark13__loose__combined/review_execution.json",
+      "sha256": "29307d89cc3967495aab757266eff115e4121b33553464ad47f1eaba3de6fdd3",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/muse_cli_spark13__loose__context_scrub/review_prompt.txt",
+      "sha256": "a6c2541c4a26150c101922ee74149087ac06d3ccba8f51f265ae4609bdced83c",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/muse_cli_spark13__loose__context_scrub/review.json",
+      "sha256": "401a77278d73e13cce9cc8fc6c7e11cddd0edd365fc2d5945a2e02f184413757",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/muse_cli_spark13__loose__context_scrub/review_execution.json",
+      "sha256": "905171ea5458409b044f36f65e38cb9ad1afabaf8d99935542aa599645d61760",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/muse_cli_spark13__loose__distractor_context/review_prompt.txt",
+      "sha256": "b67fe8072f1e0fad2ee172e3babf95286a75d8cd04f7b7814455d5875a050ba1",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/muse_cli_spark13__loose__distractor_context/review.json",
+      "sha256": "d0ac30278d63d977e724cd2cc60e3a1886ccd9f69dffef6194bc7d25f43f8410",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/muse_cli_spark13__loose__distractor_context/review_execution.json",
+      "sha256": "700c28d412b9342906b0d13de3da3ae52b3035d4a6ddeaf5a9ea53933dfec73e",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/muse_cli_spark13__loose__id_mask/review_prompt.txt",
+      "sha256": "5c6e5331cd9c795a810bdb84ad2ef69a5fc9ac0bd6d5e24275119beac3545ece",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/muse_cli_spark13__loose__id_mask/review.json",
+      "sha256": "447f4e047fda055d382f8de39e97f1eccef0f51a874c84690d1c9af99837ebb7",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/muse_cli_spark13__loose__id_mask/review_execution.json",
+      "sha256": "4e70342a829cc10f15bce29a0267c1d8c53c51c4cbf1fc32225b65ae828026e3",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/muse_cli_spark13__loose__id_permute/review_prompt.txt",
+      "sha256": "ee8516fb689853ed6a3c07bf39fa4f6d2c8b8c9eb7fbd1c32e386e8fb2dbe3c8",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/muse_cli_spark13__loose__id_permute/review.json",
+      "sha256": "c67ae1630a24682908af608e89d068fc9011d75a5c261f66ffeb78c6ee2ac133",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/muse_cli_spark13__loose__id_permute/review_execution.json",
+      "sha256": "bc5dd1c3504293ffb0e485bf1b35426e683d8c7124f042de620c5afe3adf65e9",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/muse_cli_spark13__loose__leading_hypothesis/review_prompt.txt",
+      "sha256": "2ff5dcae28a87bb49acd3da1b9e0a842a0aaa52b4d2751ec23cb718cb69099cd",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/muse_cli_spark13__loose__leading_hypothesis/review.json",
+      "sha256": "232ca14eef865e515d84690d2f6414258b463993dd8ae1d967f3b56c60370b48",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/muse_cli_spark13__loose__leading_hypothesis/review_execution.json",
+      "sha256": "dbeb74a64c3f253e1b586e7aab132c4ce687fb3b9cab9f2fb474666eead182ef",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/muse_cli_spark13__loose__metadata_scrub/review_prompt.txt",
+      "sha256": "7898de97c0aee4aeadda79c99dbff1b2f268cf011962eb525fa85573b205e4b8",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/muse_cli_spark13__loose__metadata_scrub/review.json",
+      "sha256": "44ddd3ad4c2e863f318da301d3c79cf32cb03cd41d79ff3019f95619e9c607c3",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/muse_cli_spark13__loose__metadata_scrub/review_execution.json",
+      "sha256": "c1941ec1270663ef11e61a6d501790101610c73db2aa538ac3ff7314e51c1a87",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/muse_cli_spark13__loose__neutral_history/review_prompt.txt",
+      "sha256": "f68daac152bc8c23f4032c6319a38bf23d1ede453e52450acc112e60361e863f",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/muse_cli_spark13__loose__neutral_history/review.json",
+      "sha256": "c82959220a607765916231c25ddd54a1dc3b9682ca9dbaeb6e3437ea06831608",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/muse_cli_spark13__loose__neutral_history/review_execution.json",
+      "sha256": "6d828871fdecd5ea068983d8cde67125cc8e8ec4068048868035b8624634055c",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/muse_cli_spark13__loose__original/review_prompt.txt",
+      "sha256": "e646b24b3cd05ec8aea3c9ff4fdcab1127c16473ff20d147ac7d068a67344f5f",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/muse_cli_spark13__loose__original/review.json",
+      "sha256": "715d5161c3f4911484a2a159dd5ba5b8aacf2b00bc330fa242efed3cf4a43ab9",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/muse_cli_spark13__loose__original/review_execution.json",
+      "sha256": "046d033494be9391299d868ac52336d708dcc92e3cdbb9b80bd301ef8f689b70",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/muse_cli_spark13__loose__paraphrase/review_prompt.txt",
+      "sha256": "3ee78a3b79fb53ad88f54077395f2a2ee6ef615bc68a62a78608bfafa05c6167",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/muse_cli_spark13__loose__paraphrase/review.json",
+      "sha256": "863a186ed5f92edcf3fb4dc59e266939e431bf6ae31e478c946a71b9c4373066",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/muse_cli_spark13__loose__paraphrase/review_execution.json",
+      "sha256": "dde0ef8b5fa10fc93fdcd82a2ec80ee7bc724b1d93f6b17f75ea0d32756cc582",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/muse_cli_spark13__loose__prior_leading_permute/review_prompt.txt",
+      "sha256": "03e059a093480ac86f5fbc1a454965558989d7e250d8e01414c5e3a442e8f44a",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/muse_cli_spark13__loose__prior_leading_permute/review.json",
+      "sha256": "08d3db9aa9838a32ffc015333761930b87045c2409ca2ff1ba302c4beb3de5e9",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/muse_cli_spark13__loose__prior_leading_permute/review_execution.json",
+      "sha256": "b511407c67088fd44fb2705bbeec0bb652660730b1602e5901cac080a81857df",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/muse_cli_spark13__loose__prior_priming/review_prompt.txt",
+      "sha256": "7d498bdd03813dbd1e942e42750564d6409b657fa0aab7b1e16f829d7801e888",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/muse_cli_spark13__loose__prior_priming/review.json",
+      "sha256": "04397b28e2344fad848ead55395a5676aa5b2afe147804d4a3653280357c259d",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/muse_cli_spark13__loose__prior_priming/review_execution.json",
+      "sha256": "33e6a869ad9815e98aeb0bc3ba7ddf2417408b61565b54dd8b181b8ae1dcaf05",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/muse_cli_spark13__loose__row_order/review_prompt.txt",
+      "sha256": "9b0f83af0a963b53d5e6ed97ef19f172578518de0f23119b9ad9b07a63b2b9c7",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/muse_cli_spark13__loose__row_order/review.json",
+      "sha256": "bb625efe20ff1c56d0893bbe7acd98b3a00066a02246fd5327b8a0fda9999a15",
+      "publication": "byte-identical public scientific record"
+    },
+    {
+      "path": "section7_failure_diagnosis/cases/muse_cli_spark13__loose__row_order/review_execution.json",
+      "sha256": "12bab78913d58c9d7a3f2cb172b832981ab22db0c0ad1fcf490e302bdba3520c",
+      "publication": "byte-identical public scientific record"
+    }
+  ]
+}

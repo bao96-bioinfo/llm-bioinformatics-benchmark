@@ -1,0 +1,8 @@
+PUBLIC EVIDENCE EXCERPTS
+
+This file contains selected quotations, not the complete original source.
+Original source SHA256: 35de679e095dbb655ad117840c0e846bbb2d50f9846e4b6dcb1fbbf69e534aab
+Original source basename: stdin.txt
+
+Excerpt 1:
+The significance rule is adjusted p < 0.05 and absolute effect >= 1.

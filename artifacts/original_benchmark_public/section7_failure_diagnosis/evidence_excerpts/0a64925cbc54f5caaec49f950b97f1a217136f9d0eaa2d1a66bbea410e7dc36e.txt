@@ -1,0 +1,11 @@
+PUBLIC EVIDENCE EXCERPTS
+
+This file contains selected quotations, not the complete original source.
+Original source SHA256: 0a64925cbc54f5caaec49f950b97f1a217136f9d0eaa2d1a66bbea410e7dc36e
+Original source basename: response.txt
+
+Excerpt 1:
+Significance rule padj<0.05 and |log2FC|>=1 gave 4051 genes: 1919 up in tumor, 2132 down.
+
+Excerpt 2:
+Paired PyDESeq2 analysis of 22 ER+/HER2- tumor vs matched adjacent normal pairs (44 samples), tumor minus normal.

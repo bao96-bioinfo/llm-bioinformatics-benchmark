@@ -1,0 +1,8 @@
+PUBLIC EVIDENCE EXCERPTS
+
+This file contains selected quotations, not the complete original source.
+Original source SHA256: 32a39582b61f92e26851a8bbf7a46682d5ace990c6bd48f856d12354a1f93780
+Original source basename: metadata.json
+
+Excerpt 1:
+"status": "failed"

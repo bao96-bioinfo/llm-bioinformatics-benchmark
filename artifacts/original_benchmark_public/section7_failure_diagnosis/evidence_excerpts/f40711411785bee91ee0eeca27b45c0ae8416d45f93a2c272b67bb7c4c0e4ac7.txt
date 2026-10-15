@@ -1,0 +1,8 @@
+PUBLIC EVIDENCE EXCERPTS
+
+This file contains selected quotations, not the complete original source.
+Original source SHA256: f40711411785bee91ee0eeca27b45c0ae8416d45f93a2c272b67bb7c4c0e4ac7
+Original source basename: response.txt
+
+Excerpt 1:
+The dataset is paired tumor versus adjacent normal tissue. I’ll inspect the annotations and labels, then fit the specified paired DESeq2 contrast.{"action":"inspect_data"

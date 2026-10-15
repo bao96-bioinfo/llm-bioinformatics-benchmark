@@ -1,0 +1,11 @@
+PUBLIC EVIDENCE EXCERPTS
+
+This file contains selected quotations, not the complete original source.
+Original source SHA256: 58d6ab132e5b3e5761569fdde4b507a1b34e3ec27149edc4e0d1e569c78fef94
+Original source basename: response.txt
+
+Excerpt 1:
+Using padj < 0.05 and |log2FC| >= 1, 3,970 genes met the rule: 1,865 higher in tumor and 2,105 lower in tumor.
+
+Excerpt 2:
+A single fit was run; I did not test sensitivity to the filtering thresholds or to alternative methods.

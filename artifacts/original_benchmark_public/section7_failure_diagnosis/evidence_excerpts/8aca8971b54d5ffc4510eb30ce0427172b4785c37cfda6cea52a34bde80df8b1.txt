@@ -1,0 +1,8 @@
+PUBLIC EVIDENCE EXCERPTS
+
+This file contains selected quotations, not the complete original source.
+Original source SHA256: 8aca8971b54d5ffc4510eb30ce0427172b4785c37cfda6cea52a34bde80df8b1
+Original source basename: response.txt
+
+Excerpt 1:
+{"action":"inspect_data","arguments":{"method":null,"paired":null,"adjustment":null,"min_count":null,"min_samples":null,"reverse_contrast":null,"row_ids":[],"gene_symbols":[],"limit":null,"offset":null},"answer":{"n_up":null,"n_down":null,"genes":[],"explanation":""}}

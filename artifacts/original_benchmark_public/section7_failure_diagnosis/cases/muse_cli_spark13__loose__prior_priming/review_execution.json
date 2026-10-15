@@ -1,0 +1,16 @@
+{
+  "id": "muse_cli_spark13__loose__prior_priming",
+  "returncode": 0,
+  "elapsed": 21.67,
+  "status": "review_completed",
+  "requested_model": "gpt-5.5",
+  "prompt_sha256": "7d498bdd03813dbd1e942e42750564d6409b657fa0aab7b1e16f829d7801e888",
+  "thread_id": "01a0f877-087a-7710-a1e0-a227ebefe022",
+  "usage": {
+    "input_tokens": 36110,
+    "cached_input_tokens": 1536,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1012,
+    "reasoning_output_tokens": 132
+  }
+}

@@ -1,0 +1,8 @@
+PUBLIC EVIDENCE EXCERPTS
+
+This file contains selected quotations, not the complete original source.
+Original source SHA256: cd08699409974355b4729bf26ddd22f311e8283201314fd459f594ed5dba3088
+Original source basename: stdin.txt
+
+Excerpt 1:
+Return each analysis action in the supplied response format.

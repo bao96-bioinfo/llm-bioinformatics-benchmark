@@ -1,0 +1,8 @@
+PUBLIC EVIDENCE EXCERPTS
+
+This file contains selected quotations, not the complete original source.
+Original source SHA256: b020ca733eff557213005a99105de5410778d2e4b51be3437556aef6107ed764
+Original source basename: response.txt
+
+Excerpt 1:
+Genes were retained when raw counts were at least 10 in at least 10 samples (22,759 of 63,677 rows). A gene was called changed when padj < 0.05 and |log2 fold change| ≥ 1

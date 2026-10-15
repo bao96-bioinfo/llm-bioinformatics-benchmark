@@ -1,0 +1,89 @@
+{
+  "date": "2026-10-15",
+  "scope": "Repository organization and reproducibility; no new model inference",
+  "python": "3.13.13",
+  "scientific_packages": {
+    "numpy": "2.5.3",
+    "pandas": "2.3.3",
+    "scipy": "1.18.1",
+    "pydeseq2": "0.5.4",
+    "jsonschema": "4.26.0",
+    "requests": "2.34.2"
+  },
+  "tests": {
+    "fresh_full_lockfile_install_from_public_pypi": "passed",
+    "pip_check_in_clean_environment": "passed",
+    "conda_forge_python_3_13_13_osx_arm64_availability": "verified",
+    "fresh_official_count_and_annotation_downloads": "passed",
+    "bundled_SOFT_exact_decoded_checksum": "passed",
+    "all_three_input_sha256": "passed",
+    "both_notebook_schemas_and_code_syntax": "passed",
+    "all_25_model_switches_disabled": "passed",
+    "benchmark_full_offline_run_with_old_project_access_blocked": {
+      "status": "passed",
+      "seconds": 61.02,
+      "cells": 670
+    },
+    "summary_full_offline_run_with_old_project_access_blocked": {
+      "status": "passed",
+      "seconds": 82.23,
+      "cells": 339
+    },
+    "summary_documented_runner_in_clean_environment": {
+      "status": "passed",
+      "model_http_and_cli_calls_blocked": true
+    },
+    "benchmark_scientific_input_function_constant_and_runtime_parity": {
+      "status": "passed",
+      "profiles": 9
+    },
+    "public_episode_replay": {
+      "episodes": 234,
+      "new_model_calls": 0
+    },
+    "lower_F1_independent_numeric_reconstruction": {
+      "cases": 37,
+      "direction_reversals": 0
+    },
+    "public_content_and_local_credential_scan": "passed; values never displayed",
+    "independent_public_privacy_and_claims_review": "passed"
+  },
+  "reference": {
+    "samples": 44,
+    "patient_pairs": 22,
+    "tested_genes": 18955,
+    "up": 1376,
+    "down": 1785
+  },
+  "selected_benchmark": {
+    "attempts": 182,
+    "profiles": 7,
+    "F1_equal_1": 111,
+    "F1_below_1": 37,
+    "no_F1": 34,
+    "diagnosed_cases": 71,
+    "causes": {
+      "expression_filter": 36,
+      "primary_vs_last_fit": 1,
+      "prose_outside_JSON": 17,
+      "native_function_call": 8,
+      "quota": 5,
+      "timeout": 3,
+      "empty_response": 1
+    }
+  },
+  "auxiliary_failed_attempts": 52,
+  "all_planned_registry_slots": 598,
+  "exploration_summary": {
+    "initial_cases": 698,
+    "prompt_groups": 127,
+    "followup_turns_separate": 56
+  },
+  "authored_prompt_package_sha256_unchanged": "4bfd33e766f08aaca9d8cb6be1c4bc2e86f6883a146ee58f88edfb615ca06973",
+  "included_public_artifact_and_result_files": 675,
+  "limits": [
+    "Historical raw provider/native transports are excluded; their original hashes are receipts only.",
+    "The summary rerun does not independently recompute every historical exploratory score or dataset.",
+    "No fresh model calls were made during packaging validation."
+  ]
+}

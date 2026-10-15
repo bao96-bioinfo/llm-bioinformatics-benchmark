@@ -1,0 +1,8 @@
+PUBLIC EVIDENCE EXCERPTS
+
+This file contains selected quotations, not the complete original source.
+Original source SHA256: c22fcf757f7fc9ac75030f073af3d1e3a77182ea1f96ee3486937225f1440043
+Original source basename: response.txt
+
+Excerpt 1:
+Rule padj<0.05 and |log2FC|>=1 gave 4051 genes: 1919 up in B, 2132 down in B

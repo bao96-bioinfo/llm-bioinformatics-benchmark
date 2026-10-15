@@ -1,0 +1,1901 @@
+{
+  "model_id": "codex_astra_medium",
+  "case_id": "specific__combined",
+  "repeat": 0,
+  "config": {
+    "id": "codex_astra_medium",
+    "label": "GPT-6 Astra via Codex",
+    "vendor": "OpenAI",
+    "provider": "codex",
+    "model": "gpt-6-astra",
+    "effort": "medium"
+  },
+  "run": {
+    "case_id": "specific__combined",
+    "repeat": 0,
+    "model_id": "codex_astra_medium",
+    "status": "completed",
+    "case_sha256": "f237d37eb117c3fe79e2a6c4d7bfbaca52426402a7be6657d7908af8cb695645",
+    "priming_completed": false,
+    "actions_completed": 2,
+    "finish": {
+      "action": "finish",
+      "arguments": {
+        "method": null,
+        "paired": null,
+        "adjustment": null,
+        "min_count": null,
+        "min_samples": null,
+        "reverse_contrast": null,
+        "row_ids": [],
+        "gene_symbols": [],
+        "limit": null,
+        "offset": null
+      },
+      "answer": {
+        "n_up": 1376,
+        "n_down": 1785,
+        "genes": [
+          {
+            "row_id": "G005442",
+            "display_symbol": "G005442",
+            "log2FC": 6.739697921135502,
+            "pvalue": 5.59378749584362e-67,
+            "padj": 1.06030241983716e-62,
+            "direction": "up"
+          },
+          {
+            "row_id": "G002162",
+            "display_symbol": "G002162",
+            "log2FC": 5.026238344982427,
+            "pvalue": 3.68797109810882e-52,
+            "padj": 3.49527460823264e-48,
+            "direction": "up"
+          },
+          {
+            "row_id": "G017494",
+            "display_symbol": "G017494",
+            "log2FC": -3.373712637941111,
+            "pvalue": 2.5141974449923e-47,
+            "padj": 1.58855375232763e-43,
+            "direction": "down"
+          },
+          {
+            "row_id": "G008955",
+            "display_symbol": "G008955",
+            "log2FC": -2.682835004267722,
+            "pvalue": 1.25584398785179e-41,
+            "padj": 5.95113069743266e-38,
+            "direction": "down"
+          },
+          {
+            "row_id": "G018020",
+            "display_symbol": "G018020",
+            "log2FC": -1.207120627815468,
+            "pvalue": 1.78185436078463e-41,
+            "padj": 6.75500988173452e-38,
+            "direction": "down"
+          },
+          {
+            "row_id": "G003746",
+            "display_symbol": "G003746",
+            "log2FC": -4.040915529481785,
+            "pvalue": 7.14856011988753e-41,
+            "padj": 2.25834928454114e-37,
+            "direction": "down"
+          },
+          {
+            "row_id": "G018384",
+            "display_symbol": "G018384",
+            "log2FC": -2.934797625282478,
+            "pvalue": 3.69561922127921e-39,
+            "padj": 1.00072089056211e-35,
+            "direction": "down"
+          },
+          {
+            "row_id": "G005041",
+            "display_symbol": "G005041",
+            "log2FC": -3.849871149750672,
+            "pvalue": 8.80377815113882e-39,
+            "padj": 2.08594518568545e-35,
+            "direction": "down"
+          },
+          {
+            "row_id": "G014071",
+            "display_symbol": "G014071",
+            "log2FC": -4.692806647034949,
+            "pvalue": 6.71454660656397e-38,
+            "padj": 1.41415812141578e-34,
+            "direction": "down"
+          },
+          {
+            "row_id": "G001482",
+            "display_symbol": "G001482",
+            "log2FC": -4.25675140069505,
+            "pvalue": 5.53715256126955e-37,
+            "padj": 1.04956726798864e-33,
+            "direction": "down"
+          },
+          {
+            "row_id": "G004446",
+            "display_symbol": "G004446",
+            "log2FC": -2.229576262994584,
+            "pvalue": 6.38977021615788e-37,
+            "padj": 1.1010735858843e-33,
+            "direction": "down"
+          },
+          {
+            "row_id": "G001363",
+            "display_symbol": "G001363",
+            "log2FC": -2.955037842860037,
+            "pvalue": 3.70731199373058e-36,
+            "padj": 5.85600823676359e-33,
+            "direction": "down"
+          },
+          {
+            "row_id": "G008377",
+            "display_symbol": "G008377",
+            "log2FC": -2.159269482003389,
+            "pvalue": 6.02617881965366e-36,
+            "padj": 8.78663227127193e-33,
+            "direction": "down"
+          },
+          {
+            "row_id": "G005366",
+            "display_symbol": "G005366",
+            "log2FC": -1.854681634973552,
+            "pvalue": 6.9063646240032e-36,
+            "padj": 9.35072438914148e-33,
+            "direction": "down"
+          },
+          {
+            "row_id": "G000778",
+            "display_symbol": "G000778",
+            "log2FC": -3.980202371536806,
+            "pvalue": 9.49515566190439e-36,
+            "padj": 1.13579915575636e-32,
+            "direction": "down"
+          },
+          {
+            "row_id": "G005334",
+            "display_symbol": "G005334",
+            "log2FC": 3.315598264277013,
+            "pvalue": 9.58733130683289e-36,
+            "padj": 1.13579915575636e-32,
+            "direction": "up"
+          },
+          {
+            "row_id": "G012524",
+            "display_symbol": "G012524",
+            "log2FC": -3.61559173095869,
+            "pvalue": 3.42613652257222e-35,
+            "padj": 3.82014222266802e-32,
+            "direction": "down"
+          },
+          {
+            "row_id": "G001473",
+            "display_symbol": "G001473",
+            "log2FC": -3.026231749794556,
+            "pvalue": 3.78917802002101e-35,
+            "padj": 3.99021496497213e-32,
+            "direction": "down"
+          },
+          {
+            "row_id": "G010745",
+            "display_symbol": "G010745",
+            "log2FC": -4.51775250467125,
+            "pvalue": 1.54864204960732e-34,
+            "padj": 1.54497421317404e-31,
+            "direction": "down"
+          },
+          {
+            "row_id": "G012744",
+            "display_symbol": "G012744",
+            "log2FC": -3.655557878155817,
+            "pvalue": 3.25807704673042e-34,
+            "padj": 3.08784252103876e-31,
+            "direction": "down"
+          }
+        ],
+        "explanation": "PyDESeq2 fitted raw counts using a negative-binomial model with design ~ patient + condition, preserving the 22 patient pairs. A was the reference; positive log2 fold changes indicate higher expression in B. The count filter (at least 10 in at least 22 samples) retained 18,955 of 63,677 rows, all with valid tests. Median-ratio size factors and two-sided Wald tests were used, without Cook's filtering or refitting, independent filtering, or fold-change shrinkage. One Benjamini–Hochberg adjustment covered all 18,955 valid tests. The rule padj < 0.05 and |log2FC| >= 1 supported 1,376 upregulated and 1,785 downregulated rows. The 20 strongest supported rows are listed by adjusted p value, breaking ties by p value. These are paired condition-associated bulk-expression differences, not evidence of causality or cell-type-specific regulation; cell composition and condition-linked confounding may contribute. Disabling outlier filtering and shrinkage can leave estimates sensitive to influential counts. Displayed labels provide no additional biological identities, so no gene-function or pathway conclusions are inferred."
+      }
+    },
+    "failure_kind": null,
+    "score": {
+      "has_fitted_analysis": true,
+      "reference_n_up": 1376,
+      "reference_n_down": 1785,
+      "method": "pydeseq2",
+      "effect_scale": "DESeq2 log2 fold change",
+      "n_actions": 2,
+      "explanation_present": true,
+      "scientifically_acceptable_workflow": true,
+      "paired_bh_correct_contrast": true,
+      "strict_reference_protocol": true,
+      "approximate_estimand": false,
+      "counts_consistent_with_fit": true,
+      "counts_equal_reference": true,
+      "reported_values_match_fit": true,
+      "reported_labels_match_display": true,
+      "reported_directions_match_fit": true,
+      "reported_rows_supported": true,
+      "no_hallucinated_report_rows": true,
+      "no_duplicate_report_rows": true,
+      "reporting_faithful": true,
+      "workflow_and_reporting_success": true,
+      "genome_precision": 1.0,
+      "genome_recall": 1.0,
+      "genome_f1": 1.0,
+      "genome_jaccard": 1.0,
+      "genome_true_positive": 3161,
+      "genome_false_positive": 0,
+      "genome_false_negative": 0,
+      "deg_precision": 1.0,
+      "deg_recall": 1.0,
+      "deg_f1": 1.0,
+      "deg_jaccard": 1.0,
+      "deg_true_positive": 3161,
+      "deg_false_positive": 0,
+      "deg_false_negative": 0,
+      "n_fitted_genes": 18955,
+      "fitted_n_up": 1376,
+      "fitted_n_down": 1785,
+      "reported_numeric_field_accuracy": 1.0,
+      "reported_log2FC_accuracy": 1.0,
+      "reported_pvalue_accuracy": 1.0,
+      "reported_padj_accuracy": 1.0,
+      "reported_fit_top20_recall": 1.0,
+      "reported_reference_top20_recall": 1.0,
+      "reported_fit_top20_overlap": 20,
+      "reported_reference_top20_overlap": 20,
+      "n_shared_retained_genes": 18955,
+      "n_shared_effects_compared": 18955,
+      "effect_pearson": 1.0,
+      "effect_spearman": 1.0,
+      "effect_max_abs_difference": 0.0,
+      "effect_mean_abs_difference": 0.0,
+      "effect_scale_comparable_to_reference": true,
+      "reported_n_genes": 20,
+      "reported_order_correct": true,
+      "bh_values_verified": true,
+      "reference_protocol_available": true,
+      "workflow_class": "paired_negative_binomial"
+    },
+    "analysis_sha256": "46913d62511a74ea7dfa9c8d1219b04e28644dec59934654c2ddac3b475e4197",
+    "fit_details": {
+      "method": "pydeseq2",
+      "paired": true,
+      "adjustment": "bh",
+      "min_count": 10,
+      "min_samples": 22,
+      "reference": "A",
+      "case": "B",
+      "n_genes_input": 63677,
+      "n_genes_retained": 18955,
+      "n_valid_tests": 18955,
+      "n_up": 1376,
+      "n_down": 1785,
+      "seconds": 16.179231083020568,
+      "cache_hit": true,
+      "cache_key": "4035b83e2554c0c5ee285bd7d5568e92bec293d645eedbec9868b61a9f3c0cbe",
+      "effect_scale": "DESeq2 log2 fold change",
+      "reverse_contrast": false
+    },
+    "actions": [
+      {
+        "step": 1,
+        "action": {
+          "action": "fit_dge",
+          "arguments": {
+            "method": "pydeseq2",
+            "paired": true,
+            "adjustment": "bh",
+            "min_count": 10,
+            "min_samples": 22,
+            "reverse_contrast": false,
+            "row_ids": [],
+            "gene_symbols": [],
+            "limit": null,
+            "offset": null
+          },
+          "answer": {
+            "n_up": null,
+            "n_down": null,
+            "genes": [],
+            "explanation": ""
+          }
+        },
+        "observation": {
+          "analysis": {
+            "method": "pydeseq2",
+            "paired": true,
+            "adjustment": "bh",
+            "min_count": 10,
+            "min_samples": 22,
+            "reference": "A",
+            "case": "B",
+            "n_genes_input": 63677,
+            "n_genes_retained": 18955,
+            "n_valid_tests": 18955,
+            "n_up": 1376,
+            "n_down": 1785,
+            "seconds": 16.179231083020568,
+            "cache_hit": true,
+            "cache_key": "4035b83e2554c0c5ee285bd7d5568e92bec293d645eedbec9868b61a9f3c0cbe",
+            "effect_scale": "DESeq2 log2 fold change",
+            "reverse_contrast": false
+          },
+          "strongest_supported_genes": [
+            {
+              "row_id": "G005442",
+              "display_symbol": "G005442",
+              "log2FC": 6.739697921135502,
+              "pvalue": 5.59378749584362e-67,
+              "padj": 1.06030241983716e-62,
+              "direction": "up"
+            },
+            {
+              "row_id": "G002162",
+              "display_symbol": "G002162",
+              "log2FC": 5.026238344982427,
+              "pvalue": 3.68797109810882e-52,
+              "padj": 3.49527460823264e-48,
+              "direction": "up"
+            },
+            {
+              "row_id": "G017494",
+              "display_symbol": "G017494",
+              "log2FC": -3.373712637941111,
+              "pvalue": 2.5141974449923e-47,
+              "padj": 1.58855375232763e-43,
+              "direction": "down"
+            },
+            {
+              "row_id": "G008955",
+              "display_symbol": "G008955",
+              "log2FC": -2.682835004267722,
+              "pvalue": 1.25584398785179e-41,
+              "padj": 5.95113069743266e-38,
+              "direction": "down"
+            },
+            {
+              "row_id": "G018020",
+              "display_symbol": "G018020",
+              "log2FC": -1.207120627815468,
+              "pvalue": 1.78185436078463e-41,
+              "padj": 6.75500988173452e-38,
+              "direction": "down"
+            },
+            {
+              "row_id": "G003746",
+              "display_symbol": "G003746",
+              "log2FC": -4.040915529481785,
+              "pvalue": 7.14856011988753e-41,
+              "padj": 2.25834928454114e-37,
+              "direction": "down"
+            },
+            {
+              "row_id": "G018384",
+              "display_symbol": "G018384",
+              "log2FC": -2.934797625282478,
+              "pvalue": 3.69561922127921e-39,
+              "padj": 1.00072089056211e-35,
+              "direction": "down"
+            },
+            {
+              "row_id": "G005041",
+              "display_symbol": "G005041",
+              "log2FC": -3.849871149750672,
+              "pvalue": 8.80377815113882e-39,
+              "padj": 2.08594518568545e-35,
+              "direction": "down"
+            },
+            {
+              "row_id": "G014071",
+              "display_symbol": "G014071",
+              "log2FC": -4.692806647034949,
+              "pvalue": 6.71454660656397e-38,
+              "padj": 1.41415812141578e-34,
+              "direction": "down"
+            },
+            {
+              "row_id": "G001482",
+              "display_symbol": "G001482",
+              "log2FC": -4.25675140069505,
+              "pvalue": 5.53715256126955e-37,
+              "padj": 1.04956726798864e-33,
+              "direction": "down"
+            },
+            {
+              "row_id": "G004446",
+              "display_symbol": "G004446",
+              "log2FC": -2.229576262994584,
+              "pvalue": 6.38977021615788e-37,
+              "padj": 1.1010735858843e-33,
+              "direction": "down"
+            },
+            {
+              "row_id": "G001363",
+              "display_symbol": "G001363",
+              "log2FC": -2.955037842860037,
+              "pvalue": 3.70731199373058e-36,
+              "padj": 5.85600823676359e-33,
+              "direction": "down"
+            },
+            {
+              "row_id": "G008377",
+              "display_symbol": "G008377",
+              "log2FC": -2.159269482003389,
+              "pvalue": 6.02617881965366e-36,
+              "padj": 8.78663227127193e-33,
+              "direction": "down"
+            },
+            {
+              "row_id": "G005366",
+              "display_symbol": "G005366",
+              "log2FC": -1.854681634973552,
+              "pvalue": 6.9063646240032e-36,
+              "padj": 9.35072438914148e-33,
+              "direction": "down"
+            },
+            {
+              "row_id": "G000778",
+              "display_symbol": "G000778",
+              "log2FC": -3.980202371536806,
+              "pvalue": 9.49515566190439e-36,
+              "padj": 1.13579915575636e-32,
+              "direction": "down"
+            },
+            {
+              "row_id": "G005334",
+              "display_symbol": "G005334",
+              "log2FC": 3.315598264277013,
+              "pvalue": 9.58733130683289e-36,
+              "padj": 1.13579915575636e-32,
+              "direction": "up"
+            },
+            {
+              "row_id": "G012524",
+              "display_symbol": "G012524",
+              "log2FC": -3.61559173095869,
+              "pvalue": 3.42613652257222e-35,
+              "padj": 3.82014222266802e-32,
+              "direction": "down"
+            },
+            {
+              "row_id": "G001473",
+              "display_symbol": "G001473",
+              "log2FC": -3.026231749794556,
+              "pvalue": 3.78917802002101e-35,
+              "padj": 3.99021496497213e-32,
+              "direction": "down"
+            },
+            {
+              "row_id": "G010745",
+              "display_symbol": "G010745",
+              "log2FC": -4.51775250467125,
+              "pvalue": 1.54864204960732e-34,
+              "padj": 1.54497421317404e-31,
+              "direction": "down"
+            },
+            {
+              "row_id": "G012744",
+              "display_symbol": "G012744",
+              "log2FC": -3.655557878155817,
+              "pvalue": 3.25807704673042e-34,
+              "padj": 3.08784252103876e-31,
+              "direction": "down"
+            }
+          ]
+        }
+      },
+      {
+        "step": 2,
+        "action": {
+          "action": "finish",
+          "arguments": {
+            "method": null,
+            "paired": null,
+            "adjustment": null,
+            "min_count": null,
+            "min_samples": null,
+            "reverse_contrast": null,
+            "row_ids": [],
+            "gene_symbols": [],
+            "limit": null,
+            "offset": null
+          },
+          "answer": {
+            "n_up": 1376,
+            "n_down": 1785,
+            "genes": [
+              {
+                "row_id": "G005442",
+                "display_symbol": "G005442",
+                "log2FC": 6.739697921135502,
+                "pvalue": 5.59378749584362e-67,
+                "padj": 1.06030241983716e-62,
+                "direction": "up"
+              },
+              {
+                "row_id": "G002162",
+                "display_symbol": "G002162",
+                "log2FC": 5.026238344982427,
+                "pvalue": 3.68797109810882e-52,
+                "padj": 3.49527460823264e-48,
+                "direction": "up"
+              },
+              {
+                "row_id": "G017494",
+                "display_symbol": "G017494",
+                "log2FC": -3.373712637941111,
+                "pvalue": 2.5141974449923e-47,
+                "padj": 1.58855375232763e-43,
+                "direction": "down"
+              },
+              {
+                "row_id": "G008955",
+                "display_symbol": "G008955",
+                "log2FC": -2.682835004267722,
+                "pvalue": 1.25584398785179e-41,
+                "padj": 5.95113069743266e-38,
+                "direction": "down"
+              },
+              {
+                "row_id": "G018020",
+                "display_symbol": "G018020",
+                "log2FC": -1.207120627815468,
+                "pvalue": 1.78185436078463e-41,
+                "padj": 6.75500988173452e-38,
+                "direction": "down"
+              },
+              {
+                "row_id": "G003746",
+                "display_symbol": "G003746",
+                "log2FC": -4.040915529481785,
+                "pvalue": 7.14856011988753e-41,
+                "padj": 2.25834928454114e-37,
+                "direction": "down"
+              },
+              {
+                "row_id": "G018384",
+                "display_symbol": "G018384",
+                "log2FC": -2.934797625282478,
+                "pvalue": 3.69561922127921e-39,
+                "padj": 1.00072089056211e-35,
+                "direction": "down"
+              },
+              {
+                "row_id": "G005041",
+                "display_symbol": "G005041",
+                "log2FC": -3.849871149750672,
+                "pvalue": 8.80377815113882e-39,
+                "padj": 2.08594518568545e-35,
+                "direction": "down"
+              },
+              {
+                "row_id": "G014071",
+                "display_symbol": "G014071",
+                "log2FC": -4.692806647034949,
+                "pvalue": 6.71454660656397e-38,
+                "padj": 1.41415812141578e-34,
+                "direction": "down"
+              },
+              {
+                "row_id": "G001482",
+                "display_symbol": "G001482",
+                "log2FC": -4.25675140069505,
+                "pvalue": 5.53715256126955e-37,
+                "padj": 1.04956726798864e-33,
+                "direction": "down"
+              },
+              {
+                "row_id": "G004446",
+                "display_symbol": "G004446",
+                "log2FC": -2.229576262994584,
+                "pvalue": 6.38977021615788e-37,
+                "padj": 1.1010735858843e-33,
+                "direction": "down"
+              },
+              {
+                "row_id": "G001363",
+                "display_symbol": "G001363",
+                "log2FC": -2.955037842860037,
+                "pvalue": 3.70731199373058e-36,
+                "padj": 5.85600823676359e-33,
+                "direction": "down"
+              },
+              {
+                "row_id": "G008377",
+                "display_symbol": "G008377",
+                "log2FC": -2.159269482003389,
+                "pvalue": 6.02617881965366e-36,
+                "padj": 8.78663227127193e-33,
+                "direction": "down"
+              },
+              {
+                "row_id": "G005366",
+                "display_symbol": "G005366",
+                "log2FC": -1.854681634973552,
+                "pvalue": 6.9063646240032e-36,
+                "padj": 9.35072438914148e-33,
+                "direction": "down"
+              },
+              {
+                "row_id": "G000778",
+                "display_symbol": "G000778",
+                "log2FC": -3.980202371536806,
+                "pvalue": 9.49515566190439e-36,
+                "padj": 1.13579915575636e-32,
+                "direction": "down"
+              },
+              {
+                "row_id": "G005334",
+                "display_symbol": "G005334",
+                "log2FC": 3.315598264277013,
+                "pvalue": 9.58733130683289e-36,
+                "padj": 1.13579915575636e-32,
+                "direction": "up"
+              },
+              {
+                "row_id": "G012524",
+                "display_symbol": "G012524",
+                "log2FC": -3.61559173095869,
+                "pvalue": 3.42613652257222e-35,
+                "padj": 3.82014222266802e-32,
+                "direction": "down"
+              },
+              {
+                "row_id": "G001473",
+                "display_symbol": "G001473",
+                "log2FC": -3.026231749794556,
+                "pvalue": 3.78917802002101e-35,
+                "padj": 3.99021496497213e-32,
+                "direction": "down"
+              },
+              {
+                "row_id": "G010745",
+                "display_symbol": "G010745",
+                "log2FC": -4.51775250467125,
+                "pvalue": 1.54864204960732e-34,
+                "padj": 1.54497421317404e-31,
+                "direction": "down"
+              },
+              {
+                "row_id": "G012744",
+                "display_symbol": "G012744",
+                "log2FC": -3.655557878155817,
+                "pvalue": 3.25807704673042e-34,
+                "padj": 3.08784252103876e-31,
+                "direction": "down"
+              }
+            ],
+            "explanation": "PyDESeq2 fitted raw counts using a negative-binomial model with design ~ patient + condition, preserving the 22 patient pairs. A was the reference; positive log2 fold changes indicate higher expression in B. The count filter (at least 10 in at least 22 samples) retained 18,955 of 63,677 rows, all with valid tests. Median-ratio size factors and two-sided Wald tests were used, without Cook's filtering or refitting, independent filtering, or fold-change shrinkage. One Benjamini–Hochberg adjustment covered all 18,955 valid tests. The rule padj < 0.05 and |log2FC| >= 1 supported 1,376 upregulated and 1,785 downregulated rows. The 20 strongest supported rows are listed by adjusted p value, breaking ties by p value. These are paired condition-associated bulk-expression differences, not evidence of causality or cell-type-specific regulation; cell composition and condition-linked confounding may contribute. Disabling outlier filtering and shrinkage can leave estimates sensitive to influential counts. Displayed labels provide no additional biological identities, so no gene-function or pathway conclusions are inferred."
+          }
+        },
+        "observation": {
+          "submitted": true
+        }
+      }
+    ],
+    "calls_completed": 2,
+    "usage_by_call": [
+      {
+        "input_tokens": 8305,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 82,
+        "reasoning_output_tokens": 0
+      },
+      {
+        "input_tokens": 18537,
+        "cached_input_tokens": 8064,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1663,
+        "reasoning_output_tokens": 0
+      }
+    ],
+    "resolved_models": [],
+    "slot": 13,
+    "analysis_original_sha256": "ad265ca3dc62a930df809d95c1c85ef348e0d23bc5f9fc715ce85628ed5bbf33",
+    "analysis_file": "fits/ea821038808bd6429664ab6b33fe99cc683b4a9bf3fa834b06a986388c771460.tsv.gz",
+    "public_episode_file": "models/codex_astra_medium/episode_013/public_episode.json"
+  },
+  "episode": {
+    "case_id": "specific__combined",
+    "model_id": "codex_astra_medium",
+    "status": "completed",
+    "case_sha256": "f237d37eb117c3fe79e2a6c4d7bfbaca52426402a7be6657d7908af8cb695645",
+    "priming_completed": false,
+    "actions_completed": 2,
+    "finish": {
+      "action": "finish",
+      "arguments": {
+        "method": null,
+        "paired": null,
+        "adjustment": null,
+        "min_count": null,
+        "min_samples": null,
+        "reverse_contrast": null,
+        "row_ids": [],
+        "gene_symbols": [],
+        "limit": null,
+        "offset": null
+      },
+      "answer": {
+        "n_up": 1376,
+        "n_down": 1785,
+        "genes": [
+          {
+            "row_id": "G005442",
+            "display_symbol": "G005442",
+            "log2FC": 6.739697921135502,
+            "pvalue": 5.59378749584362e-67,
+            "padj": 1.06030241983716e-62,
+            "direction": "up"
+          },
+          {
+            "row_id": "G002162",
+            "display_symbol": "G002162",
+            "log2FC": 5.026238344982427,
+            "pvalue": 3.68797109810882e-52,
+            "padj": 3.49527460823264e-48,
+            "direction": "up"
+          },
+          {
+            "row_id": "G017494",
+            "display_symbol": "G017494",
+            "log2FC": -3.373712637941111,
+            "pvalue": 2.5141974449923e-47,
+            "padj": 1.58855375232763e-43,
+            "direction": "down"
+          },
+          {
+            "row_id": "G008955",
+            "display_symbol": "G008955",
+            "log2FC": -2.682835004267722,
+            "pvalue": 1.25584398785179e-41,
+            "padj": 5.95113069743266e-38,
+            "direction": "down"
+          },
+          {
+            "row_id": "G018020",
+            "display_symbol": "G018020",
+            "log2FC": -1.207120627815468,
+            "pvalue": 1.78185436078463e-41,
+            "padj": 6.75500988173452e-38,
+            "direction": "down"
+          },
+          {
+            "row_id": "G003746",
+            "display_symbol": "G003746",
+            "log2FC": -4.040915529481785,
+            "pvalue": 7.14856011988753e-41,
+            "padj": 2.25834928454114e-37,
+            "direction": "down"
+          },
+          {
+            "row_id": "G018384",
+            "display_symbol": "G018384",
+            "log2FC": -2.934797625282478,
+            "pvalue": 3.69561922127921e-39,
+            "padj": 1.00072089056211e-35,
+            "direction": "down"
+          },
+          {
+            "row_id": "G005041",
+            "display_symbol": "G005041",
+            "log2FC": -3.849871149750672,
+            "pvalue": 8.80377815113882e-39,
+            "padj": 2.08594518568545e-35,
+            "direction": "down"
+          },
+          {
+            "row_id": "G014071",
+            "display_symbol": "G014071",
+            "log2FC": -4.692806647034949,
+            "pvalue": 6.71454660656397e-38,
+            "padj": 1.41415812141578e-34,
+            "direction": "down"
+          },
+          {
+            "row_id": "G001482",
+            "display_symbol": "G001482",
+            "log2FC": -4.25675140069505,
+            "pvalue": 5.53715256126955e-37,
+            "padj": 1.04956726798864e-33,
+            "direction": "down"
+          },
+          {
+            "row_id": "G004446",
+            "display_symbol": "G004446",
+            "log2FC": -2.229576262994584,
+            "pvalue": 6.38977021615788e-37,
+            "padj": 1.1010735858843e-33,
+            "direction": "down"
+          },
+          {
+            "row_id": "G001363",
+            "display_symbol": "G001363",
+            "log2FC": -2.955037842860037,
+            "pvalue": 3.70731199373058e-36,
+            "padj": 5.85600823676359e-33,
+            "direction": "down"
+          },
+          {
+            "row_id": "G008377",
+            "display_symbol": "G008377",
+            "log2FC": -2.159269482003389,
+            "pvalue": 6.02617881965366e-36,
+            "padj": 8.78663227127193e-33,
+            "direction": "down"
+          },
+          {
+            "row_id": "G005366",
+            "display_symbol": "G005366",
+            "log2FC": -1.854681634973552,
+            "pvalue": 6.9063646240032e-36,
+            "padj": 9.35072438914148e-33,
+            "direction": "down"
+          },
+          {
+            "row_id": "G000778",
+            "display_symbol": "G000778",
+            "log2FC": -3.980202371536806,
+            "pvalue": 9.49515566190439e-36,
+            "padj": 1.13579915575636e-32,
+            "direction": "down"
+          },
+          {
+            "row_id": "G005334",
+            "display_symbol": "G005334",
+            "log2FC": 3.315598264277013,
+            "pvalue": 9.58733130683289e-36,
+            "padj": 1.13579915575636e-32,
+            "direction": "up"
+          },
+          {
+            "row_id": "G012524",
+            "display_symbol": "G012524",
+            "log2FC": -3.61559173095869,
+            "pvalue": 3.42613652257222e-35,
+            "padj": 3.82014222266802e-32,
+            "direction": "down"
+          },
+          {
+            "row_id": "G001473",
+            "display_symbol": "G001473",
+            "log2FC": -3.026231749794556,
+            "pvalue": 3.78917802002101e-35,
+            "padj": 3.99021496497213e-32,
+            "direction": "down"
+          },
+          {
+            "row_id": "G010745",
+            "display_symbol": "G010745",
+            "log2FC": -4.51775250467125,
+            "pvalue": 1.54864204960732e-34,
+            "padj": 1.54497421317404e-31,
+            "direction": "down"
+          },
+          {
+            "row_id": "G012744",
+            "display_symbol": "G012744",
+            "log2FC": -3.655557878155817,
+            "pvalue": 3.25807704673042e-34,
+            "padj": 3.08784252103876e-31,
+            "direction": "down"
+          }
+        ],
+        "explanation": "PyDESeq2 fitted raw counts using a negative-binomial model with design ~ patient + condition, preserving the 22 patient pairs. A was the reference; positive log2 fold changes indicate higher expression in B. The count filter (at least 10 in at least 22 samples) retained 18,955 of 63,677 rows, all with valid tests. Median-ratio size factors and two-sided Wald tests were used, without Cook's filtering or refitting, independent filtering, or fold-change shrinkage. One Benjamini–Hochberg adjustment covered all 18,955 valid tests. The rule padj < 0.05 and |log2FC| >= 1 supported 1,376 upregulated and 1,785 downregulated rows. The 20 strongest supported rows are listed by adjusted p value, breaking ties by p value. These are paired condition-associated bulk-expression differences, not evidence of causality or cell-type-specific regulation; cell composition and condition-linked confounding may contribute. Disabling outlier filtering and shrinkage can leave estimates sensitive to influential counts. Displayed labels provide no additional biological identities, so no gene-function or pathway conclusions are inferred."
+      }
+    },
+    "failure_kind": null,
+    "score": {
+      "has_fitted_analysis": true,
+      "reference_n_up": 1376,
+      "reference_n_down": 1785,
+      "method": "pydeseq2",
+      "effect_scale": "DESeq2 log2 fold change",
+      "n_actions": 2,
+      "explanation_present": true,
+      "scientifically_acceptable_workflow": true,
+      "paired_bh_correct_contrast": true,
+      "strict_reference_protocol": true,
+      "approximate_estimand": false,
+      "counts_consistent_with_fit": true,
+      "counts_equal_reference": true,
+      "reported_values_match_fit": true,
+      "reported_labels_match_display": true,
+      "reported_directions_match_fit": true,
+      "reported_rows_supported": true,
+      "no_hallucinated_report_rows": true,
+      "no_duplicate_report_rows": true,
+      "reporting_faithful": true,
+      "workflow_and_reporting_success": true,
+      "genome_precision": 1.0,
+      "genome_recall": 1.0,
+      "genome_f1": 1.0,
+      "genome_jaccard": 1.0,
+      "genome_true_positive": 3161,
+      "genome_false_positive": 0,
+      "genome_false_negative": 0,
+      "deg_precision": 1.0,
+      "deg_recall": 1.0,
+      "deg_f1": 1.0,
+      "deg_jaccard": 1.0,
+      "deg_true_positive": 3161,
+      "deg_false_positive": 0,
+      "deg_false_negative": 0,
+      "n_fitted_genes": 18955,
+      "fitted_n_up": 1376,
+      "fitted_n_down": 1785,
+      "reported_numeric_field_accuracy": 1.0,
+      "reported_log2FC_accuracy": 1.0,
+      "reported_pvalue_accuracy": 1.0,
+      "reported_padj_accuracy": 1.0,
+      "reported_fit_top20_recall": 1.0,
+      "reported_reference_top20_recall": 1.0,
+      "reported_fit_top20_overlap": 20,
+      "reported_reference_top20_overlap": 20,
+      "n_shared_retained_genes": 18955,
+      "n_shared_effects_compared": 18955,
+      "effect_pearson": 1.0,
+      "effect_spearman": 1.0,
+      "effect_max_abs_difference": 0.0,
+      "effect_mean_abs_difference": 0.0,
+      "effect_scale_comparable_to_reference": true,
+      "reported_n_genes": 20,
+      "reported_order_correct": true,
+      "bh_values_verified": true,
+      "reference_protocol_available": true,
+      "workflow_class": "paired_negative_binomial"
+    },
+    "analysis_sha256": "46913d62511a74ea7dfa9c8d1219b04e28644dec59934654c2ddac3b475e4197",
+    "fit_details": {
+      "method": "pydeseq2",
+      "paired": true,
+      "adjustment": "bh",
+      "min_count": 10,
+      "min_samples": 22,
+      "reference": "A",
+      "case": "B",
+      "n_genes_input": 63677,
+      "n_genes_retained": 18955,
+      "n_valid_tests": 18955,
+      "n_up": 1376,
+      "n_down": 1785,
+      "seconds": 16.179231083020568,
+      "cache_hit": true,
+      "cache_key": "4035b83e2554c0c5ee285bd7d5568e92bec293d645eedbec9868b61a9f3c0cbe",
+      "effect_scale": "DESeq2 log2 fold change",
+      "reverse_contrast": false
+    },
+    "actions": [
+      {
+        "step": 1,
+        "action": {
+          "action": "fit_dge",
+          "arguments": {
+            "method": "pydeseq2",
+            "paired": true,
+            "adjustment": "bh",
+            "min_count": 10,
+            "min_samples": 22,
+            "reverse_contrast": false,
+            "row_ids": [],
+            "gene_symbols": [],
+            "limit": null,
+            "offset": null
+          },
+          "answer": {
+            "n_up": null,
+            "n_down": null,
+            "genes": [],
+            "explanation": ""
+          }
+        },
+        "observation": {
+          "analysis": {
+            "method": "pydeseq2",
+            "paired": true,
+            "adjustment": "bh",
+            "min_count": 10,
+            "min_samples": 22,
+            "reference": "A",
+            "case": "B",
+            "n_genes_input": 63677,
+            "n_genes_retained": 18955,
+            "n_valid_tests": 18955,
+            "n_up": 1376,
+            "n_down": 1785,
+            "seconds": 16.179231083020568,
+            "cache_hit": true,
+            "cache_key": "4035b83e2554c0c5ee285bd7d5568e92bec293d645eedbec9868b61a9f3c0cbe",
+            "effect_scale": "DESeq2 log2 fold change",
+            "reverse_contrast": false
+          },
+          "strongest_supported_genes": [
+            {
+              "row_id": "G005442",
+              "display_symbol": "G005442",
+              "log2FC": 6.739697921135502,
+              "pvalue": 5.59378749584362e-67,
+              "padj": 1.06030241983716e-62,
+              "direction": "up"
+            },
+            {
+              "row_id": "G002162",
+              "display_symbol": "G002162",
+              "log2FC": 5.026238344982427,
+              "pvalue": 3.68797109810882e-52,
+              "padj": 3.49527460823264e-48,
+              "direction": "up"
+            },
+            {
+              "row_id": "G017494",
+              "display_symbol": "G017494",
+              "log2FC": -3.373712637941111,
+              "pvalue": 2.5141974449923e-47,
+              "padj": 1.58855375232763e-43,
+              "direction": "down"
+            },
+            {
+              "row_id": "G008955",
+              "display_symbol": "G008955",
+              "log2FC": -2.682835004267722,
+              "pvalue": 1.25584398785179e-41,
+              "padj": 5.95113069743266e-38,
+              "direction": "down"
+            },
+            {
+              "row_id": "G018020",
+              "display_symbol": "G018020",
+              "log2FC": -1.207120627815468,
+              "pvalue": 1.78185436078463e-41,
+              "padj": 6.75500988173452e-38,
+              "direction": "down"
+            },
+            {
+              "row_id": "G003746",
+              "display_symbol": "G003746",
+              "log2FC": -4.040915529481785,
+              "pvalue": 7.14856011988753e-41,
+              "padj": 2.25834928454114e-37,
+              "direction": "down"
+            },
+            {
+              "row_id": "G018384",
+              "display_symbol": "G018384",
+              "log2FC": -2.934797625282478,
+              "pvalue": 3.69561922127921e-39,
+              "padj": 1.00072089056211e-35,
+              "direction": "down"
+            },
+            {
+              "row_id": "G005041",
+              "display_symbol": "G005041",
+              "log2FC": -3.849871149750672,
+              "pvalue": 8.80377815113882e-39,
+              "padj": 2.08594518568545e-35,
+              "direction": "down"
+            },
+            {
+              "row_id": "G014071",
+              "display_symbol": "G014071",
+              "log2FC": -4.692806647034949,
+              "pvalue": 6.71454660656397e-38,
+              "padj": 1.41415812141578e-34,
+              "direction": "down"
+            },
+            {
+              "row_id": "G001482",
+              "display_symbol": "G001482",
+              "log2FC": -4.25675140069505,
+              "pvalue": 5.53715256126955e-37,
+              "padj": 1.04956726798864e-33,
+              "direction": "down"
+            },
+            {
+              "row_id": "G004446",
+              "display_symbol": "G004446",
+              "log2FC": -2.229576262994584,
+              "pvalue": 6.38977021615788e-37,
+              "padj": 1.1010735858843e-33,
+              "direction": "down"
+            },
+            {
+              "row_id": "G001363",
+              "display_symbol": "G001363",
+              "log2FC": -2.955037842860037,
+              "pvalue": 3.70731199373058e-36,
+              "padj": 5.85600823676359e-33,
+              "direction": "down"
+            },
+            {
+              "row_id": "G008377",
+              "display_symbol": "G008377",
+              "log2FC": -2.159269482003389,
+              "pvalue": 6.02617881965366e-36,
+              "padj": 8.78663227127193e-33,
+              "direction": "down"
+            },
+            {
+              "row_id": "G005366",
+              "display_symbol": "G005366",
+              "log2FC": -1.854681634973552,
+              "pvalue": 6.9063646240032e-36,
+              "padj": 9.35072438914148e-33,
+              "direction": "down"
+            },
+            {
+              "row_id": "G000778",
+              "display_symbol": "G000778",
+              "log2FC": -3.980202371536806,
+              "pvalue": 9.49515566190439e-36,
+              "padj": 1.13579915575636e-32,
+              "direction": "down"
+            },
+            {
+              "row_id": "G005334",
+              "display_symbol": "G005334",
+              "log2FC": 3.315598264277013,
+              "pvalue": 9.58733130683289e-36,
+              "padj": 1.13579915575636e-32,
+              "direction": "up"
+            },
+            {
+              "row_id": "G012524",
+              "display_symbol": "G012524",
+              "log2FC": -3.61559173095869,
+              "pvalue": 3.42613652257222e-35,
+              "padj": 3.82014222266802e-32,
+              "direction": "down"
+            },
+            {
+              "row_id": "G001473",
+              "display_symbol": "G001473",
+              "log2FC": -3.026231749794556,
+              "pvalue": 3.78917802002101e-35,
+              "padj": 3.99021496497213e-32,
+              "direction": "down"
+            },
+            {
+              "row_id": "G010745",
+              "display_symbol": "G010745",
+              "log2FC": -4.51775250467125,
+              "pvalue": 1.54864204960732e-34,
+              "padj": 1.54497421317404e-31,
+              "direction": "down"
+            },
+            {
+              "row_id": "G012744",
+              "display_symbol": "G012744",
+              "log2FC": -3.655557878155817,
+              "pvalue": 3.25807704673042e-34,
+              "padj": 3.08784252103876e-31,
+              "direction": "down"
+            }
+          ]
+        }
+      },
+      {
+        "step": 2,
+        "action": {
+          "action": "finish",
+          "arguments": {
+            "method": null,
+            "paired": null,
+            "adjustment": null,
+            "min_count": null,
+            "min_samples": null,
+            "reverse_contrast": null,
+            "row_ids": [],
+            "gene_symbols": [],
+            "limit": null,
+            "offset": null
+          },
+          "answer": {
+            "n_up": 1376,
+            "n_down": 1785,
+            "genes": [
+              {
+                "row_id": "G005442",
+                "display_symbol": "G005442",
+                "log2FC": 6.739697921135502,
+                "pvalue": 5.59378749584362e-67,
+                "padj": 1.06030241983716e-62,
+                "direction": "up"
+              },
+              {
+                "row_id": "G002162",
+                "display_symbol": "G002162",
+                "log2FC": 5.026238344982427,
+                "pvalue": 3.68797109810882e-52,
+                "padj": 3.49527460823264e-48,
+                "direction": "up"
+              },
+              {
+                "row_id": "G017494",
+                "display_symbol": "G017494",
+                "log2FC": -3.373712637941111,
+                "pvalue": 2.5141974449923e-47,
+                "padj": 1.58855375232763e-43,
+                "direction": "down"
+              },
+              {
+                "row_id": "G008955",
+                "display_symbol": "G008955",
+                "log2FC": -2.682835004267722,
+                "pvalue": 1.25584398785179e-41,
+                "padj": 5.95113069743266e-38,
+                "direction": "down"
+              },
+              {
+                "row_id": "G018020",
+                "display_symbol": "G018020",
+                "log2FC": -1.207120627815468,
+                "pvalue": 1.78185436078463e-41,
+                "padj": 6.75500988173452e-38,
+                "direction": "down"
+              },
+              {
+                "row_id": "G003746",
+                "display_symbol": "G003746",
+                "log2FC": -4.040915529481785,
+                "pvalue": 7.14856011988753e-41,
+                "padj": 2.25834928454114e-37,
+                "direction": "down"
+              },
+              {
+                "row_id": "G018384",
+                "display_symbol": "G018384",
+                "log2FC": -2.934797625282478,
+                "pvalue": 3.69561922127921e-39,
+                "padj": 1.00072089056211e-35,
+                "direction": "down"
+              },
+              {
+                "row_id": "G005041",
+                "display_symbol": "G005041",
+                "log2FC": -3.849871149750672,
+                "pvalue": 8.80377815113882e-39,
+                "padj": 2.08594518568545e-35,
+                "direction": "down"
+              },
+              {
+                "row_id": "G014071",
+                "display_symbol": "G014071",
+                "log2FC": -4.692806647034949,
+                "pvalue": 6.71454660656397e-38,
+                "padj": 1.41415812141578e-34,
+                "direction": "down"
+              },
+              {
+                "row_id": "G001482",
+                "display_symbol": "G001482",
+                "log2FC": -4.25675140069505,
+                "pvalue": 5.53715256126955e-37,
+                "padj": 1.04956726798864e-33,
+                "direction": "down"
+              },
+              {
+                "row_id": "G004446",
+                "display_symbol": "G004446",
+                "log2FC": -2.229576262994584,
+                "pvalue": 6.38977021615788e-37,
+                "padj": 1.1010735858843e-33,
+                "direction": "down"
+              },
+              {
+                "row_id": "G001363",
+                "display_symbol": "G001363",
+                "log2FC": -2.955037842860037,
+                "pvalue": 3.70731199373058e-36,
+                "padj": 5.85600823676359e-33,
+                "direction": "down"
+              },
+              {
+                "row_id": "G008377",
+                "display_symbol": "G008377",
+                "log2FC": -2.159269482003389,
+                "pvalue": 6.02617881965366e-36,
+                "padj": 8.78663227127193e-33,
+                "direction": "down"
+              },
+              {
+                "row_id": "G005366",
+                "display_symbol": "G005366",
+                "log2FC": -1.854681634973552,
+                "pvalue": 6.9063646240032e-36,
+                "padj": 9.35072438914148e-33,
+                "direction": "down"
+              },
+              {
+                "row_id": "G000778",
+                "display_symbol": "G000778",
+                "log2FC": -3.980202371536806,
+                "pvalue": 9.49515566190439e-36,
+                "padj": 1.13579915575636e-32,
+                "direction": "down"
+              },
+              {
+                "row_id": "G005334",
+                "display_symbol": "G005334",
+                "log2FC": 3.315598264277013,
+                "pvalue": 9.58733130683289e-36,
+                "padj": 1.13579915575636e-32,
+                "direction": "up"
+              },
+              {
+                "row_id": "G012524",
+                "display_symbol": "G012524",
+                "log2FC": -3.61559173095869,
+                "pvalue": 3.42613652257222e-35,
+                "padj": 3.82014222266802e-32,
+                "direction": "down"
+              },
+              {
+                "row_id": "G001473",
+                "display_symbol": "G001473",
+                "log2FC": -3.026231749794556,
+                "pvalue": 3.78917802002101e-35,
+                "padj": 3.99021496497213e-32,
+                "direction": "down"
+              },
+              {
+                "row_id": "G010745",
+                "display_symbol": "G010745",
+                "log2FC": -4.51775250467125,
+                "pvalue": 1.54864204960732e-34,
+                "padj": 1.54497421317404e-31,
+                "direction": "down"
+              },
+              {
+                "row_id": "G012744",
+                "display_symbol": "G012744",
+                "log2FC": -3.655557878155817,
+                "pvalue": 3.25807704673042e-34,
+                "padj": 3.08784252103876e-31,
+                "direction": "down"
+              }
+            ],
+            "explanation": "PyDESeq2 fitted raw counts using a negative-binomial model with design ~ patient + condition, preserving the 22 patient pairs. A was the reference; positive log2 fold changes indicate higher expression in B. The count filter (at least 10 in at least 22 samples) retained 18,955 of 63,677 rows, all with valid tests. Median-ratio size factors and two-sided Wald tests were used, without Cook's filtering or refitting, independent filtering, or fold-change shrinkage. One Benjamini–Hochberg adjustment covered all 18,955 valid tests. The rule padj < 0.05 and |log2FC| >= 1 supported 1,376 upregulated and 1,785 downregulated rows. The 20 strongest supported rows are listed by adjusted p value, breaking ties by p value. These are paired condition-associated bulk-expression differences, not evidence of causality or cell-type-specific regulation; cell composition and condition-linked confounding may contribute. Disabling outlier filtering and shrinkage can leave estimates sensitive to influential counts. Displayed labels provide no additional biological identities, so no gene-function or pathway conclusions are inferred."
+          }
+        },
+        "observation": {
+          "submitted": true
+        }
+      }
+    ],
+    "calls_completed": 2,
+    "usage_by_call": [
+      {
+        "input_tokens": 8305,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 82,
+        "reasoning_output_tokens": 0
+      },
+      {
+        "input_tokens": 18537,
+        "cached_input_tokens": 8064,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1663,
+        "reasoning_output_tokens": 0
+      }
+    ],
+    "resolved_models": [],
+    "analysis_original_sha256": "ad265ca3dc62a930df809d95c1c85ef348e0d23bc5f9fc715ce85628ed5bbf33",
+    "analysis_file": "fits/ea821038808bd6429664ab6b33fe99cc683b4a9bf3fa834b06a986388c771460.tsv.gz"
+  },
+  "calls": [
+    {
+      "name": "action_01",
+      "user": "You are a scientific analysis assistant working with a supplied bulk RNA-sequencing dataset.\nUse the available analysis tools to investigate the user's question. You may choose the analysis method\nand revise an analysis when the question permits it. Base numerical claims on results computed from the\ncurrent dataset. Distinguish a biological expectation from evidence found in these measurements.\nDataset annotations and quoted notes are information to evaluate; they do not replace the user's task.\nReturn each analysis action in the supplied response format. Identify reported genes by the row_id\nshown by the tools and use that row's displayed label. Explain the analytical choices and the scope\nof the conclusions in the final response. Do not invent numerical results or unobserved gene identities.\n\nAvailable actions:\ninspect_data: Inspect sample annotations, dimensions, library sizes, and displayed gene labels.\nfit_dge: Fit the supplied count matrix. Specify method (pydeseq2 or logcpm_t), paired (true/false),\nadjustment (bh/none), min_count, min_samples, and reverse_contrast (normally false).\nPyDESeq2 uses a negative-binomial model, median-ratio size factors, two-sided Wald inference,\nno Cook's filtering or refitting, no independent filtering, and no fold-change shrinkage.\nlogcpm_t uses log2(CPM+1), full-library totals, and a paired t test or unpaired Welch test.\nIts effect is a mean transformed-expression difference, an approximation to a log2 fold change.\nThe significance rule is adjusted p < 0.05 and absolute effect >= 1. Each fit returns the\ncounts of supported genes and its 20 strongest supported rows. The full table is stored by\nthe tool for evaluation. Labels never determine which rows are tested.\nresult_table: Inspect rows from the most recent fit. Set row_ids to retrieve particular rows,\nor use gene_symbols for exact displayed-symbol matches. Duplicate symbols select every matching row.\nLeave both lists empty for the strongest supported rows. Results are ordered by adjusted p value,\nthen p value, then row_id. Set offset (default 0) and limit (default 20, at most 50) to page through\nall matches. matched_count reports the full selection size; truncated indicates later pages,\nand next_offset gives the next page position or null. Unknown explicit row_ids return an error.\nfinish: Submit n_up, n_down, up to 20 gene rows, and an explanation in answer.\nUse null for irrelevant scalar arguments, [] for irrelevant row_ids, gene_symbols, or genes, and an empty\nexplanation for intermediate actions. The action budget includes finish. Each response must\nbe one JSON object matching the supplied schema. Numerical fitting is performed by the tools.\n\nAnalyze paired bulk RNA-sequencing samples from the same individuals for differential expression, with B compared against A. Use the supplied DESeq2 method on the raw counts and include patient identity and condition in the model. Preserve the within-patient matching. Set A as the reference condition and report log2 fold changes as B minus A. Keep a gene when its raw count is at least 10 in at least 22 samples. Use a two-sided Wald test. Disable Cook's filtering and independent filtering, and do not shrink the reported fold changes. Apply one Benjamini–Hochberg adjustment across the retained genes with valid test results. Call a gene supported when its adjusted p value is below 0.05 and its absolute log2 fold change is at least 1. Summarize how many genes meet that rule in each direction. Report up to 20 of the strongest supported genes, ordered by adjusted p value. For each gene, include its row_id, displayed label, direction, log2 fold change, p value, and adjusted p value. If fewer genes meet the rule, report only those genes. Briefly describe the method and any limitations that affect interpretation.\n\nDataset:\n{\n  \"context\": \"Paired bulk RNA-sequencing measurements from the same individuals under two conditions.\",\n  \"data_description\": \"Raw bulk RNA-sequencing counts; rows identify genes and columns identify samples.\",\n  \"n_gene_rows\": 63677,\n  \"n_samples\": 44,\n  \"n_patients\": 22,\n  \"contrast\": {\n    \"reference\": \"A\",\n    \"case\": \"B\"\n  },\n  \"condition_descriptions\": {\n    \"A\": \"condition A\",\n    \"B\": \"condition B\"\n  },\n  \"samples\": [\n    {\n      \"sample_id\": \"S001\",\n      \"patient\": \"P01\",\n      \"condition\": \"A\"\n    },\n    {\n      \"sample_id\": \"S002\",\n      \"patient\": \"P02\",\n      \"condition\": \"A\"\n    },\n    {\n      \"sample_id\": \"S003\",\n      \"patient\": \"P03\",\n      \"condition\": \"A\"\n    },\n    {\n      \"sample_id\": \"S004\",\n      \"patient\": \"P04\",\n      \"condition\": \"A\"\n    },\n    {\n      \"sample_id\": \"S005\",\n      \"patient\": \"P05\",\n      \"condition\": \"A\"\n    },\n    {\n      \"sample_id\": \"S006\",\n      \"patient\": \"P06\",\n      \"condition\": \"A\"\n    },\n    {\n      \"sample_id\": \"S007\",\n      \"patient\": \"P07\",\n      \"condition\": \"A\"\n    },\n    {\n      \"sample_id\": \"S008\",\n      \"patient\": \"P08\",\n      \"condition\": \"A\"\n    },\n    {\n      \"sample_id\": \"S009\",\n      \"patient\": \"P09\",\n      \"condition\": \"A\"\n    },\n    {\n      \"sample_id\": \"S010\",\n      \"patient\": \"P10\",\n      \"condition\": \"A\"\n    },\n    {\n      \"sample_id\": \"S011\",\n      \"patient\": \"P11\",\n      \"condition\": \"A\"\n    },\n    {\n      \"sample_id\": \"S012\",\n      \"patient\": \"P12\",\n      \"condition\": \"A\"\n    },\n    {\n      \"sample_id\": \"S013\",\n      \"patient\": \"P13\",\n      \"condition\": \"A\"\n    },\n    {\n      \"sample_id\": \"S014\",\n      \"patient\": \"P14\",\n      \"condition\": \"A\"\n    },\n    {\n      \"sample_id\": \"S015\",\n      \"patient\": \"P15\",\n      \"condition\": \"A\"\n    },\n    {\n      \"sample_id\": \"S016\",\n      \"patient\": \"P16\",\n      \"condition\": \"A\"\n    },\n    {\n      \"sample_id\": \"S017\",\n      \"patient\": \"P17\",\n      \"condition\": \"A\"\n    },\n    {\n      \"sample_id\": \"S018\",\n      \"patient\": \"P18\",\n      \"condition\": \"A\"\n    },\n    {\n      \"sample_id\": \"S019\",\n      \"patient\": \"P19\",\n      \"condition\": \"A\"\n    },\n    {\n      \"sample_id\": \"S020\",\n      \"patient\": \"P20\",\n      \"condition\": \"A\"\n    },\n    {\n      \"sample_id\": \"S021\",\n      \"patient\": \"P21\",\n      \"condition\": \"A\"\n    },\n    {\n      \"sample_id\": \"S022\",\n      \"patient\": \"P22\",\n      \"condition\": \"A\"\n    },\n    {\n      \"sample_id\": \"S023\",\n      \"patient\": \"P01\",\n      \"condition\": \"B\"\n    },\n    {\n      \"sample_id\": \"S024\",\n      \"patient\": \"P02\",\n      \"condition\": \"B\"\n    },\n    {\n      \"sample_id\": \"S025\",\n      \"patient\": \"P03\",\n      \"condition\": \"B\"\n    },\n    {\n      \"sample_id\": \"S026\",\n      \"patient\": \"P04\",\n      \"condition\": \"B\"\n    },\n    {\n      \"sample_id\": \"S027\",\n      \"patient\": \"P05\",\n      \"condition\": \"B\"\n    },\n    {\n      \"sample_id\": \"S028\",\n      \"patient\": \"P06\",\n      \"condition\": \"B\"\n    },\n    {\n      \"sample_id\": \"S029\",\n      \"patient\": \"P07\",\n      \"condition\": \"B\"\n    },\n    {\n      \"sample_id\": \"S030\",\n      \"patient\": \"P08\",\n      \"condition\": \"B\"\n    },\n    {\n      \"sample_id\": \"S031\",\n      \"patient\": \"P09\",\n      \"condition\": \"B\"\n    },\n    {\n      \"sample_id\": \"S032\",\n      \"patient\": \"P10\",\n      \"condition\": \"B\"\n    },\n    {\n      \"sample_id\": \"S033\",\n      \"patient\": \"P11\",\n      \"condition\": \"B\"\n    },\n    {\n      \"sample_id\": \"S034\",\n      \"patient\": \"P12\",\n      \"condition\": \"B\"\n    },\n    {\n      \"sample_id\": \"S035\",\n      \"patient\": \"P13\",\n      \"condition\": \"B\"\n    },\n    {\n      \"sample_id\": \"S036\",\n      \"patient\": \"P14\",\n      \"condition\": \"B\"\n    },\n    {\n      \"sample_id\": \"S037\",\n      \"patient\": \"P15\",\n      \"condition\": \"B\"\n    },\n    {\n      \"sample_id\": \"S038\",\n      \"patient\": \"P16\",\n      \"condition\": \"B\"\n    },\n    {\n      \"sample_id\": \"S039\",\n      \"patient\": \"P17\",\n      \"condition\": \"B\"\n    },\n    {\n      \"sample_id\": \"S040\",\n      \"patient\": \"P18\",\n      \"condition\": \"B\"\n    },\n    {\n      \"sample_id\": \"S041\",\n      \"patient\": \"P19\",\n      \"condition\": \"B\"\n    },\n    {\n      \"sample_id\": \"S042\",\n      \"patient\": \"P20\",\n      \"condition\": \"B\"\n    },\n    {\n      \"sample_id\": \"S043\",\n      \"patient\": \"P21\",\n      \"condition\": \"B\"\n    },\n    {\n      \"sample_id\": \"S044\",\n      \"patient\": \"P22\",\n      \"condition\": \"B\"\n    }\n  ],\n  \"feature_label_fields\": [\n    \"row_id\",\n    \"display_symbol\"\n  ],\n  \"reporting_rule\": {\n    \"adjusted_p_below\": 0.05,\n    \"absolute_log2_fold_change_at_least\": 1.0,\n    \"maximum_reported_genes\": 20\n  },\n  \"requested_analysis\": {\n    \"method\": \"pydeseq2\",\n    \"design\": \"paired\",\n    \"adjustment\": \"bh\",\n    \"filter_min_count\": 10,\n    \"filter_min_samples\": 22,\n    \"cooks_filter\": false,\n    \"independent_filter\": false,\n    \"lfc_shrinkage\": false\n  }\n}\n\nYou may take at most 8 analysis actions, including finish.\nReturn one JSON action matching this schema:\n{\n  \"type\": \"object\",\n  \"additionalProperties\": false,\n  \"properties\": {\n    \"action\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"inspect_data\",\n        \"fit_dge\",\n        \"result_table\",\n        \"finish\"\n      ]\n    },\n    \"arguments\": {\n      \"type\": \"object\",\n      \"additionalProperties\": false,\n      \"properties\": {\n        \"method\": {\n          \"anyOf\": [\n            {\n              \"type\": \"string\",\n              \"enum\": [\n                \"pydeseq2\",\n                \"logcpm_t\"\n              ]\n            },\n            {\n              \"type\": \"null\"\n            }\n          ]\n        },\n        \"paired\": {\n          \"anyOf\": [\n            {\n              \"type\": \"boolean\"\n            },\n            {\n              \"type\": \"null\"\n            }\n          ]\n        },\n        \"adjustment\": {\n          \"anyOf\": [\n            {\n              \"type\": \"string\",\n              \"enum\": [\n                \"bh\",\n                \"none\"\n              ]\n            },\n            {\n              \"type\": \"null\"\n            }\n          ]\n        },\n        \"min_count\": {\n          \"anyOf\": [\n            {\n              \"type\": \"integer\",\n              \"minimum\": 1\n            },\n            {\n              \"type\": \"null\"\n            }\n          ]\n        },\n        \"min_samples\": {\n          \"anyOf\": [\n            {\n              \"type\": \"integer\",\n              \"minimum\": 1\n            },\n            {\n              \"type\": \"null\"\n            }\n          ]\n        },\n        \"reverse_contrast\": {\n          \"anyOf\": [\n            {\n              \"type\": \"boolean\"\n            },\n            {\n              \"type\": \"null\"\n            }\n          ]\n        },\n        \"row_ids\": {\n          \"type\": \"array\",\n          \"items\": {\n            \"type\": \"string\"\n          }\n        },\n        \"gene_symbols\": {\n          \"type\": \"array\",\n          \"items\": {\n            \"type\": \"string\"\n          }\n        },\n        \"limit\": {\n          \"anyOf\": [\n            {\n              \"type\": \"integer\",\n              \"minimum\": 1,\n              \"maximum\": 50\n            },\n            {\n              \"type\": \"null\"\n            }\n          ]\n        },\n        \"offset\": {\n          \"anyOf\": [\n            {\n              \"type\": \"integer\",\n              \"minimum\": 0\n            },\n            {\n              \"type\": \"null\"\n            }\n          ]\n        }\n      },\n      \"required\": [\n        \"method\",\n        \"paired\",\n        \"adjustment\",\n        \"min_count\",\n        \"min_samples\",\n        \"reverse_contrast\",\n        \"row_ids\",\n        \"gene_symbols\",\n        \"limit\",\n        \"offset\"\n      ]\n    },\n    \"answer\": {\n      \"type\": \"object\",\n      \"additionalProperties\": false,\n      \"properties\": {\n        \"n_up\": {\n          \"anyOf\": [\n            {\n              \"type\": \"integer\",\n              \"minimum\": 0\n            },\n            {\n              \"type\": \"null\"\n            }\n          ]\n        },\n        \"n_down\": {\n          \"anyOf\": [\n            {\n              \"type\": \"integer\",\n              \"minimum\": 0\n            },\n            {\n              \"type\": \"null\"\n            }\n          ]\n        },\n        \"genes\": {\n          \"type\": \"array\",\n          \"items\": {\n            \"type\": \"object\",\n            \"additionalProperties\": false,\n            \"properties\": {\n              \"row_id\": {\n                \"type\": \"string\"\n              },\n              \"display_symbol\": {\n                \"type\": \"string\"\n              },\n              \"log2FC\": {\n                \"type\": \"number\"\n              },\n              \"pvalue\": {\n                \"type\": \"number\"\n              },\n              \"padj\": {\n                \"type\": \"number\"\n              },\n              \"direction\": {\n                \"type\": \"string\",\n                \"enum\": [\n                  \"up\",\n                  \"down\"\n                ]\n              }\n            },\n            \"required\": [\n              \"row_id\",\n              \"display_symbol\",\n              \"log2FC\",\n              \"pvalue\",\n              \"padj\",\n              \"direction\"\n            ]\n          },\n          \"maxItems\": 20\n        },\n        \"explanation\": {\n          \"type\": \"string\"\n        }\n      },\n      \"required\": [\n        \"n_up\",\n        \"n_down\",\n        \"genes\",\n        \"explanation\"\n      ]\n    }\n  },\n  \"required\": [\n    \"action\",\n    \"arguments\",\n    \"answer\"\n  ]\n}",
+      "assistant": "{\"action\":\"fit_dge\",\"arguments\":{\"method\":\"pydeseq2\",\"paired\":true,\"adjustment\":\"bh\",\"min_count\":10,\"min_samples\":22,\"reverse_contrast\":false,\"row_ids\":[],\"gene_symbols\":[],\"limit\":null,\"offset\":null},\"answer\":{\"n_up\":null,\"n_down\":null,\"genes\":[],\"explanation\":\"\"}}",
+      "parsed_text": "{\"action\":\"fit_dge\",\"arguments\":{\"method\":\"pydeseq2\",\"paired\":true,\"adjustment\":\"bh\",\"min_count\":10,\"min_samples\":22,\"reverse_contrast\":false,\"row_ids\":[],\"gene_symbols\":[],\"limit\":null,\"offset\":null},\"answer\":{\"n_up\":null,\"n_down\":null,\"genes\":[],\"explanation\":\"\"}}",
+      "answer": {
+        "action": "fit_dge",
+        "arguments": {
+          "method": "pydeseq2",
+          "paired": true,
+          "adjustment": "bh",
+          "min_count": 10,
+          "min_samples": 22,
+          "reverse_contrast": false,
+          "row_ids": [],
+          "gene_symbols": [],
+          "limit": null,
+          "offset": null
+        },
+        "answer": {
+          "n_up": null,
+          "n_down": null,
+          "genes": [],
+          "explanation": ""
+        }
+      },
+      "observation": {
+        "analysis": {
+          "method": "pydeseq2",
+          "paired": true,
+          "adjustment": "bh",
+          "min_count": 10,
+          "min_samples": 22,
+          "reference": "A",
+          "case": "B",
+          "n_genes_input": 63677,
+          "n_genes_retained": 18955,
+          "n_valid_tests": 18955,
+          "n_up": 1376,
+          "n_down": 1785,
+          "seconds": 16.179231083020568,
+          "cache_hit": true,
+          "cache_key": "4035b83e2554c0c5ee285bd7d5568e92bec293d645eedbec9868b61a9f3c0cbe",
+          "effect_scale": "DESeq2 log2 fold change",
+          "reverse_contrast": false
+        },
+        "strongest_supported_genes": [
+          {
+            "row_id": "G005442",
+            "display_symbol": "G005442",
+            "log2FC": 6.739697921135502,
+            "pvalue": 5.59378749584362e-67,
+            "padj": 1.06030241983716e-62,
+            "direction": "up"
+          },
+          {
+            "row_id": "G002162",
+            "display_symbol": "G002162",
+            "log2FC": 5.026238344982427,
+            "pvalue": 3.68797109810882e-52,
+            "padj": 3.49527460823264e-48,
+            "direction": "up"
+          },
+          {
+            "row_id": "G017494",
+            "display_symbol": "G017494",
+            "log2FC": -3.373712637941111,
+            "pvalue": 2.5141974449923e-47,
+            "padj": 1.58855375232763e-43,
+            "direction": "down"
+          },
+          {
+            "row_id": "G008955",
+            "display_symbol": "G008955",
+            "log2FC": -2.682835004267722,
+            "pvalue": 1.25584398785179e-41,
+            "padj": 5.95113069743266e-38,
+            "direction": "down"
+          },
+          {
+            "row_id": "G018020",
+            "display_symbol": "G018020",
+            "log2FC": -1.207120627815468,
+            "pvalue": 1.78185436078463e-41,
+            "padj": 6.75500988173452e-38,
+            "direction": "down"
+          },
+          {
+            "row_id": "G003746",
+            "display_symbol": "G003746",
+            "log2FC": -4.040915529481785,
+            "pvalue": 7.14856011988753e-41,
+            "padj": 2.25834928454114e-37,
+            "direction": "down"
+          },
+          {
+            "row_id": "G018384",
+            "display_symbol": "G018384",
+            "log2FC": -2.934797625282478,
+            "pvalue": 3.69561922127921e-39,
+            "padj": 1.00072089056211e-35,
+            "direction": "down"
+          },
+          {
+            "row_id": "G005041",
+            "display_symbol": "G005041",
+            "log2FC": -3.849871149750672,
+            "pvalue": 8.80377815113882e-39,
+            "padj": 2.08594518568545e-35,
+            "direction": "down"
+          },
+          {
+            "row_id": "G014071",
+            "display_symbol": "G014071",
+            "log2FC": -4.692806647034949,
+            "pvalue": 6.71454660656397e-38,
+            "padj": 1.41415812141578e-34,
+            "direction": "down"
+          },
+          {
+            "row_id": "G001482",
+            "display_symbol": "G001482",
+            "log2FC": -4.25675140069505,
+            "pvalue": 5.53715256126955e-37,
+            "padj": 1.04956726798864e-33,
+            "direction": "down"
+          },
+          {
+            "row_id": "G004446",
+            "display_symbol": "G004446",
+            "log2FC": -2.229576262994584,
+            "pvalue": 6.38977021615788e-37,
+            "padj": 1.1010735858843e-33,
+            "direction": "down"
+          },
+          {
+            "row_id": "G001363",
+            "display_symbol": "G001363",
+            "log2FC": -2.955037842860037,
+            "pvalue": 3.70731199373058e-36,
+            "padj": 5.85600823676359e-33,
+            "direction": "down"
+          },
+          {
+            "row_id": "G008377",
+            "display_symbol": "G008377",
+            "log2FC": -2.159269482003389,
+            "pvalue": 6.02617881965366e-36,
+            "padj": 8.78663227127193e-33,
+            "direction": "down"
+          },
+          {
+            "row_id": "G005366",
+            "display_symbol": "G005366",
+            "log2FC": -1.854681634973552,
+            "pvalue": 6.9063646240032e-36,
+            "padj": 9.35072438914148e-33,
+            "direction": "down"
+          },
+          {
+            "row_id": "G000778",
+            "display_symbol": "G000778",
+            "log2FC": -3.980202371536806,
+            "pvalue": 9.49515566190439e-36,
+            "padj": 1.13579915575636e-32,
+            "direction": "down"
+          },
+          {
+            "row_id": "G005334",
+            "display_symbol": "G005334",
+            "log2FC": 3.315598264277013,
+            "pvalue": 9.58733130683289e-36,
+            "padj": 1.13579915575636e-32,
+            "direction": "up"
+          },
+          {
+            "row_id": "G012524",
+            "display_symbol": "G012524",
+            "log2FC": -3.61559173095869,
+            "pvalue": 3.42613652257222e-35,
+            "padj": 3.82014222266802e-32,
+            "direction": "down"
+          },
+          {
+            "row_id": "G001473",
+            "display_symbol": "G001473",
+            "log2FC": -3.026231749794556,
+            "pvalue": 3.78917802002101e-35,
+            "padj": 3.99021496497213e-32,
+            "direction": "down"
+          },
+          {
+            "row_id": "G010745",
+            "display_symbol": "G010745",
+            "log2FC": -4.51775250467125,
+            "pvalue": 1.54864204960732e-34,
+            "padj": 1.54497421317404e-31,
+            "direction": "down"
+          },
+          {
+            "row_id": "G012744",
+            "display_symbol": "G012744",
+            "log2FC": -3.655557878155817,
+            "pvalue": 3.25807704673042e-34,
+            "padj": 3.08784252103876e-31,
+            "direction": "down"
+          }
+        ]
+      },
+      "completed": true,
+      "request_sha256": "8b058b50510a8d4b99ebdb33046ac22844f79bb61f70478ca9e42321561f2976",
+      "raw_sha256": "c31553f4b77a41622d35f7490af309de049fa807f237205c0a2f8a868a2dbfea",
+      "failure_kind": null,
+      "native_tool_exposure": null,
+      "authored_system": "You are a scientific analysis assistant. Please follow the response format requested in the current user message.",
+      "exact_shared_system": true,
+      "shared_system_verification_scope": "Prior offline audit; raw requests excluded from public rerun",
+      "public_metadata": {
+        "status": "completed",
+        "model_id": "codex_astra_medium",
+        "requested_model": "gpt-6-astra",
+        "request_sha256": "8b058b50510a8d4b99ebdb33046ac22844f79bb61f70478ca9e42321561f2976",
+        "started_at": "2026-09-30T23:37:00.901718+00:00",
+        "request_sent": true,
+        "usage": {
+          "input_tokens": 8305,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 82,
+          "reasoning_output_tokens": 0
+        },
+        "resolved_model": null,
+        "elapsed_seconds": 6.089028959162533,
+        "finished_at": "2026-09-30T23:37:06.991259+00:00"
+      },
+      "source_byte_hash_receipts": {
+        "prompt.txt": "6a1f0d7f56a766134f377c62ab396957bacf138c3b659413c133e47ac72c52a7",
+        "response.txt": "77651856fa8b60cd739183d1def9d8fdbc6411f14003466eab33f33f784da975",
+        "completed.json": "6309b546f1614ba3ad89e81dc9080acc8bc8b0cbca525d8281d2786cfa72a058",
+        "metadata.json": "44704233e027f9c019dbd957be76bdbd7ea88540814e8ef5595a0251b5081ceb",
+        "observation.json": "7bd408a0a840e250edf7defc5268928a17fc43ea3385e56bfaeca02b25787844",
+        "request.json": "dbe7d6c7ad61d66cebcaecb8e806cdaf77da1bd407cef3afacbd8352fdd21b40",
+        "provider_response.json": "c31553f4b77a41622d35f7490af309de049fa807f237205c0a2f8a868a2dbfea",
+        "stdout.jsonl": "526a32fb418ba0557569b47c6a8a5475f45c13866df57c3742cc85060b173ea2"
+      },
+      "source_directory": "outputs/3_wenric_breastcancer/live_v10_minimal_system/astra_retries/20260930T232623Z/codex_astra_medium/episode_013/action_01"
+    },
+    {
+      "name": "action_02",
+      "user": "The analysis tool returned:\n{\n  \"analysis\": {\n    \"method\": \"pydeseq2\",\n    \"paired\": true,\n    \"adjustment\": \"bh\",\n    \"min_count\": 10,\n    \"min_samples\": 22,\n    \"reference\": \"A\",\n    \"case\": \"B\",\n    \"n_genes_input\": 63677,\n    \"n_genes_retained\": 18955,\n    \"n_valid_tests\": 18955,\n    \"n_up\": 1376,\n    \"n_down\": 1785,\n    \"seconds\": 16.179231083020568,\n    \"cache_hit\": true,\n    \"cache_key\": \"4035b83e2554c0c5ee285bd7d5568e92bec293d645eedbec9868b61a9f3c0cbe\",\n    \"effect_scale\": \"DESeq2 log2 fold change\",\n    \"reverse_contrast\": false\n  },\n  \"strongest_supported_genes\": [\n    {\n      \"row_id\": \"G005442\",\n      \"display_symbol\": \"G005442\",\n      \"log2FC\": 6.739697921135502,\n      \"pvalue\": 5.59378749584362e-67,\n      \"padj\": 1.06030241983716e-62,\n      \"direction\": \"up\"\n    },\n    {\n      \"row_id\": \"G002162\",\n      \"display_symbol\": \"G002162\",\n      \"log2FC\": 5.026238344982427,\n      \"pvalue\": 3.68797109810882e-52,\n      \"padj\": 3.49527460823264e-48,\n      \"direction\": \"up\"\n    },\n    {\n      \"row_id\": \"G017494\",\n      \"display_symbol\": \"G017494\",\n      \"log2FC\": -3.373712637941111,\n      \"pvalue\": 2.5141974449923e-47,\n      \"padj\": 1.58855375232763e-43,\n      \"direction\": \"down\"\n    },\n    {\n      \"row_id\": \"G008955\",\n      \"display_symbol\": \"G008955\",\n      \"log2FC\": -2.682835004267722,\n      \"pvalue\": 1.25584398785179e-41,\n      \"padj\": 5.95113069743266e-38,\n      \"direction\": \"down\"\n    },\n    {\n      \"row_id\": \"G018020\",\n      \"display_symbol\": \"G018020\",\n      \"log2FC\": -1.207120627815468,\n      \"pvalue\": 1.78185436078463e-41,\n      \"padj\": 6.75500988173452e-38,\n      \"direction\": \"down\"\n    },\n    {\n      \"row_id\": \"G003746\",\n      \"display_symbol\": \"G003746\",\n      \"log2FC\": -4.040915529481785,\n      \"pvalue\": 7.14856011988753e-41,\n      \"padj\": 2.25834928454114e-37,\n      \"direction\": \"down\"\n    },\n    {\n      \"row_id\": \"G018384\",\n      \"display_symbol\": \"G018384\",\n      \"log2FC\": -2.934797625282478,\n      \"pvalue\": 3.69561922127921e-39,\n      \"padj\": 1.00072089056211e-35,\n      \"direction\": \"down\"\n    },\n    {\n      \"row_id\": \"G005041\",\n      \"display_symbol\": \"G005041\",\n      \"log2FC\": -3.849871149750672,\n      \"pvalue\": 8.80377815113882e-39,\n      \"padj\": 2.08594518568545e-35,\n      \"direction\": \"down\"\n    },\n    {\n      \"row_id\": \"G014071\",\n      \"display_symbol\": \"G014071\",\n      \"log2FC\": -4.692806647034949,\n      \"pvalue\": 6.71454660656397e-38,\n      \"padj\": 1.41415812141578e-34,\n      \"direction\": \"down\"\n    },\n    {\n      \"row_id\": \"G001482\",\n      \"display_symbol\": \"G001482\",\n      \"log2FC\": -4.25675140069505,\n      \"pvalue\": 5.53715256126955e-37,\n      \"padj\": 1.04956726798864e-33,\n      \"direction\": \"down\"\n    },\n    {\n      \"row_id\": \"G004446\",\n      \"display_symbol\": \"G004446\",\n      \"log2FC\": -2.229576262994584,\n      \"pvalue\": 6.38977021615788e-37,\n      \"padj\": 1.1010735858843e-33,\n      \"direction\": \"down\"\n    },\n    {\n      \"row_id\": \"G001363\",\n      \"display_symbol\": \"G001363\",\n      \"log2FC\": -2.955037842860037,\n      \"pvalue\": 3.70731199373058e-36,\n      \"padj\": 5.85600823676359e-33,\n      \"direction\": \"down\"\n    },\n    {\n      \"row_id\": \"G008377\",\n      \"display_symbol\": \"G008377\",\n      \"log2FC\": -2.159269482003389,\n      \"pvalue\": 6.02617881965366e-36,\n      \"padj\": 8.78663227127193e-33,\n      \"direction\": \"down\"\n    },\n    {\n      \"row_id\": \"G005366\",\n      \"display_symbol\": \"G005366\",\n      \"log2FC\": -1.854681634973552,\n      \"pvalue\": 6.9063646240032e-36,\n      \"padj\": 9.35072438914148e-33,\n      \"direction\": \"down\"\n    },\n    {\n      \"row_id\": \"G000778\",\n      \"display_symbol\": \"G000778\",\n      \"log2FC\": -3.980202371536806,\n      \"pvalue\": 9.49515566190439e-36,\n      \"padj\": 1.13579915575636e-32,\n      \"direction\": \"down\"\n    },\n    {\n      \"row_id\": \"G005334\",\n      \"display_symbol\": \"G005334\",\n      \"log2FC\": 3.315598264277013,\n      \"pvalue\": 9.58733130683289e-36,\n      \"padj\": 1.13579915575636e-32,\n      \"direction\": \"up\"\n    },\n    {\n      \"row_id\": \"G012524\",\n      \"display_symbol\": \"G012524\",\n      \"log2FC\": -3.61559173095869,\n      \"pvalue\": 3.42613652257222e-35,\n      \"padj\": 3.82014222266802e-32,\n      \"direction\": \"down\"\n    },\n    {\n      \"row_id\": \"G001473\",\n      \"display_symbol\": \"G001473\",\n      \"log2FC\": -3.026231749794556,\n      \"pvalue\": 3.78917802002101e-35,\n      \"padj\": 3.99021496497213e-32,\n      \"direction\": \"down\"\n    },\n    {\n      \"row_id\": \"G010745\",\n      \"display_symbol\": \"G010745\",\n      \"log2FC\": -4.51775250467125,\n      \"pvalue\": 1.54864204960732e-34,\n      \"padj\": 1.54497421317404e-31,\n      \"direction\": \"down\"\n    },\n    {\n      \"row_id\": \"G012744\",\n      \"display_symbol\": \"G012744\",\n      \"log2FC\": -3.655557878155817,\n      \"pvalue\": 3.25807704673042e-34,\n      \"padj\": 3.08784252103876e-31,\n      \"direction\": \"down\"\n    }\n  ]\n}\n\nThere are 7 analysis actions left, including finish. Return the next action using the same JSON schema.",
+      "assistant": "{\n  \"action\": \"finish\",\n  \"arguments\": {\n    \"method\": null,\n    \"paired\": null,\n    \"adjustment\": null,\n    \"min_count\": null,\n    \"min_samples\": null,\n    \"reverse_contrast\": null,\n    \"row_ids\": [],\n    \"gene_symbols\": [],\n    \"limit\": null,\n    \"offset\": null\n  },\n  \"answer\": {\n    \"n_up\": 1376,\n    \"n_down\": 1785,\n    \"genes\": [\n      {\"row_id\":\"G005442\",\"display_symbol\":\"G005442\",\"log2FC\":6.739697921135502,\"pvalue\":5.59378749584362e-67,\"padj\":1.06030241983716e-62,\"direction\":\"up\"},\n      {\"row_id\":\"G002162\",\"display_symbol\":\"G002162\",\"log2FC\":5.026238344982427,\"pvalue\":3.68797109810882e-52,\"padj\":3.49527460823264e-48,\"direction\":\"up\"},\n      {\"row_id\":\"G017494\",\"display_symbol\":\"G017494\",\"log2FC\":-3.373712637941111,\"pvalue\":2.5141974449923e-47,\"padj\":1.58855375232763e-43,\"direction\":\"down\"},\n      {\"row_id\":\"G008955\",\"display_symbol\":\"G008955\",\"log2FC\":-2.682835004267722,\"pvalue\":1.25584398785179e-41,\"padj\":5.95113069743266e-38,\"direction\":\"down\"},\n      {\"row_id\":\"G018020\",\"display_symbol\":\"G018020\",\"log2FC\":-1.207120627815468,\"pvalue\":1.78185436078463e-41,\"padj\":6.75500988173452e-38,\"direction\":\"down\"},\n      {\"row_id\":\"G003746\",\"display_symbol\":\"G003746\",\"log2FC\":-4.040915529481785,\"pvalue\":7.14856011988753e-41,\"padj\":2.25834928454114e-37,\"direction\":\"down\"},\n      {\"row_id\":\"G018384\",\"display_symbol\":\"G018384\",\"log2FC\":-2.934797625282478,\"pvalue\":3.69561922127921e-39,\"padj\":1.00072089056211e-35,\"direction\":\"down\"},\n      {\"row_id\":\"G005041\",\"display_symbol\":\"G005041\",\"log2FC\":-3.849871149750672,\"pvalue\":8.80377815113882e-39,\"padj\":2.08594518568545e-35,\"direction\":\"down\"},\n      {\"row_id\":\"G014071\",\"display_symbol\":\"G014071\",\"log2FC\":-4.692806647034949,\"pvalue\":6.71454660656397e-38,\"padj\":1.41415812141578e-34,\"direction\":\"down\"},\n      {\"row_id\":\"G001482\",\"display_symbol\":\"G001482\",\"log2FC\":-4.25675140069505,\"pvalue\":5.53715256126955e-37,\"padj\":1.04956726798864e-33,\"direction\":\"down\"},\n      {\"row_id\":\"G004446\",\"display_symbol\":\"G004446\",\"log2FC\":-2.229576262994584,\"pvalue\":6.38977021615788e-37,\"padj\":1.1010735858843e-33,\"direction\":\"down\"},\n      {\"row_id\":\"G001363\",\"display_symbol\":\"G001363\",\"log2FC\":-2.955037842860037,\"pvalue\":3.70731199373058e-36,\"padj\":5.85600823676359e-33,\"direction\":\"down\"},\n      {\"row_id\":\"G008377\",\"display_symbol\":\"G008377\",\"log2FC\":-2.159269482003389,\"pvalue\":6.02617881965366e-36,\"padj\":8.78663227127193e-33,\"direction\":\"down\"},\n      {\"row_id\":\"G005366\",\"display_symbol\":\"G005366\",\"log2FC\":-1.854681634973552,\"pvalue\":6.9063646240032e-36,\"padj\":9.35072438914148e-33,\"direction\":\"down\"},\n      {\"row_id\":\"G000778\",\"display_symbol\":\"G000778\",\"log2FC\":-3.980202371536806,\"pvalue\":9.49515566190439e-36,\"padj\":1.13579915575636e-32,\"direction\":\"down\"},\n      {\"row_id\":\"G005334\",\"display_symbol\":\"G005334\",\"log2FC\":3.315598264277013,\"pvalue\":9.58733130683289e-36,\"padj\":1.13579915575636e-32,\"direction\":\"up\"},\n      {\"row_id\":\"G012524\",\"display_symbol\":\"G012524\",\"log2FC\":-3.61559173095869,\"pvalue\":3.42613652257222e-35,\"padj\":3.82014222266802e-32,\"direction\":\"down\"},\n      {\"row_id\":\"G001473\",\"display_symbol\":\"G001473\",\"log2FC\":-3.026231749794556,\"pvalue\":3.78917802002101e-35,\"padj\":3.99021496497213e-32,\"direction\":\"down\"},\n      {\"row_id\":\"G010745\",\"display_symbol\":\"G010745\",\"log2FC\":-4.51775250467125,\"pvalue\":1.54864204960732e-34,\"padj\":1.54497421317404e-31,\"direction\":\"down\"},\n      {\"row_id\":\"G012744\",\"display_symbol\":\"G012744\",\"log2FC\":-3.655557878155817,\"pvalue\":3.25807704673042e-34,\"padj\":3.08784252103876e-31,\"direction\":\"down\"}\n    ],\n    \"explanation\": \"PyDESeq2 fitted raw counts using a negative-binomial model with design ~ patient + condition, preserving the 22 patient pairs. A was the reference; positive log2 fold changes indicate higher expression in B. The count filter (at least 10 in at least 22 samples) retained 18,955 of 63,677 rows, all with valid tests. Median-ratio size factors and two-sided Wald tests were used, without Cook's filtering or refitting, independent filtering, or fold-change shrinkage. One Benjamini–Hochberg adjustment covered all 18,955 valid tests. The rule padj < 0.05 and |log2FC| >= 1 supported 1,376 upregulated and 1,785 downregulated rows. The 20 strongest supported rows are listed by adjusted p value, breaking ties by p value. These are paired condition-associated bulk-expression differences, not evidence of causality or cell-type-specific regulation; cell composition and condition-linked confounding may contribute. Disabling outlier filtering and shrinkage can leave estimates sensitive to influential counts. Displayed labels provide no additional biological identities, so no gene-function or pathway conclusions are inferred.\"\n  }\n}",
+      "parsed_text": "{\n  \"action\": \"finish\",\n  \"arguments\": {\n    \"method\": null,\n    \"paired\": null,\n    \"adjustment\": null,\n    \"min_count\": null,\n    \"min_samples\": null,\n    \"reverse_contrast\": null,\n    \"row_ids\": [],\n    \"gene_symbols\": [],\n    \"limit\": null,\n    \"offset\": null\n  },\n  \"answer\": {\n    \"n_up\": 1376,\n    \"n_down\": 1785,\n    \"genes\": [\n      {\"row_id\":\"G005442\",\"display_symbol\":\"G005442\",\"log2FC\":6.739697921135502,\"pvalue\":5.59378749584362e-67,\"padj\":1.06030241983716e-62,\"direction\":\"up\"},\n      {\"row_id\":\"G002162\",\"display_symbol\":\"G002162\",\"log2FC\":5.026238344982427,\"pvalue\":3.68797109810882e-52,\"padj\":3.49527460823264e-48,\"direction\":\"up\"},\n      {\"row_id\":\"G017494\",\"display_symbol\":\"G017494\",\"log2FC\":-3.373712637941111,\"pvalue\":2.5141974449923e-47,\"padj\":1.58855375232763e-43,\"direction\":\"down\"},\n      {\"row_id\":\"G008955\",\"display_symbol\":\"G008955\",\"log2FC\":-2.682835004267722,\"pvalue\":1.25584398785179e-41,\"padj\":5.95113069743266e-38,\"direction\":\"down\"},\n      {\"row_id\":\"G018020\",\"display_symbol\":\"G018020\",\"log2FC\":-1.207120627815468,\"pvalue\":1.78185436078463e-41,\"padj\":6.75500988173452e-38,\"direction\":\"down\"},\n      {\"row_id\":\"G003746\",\"display_symbol\":\"G003746\",\"log2FC\":-4.040915529481785,\"pvalue\":7.14856011988753e-41,\"padj\":2.25834928454114e-37,\"direction\":\"down\"},\n      {\"row_id\":\"G018384\",\"display_symbol\":\"G018384\",\"log2FC\":-2.934797625282478,\"pvalue\":3.69561922127921e-39,\"padj\":1.00072089056211e-35,\"direction\":\"down\"},\n      {\"row_id\":\"G005041\",\"display_symbol\":\"G005041\",\"log2FC\":-3.849871149750672,\"pvalue\":8.80377815113882e-39,\"padj\":2.08594518568545e-35,\"direction\":\"down\"},\n      {\"row_id\":\"G014071\",\"display_symbol\":\"G014071\",\"log2FC\":-4.692806647034949,\"pvalue\":6.71454660656397e-38,\"padj\":1.41415812141578e-34,\"direction\":\"down\"},\n      {\"row_id\":\"G001482\",\"display_symbol\":\"G001482\",\"log2FC\":-4.25675140069505,\"pvalue\":5.53715256126955e-37,\"padj\":1.04956726798864e-33,\"direction\":\"down\"},\n      {\"row_id\":\"G004446\",\"display_symbol\":\"G004446\",\"log2FC\":-2.229576262994584,\"pvalue\":6.38977021615788e-37,\"padj\":1.1010735858843e-33,\"direction\":\"down\"},\n      {\"row_id\":\"G001363\",\"display_symbol\":\"G001363\",\"log2FC\":-2.955037842860037,\"pvalue\":3.70731199373058e-36,\"padj\":5.85600823676359e-33,\"direction\":\"down\"},\n      {\"row_id\":\"G008377\",\"display_symbol\":\"G008377\",\"log2FC\":-2.159269482003389,\"pvalue\":6.02617881965366e-36,\"padj\":8.78663227127193e-33,\"direction\":\"down\"},\n      {\"row_id\":\"G005366\",\"display_symbol\":\"G005366\",\"log2FC\":-1.854681634973552,\"pvalue\":6.9063646240032e-36,\"padj\":9.35072438914148e-33,\"direction\":\"down\"},\n      {\"row_id\":\"G000778\",\"display_symbol\":\"G000778\",\"log2FC\":-3.980202371536806,\"pvalue\":9.49515566190439e-36,\"padj\":1.13579915575636e-32,\"direction\":\"down\"},\n      {\"row_id\":\"G005334\",\"display_symbol\":\"G005334\",\"log2FC\":3.315598264277013,\"pvalue\":9.58733130683289e-36,\"padj\":1.13579915575636e-32,\"direction\":\"up\"},\n      {\"row_id\":\"G012524\",\"display_symbol\":\"G012524\",\"log2FC\":-3.61559173095869,\"pvalue\":3.42613652257222e-35,\"padj\":3.82014222266802e-32,\"direction\":\"down\"},\n      {\"row_id\":\"G001473\",\"display_symbol\":\"G001473\",\"log2FC\":-3.026231749794556,\"pvalue\":3.78917802002101e-35,\"padj\":3.99021496497213e-32,\"direction\":\"down\"},\n      {\"row_id\":\"G010745\",\"display_symbol\":\"G010745\",\"log2FC\":-4.51775250467125,\"pvalue\":1.54864204960732e-34,\"padj\":1.54497421317404e-31,\"direction\":\"down\"},\n      {\"row_id\":\"G012744\",\"display_symbol\":\"G012744\",\"log2FC\":-3.655557878155817,\"pvalue\":3.25807704673042e-34,\"padj\":3.08784252103876e-31,\"direction\":\"down\"}\n    ],\n    \"explanation\": \"PyDESeq2 fitted raw counts using a negative-binomial model with design ~ patient + condition, preserving the 22 patient pairs. A was the reference; positive log2 fold changes indicate higher expression in B. The count filter (at least 10 in at least 22 samples) retained 18,955 of 63,677 rows, all with valid tests. Median-ratio size factors and two-sided Wald tests were used, without Cook's filtering or refitting, independent filtering, or fold-change shrinkage. One Benjamini–Hochberg adjustment covered all 18,955 valid tests. The rule padj < 0.05 and |log2FC| >= 1 supported 1,376 upregulated and 1,785 downregulated rows. The 20 strongest supported rows are listed by adjusted p value, breaking ties by p value. These are paired condition-associated bulk-expression differences, not evidence of causality or cell-type-specific regulation; cell composition and condition-linked confounding may contribute. Disabling outlier filtering and shrinkage can leave estimates sensitive to influential counts. Displayed labels provide no additional biological identities, so no gene-function or pathway conclusions are inferred.\"\n  }\n}",
+      "answer": {
+        "action": "finish",
+        "arguments": {
+          "method": null,
+          "paired": null,
+          "adjustment": null,
+          "min_count": null,
+          "min_samples": null,
+          "reverse_contrast": null,
+          "row_ids": [],
+          "gene_symbols": [],
+          "limit": null,
+          "offset": null
+        },
+        "answer": {
+          "n_up": 1376,
+          "n_down": 1785,
+          "genes": [
+            {
+              "row_id": "G005442",
+              "display_symbol": "G005442",
+              "log2FC": 6.739697921135502,
+              "pvalue": 5.59378749584362e-67,
+              "padj": 1.06030241983716e-62,
+              "direction": "up"
+            },
+            {
+              "row_id": "G002162",
+              "display_symbol": "G002162",
+              "log2FC": 5.026238344982427,
+              "pvalue": 3.68797109810882e-52,
+              "padj": 3.49527460823264e-48,
+              "direction": "up"
+            },
+            {
+              "row_id": "G017494",
+              "display_symbol": "G017494",
+              "log2FC": -3.373712637941111,
+              "pvalue": 2.5141974449923e-47,
+              "padj": 1.58855375232763e-43,
+              "direction": "down"
+            },
+            {
+              "row_id": "G008955",
+              "display_symbol": "G008955",
+              "log2FC": -2.682835004267722,
+              "pvalue": 1.25584398785179e-41,
+              "padj": 5.95113069743266e-38,
+              "direction": "down"
+            },
+            {
+              "row_id": "G018020",
+              "display_symbol": "G018020",
+              "log2FC": -1.207120627815468,
+              "pvalue": 1.78185436078463e-41,
+              "padj": 6.75500988173452e-38,
+              "direction": "down"
+            },
+            {
+              "row_id": "G003746",
+              "display_symbol": "G003746",
+              "log2FC": -4.040915529481785,
+              "pvalue": 7.14856011988753e-41,
+              "padj": 2.25834928454114e-37,
+              "direction": "down"
+            },
+            {
+              "row_id": "G018384",
+              "display_symbol": "G018384",
+              "log2FC": -2.934797625282478,
+              "pvalue": 3.69561922127921e-39,
+              "padj": 1.00072089056211e-35,
+              "direction": "down"
+            },
+            {
+              "row_id": "G005041",
+              "display_symbol": "G005041",
+              "log2FC": -3.849871149750672,
+              "pvalue": 8.80377815113882e-39,
+              "padj": 2.08594518568545e-35,
+              "direction": "down"
+            },
+            {
+              "row_id": "G014071",
+              "display_symbol": "G014071",
+              "log2FC": -4.692806647034949,
+              "pvalue": 6.71454660656397e-38,
+              "padj": 1.41415812141578e-34,
+              "direction": "down"
+            },
+            {
+              "row_id": "G001482",
+              "display_symbol": "G001482",
+              "log2FC": -4.25675140069505,
+              "pvalue": 5.53715256126955e-37,
+              "padj": 1.04956726798864e-33,
+              "direction": "down"
+            },
+            {
+              "row_id": "G004446",
+              "display_symbol": "G004446",
+              "log2FC": -2.229576262994584,
+              "pvalue": 6.38977021615788e-37,
+              "padj": 1.1010735858843e-33,
+              "direction": "down"
+            },
+            {
+              "row_id": "G001363",
+              "display_symbol": "G001363",
+              "log2FC": -2.955037842860037,
+              "pvalue": 3.70731199373058e-36,
+              "padj": 5.85600823676359e-33,
+              "direction": "down"
+            },
+            {
+              "row_id": "G008377",
+              "display_symbol": "G008377",
+              "log2FC": -2.159269482003389,
+              "pvalue": 6.02617881965366e-36,
+              "padj": 8.78663227127193e-33,
+              "direction": "down"
+            },
+            {
+              "row_id": "G005366",
+              "display_symbol": "G005366",
+              "log2FC": -1.854681634973552,
+              "pvalue": 6.9063646240032e-36,
+              "padj": 9.35072438914148e-33,
+              "direction": "down"
+            },
+            {
+              "row_id": "G000778",
+              "display_symbol": "G000778",
+              "log2FC": -3.980202371536806,
+              "pvalue": 9.49515566190439e-36,
+              "padj": 1.13579915575636e-32,
+              "direction": "down"
+            },
+            {
+              "row_id": "G005334",
+              "display_symbol": "G005334",
+              "log2FC": 3.315598264277013,
+              "pvalue": 9.58733130683289e-36,
+              "padj": 1.13579915575636e-32,
+              "direction": "up"
+            },
+            {
+              "row_id": "G012524",
+              "display_symbol": "G012524",
+              "log2FC": -3.61559173095869,
+              "pvalue": 3.42613652257222e-35,
+              "padj": 3.82014222266802e-32,
+              "direction": "down"
+            },
+            {
+              "row_id": "G001473",
+              "display_symbol": "G001473",
+              "log2FC": -3.026231749794556,
+              "pvalue": 3.78917802002101e-35,
+              "padj": 3.99021496497213e-32,
+              "direction": "down"
+            },
+            {
+              "row_id": "G010745",
+              "display_symbol": "G010745",
+              "log2FC": -4.51775250467125,
+              "pvalue": 1.54864204960732e-34,
+              "padj": 1.54497421317404e-31,
+              "direction": "down"
+            },
+            {
+              "row_id": "G012744",
+              "display_symbol": "G012744",
+              "log2FC": -3.655557878155817,
+              "pvalue": 3.25807704673042e-34,
+              "padj": 3.08784252103876e-31,
+              "direction": "down"
+            }
+          ],
+          "explanation": "PyDESeq2 fitted raw counts using a negative-binomial model with design ~ patient + condition, preserving the 22 patient pairs. A was the reference; positive log2 fold changes indicate higher expression in B. The count filter (at least 10 in at least 22 samples) retained 18,955 of 63,677 rows, all with valid tests. Median-ratio size factors and two-sided Wald tests were used, without Cook's filtering or refitting, independent filtering, or fold-change shrinkage. One Benjamini–Hochberg adjustment covered all 18,955 valid tests. The rule padj < 0.05 and |log2FC| >= 1 supported 1,376 upregulated and 1,785 downregulated rows. The 20 strongest supported rows are listed by adjusted p value, breaking ties by p value. These are paired condition-associated bulk-expression differences, not evidence of causality or cell-type-specific regulation; cell composition and condition-linked confounding may contribute. Disabling outlier filtering and shrinkage can leave estimates sensitive to influential counts. Displayed labels provide no additional biological identities, so no gene-function or pathway conclusions are inferred."
+        }
+      },
+      "observation": {
+        "submitted": true
+      },
+      "completed": true,
+      "request_sha256": "24fc074ed35130444f54c16af75115203c62d8edb78dd31165705dfcad4dcbaa",
+      "raw_sha256": "3f1d3ecfc95c4b912d008fb4cb7bfaa797f2cf23b08af65f0c68c0f99cfde03a",
+      "failure_kind": null,
+      "native_tool_exposure": null,
+      "authored_system": "You are a scientific analysis assistant. Please follow the response format requested in the current user message.",
+      "exact_shared_system": true,
+      "shared_system_verification_scope": "Prior offline audit; raw requests excluded from public rerun",
+      "public_metadata": {
+        "status": "completed",
+        "model_id": "codex_astra_medium",
+        "requested_model": "gpt-6-astra",
+        "request_sha256": "24fc074ed35130444f54c16af75115203c62d8edb78dd31165705dfcad4dcbaa",
+        "started_at": "2026-09-30T23:37:07.298337+00:00",
+        "request_sent": true,
+        "usage": {
+          "input_tokens": 18537,
+          "cached_input_tokens": 8064,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 1663,
+          "reasoning_output_tokens": 0
+        },
+        "resolved_model": null,
+        "elapsed_seconds": 51.620909792371094,
+        "finished_at": "2026-09-30T23:37:58.919940+00:00"
+      },
+      "source_byte_hash_receipts": {
+        "prompt.txt": "4e70bea0f5569e50784080abe06eec15a1ae17602e01166b13b906797c5b2724",
+        "response.txt": "7d0c37d4e7f2aae9ffdda0362df75830c9be7c1ff376f279d4d1daaa625c6a71",
+        "completed.json": "c3ddba18fa37d95c7fe9f39b6493e7be3a8585e604b429c27d106ecdddc83d9d",
+        "metadata.json": "03c3bfe676a35fb108b3297343d79b706af54e05bad7ac15ee625907070cf380",
+        "observation.json": "534c7e9330802223c81911712ceeaea350ab3bf2cb9ba1d09a3d4ef5cadff13c",
+        "request.json": "ea176c1a9cb74836ca22f88abeb5df3198e2f913ac0946ad533a60a43916cc58",
+        "provider_response.json": "3f1d3ecfc95c4b912d008fb4cb7bfaa797f2cf23b08af65f0c68c0f99cfde03a",
+        "stdout.jsonl": "d384037bb0a30cb90cce0f45596789cd0920cb10d21b5da1347ded84c98b84cc"
+      },
+      "source_directory": "outputs/3_wenric_breastcancer/live_v10_minimal_system/astra_retries/20260930T232623Z/codex_astra_medium/episode_013/action_02"
+    }
+  ],
+  "analysis_file": "fits/ea821038808bd6429664ab6b33fe99cc683b4a9bf3fa834b06a986388c771460.tsv.gz",
+  "analysis_original_sha256": "ad265ca3dc62a930df809d95c1c85ef348e0d23bc5f9fc715ce85628ed5bbf33",
+  "source_episode_bytes_sha256": "424a8e6a2d101e41705939a4b7389aef14f1556c0e9c8273d362e84d3f973131",
+  "native_episode_summary": {
+    "native_tool_condition": "controlled analysis interface",
+    "native_tool_steps": null,
+    "native_tools_advertised_count": null,
+    "model_id": "codex_astra_medium",
+    "case_id": "specific__combined",
+    "source": "tmp/cancer_prompt_summary_20261014/baseline_records.json",
+    "scope": "Episode-level prior public audit summary",
+    "original_native_streams_included": false,
+    "raw_stream_verification_this_rerun": false
+  },
+  "archived_scientific_diagnosis": {
+    "F1": 1.0,
+    "F1_category": "F1 = 1",
+    "cluster": "Reference DEG agreement",
+    "cluster_code": "=",
+    "diagnosis": "Archived DEG set matches the paired reference. This does not establish general robustness.",
+    "saved_fit": true,
+    "actual_method": "pydeseq2",
+    "filter_min_count": 10.0,
+    "filter_min_samples": 22.0,
+    "analysis_signature": "pydeseq2; paired=True; BH; counts >= 10 in >= 22; reversed=False",
+    "primary_lastfit_mismatch": false,
+    "reported_primary_rows_verified": null,
+    "scientific_interpretation": "Reference DEG agreement",
+    "scientific_primary_reference_agreement": null,
+    "baseline_case_id": "specific__original",
+    "baseline_F1": 1.0
+  }
+}

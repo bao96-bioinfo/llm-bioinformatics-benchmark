@@ -1,0 +1,6 @@
+Immediate cause	Cases	Cases with a saved fit	Accepted actions before stopping (total)
+Empty response	1	0	0
+Native function-call error	8	0	0
+Prose outside JSON	17	1	4
+Provider quota exhausted	5	2	5
+Response timeout	3	3	5

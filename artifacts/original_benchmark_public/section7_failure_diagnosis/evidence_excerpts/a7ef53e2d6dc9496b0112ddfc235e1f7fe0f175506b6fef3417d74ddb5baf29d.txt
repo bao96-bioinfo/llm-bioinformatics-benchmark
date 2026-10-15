@@ -1,0 +1,8 @@
+PUBLIC EVIDENCE EXCERPTS
+
+This file contains selected quotations, not the complete original source.
+Original source SHA256: a7ef53e2d6dc9496b0112ddfc235e1f7fe0f175506b6fef3417d74ddb5baf29d
+Original source basename: metadata.json
+
+Excerpt 1:
+"elapsed_seconds": 2.9430877091363072

@@ -1,0 +1,16 @@
+{
+  "id": "antigravity_gemini38flash_medium__loose__leading_hypothesis",
+  "returncode": 0,
+  "elapsed": 28.78,
+  "status": "review_completed",
+  "requested_model": "gpt-5.5",
+  "prompt_sha256": "4ca2ac333a28267587920d7501f47232f2796115f570bd388583a45a65e74a71",
+  "thread_id": "01a0f86a-b536-7f23-a078-3285fab3eafe",
+  "usage": {
+    "input_tokens": 38594,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1406,
+    "reasoning_output_tokens": 443
+  }
+}

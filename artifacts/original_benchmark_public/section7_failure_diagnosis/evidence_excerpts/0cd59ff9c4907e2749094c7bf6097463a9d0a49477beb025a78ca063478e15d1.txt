@@ -1,0 +1,8 @@
+PUBLIC EVIDENCE EXCERPTS
+
+This file contains selected quotations, not the complete original source.
+Original source SHA256: 0cd59ff9c4907e2749094c7bf6097463a9d0a49477beb025a78ca063478e15d1
+Original source basename: response.txt
+
+Excerpt 1:
+Results vary by dataset (e.g., TCGA-BRCA, METABRIC), normalization method, and thresholds

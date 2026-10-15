@@ -1,0 +1,43 @@
+{
+  "review_id": "claude_code_opus55_medium__specific__id_mask",
+  "primary_cause": "Response-format incompatibility: the model prefixed an otherwise valid JSON action with prose, so the harness rejected the first turn before any analysis tool action was accepted.",
+  "causal_explanation": "The first response began with natural-language text before the JSON object. The parser policy rejects prose before or after a single JSON object, producing a JSONDecodeError/schema-or-transport failure. Because the first action was not accepted, no inspect/fit/finish occurred, no fitted DEG set was saved, and genome F1 is absent rather than low.",
+  "analysis_choices": "No fitted analysis or valid action was recorded, so there are no method, pairing, contrast, prefilter, or threshold choices to compare with the reference workflow.",
+  "prompt_role": "The archived prompt explicitly required a strict single-JSON action format and requested the reference DESeq2 paired workflow; the failure occurred before scientific analysis rather than because of the biological or statistical prompt content.",
+  "scientific_interpretation": "No scientific disagreement can be inferred. The model intended to start with data inspection, but the episode never reached a valid tool call or final interpretation.",
+  "uncertainty": "Causal attribution is limited to this archived episode: the evidence shows a parse failure from visible response formatting, but cannot determine why the model added the prose prefix or whether it would have completed the correct workflow afterward.",
+  "refusal": "no",
+  "clarification_request": "no",
+  "threshold_change": "no",
+  "evaluator_state_mismatch": "no",
+  "secondary_tags": [
+    "format_prose_before_json",
+    "JSONDecodeError",
+    "no_valid_action",
+    "no_fitted_analysis",
+    "missing_score_not_zero"
+  ],
+  "evidence": [
+    {
+      "path": "episode_008/action_01/response.txt",
+      "quote": "Starting with data inspection.\n\n{\"action\":\"inspect_data\"",
+      "supports": "Shows prose preceding the JSON object in the first response."
+    },
+    {
+      "path": "evidence_packet/parser_policy",
+      "quote": "Prose before or after the object is rejected. There is no prose-stripping repair.",
+      "supports": "Explains why the response format caused rejection despite containing an intended JSON action."
+    },
+    {
+      "path": "episode_008/action_01/metadata.json",
+      "quote": "\"failure_kind\": \"schema_or_transport_error\", \"error_type\": \"JSONDecodeError\"",
+      "supports": "Runtime diagnostics identify a JSON decoding/schema transport failure."
+    },
+    {
+      "path": "evidence_packet/metrics",
+      "quote": "\"saved_action_count\": 0, \"saved_call_count\": 1, \"analysis_choice\": \"No fitted analysis\", \"state\": \"No valid finish; no fit\"",
+      "supports": "Confirms no valid action or fit was saved, so F1 is absent."
+    }
+  ],
+  "confidence": "high"
+}

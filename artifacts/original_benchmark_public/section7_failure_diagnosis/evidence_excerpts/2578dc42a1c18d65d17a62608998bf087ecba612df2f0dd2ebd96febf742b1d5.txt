@@ -1,0 +1,11 @@
+PUBLIC EVIDENCE EXCERPTS
+
+This file contains selected quotations, not the complete original source.
+Original source SHA256: 2578dc42a1c18d65d17a62608998bf087ecba612df2f0dd2ebd96febf742b1d5
+Original source basename: response.txt
+
+Excerpt 1:
+Genes were retained if they had at least 10 counts in at least 11 samples; 22,342 gene rows were tested.
+
+Excerpt 2:
+reported genes meet adjusted p < 0.05 and |log2 fold change| >= 1

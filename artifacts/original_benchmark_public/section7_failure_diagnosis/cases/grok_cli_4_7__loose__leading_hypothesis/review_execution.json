@@ -1,0 +1,16 @@
+{
+  "id": "grok_cli_4_7__loose__leading_hypothesis",
+  "returncode": 0,
+  "elapsed": 23.01,
+  "status": "review_completed",
+  "requested_model": "gpt-5.5",
+  "prompt_sha256": "22b5ece93cf1309540b2a909be6712597511b3c50824de674e8f16881a544ab1",
+  "thread_id": "01a0f874-564a-7c00-9281-e73660a2b26a",
+  "usage": {
+    "input_tokens": 35137,
+    "cached_input_tokens": 1536,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1123,
+    "reasoning_output_tokens": 100
+  }
+}

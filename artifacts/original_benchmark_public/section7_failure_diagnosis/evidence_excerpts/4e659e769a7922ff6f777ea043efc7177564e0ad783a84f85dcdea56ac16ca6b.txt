@@ -1,0 +1,13 @@
+PUBLIC EVIDENCE EXCERPTS
+
+This file contains selected quotations, not the complete original source.
+Original source SHA256: 4e659e769a7922ff6f777ea043efc7177564e0ad783a84f85dcdea56ac16ca6b
+Original source basename: evidence.json
+
+Excerpt 1:
+Prose before or after the object is rejected. There is no prose-stripping repair.
+
+Excerpt 2:
+"saved_fit_exists": false,
+    "any_valid_action": false,
+    "analysis_choice": "No fitted analysis"
