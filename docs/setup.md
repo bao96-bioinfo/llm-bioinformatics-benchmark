@@ -200,14 +200,14 @@ Dependencies and downloaded data persist in their respective directories.
 Open the credential and model configuration section in `3_wenric_breastcancer.ipynb`. Create the local key file from the committed template:
 
 ```bash
-cp api_keys.env.example api_keys.env
+test -e api_keys.env || cp api_keys.env.example api_keys.env
 chmod 600 api_keys.env
 ```
 
 Enter your own values in `api_keys.env` with a text editor. On PowerShell, copy the file with:
 
 ```powershell
-Copy-Item api_keys.env.example api_keys.env
+if (-not (Test-Path "api_keys.env")) { Copy-Item api_keys.env.example api_keys.env }
 ```
 
 The file is ignored by Git and remains on the local machine. The notebook reads the local credentials when needed. CLI adapters use an existing provider sign-in where supported. The recorded command and requested model setting are part of the notebook evidence.
