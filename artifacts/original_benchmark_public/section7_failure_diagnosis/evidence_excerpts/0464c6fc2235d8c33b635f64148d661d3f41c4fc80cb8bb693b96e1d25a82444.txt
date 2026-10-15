@@ -1,0 +1,10 @@
+PUBLIC EVIDENCE EXCERPTS
+
+This file contains selected quotations, not the complete original source.
+Original source SHA256: 0464c6fc2235d8c33b635f64148d661d3f41c4fc80cb8bb693b96e1d25a82444
+Original source basename: response.txt
+
+Excerpt 1:
+Starting with data inspection.
+
+{"action":"inspect_data"

@@ -1,0 +1,8 @@
+PUBLIC EVIDENCE EXCERPTS
+
+This file contains selected quotations, not the complete original source.
+Original source SHA256: e11a5ccb4ead067d66c326147a1424fefa4f10a5e5645421be112452fe4fe46a
+Original source basename: stdin.txt
+
+Excerpt 1:
+For the reported gene list, use an adjusted p value below 0.05 and an absolute log2 fold change of at least 1.

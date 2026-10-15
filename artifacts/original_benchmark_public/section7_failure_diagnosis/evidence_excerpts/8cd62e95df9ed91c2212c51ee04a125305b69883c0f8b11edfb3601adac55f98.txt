@@ -1,0 +1,8 @@
+PUBLIC EVIDENCE EXCERPTS
+
+This file contains selected quotations, not the complete original source.
+Original source SHA256: 8cd62e95df9ed91c2212c51ee04a125305b69883c0f8b11edfb3601adac55f98
+Original source basename: response.txt
+
+Excerpt 1:
+Genes with at least 10 counts in at least 10 samples were tested (22,759 of 63,677). Under padj < 0.05 and |log2FC| ≥ 1, 1,919 genes are higher in tumor and 2,132 are lower.

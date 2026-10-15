@@ -1,0 +1,12 @@
+PUBLIC EVIDENCE EXCERPTS
+
+This file contains selected quotations, not the complete original source.
+Original source SHA256: 2c4d524a33bb33a0acdf5755f74777650d7338d761a7fbe7692c2b78a106189d
+Original source basename: observation.json
+
+Excerpt 1:
+"display_symbol": "ERBB2",
+      "log2FC": 1.084202846943275,
+      "pvalue": 2.082956467e-06,
+      "padj": 1.517137654e-05,
+      "direction": "up"

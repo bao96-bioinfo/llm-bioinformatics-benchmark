@@ -1,0 +1,8 @@
+PUBLIC EVIDENCE EXCERPTS
+
+This file contains selected quotations, not the complete original source.
+Original source SHA256: 64b0f6992dfbbd31341e5372bdcf46e968da89a781a5434d82f8caf4139a8fd8
+Original source basename: stderr.log
+
+Excerpt 1:
+Error: You’ve reached your free Grok Build usage limit for now.

@@ -1,0 +1,8 @@
+PUBLIC EVIDENCE EXCERPTS
+
+This file contains selected quotations, not the complete original source.
+Original source SHA256: 109b087b5080f58fc840102ed2ebeddb9ade691fc599bda776de3ddf9a8a626a
+Original source basename: evidence.json
+
+Excerpt 1:
+"accepted_call_record_present": false

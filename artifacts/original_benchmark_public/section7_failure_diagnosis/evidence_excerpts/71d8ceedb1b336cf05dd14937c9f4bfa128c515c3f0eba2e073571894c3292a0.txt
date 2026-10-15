@@ -1,0 +1,8 @@
+PUBLIC EVIDENCE EXCERPTS
+
+This file contains selected quotations, not the complete original source.
+Original source SHA256: 71d8ceedb1b336cf05dd14937c9f4bfa128c515c3f0eba2e073571894c3292a0
+Original source basename: response.txt
+
+Excerpt 1:
+Transcripts were filtered to retain genes with at least 10 counts in >= 10 samples (retaining 22,759 of 63,677 features).

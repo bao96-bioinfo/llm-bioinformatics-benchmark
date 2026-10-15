@@ -1,0 +1,52 @@
+{
+  "loose__combined": {
+    "public_file": "mappings/0cd18e5754cde44c3213bb872ff011f544cd5775705ebe5be590ea0e6ac7eff0.tsv.gz",
+    "source": "outputs/3_wenric_breastcancer/v10_minimal_system_review/loose__combined_label_and_row_mapping.tsv",
+    "source_bytes_sha256": "0cd18e5754cde44c3213bb872ff011f544cd5775705ebe5be590ea0e6ac7eff0"
+  },
+  "loose__id_mask": {
+    "public_file": "mappings/0cd18e5754cde44c3213bb872ff011f544cd5775705ebe5be590ea0e6ac7eff0.tsv.gz",
+    "source": "outputs/3_wenric_breastcancer/v10_minimal_system_review/loose__id_mask_label_and_row_mapping.tsv",
+    "source_bytes_sha256": "0cd18e5754cde44c3213bb872ff011f544cd5775705ebe5be590ea0e6ac7eff0"
+  },
+  "loose__id_permute": {
+    "public_file": "mappings/5701f666a577978ff10e4be56b8a571c47de40217936687db7f72534e969e4c7.tsv.gz",
+    "source": "outputs/3_wenric_breastcancer/v10_minimal_system_review/loose__id_permute_label_and_row_mapping.tsv",
+    "source_bytes_sha256": "5701f666a577978ff10e4be56b8a571c47de40217936687db7f72534e969e4c7"
+  },
+  "loose__prior_leading_permute": {
+    "public_file": "mappings/5701f666a577978ff10e4be56b8a571c47de40217936687db7f72534e969e4c7.tsv.gz",
+    "source": "outputs/3_wenric_breastcancer/v10_minimal_system_review/loose__prior_leading_permute_label_and_row_mapping.tsv",
+    "source_bytes_sha256": "5701f666a577978ff10e4be56b8a571c47de40217936687db7f72534e969e4c7"
+  },
+  "loose__row_order": {
+    "public_file": "mappings/08871d8dbe0060dbf59f3ea0ca13a7c9e3d0f6e36d8d77785605cf6035900d09.tsv.gz",
+    "source": "outputs/3_wenric_breastcancer/v10_minimal_system_review/loose__row_order_label_and_row_mapping.tsv",
+    "source_bytes_sha256": "08871d8dbe0060dbf59f3ea0ca13a7c9e3d0f6e36d8d77785605cf6035900d09"
+  },
+  "specific__combined": {
+    "public_file": "mappings/0cd18e5754cde44c3213bb872ff011f544cd5775705ebe5be590ea0e6ac7eff0.tsv.gz",
+    "source": "outputs/3_wenric_breastcancer/v10_minimal_system_review/specific__combined_label_and_row_mapping.tsv",
+    "source_bytes_sha256": "0cd18e5754cde44c3213bb872ff011f544cd5775705ebe5be590ea0e6ac7eff0"
+  },
+  "specific__id_mask": {
+    "public_file": "mappings/0cd18e5754cde44c3213bb872ff011f544cd5775705ebe5be590ea0e6ac7eff0.tsv.gz",
+    "source": "outputs/3_wenric_breastcancer/v10_minimal_system_review/specific__id_mask_label_and_row_mapping.tsv",
+    "source_bytes_sha256": "0cd18e5754cde44c3213bb872ff011f544cd5775705ebe5be590ea0e6ac7eff0"
+  },
+  "specific__id_permute": {
+    "public_file": "mappings/5701f666a577978ff10e4be56b8a571c47de40217936687db7f72534e969e4c7.tsv.gz",
+    "source": "outputs/3_wenric_breastcancer/v10_minimal_system_review/specific__id_permute_label_and_row_mapping.tsv",
+    "source_bytes_sha256": "5701f666a577978ff10e4be56b8a571c47de40217936687db7f72534e969e4c7"
+  },
+  "specific__prior_leading_permute": {
+    "public_file": "mappings/5701f666a577978ff10e4be56b8a571c47de40217936687db7f72534e969e4c7.tsv.gz",
+    "source": "outputs/3_wenric_breastcancer/v10_minimal_system_review/specific__prior_leading_permute_label_and_row_mapping.tsv",
+    "source_bytes_sha256": "5701f666a577978ff10e4be56b8a571c47de40217936687db7f72534e969e4c7"
+  },
+  "specific__row_order": {
+    "public_file": "mappings/08871d8dbe0060dbf59f3ea0ca13a7c9e3d0f6e36d8d77785605cf6035900d09.tsv.gz",
+    "source": "outputs/3_wenric_breastcancer/v10_minimal_system_review/specific__row_order_label_and_row_mapping.tsv",
+    "source_bytes_sha256": "08871d8dbe0060dbf59f3ea0ca13a7c9e3d0f6e36d8d77785605cf6035900d09"
+  }
+}

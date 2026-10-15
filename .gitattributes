@@ -1,0 +1,8 @@
+* text=auto
+*.py text eol=lf
+*.md text eol=lf
+*.ipynb text eol=lf
+# Preserve scientific evidence bytes, including frozen hashes, on every platform.
+artifacts/** -text
+provenance/** -text
+artifacts/** linguist-generated=true

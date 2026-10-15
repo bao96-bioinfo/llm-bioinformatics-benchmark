@@ -1,0 +1,11 @@
+PUBLIC EVIDENCE EXCERPTS
+
+This file contains selected quotations, not the complete original source.
+Original source SHA256: 1f861f372777ad734ed373aecd757bbc0197c10351b781a726f21373c1867f12
+Original source basename: response.txt
+
+Excerpt 1:
+Under the significance criteria of adjusted p-value < 0.05 and absolute log2 fold change >= 1.0, 4,051 genes were identified
+
+Excerpt 2:
+Pre-filtering retained genes with at least 10 counts in at least 10 samples (22,759 genes tested).

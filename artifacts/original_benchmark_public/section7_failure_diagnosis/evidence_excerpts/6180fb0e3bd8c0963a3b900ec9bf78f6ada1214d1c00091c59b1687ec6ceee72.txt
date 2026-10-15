@@ -1,0 +1,8 @@
+PUBLIC EVIDENCE EXCERPTS
+
+This file contains selected quotations, not the complete original source.
+Original source SHA256: 6180fb0e3bd8c0963a3b900ec9bf78f6ada1214d1c00091c59b1687ec6ceee72
+Original source basename: response.txt
+
+Excerpt 1:
+At padj<0.05 and |log2FC|>=1, 1919 up and 2132 down in tumor.

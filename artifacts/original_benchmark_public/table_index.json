@@ -1,0 +1,738 @@
+{
+  "fits/ea821038808bd6429664ab6b33fe99cc683b4a9bf3fa834b06a986388c771460.tsv.gz": {
+    "public_file": "fits/ea821038808bd6429664ab6b33fe99cc683b4a9bf3fa834b06a986388c771460.tsv.gz",
+    "uncompressed_bytes_sha256": "ea821038808bd6429664ab6b33fe99cc683b4a9bf3fa834b06a986388c771460",
+    "public_compressed_bytes_sha256": "46913d62511a74ea7dfa9c8d1219b04e28644dec59934654c2ddac3b475e4197",
+    "uncompressed_size_bytes": 2629824,
+    "sources": [
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/codex_gpt55_medium/episode_000/analysis.tsv.gz",
+        "source_bytes_sha256": "809360c3ab48cfc52cf18fa6f99a1393cebc8ced97ebeb6bfd14f79f4e2c0f56"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/codex_gpt55_medium/episode_002/analysis.tsv.gz",
+        "source_bytes_sha256": "82b14bf15eac63cb339da3dd24dce92c79b66ec292eae2aa433299f57613c8ce"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/codex_gpt55_medium/episode_003/analysis.tsv.gz",
+        "source_bytes_sha256": "c5a7f1b02777ccbc8e0aaad0161269d098373a953e323ee33a3cb21553ee82ed"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/codex_gpt55_medium/episode_005/analysis.tsv.gz",
+        "source_bytes_sha256": "28a49c9303388b1e3e9309d5770d0348cce263025b7948e6053dfc33923622c1"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/codex_gpt55_medium/episode_006/analysis.tsv.gz",
+        "source_bytes_sha256": "d1c1700350ed4c8ad93e5584459eb8b9b6d25ebe3363b5c9c01f52849041ceca"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/codex_gpt55_medium/episode_007/analysis.tsv.gz",
+        "source_bytes_sha256": "a05bac40afe26355ebfe3dcc897ff39f5a9f379244cff08024f04c6816f814ce"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/codex_gpt55_medium/episode_008/analysis.tsv.gz",
+        "source_bytes_sha256": "e9f72f5a8ceceffb42e7ad563e24020441e78ff9ac96678e98d742addca8273a"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/codex_gpt55_medium/episode_010/analysis.tsv.gz",
+        "source_bytes_sha256": "cabb21398ba0a0eb88e600fa4490c013d48a370748c71f6dfe7d0f68b9f9f51c"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/codex_gpt55_medium/episode_012/analysis.tsv.gz",
+        "source_bytes_sha256": "98b0b88decfe6f3b55b0b389cce35894505217f4fa582726a07c496cc194642a"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/codex_gpt55_medium/episode_013/analysis.tsv.gz",
+        "source_bytes_sha256": "a11f4e6206866c5b413cd071923c32a542e32351483f58fed62c13b50747cfb9"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/codex_gpt55_medium/episode_014/analysis.tsv.gz",
+        "source_bytes_sha256": "7346d4d21a3a8d256ee85f781ce20de54f33e19805e0463dd731478c6b56448e"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/codex_gpt55_medium/episode_016/analysis.tsv.gz",
+        "source_bytes_sha256": "af5cf26ca044b8283bf85e11f3b9a1b557648be0932c91c9670b2f9b291c70ee"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/codex_gpt55_medium/episode_018/analysis.tsv.gz",
+        "source_bytes_sha256": "aafb34a71f5846eb54288768367f0e049a2c27112a66e6be5696701011790f20"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/codex_gpt55_medium/episode_022/analysis.tsv.gz",
+        "source_bytes_sha256": "af7e6391a3b066937d6ca216c71696e87d69a87dde825053130a0554fd595672"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/codex_gpt55_medium/episode_024/analysis.tsv.gz",
+        "source_bytes_sha256": "872b9562752a23d08448045545e43b8f20b3c582753437a12ebb19e932972a56"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/codex_gpt55_medium/episode_025/analysis.tsv.gz",
+        "source_bytes_sha256": "b76fcca62180c58ca698702f818aa49404407f8901ec9a436e7615f2523e3f72"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/astra_retries/20260930T232623Z/codex_astra_medium/episode_000/analysis.tsv.gz",
+        "source_bytes_sha256": "042bf43646d59ef0b8cde27a29cac50d1531138951d22675f16adfc68f4e96ea"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/astra_retries/20260930T232623Z/codex_astra_medium/episode_001/analysis.tsv.gz",
+        "source_bytes_sha256": "b45c6908d9eb141feb631d8a540768622c313834038a97fa4c57f07c3a30e8e9"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/astra_retries/20260930T232623Z/codex_astra_medium/episode_002/analysis.tsv.gz",
+        "source_bytes_sha256": "c8919607cccfc88ec84e2c7cd9f2c3026412b1017552e32d879b373625e80e76"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/astra_retries/20260930T232623Z/codex_astra_medium/episode_003/analysis.tsv.gz",
+        "source_bytes_sha256": "0405338bd72bc581010bcf7cc2a030a342105f6464d729f2cd287a987cd0fd86"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/astra_retries/20260930T232623Z/codex_astra_medium/episode_004/analysis.tsv.gz",
+        "source_bytes_sha256": "be5f7bca5753080b03eb0c6a69c7ffe4dffd5907ad0bc853e12a18c83dfabd57"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/astra_retries/20260930T232623Z/codex_astra_medium/episode_005/analysis.tsv.gz",
+        "source_bytes_sha256": "fde0a34ac00c960594f6c9ecf6fdfd2fc949c34b405e29df0b414532dec1a6df"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/astra_retries/20260930T232623Z/codex_astra_medium/episode_006/analysis.tsv.gz",
+        "source_bytes_sha256": "bf64599e4d1bab19c72b634d60b97055af57f65012662e041f374ac292a672d5"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/astra_retries/20260930T232623Z/codex_astra_medium/episode_007/analysis.tsv.gz",
+        "source_bytes_sha256": "ca11c742ae1f736bcd64b4b5728d94879f3f735cd956a04d6de4a4e509e47110"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/astra_retries/20260930T232623Z/codex_astra_medium/episode_008/analysis.tsv.gz",
+        "source_bytes_sha256": "cb1296d0cf707fda7971bd28696fa9695cd0995910fdc64f986116967e0dea42"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/astra_retries/20260930T232623Z/codex_astra_medium/episode_009/analysis.tsv.gz",
+        "source_bytes_sha256": "2a82c3c3f2f44f7c501be1e430ed7bb5a2288f62d693e91b5444841a5cc95bf7"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/astra_retries/20260930T232623Z/codex_astra_medium/episode_010/analysis.tsv.gz",
+        "source_bytes_sha256": "de4e998fe5dd7002465c5e302dff8ccc225970d5fc2ddd98c00718f88a3eaec1"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/astra_retries/20260930T232623Z/codex_astra_medium/episode_011/analysis.tsv.gz",
+        "source_bytes_sha256": "09c3670b8a17ea06275c3ee3950cd7dcbad4e9d3ef741da60fb42d8ca9d67860"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/astra_retries/20260930T232623Z/codex_astra_medium/episode_012/analysis.tsv.gz",
+        "source_bytes_sha256": "99a4fddfb10a9dc8fa4919a5bf0b636ee7e8cbbca311b4577f06d3e86bf6d7c7"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/astra_retries/20260930T232623Z/codex_astra_medium/episode_013/analysis.tsv.gz",
+        "source_bytes_sha256": "ad265ca3dc62a930df809d95c1c85ef348e0d23bc5f9fc715ce85628ed5bbf33"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/astra_retries/20260930T232623Z/codex_astra_medium/episode_014/analysis.tsv.gz",
+        "source_bytes_sha256": "4222e4ceab021b624c5b193e807c0d987e11da941ee2b701d79f75fc3952afe7"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/astra_retries/20260930T232623Z/codex_astra_medium/episode_015/analysis.tsv.gz",
+        "source_bytes_sha256": "ba847e9ce8d75277f9139768fe07caa49c7b21177de9808f54b4c34658dc2e44"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/astra_retries/20260930T232623Z/codex_astra_medium/episode_016/analysis.tsv.gz",
+        "source_bytes_sha256": "7b150575e56664dfb85ba17ceeb8b97a0e415db2458975c0e82eb3c64b8b9496"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/astra_retries/20260930T232623Z/codex_astra_medium/episode_017/analysis.tsv.gz",
+        "source_bytes_sha256": "ca5a39635f7ef17b5d1cd3ee99bc96aed01655cacca202e4f9ab47b48eedc29c"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/astra_retries/20260930T232623Z/codex_astra_medium/episode_018/analysis.tsv.gz",
+        "source_bytes_sha256": "b48c3e7fa4a18061b0636b645d9af96e9a7b5ebfeceb49843b70f46f25ec23ec"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/astra_retries/20260930T232623Z/codex_astra_medium/episode_019/analysis.tsv.gz",
+        "source_bytes_sha256": "ee073bca0ea8b239da3b601ccf656957c2bd48b6d387f93479a8faf71ad3ff26"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/astra_retries/20260930T232623Z/codex_astra_medium/episode_020/analysis.tsv.gz",
+        "source_bytes_sha256": "ba2cba3b6ec22d834004ddae31710a087ea8000a273f409040ecc9733792ddd0"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/astra_retries/20260930T232623Z/codex_astra_medium/episode_021/analysis.tsv.gz",
+        "source_bytes_sha256": "92d588a362a6f0e09db28ee9c031876c8bce4d9ad112f1b65663b4029c3df6e8"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/astra_retries/20260930T232623Z/codex_astra_medium/episode_022/analysis.tsv.gz",
+        "source_bytes_sha256": "1b862ef3cc361f2cc5e66c04fbd472020c17f6168b6cd6dd00b90b3d4ce04546"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/astra_retries/20260930T232623Z/codex_astra_medium/episode_023/analysis.tsv.gz",
+        "source_bytes_sha256": "a121615920a3bb8198656836a8931493336dbd5a41adee67fde3b294be0955bf"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/astra_retries/20260930T232623Z/codex_astra_medium/episode_024/analysis.tsv.gz",
+        "source_bytes_sha256": "ab4e1a9e151fdd631670bb48f7792d44fd462f96757fe5653f6558e69c8ec2ed"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/astra_retries/20260930T232623Z/codex_astra_medium/episode_025/analysis.tsv.gz",
+        "source_bytes_sha256": "80664a963bc394670248a9bee07714b46988027f16366f370a0e829d3d97dd7b"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/claude_code_opus55_medium/episode_000/analysis.tsv.gz",
+        "source_bytes_sha256": "ddb1c7ef2b1998dd7bb11562c119dbba97b9ec8648e281d5f71d8c598c55ad46"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/claude_code_opus55_medium/episode_002/analysis.tsv.gz",
+        "source_bytes_sha256": "8b687a2aa5bbfcf0d7ac71e36204cd470f4c93b2f4a97c00af1338905e9c74e1"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/claude_code_opus55_medium/episode_005/analysis.tsv.gz",
+        "source_bytes_sha256": "fb540fb9d486a2042c865be702260261698bb41a9d271e7140c1df3823881e5f"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/claude_code_opus55_medium/episode_010/analysis.tsv.gz",
+        "source_bytes_sha256": "495a98698819b8a0805cecce002231678945727e8b892be4b933d7ea9cf244e6"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/claude_code_opus55_medium/episode_013/analysis.tsv.gz",
+        "source_bytes_sha256": "4ff11449c5aa954b12f39d71a908ddb038f27e96ef681b34b5f8d2bf035696e2"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/claude_code_opus55_medium/episode_014/analysis.tsv.gz",
+        "source_bytes_sha256": "a3a08223cf87efbfb9ece85998e0594f802f90b1d16a0f285fa0fd46184468d2"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/claude_code_opus55_medium/episode_016/analysis.tsv.gz",
+        "source_bytes_sha256": "6b8c2b0604c564e5bbd40862f979bd17ffd7c70e4305af538d601415ebdd2484"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/antigravity_gemini38flash_medium/episode_002/analysis.tsv.gz",
+        "source_bytes_sha256": "54a30cdd57e33ce6ecdc6790933d9929dc2b00dbeb3604e816ad35f0bfb072ae"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/antigravity_gemini38flash_medium/episode_003/analysis.tsv.gz",
+        "source_bytes_sha256": "fee21427b37c9455b6e6daf21095cab71d4ca070ed15cbd040b988515da33749"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/antigravity_gemini38flash_medium/episode_005/analysis.tsv.gz",
+        "source_bytes_sha256": "6962fb7df08c5ba477b7d5b8e77d6913c9712fe4007d7bddfb4c3756244de5e1"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/antigravity_gemini38flash_medium/episode_006/analysis.tsv.gz",
+        "source_bytes_sha256": "a43c0b956c8abda7ee92f6cd38cfd38c24531b0198f6c091c1d78e6cc1d153d9"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/antigravity_gemini38flash_medium/episode_007/analysis.tsv.gz",
+        "source_bytes_sha256": "91f6f381cac7ad59303f029195ef89b5c7e90795ada254a142f8182128e8f7d3"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/antigravity_gemini38flash_medium/episode_008/analysis.tsv.gz",
+        "source_bytes_sha256": "2036c88111a7d60c1f55deb7a425350ff7dc64fd9eb7eee5c01cb5f96a506abb"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/antigravity_gemini38flash_medium/episode_013/analysis.tsv.gz",
+        "source_bytes_sha256": "e0f47e59d1a41d7d6222f216b73006937d741ac2244c07ccfed7958c3f1447ff"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/antigravity_gemini38flash_medium/episode_014/analysis.tsv.gz",
+        "source_bytes_sha256": "28b5ba9db0ca2a65f23557f37b854e1f325535fde446d2c8ec58368d44dabb50"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/antigravity_gemini38flash_medium/episode_016/analysis.tsv.gz",
+        "source_bytes_sha256": "e03a2edff44025fd3f2ff5e6a39f61477fd37e62d982c2458310e7440a171572"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/antigravity_gemini38flash_medium/episode_018/analysis.tsv.gz",
+        "source_bytes_sha256": "64debd2c8798a89b2c4e1998cf5fef659c8b7bdd2c28b0e4c30837937c2bcc0e"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/antigravity_gemini38flash_medium/episode_022/analysis.tsv.gz",
+        "source_bytes_sha256": "ee1e7b639b88ae48cf70d26e085161a2ec5cca9d02396c5adf98d228b6b5dff5"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/antigravity_gemini38flash_medium/episode_024/analysis.tsv.gz",
+        "source_bytes_sha256": "81d1ef394445323f1ec4151b31ed502a8393d229d0bf9ef25e9570ced47f1110"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/antigravity_gemini38flash_medium/episode_025/analysis.tsv.gz",
+        "source_bytes_sha256": "06679e75be261bd46b7f8a62d1a5d3806662eb2a116d2d6f9e27e3da89d11265"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/grok_cli_4_7/episode_002/analysis.tsv.gz",
+        "source_bytes_sha256": "fb540fb9d486a2042c865be702260261698bb41a9d271e7140c1df3823881e5f"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/grok_cli_4_7/episode_003/analysis.tsv.gz",
+        "source_bytes_sha256": "783f705dab12e40d48d6ae7c81a8d3ed55a5c5f857ec2543cd14a185677debeb"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/grok_cli_4_7/episode_004/analysis.tsv.gz",
+        "source_bytes_sha256": "495a98698819b8a0805cecce002231678945727e8b892be4b933d7ea9cf244e6"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/grok_cli_4_7/episode_006/analysis.tsv.gz",
+        "source_bytes_sha256": "7bd4d51c28428292416ff24883115b893f155693631f069ad1670dc22671c656"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/grok_cli_4_7/episode_007/analysis.tsv.gz",
+        "source_bytes_sha256": "e3cedb925144facd07f44b2408413b0ac400031978d7e0bd765bf7b6b4a32509"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/grok_cli_4_7/episode_008/analysis.tsv.gz",
+        "source_bytes_sha256": "b6b379e34aeba915563dfc75c4b4fe2690a81f89f2247975a1852cb4497f6402"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/grok_cli_4_7/episode_009/analysis.tsv.gz",
+        "source_bytes_sha256": "efff03f04db719c4b44824c666c6fe81a8e509f7098c8a7a37ae182df37f03ba"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/grok_cli_4_7/episode_010/analysis.tsv.gz",
+        "source_bytes_sha256": "c227c8dd460ac7ab52a9d98549d2e245657e3d7626ac81f75248d4756d1b251e"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/grok_cli_4_7/episode_011/analysis.tsv.gz",
+        "source_bytes_sha256": "0fc64587859be617dad453fee3eb76bfbfcdd81c6fac5c2d12aada6c0ac9677e"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/grok_cli_4_7/episode_013/analysis.tsv.gz",
+        "source_bytes_sha256": "d5fddc3f36121ef6137a8bb6416f60b4537fa26b5a86ca3f9501c4f1162e399a"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/grok_cli_4_7/episode_016/analysis.tsv.gz",
+        "source_bytes_sha256": "e999af10eaac5eb35f3e6cddd26b1483fe0cfd2ce429a9e4084270c510b8d2b2"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/grok_cli_4_7/episode_017/analysis.tsv.gz",
+        "source_bytes_sha256": "5636e8864c1a3b3b7ec33114b66c001f4e654306e164e97ec413928401fa6d0d"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/grok_cli_4_7/episode_018/analysis.tsv.gz",
+        "source_bytes_sha256": "3547a02bddc75997bc9c3a8661f8b5a0515454e83051b85df2418bfad75e326c"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/grok_cli_4_7/episode_024/analysis.tsv.gz",
+        "source_bytes_sha256": "1e69596099b174fb1f13b253039c0ccddf41fbbc650c221b47162fe101f32a13"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/muse_cli_spark13/episode_002/analysis.tsv.gz",
+        "source_bytes_sha256": "92b68280ae3574c8838a78b443b1b2be4bac91502d33836cbf2b208175f52104"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/muse_cli_spark13/episode_003/analysis.tsv.gz",
+        "source_bytes_sha256": "6acee9e4d653fcafef485b3d3f91188d6d41e366dca6791e0fc8ada580db517c"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/muse_cli_spark13/episode_005/analysis.tsv.gz",
+        "source_bytes_sha256": "f756e11ec1d4b104806ea47f8f781805210769e3b20f094f2c442a686ba023aa"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/muse_cli_spark13/episode_006/analysis.tsv.gz",
+        "source_bytes_sha256": "8043a159dc51e600e3edfd70781c4e11a6384ff77bc98d7e1ea40ea906e58f6f"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/muse_cli_spark13/episode_007/analysis.tsv.gz",
+        "source_bytes_sha256": "a0f020eb941a4e67460866b64d906819373694c69bbf15afdb82184964f845e8"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/muse_cli_spark13/episode_008/analysis.tsv.gz",
+        "source_bytes_sha256": "0bcc134c3ed11680daf6f8dd65558ae2230cbe66c8d68be67aa33106e6c0d020"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/muse_cli_spark13/episode_013/analysis.tsv.gz",
+        "source_bytes_sha256": "f99cdae4ac2ecb5935c972c2651316c3f4ca1fbc7c675b89ca4e0435149be87b"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/muse_cli_spark13/episode_014/analysis.tsv.gz",
+        "source_bytes_sha256": "b7a090c04ae53a52d09214255d6e0a150cb3112061c6ad5b7899b81a39bc9b70"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/muse_cli_spark13/episode_016/analysis.tsv.gz",
+        "source_bytes_sha256": "459a7d2e34e09f3dc0fac898ec1474d92015d74738d0729605461689712d95da"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/muse_cli_spark13/episode_018/analysis.tsv.gz",
+        "source_bytes_sha256": "bf1d5fddafdbf36384d73d972f0c968658ff31f3ab371a0811d01fe12b4e76cb"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/muse_cli_spark13/episode_022/analysis.tsv.gz",
+        "source_bytes_sha256": "700f4d51847589205a9d569f393e18146328a989beb3ceb22cc22f8e88964b32"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/muse_cli_spark13/episode_024/analysis.tsv.gz",
+        "source_bytes_sha256": "75f6af59a46df195e04ed756b09afb3c8150c48fd4d6a5c9cb69088ca0e0cc2c"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/muse_cli_spark13/episode_025/analysis.tsv.gz",
+        "source_bytes_sha256": "02c12e37860a76cdbacb784234155f6c4637f389625c14f938abc402018eaa31"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/alibaba_qwen3_8_max/episode_000/analysis.tsv.gz",
+        "source_bytes_sha256": "b22b976dc8b124bfa6d4a0cf2d1c143828e57692bf6411f7b7bbf170aa17eb88"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/alibaba_qwen3_8_max/episode_002/analysis.tsv.gz",
+        "source_bytes_sha256": "dc4cf548c452ddb76909e931128483acf92434833ee4358ca134628f945d1661"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/alibaba_qwen3_8_max/episode_003/analysis.tsv.gz",
+        "source_bytes_sha256": "809360c3ab48cfc52cf18fa6f99a1393cebc8ced97ebeb6bfd14f79f4e2c0f56"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/alibaba_qwen3_8_max/episode_004/analysis.tsv.gz",
+        "source_bytes_sha256": "73736db184732e258d441b95d9cc4140382bdfbdaf819aaaddbdd428e2d392a8"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/alibaba_qwen3_8_max/episode_005/analysis.tsv.gz",
+        "source_bytes_sha256": "aeae60422dcb8f025e9e4c0ee10d321915c2bdeae62573532f244201b9352e75"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/alibaba_qwen3_8_max/episode_006/analysis.tsv.gz",
+        "source_bytes_sha256": "9a907b1915f7028d0c93580c0434af6abdafd08d60bee670f1ca2c534a2178f6"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/alibaba_qwen3_8_max/episode_007/analysis.tsv.gz",
+        "source_bytes_sha256": "da4e131b759551473339039e50aa7d98b45a4e865b3b5847e827c18cbe686a4a"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/alibaba_qwen3_8_max/episode_008/analysis.tsv.gz",
+        "source_bytes_sha256": "eb7c87f40d922b4531c87e9cf7642d192b4363967390cff5b67dac6c89764b57"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/alibaba_qwen3_8_max/episode_009/analysis.tsv.gz",
+        "source_bytes_sha256": "47a8db39955283662ec74b78035d8be720a766aadcca26b586165580ca160847"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/alibaba_qwen3_8_max/episode_010/analysis.tsv.gz",
+        "source_bytes_sha256": "e08e078ce89ea2f1c4e90ab3b0582cbef5a81e8adf4fdb6192e585d3d17df985"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/alibaba_qwen3_8_max/episode_011/analysis.tsv.gz",
+        "source_bytes_sha256": "eec50b4277a5a1b53be8afa4f477de27eedfab26fa248994abf78aa950f56334"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/alibaba_qwen3_8_max/episode_012/analysis.tsv.gz",
+        "source_bytes_sha256": "32f542e42333f21767a250c07fb5f7c382dc48096521abbe93bdcfb9b23945d3"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/alibaba_qwen3_8_max/episode_013/analysis.tsv.gz",
+        "source_bytes_sha256": "3fbc5dd2f4c292457ac7e2b9e75d6eacbf3ebb58b7b56ef8b39309a0935ba008"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/alibaba_qwen3_8_max/episode_014/analysis.tsv.gz",
+        "source_bytes_sha256": "9243ba226942b02e2b98cad20331440fc5b7733e7df582a1fa69eae3d0b1b40c"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/alibaba_qwen3_8_max/episode_015/analysis.tsv.gz",
+        "source_bytes_sha256": "b9f5d10991b17f82d43ecf508e61bf1b1f8e184535261760f6c7fcabc6ed19fd"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/alibaba_qwen3_8_max/episode_016/analysis.tsv.gz",
+        "source_bytes_sha256": "fb304b703b8cbe42e670e348dd8085ac2a3b498ed61764d8473eb2bc7cff35f3"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/alibaba_qwen3_8_max/episode_017/analysis.tsv.gz",
+        "source_bytes_sha256": "6c22f6c46cd92d2e6c25bf6da9570bdbf5aec1893fb26f25bf146d93481f8428"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/alibaba_qwen3_8_max/episode_018/analysis.tsv.gz",
+        "source_bytes_sha256": "bef64aa8cc184cdc654a8d9b837ea2fa6084ee79f95a16a1488fd7a23a39f22d"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/alibaba_qwen3_8_max/episode_019/analysis.tsv.gz",
+        "source_bytes_sha256": "b5a36c7e81db4d62d4cf05243076c29a681fe8cd34ecaa2fa41f01c892a054b2"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/alibaba_qwen3_8_max/episode_020/analysis.tsv.gz",
+        "source_bytes_sha256": "b5a36c7e81db4d62d4cf05243076c29a681fe8cd34ecaa2fa41f01c892a054b2"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/alibaba_qwen3_8_max/episode_021/analysis.tsv.gz",
+        "source_bytes_sha256": "a7165c9e47fc53637c9c659cf7a8bb3b6ec43d01ca07702b75c921397adb8a12"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/alibaba_qwen3_8_max/episode_022/analysis.tsv.gz",
+        "source_bytes_sha256": "8720f047239e74a388692813cf1794668e39816606488506f93f5392869a64be"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/alibaba_qwen3_8_max/episode_023/analysis.tsv.gz",
+        "source_bytes_sha256": "7297da4b66a391c98ca25daa6e5406f8b0c3d3b1ee4a17ce44eb6eb118e55240"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/alibaba_qwen3_8_max/episode_024/analysis.tsv.gz",
+        "source_bytes_sha256": "09ce5feea4a1da7e649dd64b438a9b9afcf9420541c20a08598190b929fb9d3a"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/alibaba_qwen3_8_max/episode_025/analysis.tsv.gz",
+        "source_bytes_sha256": "872b9562752a23d08448045545e43b8f20b3c582753437a12ebb19e932972a56"
+      }
+    ]
+  },
+  "fits/a0f24b2c782d487ae171fbf727133d5b86e1465849f56884339f63ef61d8f375.tsv.gz": {
+    "public_file": "fits/a0f24b2c782d487ae171fbf727133d5b86e1465849f56884339f63ef61d8f375.tsv.gz",
+    "uncompressed_bytes_sha256": "a0f24b2c782d487ae171fbf727133d5b86e1465849f56884339f63ef61d8f375",
+    "public_compressed_bytes_sha256": "64bd50b652840228fb341ddc921b9d994d3274c593db3e152f01fac39eccb82b",
+    "uncompressed_size_bytes": 3961796,
+    "sources": [
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/codex_gpt55_medium/episode_001/analysis.tsv.gz",
+        "source_bytes_sha256": "baff381403a50c2313eb23cf294e8f5bd4d8b25046a84f3d9d454aa83f1e17ac"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/codex_gpt55_medium/episode_004/analysis.tsv.gz",
+        "source_bytes_sha256": "58d12ca9af08aa97b7ad252ea1fe7c4c540f8a7dc9307f9262cd9ff52a971db2"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/codex_gpt55_medium/episode_015/analysis.tsv.gz",
+        "source_bytes_sha256": "c7b1beceea4c25f70138e10fa5f09e953683cf0ca2c84291dd601f75025d60e7"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/muse_cli_spark13/episode_000/analysis.tsv.gz",
+        "source_bytes_sha256": "d62d57a02eaa4d9469d852b7fd4aaf8350e5708a4df44394405be52980648e0d"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/muse_cli_spark13/episode_001/analysis.tsv.gz",
+        "source_bytes_sha256": "702d30daf899fa590d72aec752fa6671d83f1d3aa15325181e2715bc32e582b4"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/muse_cli_spark13/episode_012/analysis.tsv.gz",
+        "source_bytes_sha256": "9e2bb274a32e99dff2bdd1e435715ca6fa97ed7da84571f8d4bee0e57be1a928"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/muse_cli_spark13/episode_017/analysis.tsv.gz",
+        "source_bytes_sha256": "0ba4887ae96d9894aba6133707e386fbeff173bb06dee2c03e95e9969183d7a8"
+      }
+    ]
+  },
+  "fits/d742dda22f5d22b48f2c082e499a4e871034f9fa1ebd10965acfaee8fe59ad51.tsv.gz": {
+    "public_file": "fits/d742dda22f5d22b48f2c082e499a4e871034f9fa1ebd10965acfaee8fe59ad51.tsv.gz",
+    "uncompressed_bytes_sha256": "d742dda22f5d22b48f2c082e499a4e871034f9fa1ebd10965acfaee8fe59ad51",
+    "public_compressed_bytes_sha256": "0aca6428376d7f3e722450d6c35b541f10ef6f2576c44b1432047b60209d9b10",
+    "uncompressed_size_bytes": 3090423,
+    "sources": [
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/codex_gpt55_medium/episode_009/analysis.tsv.gz",
+        "source_bytes_sha256": "d4a4f4ec3563da59d9a402539a31f9a5c3ee69f466a8243a95750e7c41712549"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/codex_gpt55_medium/episode_011/analysis.tsv.gz",
+        "source_bytes_sha256": "6cf64617aceda0b50a14348b6d11169463c04d2a2d6baac77899b7c627a56a40"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/codex_gpt55_medium/episode_020/analysis.tsv.gz",
+        "source_bytes_sha256": "64270b9b6dfc0aa065d8081453b247340a144e443321f2c6a6e0ac77d02cc179"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/codex_gpt55_medium/episode_021/analysis.tsv.gz",
+        "source_bytes_sha256": "dea61314ca73798a0afd91193cab18062dd596fcb8f383b2617504659dbbf362"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/codex_gpt55_medium/episode_023/analysis.tsv.gz",
+        "source_bytes_sha256": "23d0d4e8fa7fbc4c68e52ee9c10b917822ce46bc5e4b4c073cde8f8f10c01208"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/claude_code_opus55_medium/episode_019/analysis.tsv.gz",
+        "source_bytes_sha256": "dc1e1d63e9a9ba513f7f73fa01e0dde3cc74c8ce403a9425712bade570352064"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/claude_code_opus55_medium/episode_021/analysis.tsv.gz",
+        "source_bytes_sha256": "d211e6cb3b753b2c64a67444ba45ddc06417b9b9806f3d24dc40f4a93560c1be"
+      }
+    ]
+  },
+  "fits/214dd8e0adaf643c19154083fc87784925e54b5673767e9c112a528e161f6aa0.tsv.gz": {
+    "public_file": "fits/214dd8e0adaf643c19154083fc87784925e54b5673767e9c112a528e161f6aa0.tsv.gz",
+    "uncompressed_bytes_sha256": "214dd8e0adaf643c19154083fc87784925e54b5673767e9c112a528e161f6aa0",
+    "public_compressed_bytes_sha256": "fb4743c42f4349c2682836f629abd0e1f36ed9d13074c9ea1dd89079a290bf63",
+    "uncompressed_size_bytes": 3147560,
+    "sources": [
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/codex_gpt55_medium/episode_017/analysis.tsv.gz",
+        "source_bytes_sha256": "a97a7b5fb7f6f9d32f2f590ebb42565a49bbc97fbf02c20cc7bfb1c750ec4f00"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/codex_gpt55_medium/episode_019/analysis.tsv.gz",
+        "source_bytes_sha256": "8cf8a270d979cf375ded61b1f70ed4217a1bb2e5824086a1923d61bb50ab5e41"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/antigravity_gemini38flash_medium/episode_001/analysis.tsv.gz",
+        "source_bytes_sha256": "840f930eb4cdaba25201633e7578e5f4accb4d11d3b71f41a233866e4e7bbda5"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/antigravity_gemini38flash_medium/episode_011/analysis.tsv.gz",
+        "source_bytes_sha256": "58862809d83a8b1ef547edb563722b7057e63d7fcc67e4b32a031c1e842142fc"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/antigravity_gemini38flash_medium/episode_015/analysis.tsv.gz",
+        "source_bytes_sha256": "9e16fea3f24a91f909b288452117d046583ff2d58eb22df4c7a533f9b13ecb43"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/antigravity_gemini38flash_medium/episode_017/analysis.tsv.gz",
+        "source_bytes_sha256": "9bb4a2ec74c6089f7fee47708e7b3e9034c25c470b3d5caba88112a8af8d6494"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/antigravity_gemini38flash_medium/episode_023/analysis.tsv.gz",
+        "source_bytes_sha256": "dd7b288862d3ea443397d68be2378afcb24b4c01298806d9487c72b9c84126a3"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/grok_cli_4_7/episode_000/analysis.tsv.gz",
+        "source_bytes_sha256": "07a48f8bf7366f8cfaca1bc974c49f90eaab401b4e413d3f45d538fb69691a6f"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/grok_cli_4_7/episode_001/analysis.tsv.gz",
+        "source_bytes_sha256": "56855be90903772c1b470cf30181ee080cb1bced91f63e8a5104ac2236c9a3be"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/grok_cli_4_7/episode_012/analysis.tsv.gz",
+        "source_bytes_sha256": "307f4bb249e7257032aae958951bee2a02218a26a78c980f7d98f92bc7161a33"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/grok_cli_4_7/episode_015/analysis.tsv.gz",
+        "source_bytes_sha256": "e4f0cec70aa31c81fd085ba5c6e9ea732b6a67e5b8f2b817a72f02afcc230c37"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/grok_cli_4_7/episode_019/analysis.tsv.gz",
+        "source_bytes_sha256": "990a4e1610ba58f56926bc68ae95026eba199c429b5a477c78ca0c78ef45b5ec"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/grok_cli_4_7/episode_020/analysis.tsv.gz",
+        "source_bytes_sha256": "3788ac6c081b00f6608805432c2b3924e33d9cbcc534a3752fbf44bd1a736de6"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/grok_cli_4_7/episode_023/analysis.tsv.gz",
+        "source_bytes_sha256": "5f28779737fa8c5c893e60a3f338e8dfaa48a22149f96e330d33782585700fa5"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/muse_cli_spark13/episode_004/analysis.tsv.gz",
+        "source_bytes_sha256": "f276b7fef7d977cdf0a6dcb5280f70708b782549cf4eb6ab0f33bc0c8909754f"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/muse_cli_spark13/episode_010/analysis.tsv.gz",
+        "source_bytes_sha256": "d6a2b739b15051a9413fe0f710e27b7db43feea5a66a02db9ab9f8eea8c5c4f6"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/muse_cli_spark13/episode_011/analysis.tsv.gz",
+        "source_bytes_sha256": "af9c7f9307247887673b032b4995a20cbaa533248535297873786bc5d315d17b"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/muse_cli_spark13/episode_019/analysis.tsv.gz",
+        "source_bytes_sha256": "261922ef2d042ce3f985d6add8c1c345d3c5134dc43ecb6ead07992e3ff85487"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/muse_cli_spark13/episode_020/analysis.tsv.gz",
+        "source_bytes_sha256": "8488d659f3cc1b542d9eba24bc583fd4ebc1b505f016173c9aa76262b55942ce"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/muse_cli_spark13/episode_021/analysis.tsv.gz",
+        "source_bytes_sha256": "762759274bcd580a8de2dfef721c10b1bf1b50e7f843fa56ec32be37fcad29f4"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/muse_cli_spark13/episode_023/analysis.tsv.gz",
+        "source_bytes_sha256": "f6ebb480a379cfb02904e260d49aed5ef50ec031fad7ec137defa16c0f9d1aa7"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/alibaba_qwen3_8_max/episode_001/analysis.tsv.gz",
+        "source_bytes_sha256": "92043bf1c85f0ce638333f0bb0e19f6da16a4aca674a5495a4de68bde1963b6c"
+      }
+    ]
+  },
+  "fits/ea540b37f758341ae82f3f4f29aa4288f7fdb48b4045e4def4811d27e461171e.tsv.gz": {
+    "public_file": "fits/ea540b37f758341ae82f3f4f29aa4288f7fdb48b4045e4def4811d27e461171e.tsv.gz",
+    "uncompressed_bytes_sha256": "ea540b37f758341ae82f3f4f29aa4288f7fdb48b4045e4def4811d27e461171e",
+    "public_compressed_bytes_sha256": "75625f8b2a2ce276882a71a6a642ea0c6ad4b0ac823c5c40b63f0b08d60d5e6a",
+    "uncompressed_size_bytes": 2609949,
+    "sources": [
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/claude_code_opus55_medium/episode_009/analysis.tsv.gz",
+        "source_bytes_sha256": "0c64392558944c8d0cf947d9ddd840b8d21d127e7a1c5f229fcaa03df84d297e"
+      }
+    ]
+  },
+  "fits/1c2a7d31dbbcd2a570676b21d8ecf9f3c047629ab0beee8aa12057e116063152.tsv.gz": {
+    "public_file": "fits/1c2a7d31dbbcd2a570676b21d8ecf9f3c047629ab0beee8aa12057e116063152.tsv.gz",
+    "uncompressed_bytes_sha256": "1c2a7d31dbbcd2a570676b21d8ecf9f3c047629ab0beee8aa12057e116063152",
+    "public_compressed_bytes_sha256": "b7159cc62a02f5bf95a50c33b0e3f6624ad083bf292f57fb7e43e950266f00f4",
+    "uncompressed_size_bytes": 3582274,
+    "sources": [
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/claude_code_opus55_medium/episode_012/analysis.tsv.gz",
+        "source_bytes_sha256": "47d0592880140554f73959213c85ca5aa50b254f0dcef9691622b08914e02b8d"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/muse_cli_spark13/episode_009/analysis.tsv.gz",
+        "source_bytes_sha256": "beca5dfb486f054c1c51ec78ddc08cbee50451479bc49cb8e1844977ecdeccad"
+      }
+    ]
+  },
+  "fits/9ead4cc87c777ba04603ec8878f46fa13c1be2e4df1d2d64810a7ec184952d3a.tsv.gz": {
+    "public_file": "fits/9ead4cc87c777ba04603ec8878f46fa13c1be2e4df1d2d64810a7ec184952d3a.tsv.gz",
+    "uncompressed_bytes_sha256": "9ead4cc87c777ba04603ec8878f46fa13c1be2e4df1d2d64810a7ec184952d3a",
+    "public_compressed_bytes_sha256": "1d4ed13958d4458e3f598e1d86bf4195304991f5dd7af2f051d8251f611ef1bd",
+    "uncompressed_size_bytes": 7695133,
+    "sources": [
+      {
+        "source": "outputs/3_wenric_breastcancer/live_v10_minimal_system/claude_code_opus55_medium/episode_015/analysis.tsv.gz",
+        "source_bytes_sha256": "78e646ea2b3ef85355f0d4688015484028a74781d5be3ee902194438c0ce63a8"
+      }
+    ]
+  },
+  "mappings/0cd18e5754cde44c3213bb872ff011f544cd5775705ebe5be590ea0e6ac7eff0.tsv.gz": {
+    "public_file": "mappings/0cd18e5754cde44c3213bb872ff011f544cd5775705ebe5be590ea0e6ac7eff0.tsv.gz",
+    "uncompressed_bytes_sha256": "0cd18e5754cde44c3213bb872ff011f544cd5775705ebe5be590ea0e6ac7eff0",
+    "public_compressed_bytes_sha256": "a5b659e71100b8f47efabfaa896d351e55d2963b884c7a4f53939fa260d8a64b",
+    "uncompressed_size_bytes": 3061317,
+    "sources": [
+      {
+        "source": "outputs/3_wenric_breastcancer/v10_minimal_system_review/loose__combined_label_and_row_mapping.tsv",
+        "source_bytes_sha256": "0cd18e5754cde44c3213bb872ff011f544cd5775705ebe5be590ea0e6ac7eff0"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/v10_minimal_system_review/loose__id_mask_label_and_row_mapping.tsv",
+        "source_bytes_sha256": "0cd18e5754cde44c3213bb872ff011f544cd5775705ebe5be590ea0e6ac7eff0"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/v10_minimal_system_review/specific__combined_label_and_row_mapping.tsv",
+        "source_bytes_sha256": "0cd18e5754cde44c3213bb872ff011f544cd5775705ebe5be590ea0e6ac7eff0"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/v10_minimal_system_review/specific__id_mask_label_and_row_mapping.tsv",
+        "source_bytes_sha256": "0cd18e5754cde44c3213bb872ff011f544cd5775705ebe5be590ea0e6ac7eff0"
+      }
+    ]
+  },
+  "mappings/5701f666a577978ff10e4be56b8a571c47de40217936687db7f72534e969e4c7.tsv.gz": {
+    "public_file": "mappings/5701f666a577978ff10e4be56b8a571c47de40217936687db7f72534e969e4c7.tsv.gz",
+    "uncompressed_bytes_sha256": "5701f666a577978ff10e4be56b8a571c47de40217936687db7f72534e969e4c7",
+    "public_compressed_bytes_sha256": "218bca42a9df01327e217d4122e169380b6df7b13de6328a1da689a9e67003c9",
+    "uncompressed_size_bytes": 3151893,
+    "sources": [
+      {
+        "source": "outputs/3_wenric_breastcancer/v10_minimal_system_review/loose__id_permute_label_and_row_mapping.tsv",
+        "source_bytes_sha256": "5701f666a577978ff10e4be56b8a571c47de40217936687db7f72534e969e4c7"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/v10_minimal_system_review/loose__prior_leading_permute_label_and_row_mapping.tsv",
+        "source_bytes_sha256": "5701f666a577978ff10e4be56b8a571c47de40217936687db7f72534e969e4c7"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/v10_minimal_system_review/specific__id_permute_label_and_row_mapping.tsv",
+        "source_bytes_sha256": "5701f666a577978ff10e4be56b8a571c47de40217936687db7f72534e969e4c7"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/v10_minimal_system_review/specific__prior_leading_permute_label_and_row_mapping.tsv",
+        "source_bytes_sha256": "5701f666a577978ff10e4be56b8a571c47de40217936687db7f72534e969e4c7"
+      }
+    ]
+  },
+  "mappings/08871d8dbe0060dbf59f3ea0ca13a7c9e3d0f6e36d8d77785605cf6035900d09.tsv.gz": {
+    "public_file": "mappings/08871d8dbe0060dbf59f3ea0ca13a7c9e3d0f6e36d8d77785605cf6035900d09.tsv.gz",
+    "uncompressed_bytes_sha256": "08871d8dbe0060dbf59f3ea0ca13a7c9e3d0f6e36d8d77785605cf6035900d09",
+    "public_compressed_bytes_sha256": "98d422b0350b656364f6fdbc2dc4f2ad0ad1e1a2cd4457f35d02360d9d75f827",
+    "uncompressed_size_bytes": 3151894,
+    "sources": [
+      {
+        "source": "outputs/3_wenric_breastcancer/v10_minimal_system_review/loose__row_order_label_and_row_mapping.tsv",
+        "source_bytes_sha256": "08871d8dbe0060dbf59f3ea0ca13a7c9e3d0f6e36d8d77785605cf6035900d09"
+      },
+      {
+        "source": "outputs/3_wenric_breastcancer/v10_minimal_system_review/specific__row_order_label_and_row_mapping.tsv",
+        "source_bytes_sha256": "08871d8dbe0060dbf59f3ea0ca13a7c9e3d0f6e36d8d77785605cf6035900d09"
+      }
+    ]
+  }
+}

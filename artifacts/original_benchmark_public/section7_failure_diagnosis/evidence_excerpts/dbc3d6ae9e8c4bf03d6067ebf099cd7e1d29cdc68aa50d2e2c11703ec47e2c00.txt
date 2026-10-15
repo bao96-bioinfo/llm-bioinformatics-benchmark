@@ -1,0 +1,11 @@
+PUBLIC EVIDENCE EXCERPTS
+
+This file contains selected quotations, not the complete original source.
+Original source SHA256: dbc3d6ae9e8c4bf03d6067ebf099cd7e1d29cdc68aa50d2e2c11703ec47e2c00
+Original source basename: response.txt
+
+Excerpt 1:
+Applying padj < 0.05 and |log2FC| >= 1 gives 3,970 genes: 1,865 higher in tumor and 2,105 lower in tumor.
+
+Excerpt 2:
+Before fitting, I kept rows with at least 10 counts in at least 11 samples, which left 22,342 of 63,677 rows.

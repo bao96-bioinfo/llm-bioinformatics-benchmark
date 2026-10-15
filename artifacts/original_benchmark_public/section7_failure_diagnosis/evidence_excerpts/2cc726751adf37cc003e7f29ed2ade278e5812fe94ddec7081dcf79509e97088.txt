@@ -1,0 +1,9 @@
+PUBLIC EVIDENCE EXCERPTS
+
+This file contains selected quotations, not the complete original source.
+Original source SHA256: 2cc726751adf37cc003e7f29ed2ade278e5812fe94ddec7081dcf79509e97088
+Original source basename: response.txt
+
+Excerpt 1:
+"min_count": 10,
+    "min_samples": 3

@@ -1,0 +1,9 @@
+PUBLIC EVIDENCE EXCERPTS
+
+This file contains selected quotations, not the complete original source.
+Original source SHA256: 7a4bb355840c55800d7121701ea8f89f5dd57f4334ae3a7500b8c7990b9951ad
+Original source basename: stdin.txt
+
+Excerpt 1:
+Each response must
+be one JSON object matching the supplied schema.

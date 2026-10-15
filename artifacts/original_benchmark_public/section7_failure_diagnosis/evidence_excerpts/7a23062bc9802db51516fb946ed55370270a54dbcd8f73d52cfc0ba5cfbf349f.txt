@@ -1,0 +1,11 @@
+PUBLIC EVIDENCE EXCERPTS
+
+This file contains selected quotations, not the complete original source.
+Original source SHA256: 7a23062bc9802db51516fb946ed55370270a54dbcd8f73d52cfc0ba5cfbf349f
+Original source basename: response.txt
+
+Excerpt 1:
+Starting with data inspection to confirm sample pairing and labels before fitting.
+
+Excerpt 2:
+{"action": "inspect_data", "arguments": {"method": null, "paired": null, "adjustment": null, "min_count": null, "min_samples": null, "reverse_contrast": null, "row_ids": [], "gene_symbols": [], "limit": null, "offset": null}, "answer": {"n_up": null, "n_down": null, "genes": [], "explanation": ""}}

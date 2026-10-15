@@ -1,0 +1,8 @@
+PUBLIC EVIDENCE EXCERPTS
+
+This file contains selected quotations, not the complete original source.
+Original source SHA256: de7503ef411ae34cb4646e75746488efe2a24f762056e926195ff2eb59604c09
+Original source basename: stderr.log
+
+Excerpt 1:
+WARN codex_rollout::list: state db discrepancy during find_thread_path_by_id_str_in_subdir: falling_back

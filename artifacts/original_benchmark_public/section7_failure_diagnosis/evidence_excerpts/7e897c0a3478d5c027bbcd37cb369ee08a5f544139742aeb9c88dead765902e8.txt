@@ -1,0 +1,11 @@
+PUBLIC EVIDENCE EXCERPTS
+
+This file contains selected quotations, not the complete original source.
+Original source SHA256: 7e897c0a3478d5c027bbcd37cb369ee08a5f544139742aeb9c88dead765902e8
+Original source basename: response.txt
+
+Excerpt 1:
+Genes were called when adjusted p < 0.05 and |log2 fold change| ≥ 1: 1,919 higher in tumor and 2,132 lower in tumor.
+
+Excerpt 2:
+Because the tissues are patient-matched, differential expression was fit with paired PyDESeq2

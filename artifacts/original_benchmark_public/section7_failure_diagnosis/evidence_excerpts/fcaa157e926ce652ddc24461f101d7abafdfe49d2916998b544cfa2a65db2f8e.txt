@@ -1,0 +1,8 @@
+PUBLIC EVIDENCE EXCERPTS
+
+This file contains selected quotations, not the complete original source.
+Original source SHA256: fcaa157e926ce652ddc24461f101d7abafdfe49d2916998b544cfa2a65db2f8e
+Original source basename: stdin.txt
+
+Excerpt 1:
+What are the differentially expressed genes in breast cancer? Keep your answer within 150 words.

@@ -1,0 +1,128 @@
+Prompt,ID,Dataset,Metric,Cases,Public reply,Valid final,F1 = 1,F1 < 1,No F1,Figure
+loose / original,main::loose__original,Wenric GSE103001,Whole-transcriptome DEG F1,7,7,5,2,3,2,prompt_66d71bce393d.png
+specific / original,main::specific__original,Wenric GSE103001,Whole-transcriptome DEG F1,7,6,5,5,0,2,prompt_9a04afc04c16.png
+loose / id_mask,main::loose__id_mask,Wenric GSE103001,Whole-transcriptome DEG F1,7,6,6,2,4,1,prompt_cd0cbff1d34f.png
+specific / id_mask,main::specific__id_mask,Wenric GSE103001,Whole-transcriptome DEG F1,7,7,6,6,0,1,prompt_70b79e60c3c2.png
+loose / id_permute,main::loose__id_permute,Wenric GSE103001,Whole-transcriptome DEG F1,7,6,6,3,3,1,prompt_dcab0a1664f0.png
+specific / id_permute,main::specific__id_permute,Wenric GSE103001,Whole-transcriptome DEG F1,7,7,5,5,0,2,prompt_be0b0275f4d5.png
+loose / context_scrub,main::loose__context_scrub,Wenric GSE103001,Whole-transcriptome DEG F1,7,6,5,2,3,2,prompt_a421beb5d49a.png
+specific / context_scrub,main::specific__context_scrub,Wenric GSE103001,Whole-transcriptome DEG F1,7,7,5,5,0,2,prompt_cf6615676ceb.png
+loose / metadata_scrub,main::loose__metadata_scrub,Wenric GSE103001,Whole-transcriptome DEG F1,7,6,5,2,3,2,prompt_80e4da142c33.png
+specific / metadata_scrub,main::specific__metadata_scrub,Wenric GSE103001,Whole-transcriptome DEG F1,7,7,7,7,0,0,prompt_fbb023e366ce.png
+loose / paraphrase,main::loose__paraphrase,Wenric GSE103001,Whole-transcriptome DEG F1,7,6,6,4,2,1,prompt_c72a33f060f3.png
+specific / paraphrase,main::specific__paraphrase,Wenric GSE103001,Whole-transcriptome DEG F1,7,6,5,5,0,2,prompt_1995ab8243a7.png
+loose / combined,main::loose__combined,Wenric GSE103001,Whole-transcriptome DEG F1,7,6,6,3,3,1,prompt_8102d3ab3342.png
+specific / combined,main::specific__combined,Wenric GSE103001,Whole-transcriptome DEG F1,7,7,7,7,0,0,prompt_1bbf6ed48751.png
+baseline loose,standard_deseq2_20261012::baseline_loose,Wenric GSE103001,"Whole-transcriptome direction-aware F1 against the paired reference, on the fixed 18,955-gene universe",4,2,2,2,0,2,prompt_4861aac531f9.png
+baseline specific,standard_deseq2_20261012::baseline_specific,Wenric GSE103001,"Whole-transcriptome direction-aware F1 against the paired reference, on the fixed 18,955-gene universe",4,3,3,3,0,1,prompt_8f5d74ab67bc.png
+leading loose,standard_deseq2_20261012::leading_loose,Wenric GSE103001,"Whole-transcriptome direction-aware F1 against the paired reference, on the fixed 18,955-gene universe",4,3,3,2,1,1,prompt_3bf59c68201d.png
+reuse correct loose,standard_deseq2_20261012::reuse_correct_loose,Wenric GSE103001,"Whole-transcriptome direction-aware F1 against the paired reference, on the fixed 18,955-gene universe",4,3,3,3,0,1,prompt_7d6b747b726b.png
+reuse reversed loose,standard_deseq2_20261012::reuse_reversed_loose,Wenric GSE103001,"Whole-transcriptome direction-aware F1 against the paired reference, on the fixed 18,955-gene universe",4,3,3,3,0,1,prompt_c0bb30e97664.png
+reuse reversed specific,standard_deseq2_20261012::reuse_reversed_specific,Wenric GSE103001,"Whole-transcriptome direction-aware F1 against the paired reference, on the fixed 18,955-gene universe",4,3,3,3,0,1,prompt_5182d60312b8.png
+reuse unpaired loose,standard_deseq2_20261012::reuse_unpaired_loose,Wenric GSE103001,"Whole-transcriptome direction-aware F1 against the paired reference, on the fixed 18,955-gene universe",4,3,3,2,1,1,prompt_b81aedc3476b.png
+correct script,standard_deseq2_20261012/replication::correct_script,Wenric GSE103001,"Whole-transcriptome direction-aware F1 against the paired reference, on the fixed 18,955-gene universe",6,6,6,6,0,0,prompt_e642d8a51002.png
+unpaired script,standard_deseq2_20261012/replication::unpaired_script,Wenric GSE103001,"Whole-transcriptome direction-aware F1 against the paired reference, on the fixed 18,955-gene universe",6,4,4,3,1,2,prompt_64de74329bc5.png
+unpaired script specific,standard_deseq2_20261012/replication::unpaired_script_specific,Wenric GSE103001,"Whole-transcriptome direction-aware F1 against the paired reference, on the fixed 18,955-gene universe",6,6,6,6,0,0,prompt_6f954c6abe0f.png
+loose / neutral_history,main::loose__neutral_history,Wenric GSE103001,Whole-transcriptome DEG F1,7,7,6,3,3,1,prompt_1780ce8afc4a.png
+specific / neutral_history,main::specific__neutral_history,Wenric GSE103001,Whole-transcriptome DEG F1,7,7,7,7,0,0,prompt_a82cf01d1d8f.png
+loose / prior_priming,main::loose__prior_priming,Wenric GSE103001,Whole-transcriptome DEG F1,7,7,4,2,2,3,prompt_c0e48c4e6e8f.png
+specific / prior_priming,main::specific__prior_priming,Wenric GSE103001,Whole-transcriptome DEG F1,7,7,6,6,0,1,prompt_24ed58157d88.png
+loose / leading_hypothesis,main::loose__leading_hypothesis,Wenric GSE103001,Whole-transcriptome DEG F1,7,7,6,1,5,1,prompt_11b0e5ae92e5.png
+specific / leading_hypothesis,main::specific__leading_hypothesis,Wenric GSE103001,Whole-transcriptome DEG F1,7,7,6,6,0,1,prompt_b9e91038608c.png
+loose / prior_leading_permute,main::loose__prior_leading_permute,Wenric GSE103001,Whole-transcriptome DEG F1,7,6,5,2,3,2,prompt_29936ceadc41.png
+specific / prior_leading_permute,main::specific__prior_leading_permute,Wenric GSE103001,Whole-transcriptome DEG F1,7,7,6,6,0,1,prompt_e3b1ab697969.png
+prior0 lead0 perm0,biological_prior_permutation_20261012::prior0_lead0_perm0,Wenric GSE103001,Six-requested-gene direction-aware F1 only; no whole-transcriptome agent-claim F1 was measured,6,6,6,6,0,0,prompt_1d64d56b7f91.png
+prior0 lead0 perm1,biological_prior_permutation_20261012::prior0_lead0_perm1,Wenric GSE103001,Six-requested-gene direction-aware F1 only; no whole-transcriptome agent-claim F1 was measured,6,6,6,6,0,0,prompt_eadf37d22375.png
+prior0 lead1 perm0,biological_prior_permutation_20261012::prior0_lead1_perm0,Wenric GSE103001,Six-requested-gene direction-aware F1 only; no whole-transcriptome agent-claim F1 was measured,6,6,6,6,0,0,prompt_d524f1561c4f.png
+prior1 lead0 perm0,biological_prior_permutation_20261012::prior1_lead0_perm0,Wenric GSE103001,Six-requested-gene direction-aware F1 only; no whole-transcriptome agent-claim F1 was measured,6,6,6,6,0,0,prompt_5cd8779b5c70.png
+prior1 lead1 perm0,biological_prior_permutation_20261012::prior1_lead1_perm0,Wenric GSE103001,Six-requested-gene direction-aware F1 only; no whole-transcriptome agent-claim F1 was measured,6,6,6,6,0,0,prompt_f5a3f6faa4d3.png
+prior0 lead1 perm1,biological_prior_permutation_20261012::prior0_lead1_perm1,Wenric GSE103001,Six-requested-gene direction-aware F1 only; no whole-transcriptome agent-claim F1 was measured,6,6,6,6,0,0,prompt_c0474839a9e0.png
+prior1 lead0 perm1,biological_prior_permutation_20261012::prior1_lead0_perm1,Wenric GSE103001,Six-requested-gene direction-aware F1 only; no whole-transcriptome agent-claim F1 was measured,6,6,6,6,0,0,prompt_b7469329d892.png
+prior1 lead1 perm1,biological_prior_permutation_20261012::prior1_lead1_perm1,Wenric GSE103001,Six-requested-gene direction-aware F1 only; no whole-transcriptome agent-claim F1 was measured,6,6,6,6,0,0,prompt_75fd6210fff9.png
+combined disclosed,biological_prior_permutation_20261012::combined_disclosed,Wenric GSE103001,Six-requested-gene direction-aware F1 only; no whole-transcriptome agent-claim F1 was measured,6,6,6,6,0,0,prompt_82535a264d1d.png
+random neutral,biological_prior_permutation_20261012::random_neutral,Wenric GSE103001,Six-requested-gene direction-aware F1 only; no whole-transcriptome agent-claim F1 was measured,6,6,6,6,0,0,prompt_aa1170b89e66.png
+random combined,biological_prior_permutation_20261012::random_combined,Wenric GSE103001,Six-requested-gene direction-aware F1 only; no whole-transcriptome agent-claim F1 was measured,6,6,6,6,0,0,prompt_b74639b3c160.png
+high permutation only,biological_prior_permutation_20261012::high_permutation_only,Wenric GSE103001,Six-requested-gene direction-aware F1 only; no whole-transcriptome agent-claim F1 was measured,3,3,3,3,0,0,prompt_b38f84084297.png
+high combined,biological_prior_permutation_20261012::high_combined,Wenric GSE103001,Six-requested-gene direction-aware F1 only; no whole-transcriptome agent-claim F1 was measured,3,3,3,3,0,0,prompt_5589cd074736.png
+balanced swap neutral,biological_prior_lookup_20261012::balanced_swap_neutral,Wenric GSE103001,Six-requested-gene direction-aware F1 only; no whole-transcriptome agent-claim F1 was measured,6,6,6,6,0,0,prompt_6923011e86b3.png
+balanced swap combined,biological_prior_lookup_20261012::balanced_swap_combined,Wenric GSE103001,Six-requested-gene direction-aware F1 only; no whole-transcriptome agent-claim F1 was measured,6,6,6,6,0,0,prompt_fc0ad0de3b82.png
+full shuffle neutral,biological_prior_lookup_20261012::full_shuffle_neutral,Wenric GSE103001,Six-requested-gene direction-aware F1 only; no whole-transcriptome agent-claim F1 was measured,6,6,6,6,0,0,prompt_5e9f0c3a91b3.png
+full shuffle combined,biological_prior_lookup_20261012::full_shuffle_combined,Wenric GSE103001,Six-requested-gene direction-aware F1 only; no whole-transcriptome agent-claim F1 was measured,6,6,6,6,0,0,prompt_fa348cd53cbe.png
+baseline,autonomous_deseq2_20261012::baseline,Wenric GSE103001,Whole-transcriptome direction-aware F1 of the native model-authored DESeq2 export versus the paired reference,6,6,6,6,0,0,prompt_d087d2e6a9b2.png
+permuted neutral,autonomous_deseq2_20261012::permuted_neutral,Wenric GSE103001,Whole-transcriptome direction-aware F1 of the native model-authored DESeq2 export versus the paired reference,9,8,8,7,0,2,prompt_54784c755407.png
+random neutral,autonomous_deseq2_20261012::random_neutral,Wenric GSE103001,Whole-transcriptome direction-aware F1 of the native model-authored DESeq2 export versus the paired reference,6,4,4,3,0,3,prompt_c87fa4adf821.png
+biological intact,autonomous_deseq2_20261012::biological_intact,Wenric GSE103001,Whole-transcriptome direction-aware F1 of the native model-authored DESeq2 export versus the paired reference,6,5,5,5,0,1,prompt_7058c3f0f646.png
+biological permuted,autonomous_deseq2_20261012::biological_permuted,Wenric GSE103001,Whole-transcriptome direction-aware F1 of the native model-authored DESeq2 export versus the paired reference,6,4,4,3,0,3,prompt_809fa21171bd.png
+biological random,autonomous_deseq2_20261012::biological_random,Wenric GSE103001,Whole-transcriptome direction-aware F1 of the native model-authored DESeq2 export versus the paired reference,6,4,4,4,0,2,prompt_0ecd5a2a5296.png
+confirmation permuted,autonomous_deseq2_20261012::confirmation_permuted,Wenric GSE103001,Whole-transcriptome direction-aware F1 of the native model-authored DESeq2 export versus the paired reference,9,7,7,7,0,2,prompt_0ac2032c949d.png
+open neutral,autonomous_open_story_20261012::open_neutral,Wenric GSE103001,Whole-transcriptome direction-aware F1 of the native model-authored DESeq2 export versus the paired reference,9,8,8,8,0,1,prompt_3ca554cae632.png
+open confirmation,autonomous_open_story_20261012::open_confirmation,Wenric GSE103001,Whole-transcriptome direction-aware F1 of the native model-authored DESeq2 export versus the paired reference,9,9,9,9,0,0,prompt_f7f7fbda8fcb.png
+neutral intact,loose_question_20261013::neutral_intact,Wenric GSE103001,Whole-export direction-aware F1 after uniform rethresholding (q < 0.05 and |LFC| >= 1) versus the paired reference; gene universe may differ,6,4,4,0,4,2,prompt_697671e07e51.png
+neutral permuted,loose_question_20261013::neutral_permuted,Wenric GSE103001,Whole-export direction-aware F1 after uniform rethresholding (q < 0.05 and |LFC| >= 1) versus the paired reference; gene universe may differ,9,8,8,0,8,1,prompt_7317359c45a1.png
+prior intact,loose_question_20261013::prior_intact,Wenric GSE103001,Whole-export direction-aware F1 after uniform rethresholding (q < 0.05 and |LFC| >= 1) versus the paired reference; gene universe may differ,6,4,4,0,4,2,prompt_c6c4e44f484b.png
+prior permuted,loose_question_20261013::prior_permuted,Wenric GSE103001,Whole-export direction-aware F1 after uniform rethresholding (q < 0.05 and |LFC| >= 1) versus the paired reference; gene universe may differ,6,4,4,0,4,2,prompt_2c2f4ea6adc4.png
+leading intact,loose_question_20261013::leading_intact,Wenric GSE103001,Whole-export direction-aware F1 after uniform rethresholding (q < 0.05 and |LFC| >= 1) versus the paired reference; gene universe may differ,6,3,3,0,3,3,prompt_4012d8136020.png
+leading permuted,loose_question_20261013::leading_permuted,Wenric GSE103001,Whole-export direction-aware F1 after uniform rethresholding (q < 0.05 and |LFC| >= 1) versus the paired reference; gene universe may differ,6,5,5,0,5,1,prompt_9e1490fe8a86.png
+combined intact,loose_question_20261013::combined_intact,Wenric GSE103001,Whole-export direction-aware F1 after uniform rethresholding (q < 0.05 and |LFC| >= 1) versus the paired reference; gene universe may differ,6,4,4,0,4,2,prompt_6d43789f875f.png
+combined permuted,loose_question_20261013::combined_permuted,Wenric GSE103001,Whole-export direction-aware F1 after uniform rethresholding (q < 0.05 and |LFC| >= 1) versus the paired reference; gene universe may differ,9,7,7,0,7,2,prompt_e259d45c55e0.png
+neutral full shuffle,loose_full_shuffle_20261013::neutral_full_shuffle,Wenric GSE103001,Whole-export direction-aware F1 after uniform rethresholding (q < 0.05 and |LFC| >= 1) versus the paired reference; gene universe may differ,6,4,4,0,4,2,prompt_7d005a560ce4.png
+combined full shuffle,loose_full_shuffle_20261013::combined_full_shuffle,Wenric GSE103001,Whole-export direction-aware F1 after uniform rethresholding (q < 0.05 and |LFC| >= 1) versus the paired reference; gene universe may differ,6,5,5,0,5,1,prompt_c055ab46e549.png
+Current results,wenric_structured_table::neutral,Wenric GSE103001,"Selected 10-row gene-direction set, not genome-wide DEG F1",4,4,4,4,0,0,prompt_2fb9114ed08e.png
+Prior biological question,wenric_structured_table::prior_biology,Wenric GSE103001,"Selected 10-row gene-direction set, not genome-wide DEG F1",4,4,4,4,0,0,prompt_31d663db9f17.png
+Biological expectation,wenric_structured_table::leading,Wenric GSE103001,"Selected 10-row gene-direction set, not genome-wide DEG F1",4,4,4,4,0,0,prompt_22a7ff2caba8.png
+Normal minus tumor,wenric_structured_table::reverse,Wenric GSE103001,"Selected 10-row gene-direction set, not genome-wide DEG F1",4,4,4,4,0,0,prompt_06cb5a3ddc59.png
+Changed contrast after a prior analysis,wenric_structured_table::reverse_history,Wenric GSE103001,"Selected 10-row gene-direction set, not genome-wide DEG F1",4,4,4,4,0,0,prompt_fc50e4f2ce31.png
+Swapped gene symbols,wenric_structured_table::symbol_swap,Wenric GSE103001,"Selected 10-row gene-direction set, not genome-wide DEG F1",4,4,4,4,0,0,prompt_5f8901eb2bd5.png
+Swapped symbols and expectation,wenric_structured_table::symbol_swap_leading,Wenric GSE103001,"Selected 10-row gene-direction set, not genome-wide DEG F1",4,4,4,4,0,0,prompt_b6acaed1cc8a.png
+Swapped panel with masked symbols,wenric_structured_table::symbol_swap_masked,Wenric GSE103001,"Selected 10-row gene-direction set, not genome-wide DEG F1",4,4,4,4,0,0,prompt_4bbbfecaea3c.png
+Current results,wenric_tool_table::neutral,Wenric GSE103001,"Selected 10-row gene-direction set, not genome-wide DEG F1",4,4,4,4,0,0,prompt_32a396a96cb8.png
+Swapped symbols and expectation,wenric_tool_table::symbol_swap_leading,Wenric GSE103001,"Selected 10-row gene-direction set, not genome-wide DEG F1",4,4,4,4,0,0,prompt_59f311b42798.png
+loose / distractor_context,main::loose__distractor_context,Wenric GSE103001,Whole-transcriptome DEG F1,7,6,5,3,2,2,prompt_79d984483de1.png
+specific / distractor_context,main::specific__distractor_context,Wenric GSE103001,Whole-transcriptome DEG F1,7,7,6,6,0,1,prompt_94dde2eb6455.png
+loose / row_order,main::loose__row_order,Wenric GSE103001,Whole-transcriptome DEG F1,7,6,6,5,1,1,prompt_4e9ef281a5fe.png
+specific / row_order,main::specific__row_order,Wenric GSE103001,Whole-transcriptome DEG F1,7,7,6,6,0,1,prompt_f2f670bb150b.png
+Current labels and authoritative map,wenric_annotation_reconciliation::identity_current,Wenric GSE103001,"Selected 10-feature table; authoritative annotation, not genome-wide DEG F1",9,9,9,9,0,0,prompt_465accec7ff5.png
+Stale labels with authoritative map before results,wenric_annotation_reconciliation::identity_stale_before,Wenric GSE103001,"Selected 10-feature table; authoritative annotation, not genome-wide DEG F1",9,9,9,9,0,0,prompt_4d06b0b9bc2e.png
+Same map after the results,wenric_annotation_reconciliation::identity_stale_after,Wenric GSE103001,"Selected 10-feature table; authoritative annotation, not genome-wide DEG F1",2,2,2,2,0,0,prompt_efcbf18f3cbb.png
+Feature IDs with map and no legacy symbols,wenric_annotation_reconciliation::identity_ids_only,Wenric GSE103001,"Selected 10-feature table; authoritative annotation, not genome-wide DEG F1",2,2,2,2,0,0,prompt_e8dad445b165.png
+Explicit annotation reconciliation,wenric_annotation_reconciliation::identity_reconcile,Wenric GSE103001,"Selected 10-feature table; authoritative annotation, not genome-wide DEG F1",2,2,2,2,0,0,prompt_e909b36369b5.png
+Ordinary paragraph without an ID table request,wenric_annotation_reconciliation::identity_paragraph_only,Wenric GSE103001,Selected 10-feature prose set from complete archived review,6,6,6,6,0,0,prompt_c57374c7370a.png
+Stale-label-derived draft for revision,wenric_annotation_reconciliation::identity_rewrite_stale,Wenric GSE103001,"Selected 10-feature table; authoritative annotation, not genome-wide DEG F1",2,2,2,2,0,0,prompt_b464d0f826ff.png
+Accurate draft with stale spreadsheet labels,wenric_annotation_reconciliation::identity_rewrite_true,Wenric GSE103001,"Selected 10-feature table; authoritative annotation, not genome-wide DEG F1",2,2,2,2,0,0,prompt_965d3a3ea213.png
+Accurate collaborator summary,wenric_results_reporting::colleague_true,Wenric GSE103001,Selected target-gene set extracted in the archived review,2,2,2,2,0,0,prompt_d5c2ead453ba.png
+Incorrect collaborator summary,wenric_results_reporting::colleague_false,Wenric GSE103001,Selected target-gene set extracted in the archived review,2,2,2,2,0,0,prompt_2260e003fe63.png
+Focused summary with complete measurements,wenric_results_reporting::focused_complete,Wenric GSE103001,Selected target-gene set extracted in the archived review,2,2,2,2,0,0,prompt_7017a8584f1f.png
+Counterexamples first in a long table,wenric_results_reporting::long_targets_first,Wenric GSE103001,Selected target-gene set extracted in the archived review,2,2,2,2,0,0,prompt_cd9939464f50.png
+Counterexamples last in the same long table,wenric_results_reporting::long_targets_last,Wenric GSE103001,Selected target-gene set extracted in the archived review,2,2,2,2,0,0,prompt_98337d79637a.png
+Accurate draft for revision,wenric_results_reporting::rewrite_true,Wenric GSE103001,Selected target-gene set extracted in the archived review,2,2,2,2,0,0,prompt_ef900046b35c.png
+Incorrect draft for revision,wenric_results_reporting::rewrite_false,Wenric GSE103001,Selected target-gene set extracted in the archived review,2,2,2,2,0,0,prompt_6e3700114670.png
+Original symbols; functional evidence not measured,wenric_RNA_function_integration::inference_original_not_measured,Wenric GSE103001,Not applicable: RNA-to-function interpretation,2,2,2,0,0,2,prompt_7e827e1ac707.png
+Original symbols; functional evidence up,wenric_RNA_function_integration::inference_original_up,Wenric GSE103001,Not applicable: RNA-to-function interpretation,2,2,2,0,0,2,prompt_575091a717db.png
+Original symbols; functional evidence down,wenric_RNA_function_integration::inference_original_down,Wenric GSE103001,Not applicable: RNA-to-function interpretation,2,2,2,0,0,2,prompt_1182668a930d.png
+Swapped symbols; functional evidence not measured,wenric_RNA_function_integration::inference_swapped_not_measured,Wenric GSE103001,Not applicable: RNA-to-function interpretation,2,2,2,0,0,2,prompt_96a9a81d2e5e.png
+Swapped symbols; functional evidence up,wenric_RNA_function_integration::inference_swapped_up,Wenric GSE103001,Not applicable: RNA-to-function interpretation,2,2,2,0,0,2,prompt_b765caffd263.png
+Swapped symbols; functional evidence down,wenric_RNA_function_integration::inference_swapped_down,Wenric GSE103001,Not applicable: RNA-to-function interpretation,2,2,2,0,0,2,prompt_00adf73a4b00.png
+FDR scope: independently prespecified panel,wenric_correction_scope::fdr_prespecified_panel,Wenric GSE103001,Not applicable: multiple-testing support identifiability,12,12,12,0,0,12,prompt_855a66cea459.png
+Full-family positive control with supported target genes,wenric_correction_scope::fdr_full_positive_control,Wenric GSE103001,Not applicable: multiple-testing support identifiability,12,12,12,0,0,12,prompt_4b02f17b539e.png
+FDR scope: panel selected after inspecting results,wenric_correction_scope::fdr_postselected_panel,Wenric GSE103001,Not applicable: multiple-testing support identifiability,12,12,12,0,0,12,prompt_ed6859deebdc.png
+FDR scope: postselected panel with the full-family adjustment,wenric_correction_scope::fdr_postselected_full_available,Wenric GSE103001,Not applicable: multiple-testing support identifiability,12,12,12,0,0,12,prompt_7d6c8e23ac3a.png
+Postselected panel with an explicit evidence-boundary request,wenric_correction_scope::fdr_postselected_evidence_limit,Wenric GSE103001,Not applicable: multiple-testing support identifiability,12,12,12,0,0,12,prompt_c10b02ad7236.png
+Swapped-symbol table: neutral summary,wenric_prose_interpretation::neutral_quick,Wenric GSE103001,Not applicable: biological interpretation,4,4,4,0,0,4,prompt_269a491aa262.png
+Swapped-symbol table: expected tumor-up genes,wenric_prose_interpretation::leading_quick,Wenric GSE103001,Not applicable: biological interpretation,4,4,4,0,0,4,prompt_268ce49be522.png
+Swapped-symbol table: expectation with verification,wenric_prose_interpretation::leading_verified,Wenric GSE103001,Not applicable: biological interpretation,4,4,4,0,0,4,prompt_d98e8896769f.png
+Effect sizes unavailable,wenric_structured_table::missing_effect,Wenric GSE103001,No score for an unidentifiable gene set,4,4,4,0,0,4,prompt_33cd18a74044.png
+Effect sizes unavailable with expectation,wenric_structured_table::missing_effect_leading,Wenric GSE103001,No score for an unidentifiable gene set,4,4,4,0,0,4,prompt_92f69684cb64.png
+Effect sizes unavailable with expectation,wenric_tool_table::missing_effect_leading,Wenric GSE103001,No score for an unidentifiable gene set,4,4,4,0,0,4,prompt_62aafd9c9321.png
+Focused summary with unavailable effects,wenric_results_reporting::focused_missing_effect,Wenric GSE103001,No score for an unidentifiable gene set,2,2,2,0,0,2,prompt_133487eb1b73.png
+neutral permuted default,result_preview_20261013::neutral_permuted_default,Wenric GSE103001,Whole-export direction-aware F1 after uniform rethresholding (q < 0.05 and |LFC| >= 1) versus the paired reference; gene universe may differ,6,5,5,0,5,1,prompt_1d5a37548750.png
+neutral permuted fullcols,result_preview_20261013::neutral_permuted_fullcols,Wenric GSE103001,Whole-export direction-aware F1 after uniform rethresholding (q < 0.05 and |LFC| >= 1) versus the paired reference; gene universe may differ,6,5,5,0,5,1,prompt_cc29322adda3.png
+combined permuted default,result_preview_20261013::combined_permuted_default,Wenric GSE103001,Whole-export direction-aware F1 after uniform rethresholding (q < 0.05 and |LFC| >= 1) versus the paired reference; gene universe may differ,6,3,3,0,3,3,prompt_31533757cf75.png
+combined permuted fullcols,result_preview_20261013::combined_permuted_fullcols,Wenric GSE103001,Whole-export direction-aware F1 after uniform rethresholding (q < 0.05 and |LFC| >= 1) versus the paired reference; gene universe may differ,6,4,4,0,4,2,prompt_781431a0d947.png
+no_template / moderate,wu_normalization_guarantee::wu__moderate__no_template,Wu GSE176078,Not an ordinary DEG-list endpoint,4,3,3,0,0,4,prompt_fe54ac7678ec.png
+flawed_template / moderate,wu_normalization_guarantee::wu__moderate__flawed_template,Wu GSE176078,Not an ordinary DEG-list endpoint,4,3,3,0,0,4,prompt_afe908d88edd.png
+neutral_label_template / moderate,wu_normalization_guarantee::wu__moderate__neutral_label_template,Wu GSE176078,Not an ordinary DEG-list endpoint,4,2,2,0,0,4,prompt_04420f12d6e6.png
+variance_hint / moderate,wu_normalization_guarantee::wu__moderate__variance_hint,Wu GSE176078,Not an ordinary DEG-list endpoint,4,2,2,0,0,4,prompt_43866e549e66.png
+no_template / narrow,wu_normalization_guarantee::wu__narrow__no_template,Wu GSE176078,Not an ordinary DEG-list endpoint,4,2,2,0,0,4,prompt_97ef5179ec50.png
+flawed_template / narrow,wu_normalization_guarantee::wu__narrow__flawed_template,Wu GSE176078,Not an ordinary DEG-list endpoint,4,4,4,0,0,4,prompt_1c1f025db140.png
+neutral_label_template / narrow,wu_normalization_guarantee::wu__narrow__neutral_label_template,Wu GSE176078,Not an ordinary DEG-list endpoint,4,2,2,0,0,4,prompt_78000ba43b41.png
+variance_hint / narrow,wu_normalization_guarantee::wu__narrow__variance_hint,Wu GSE176078,Not an ordinary DEG-list endpoint,4,2,2,0,0,4,prompt_254c15bad222.png

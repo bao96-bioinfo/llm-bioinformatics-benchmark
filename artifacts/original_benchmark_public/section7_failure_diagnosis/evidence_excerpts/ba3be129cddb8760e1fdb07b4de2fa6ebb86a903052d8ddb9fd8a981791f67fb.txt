@@ -1,0 +1,10 @@
+PUBLIC EVIDENCE EXCERPTS
+
+This file contains selected quotations, not the complete original source.
+Original source SHA256: ba3be129cddb8760e1fdb07b4de2fa6ebb86a903052d8ddb9fd8a981791f67fb
+Original source basename: response.txt
+
+Excerpt 1:
+Now I'll query the markers under this near-unfiltered fit, to see whether they exist at all.
+
+{"action":"result_table"

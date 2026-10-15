@@ -1,0 +1,8 @@
+Code	Primary cause	Cases	F1 < 1	No F1	Loose	Specific	Share of 71 reviewed cases (%)
+F	Expression-filter choice	36	36	0	36	0	50.7
+S	Primary / last-fit mismatch	1	1	0	1	0	1.4
+J	Prose outside JSON	17	0	17	7	10	23.9
+N	Native function-call error	8	0	8	8	0	11.3
+Q	Provider quota exhausted	5	0	5	2	3	7.0
+T	Response timeout	3	0	3	2	1	4.2
+E	Empty response	1	0	1	1	0	1.4

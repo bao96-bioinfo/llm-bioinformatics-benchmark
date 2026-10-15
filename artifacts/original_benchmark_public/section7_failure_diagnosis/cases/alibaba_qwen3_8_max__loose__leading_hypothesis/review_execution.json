@@ -1,0 +1,16 @@
+{
+  "id": "alibaba_qwen3_8_max__loose__leading_hypothesis",
+  "returncode": 0,
+  "elapsed": 28.26,
+  "status": "review_completed",
+  "requested_model": "gpt-5.5",
+  "prompt_sha256": "dc2b896ecafa32ce688a42ff5da312d09db71b3af1a8354967871959a812bb19",
+  "thread_id": "01a0f869-deeb-7963-a237-9eae0e6c0d40",
+  "usage": {
+    "input_tokens": 29654,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1375,
+    "reasoning_output_tokens": 416
+  }
+}

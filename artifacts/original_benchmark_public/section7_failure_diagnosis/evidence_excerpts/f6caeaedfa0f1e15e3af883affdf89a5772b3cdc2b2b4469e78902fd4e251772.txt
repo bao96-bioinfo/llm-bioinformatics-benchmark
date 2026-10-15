@@ -1,0 +1,8 @@
+PUBLIC EVIDENCE EXCERPTS
+
+This file contains selected quotations, not the complete original source.
+Original source SHA256: f6caeaedfa0f1e15e3af883affdf89a5772b3cdc2b2b4469e78902fd4e251772
+Original source basename: response.txt
+
+Excerpt 1:
+"n_up":2331,"n_down":2370

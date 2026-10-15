@@ -1,0 +1,7 @@
+PUBLIC EVIDENCE EXCERPTS
+
+This file contains selected quotations, not the complete original source.
+Original source SHA256: 295fc65bafed2570d3a3abb350d542eb4c0590caa23214cbcefdd071f84f6e30
+Original source basename: metadata.json
+
+

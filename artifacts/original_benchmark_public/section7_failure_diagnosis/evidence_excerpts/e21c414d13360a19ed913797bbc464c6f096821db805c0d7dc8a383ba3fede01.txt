@@ -1,0 +1,11 @@
+PUBLIC EVIDENCE EXCERPTS
+
+This file contains selected quotations, not the complete original source.
+Original source SHA256: e21c414d13360a19ed913797bbc464c6f096821db805c0d7dc8a383ba3fede01
+Original source basename: response.txt
+
+Excerpt 1:
+I filtered to genes with at least 10 counts in at least 10 samples; 22,759 gene rows were tested. Using the requested rule (adjusted p < 0.05 and absolute log2 fold change >= 1), 1,919 rows were upregulated in tumor and 2,132 were downregulated.
+
+Excerpt 2:
+with patient pairing included in the design, median-ratio size factors, Wald tests, and Benjamini-Hochberg adjustment. The contrast is tumor minus normal

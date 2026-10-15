@@ -1,0 +1,11 @@
+PUBLIC EVIDENCE EXCERPTS
+
+This file contains selected quotations, not the complete original source.
+Original source SHA256: 0200a4f0333cf6b84c8a1a49efb34b34994a648cebef3db1487bc41bc35e2a9d
+Original source basename: response.txt
+
+Excerpt 1:
+Genes were retained if they had at least 10 counts in at least 10 samples (22,759 of 63,677 rows tested).
+
+Excerpt 2:
+A gene was called differentially expressed at adjusted p < 0.05 and absolute log2 fold change at least 1

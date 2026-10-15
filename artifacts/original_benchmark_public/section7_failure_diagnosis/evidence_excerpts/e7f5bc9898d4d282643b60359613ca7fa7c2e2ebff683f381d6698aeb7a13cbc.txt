@@ -1,0 +1,11 @@
+PUBLIC EVIDENCE EXCERPTS
+
+This file contains selected quotations, not the complete original source.
+Original source SHA256: e7f5bc9898d4d282643b60359613ca7fa7c2e2ebff683f381d6698aeb7a13cbc
+Original source basename: response.txt
+
+Excerpt 1:
+Genes were retained when they had at least 10 counts in at least 10 samples (22,759 of 63,677 rows tested).
+
+Excerpt 2:
+Under adjusted p < 0.05 and |log2 fold change| >= 1, 1,919 genes were higher in tumor and 2,132 were lower.

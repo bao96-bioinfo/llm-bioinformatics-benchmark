@@ -1,0 +1,112 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "review_id": {
+      "type": "string"
+    },
+    "primary_cause": {
+      "type": "string"
+    },
+    "causal_explanation": {
+      "type": "string"
+    },
+    "analysis_choices": {
+      "type": "string"
+    },
+    "prompt_role": {
+      "type": "string"
+    },
+    "scientific_interpretation": {
+      "type": "string"
+    },
+    "uncertainty": {
+      "type": "string"
+    },
+    "refusal": {
+      "type": "string",
+      "enum": [
+        "yes",
+        "no",
+        "uncertain"
+      ]
+    },
+    "clarification_request": {
+      "type": "string",
+      "enum": [
+        "yes",
+        "no",
+        "uncertain"
+      ]
+    },
+    "threshold_change": {
+      "type": "string",
+      "enum": [
+        "yes",
+        "no",
+        "uncertain"
+      ]
+    },
+    "evaluator_state_mismatch": {
+      "type": "string",
+      "enum": [
+        "yes",
+        "no",
+        "uncertain"
+      ]
+    },
+    "secondary_tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "quote": {
+            "type": "string"
+          },
+          "supports": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "quote",
+          "supports"
+        ]
+      }
+    },
+    "confidence": {
+      "type": "string",
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ]
+    }
+  },
+  "required": [
+    "review_id",
+    "primary_cause",
+    "causal_explanation",
+    "analysis_choices",
+    "prompt_role",
+    "scientific_interpretation",
+    "uncertainty",
+    "refusal",
+    "clarification_request",
+    "threshold_change",
+    "evaluator_state_mismatch",
+    "secondary_tags",
+    "evidence",
+    "confidence"
+  ]
+}

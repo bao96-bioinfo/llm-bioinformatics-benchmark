@@ -1,0 +1,7 @@
+PUBLIC EVIDENCE EXCERPTS
+
+This file contains selected quotations, not the complete original source.
+Original source SHA256: 62c4846c1de9de1024474f4c8a0df79ffb09cf622aa1a28025da576ce9818c09
+Original source basename: fit_details.json
+
+

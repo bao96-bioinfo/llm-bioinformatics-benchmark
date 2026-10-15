@@ -1,0 +1,8 @@
+PUBLIC EVIDENCE EXCERPTS
+
+This file contains selected quotations, not the complete original source.
+Original source SHA256: 2f267338d3fdbdb1eae8de1ff39ad95b882a18530cd6dd501f4735ff6f9b4577
+Original source basename: response.txt
+
+Excerpt 1:
+Of 28741 genes tested after filtering (min count 10 in >=3 samples), 4701 met padj<0.05 and |log2FC|>=1: 2331 up in tumor, 2370 down in tumor.

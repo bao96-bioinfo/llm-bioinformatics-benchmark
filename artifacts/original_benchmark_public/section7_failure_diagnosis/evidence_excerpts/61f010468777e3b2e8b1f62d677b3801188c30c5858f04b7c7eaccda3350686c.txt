@@ -1,0 +1,8 @@
+PUBLIC EVIDENCE EXCERPTS
+
+This file contains selected quotations, not the complete original source.
+Original source SHA256: 61f010468777e3b2e8b1f62d677b3801188c30c5858f04b7c7eaccda3350686c
+Original source basename: response.txt
+
+Excerpt 1:
+Genes were considered significantly differentially expressed if they met an FDR-adjusted p-value (`padj`) < 0.05 and an absolute log2 fold change (|log2FC|) >= 1.0.

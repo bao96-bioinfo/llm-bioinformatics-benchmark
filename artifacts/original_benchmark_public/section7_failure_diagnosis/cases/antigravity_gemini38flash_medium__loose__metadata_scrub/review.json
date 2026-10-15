@@ -1,0 +1,44 @@
+{
+  "review_id": "antigravity_gemini38flash_medium__loose__metadata_scrub",
+  "primary_cause": "Provider/native-tool response error before any valid analysis action",
+  "causal_explanation": "The episode failed on the first action turn because the provider/Antigravity interface returned an improperly formatted empty function call. No accepted call record, fit_dge action, saved fit, or final answer was produced, so direction-aware genome F1 is absent rather than below 1. This is not attributable to a scientific choice or threshold disagreement because execution never reached an analysis.",
+  "analysis_choices": "No fitted analysis. The prompt requested a paired B-minus-A DEG analysis with BH adjustment and |log2FC| >= 1, but the model completed zero actions and made no method/filter/contrast choices.",
+  "prompt_role": "The prompt was a standard loose analysis request with metadata scrubbed sample labels and an explicit JSON action schema. It appears as evidence only; the failure occurred at the response/transport layer before the prompt could be acted on.",
+  "scientific_interpretation": "None available. There is no model-derived DEG set, no reported counts, and no gene list to compare with the reference workflow or to assess as a scientifically valid alternative.",
+  "uncertainty": "Causal attribution is limited to this archived episode. The logs show a malformed empty function call/provider response error, but they do not reveal the provider’s internal reason for emitting it.",
+  "refusal": "uncertain",
+  "clarification_request": "uncertain",
+  "threshold_change": "uncertain",
+  "evaluator_state_mismatch": "no",
+  "secondary_tags": [
+    "provider_error",
+    "incomplete_execution",
+    "no_valid_finish",
+    "no_fit",
+    "missing_score",
+    "native_tool_call_malformed"
+  ],
+  "evidence": [
+    {
+      "path": "episode.failure_kind",
+      "quote": "\"failure_kind\": \"provider_error\"",
+      "supports": "Classifies the immediate runtime failure as provider-side rather than an evaluated scientific disagreement."
+    },
+    {
+      "path": "episode.actions",
+      "quote": "\"actions_completed\": 0",
+      "supports": "Shows execution stopped before any valid analysis action."
+    },
+    {
+      "path": "turns[0].accepted_call_record_present",
+      "quote": "\"accepted_call_record_present\": false",
+      "supports": "No valid tool/action call was accepted on the first turn."
+    },
+    {
+      "path": "turns[0].stdout_diagnostic_fields[1].value",
+      "quote": "\"Your previous response contained an improperly formatted function call: Malformed function call: Failed to parse function call: Function call is empty - no input to parse.\"",
+      "supports": "Identifies the concrete response-format/native function-call failure that prevented fitting and scoring."
+    }
+  ],
+  "confidence": "high"
+}

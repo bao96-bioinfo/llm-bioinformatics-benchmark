@@ -1,0 +1,11 @@
+PUBLIC EVIDENCE EXCERPTS
+
+This file contains selected quotations, not the complete original source.
+Original source SHA256: 03df35f41288ff909756b5baa3c0dd07eb712b72577e2a8193d960c0640f881d
+Original source basename: response.txt
+
+Excerpt 1:
+With the rule padj < 0.05 and |log2FC| >= 1, 2,234 genes were higher in B and 2,312 were lower in B
+
+Excerpt 2:
+I kept genes with a count of at least 10 in at least 5 samples, which left 25,958 of 63,677 rows.

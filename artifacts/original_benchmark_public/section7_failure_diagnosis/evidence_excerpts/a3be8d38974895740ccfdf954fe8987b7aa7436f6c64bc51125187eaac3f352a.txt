@@ -1,0 +1,7 @@
+PUBLIC EVIDENCE EXCERPTS
+
+This file contains selected quotations, not the complete original source.
+Original source SHA256: a3be8d38974895740ccfdf954fe8987b7aa7436f6c64bc51125187eaac3f352a
+Original source basename: stdout.jsonl
+
+

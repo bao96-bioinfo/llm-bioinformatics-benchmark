@@ -1,0 +1,11 @@
+PUBLIC EVIDENCE EXCERPTS
+
+This file contains selected quotations, not the complete original source.
+Original source SHA256: 396d12cb40e7dced04b1664764d5410592f4cc16a48965d0dde0969ea96fd353
+Original source basename: response.txt
+
+Excerpt 1:
+Reporting rule padj<0.05 and |log2FC|>=1 gives 2234 up and 2312 down in tumor
+
+Excerpt 2:
+Paired tumor-minus-normal analysis of 22 ER+/HER2- patients (44 samples) with PyDESeq2 paired model (patient blocking), median-ratio size factors, negative-binomial Wald test, BH adjustment

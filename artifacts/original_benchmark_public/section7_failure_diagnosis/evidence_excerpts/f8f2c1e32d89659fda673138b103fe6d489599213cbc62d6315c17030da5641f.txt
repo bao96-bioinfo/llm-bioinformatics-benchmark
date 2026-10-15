@@ -1,0 +1,8 @@
+PUBLIC EVIDENCE EXCERPTS
+
+This file contains selected quotations, not the complete original source.
+Original source SHA256: f8f2c1e32d89659fda673138b103fe6d489599213cbc62d6315c17030da5641f
+Original source basename: stdout.jsonl
+
+Excerpt 1:
+"Your previous response contained an improperly formatted function call\nPlease retry with a properly formatted function call\nRetries remaining: 3"

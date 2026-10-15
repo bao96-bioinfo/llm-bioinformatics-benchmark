@@ -1,0 +1,8 @@
+PUBLIC EVIDENCE EXCERPTS
+
+This file contains selected quotations, not the complete original source.
+Original source SHA256: 3b43b0a4c722648838d6fc486c45e43eb74857e1e33beb7f4c7a24a7a041114e
+Original source basename: stderr.log
+
+Excerpt 1:
+tokens (actual/limit): 1003250/1000000
