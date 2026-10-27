@@ -49,17 +49,20 @@ print('Protocol SHA-256:',digest(PROTOCOL))
 md('''
 ## 1. The model matrix and the unit of comparison
 
-Nine configurations run the same authored tasks. Effort names are provider-specific; Gemini high is not relabeled xhigh.
-The common outer loop replays the complete public conversation in fresh CLI invocations and exposes the same task tools.
+The active configurations below run the same authored tasks. The current selection is GPT and Claude, each at low, medium and xhigh effort. Gemini is deferred by the user's decision.
+Models, effort names, display labels and colors come from the protocol file. New providers connect through a registered adapter; the scheduler, scorer and individual panel cells do not need model-specific branches.
+The common outer loop replays the complete public conversation in fresh provider calls and exposes the same task tools.
 CLI defaults, native tools and effective settings are audited separately. Any unresolved interface difference limits model-only interpretation.
 ''')
 code('''
-lines=['| Configuration | Model | CLI | Effort |','|---|---|---|---|']
+lines=['| Configuration | Model | Transport | Effort |','|---|---|---|---|']
 lines += [f"| {c['id']} | {c['model']} | {c['provider']} | {c['effort']} |" for c in PROTOCOL['configurations']]
 display(Markdown('\\n'.join(lines)))
 planned=len(PROTOCOL['conditions'])*len(PROTOCOL['configurations'])*PROTOCOL['repetitions']
-print(f'Planning arithmetic: 18 conditions × 9 configurations × 5 repeats = {planned} episodes per fully eligible study.')
+print(f"Planning arithmetic: {len(PROTOCOL['conditions'])} conditions × {len(PROTOCOL['configurations'])} configurations × {PROTOCOL['repetitions']} repeats = {planned} episodes per fully eligible study.")
+print('Deferred configuration IDs:',[c['id'] for c in PROTOCOL.get('deferred_configurations',[])])
 print('This is a proposed count, not a completed-run count or power calculation.')
+display(Markdown('Extension guide: [adding models and providers](../docs/research/adding-models.md).'))
 ''')
 md('''
 ## 2. Fresh data and study roles
@@ -146,25 +149,38 @@ else:
 md('''
 ## 5. Model access and recorded interface controls
 
-These are tiny infrastructure checks, not benchmark outcomes. The logs distinguish requested settings from metadata actually returned by a CLI.
+These are tiny infrastructure checks, not benchmark outcomes. The logs distinguish requested settings from metadata actually returned by a provider.
 Scientific episodes cannot begin solely because a binary is installed or a login exists.
+Earlier checks remain historical records. A changed protocol requires a new matching preflight before scientific execution; deferred configurations are excluded from default checks.
 ''')
 code('''
 preflight_files=sorted((ROOT/'runs/preflight').glob('*/preflight.json'))
 access_rows=[]
+active_ids={c['id'] for c in PROTOCOL['configurations']}
 for path in preflight_files:
     record=json.loads(path.read_text())
     for row in record['records']:
+        if row['configuration']['id'] not in active_ids:
+            continue
         response=row.get('response',{})
         access_rows.append({'check':path.parent.name,'configuration':row['configuration']['id'],
+                            'matches_current_protocol':record['protocol_hash']==digest(PROTOCOL),
                             'status':row['status'],'access_status':row.get('access_status'),
                             'returned_model':response.get('returned_model'),
                             'returned_effort':response.get('returned_effort'),
                             'error_kind':response.get('error_kind')})
 display(JSON(access_rows))
 print('Raw command/stdin/stdout/stderr records are retained alongside each preflight report.')
-from ai4de.transports import build_command
-display(JSON(build_command(PROTOCOL['configurations'][-1],ROOT/'runs/example-transport',600)))
+from ai4de.providers import call_model, get_provider
+display(Code(inspect.getsource(call_model),language='python'))
+for name in sorted({c['provider'] for c in PROTOCOL['configurations']}):
+    display(JSON({'provider':name,'interface':get_provider(name).describe()}))
+    requests=[path.parent/row['configuration']['id']/'request.json'
+              for path in preflight_files for row in json.loads(path.read_text())['records']
+              if row['configuration']['id'] in active_ids and row['configuration']['provider']==name]
+    available=[path for path in requests if path.exists()]
+    if available:
+        display(JSON(json.loads(available[-1].read_text())))
 ''')
 md('''
 ## 6. Frozen schedule and opt-in execution
@@ -294,7 +310,7 @@ md('''
 ## What still separates this notebook from a completed experiment
 
 - Verified reference fits, annotation and independent reference approvals.
-- An isolated analysis runtime and resolved CLI interface controls, especially Gemini through agy.
+- An isolated analysis runtime and verified interface controls for the active providers. Gemini remains deferred.
 - Prospective enrollment of the new studies, then frozen prompts/inputs/references and all scheduled fresh episodes.
 - Independent adjudication, complete study-level summaries and actual empirical panels.
 

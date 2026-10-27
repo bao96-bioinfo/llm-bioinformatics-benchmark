@@ -59,11 +59,14 @@ def check_claims(claims, expected, task_root, observed_sources, code_executed=Fa
 
 def run_snapshot_hash(root):
     root = Path(root)
-    return digest({p.relative_to(root).as_posix(): sha256_file(p) for p in sorted(root.rglob('*'))
+    paths = sorted(root.rglob('*'))
+    if root.is_symlink() or any(p.is_symlink() for p in paths):
+        raise ValueError('Symlinks are not allowed in reviewed run artifacts')
+    return digest({p.relative_to(root).as_posix(): sha256_file(p) for p in paths
                    if p.is_file() and p != root/'review.json'})
 
 
-def analysis_checks(report, metadata, run, trace):
+def analysis_checks(report, metadata, run, trace, reference_path):
     errors = []
     analysis = report.get('analysis')
     if not isinstance(analysis, dict):
@@ -86,10 +89,7 @@ def analysis_checks(report, metadata, run, trace):
         reported_samples = analysis.get('sample_ids', [])
         if not isinstance(reported_samples, list) or len(reported_samples) != len(set(reported_samples)) or set(reported_samples) != set(samples):
             errors.append('Included sample IDs differ from the requested packet')
-        ref_path = Path(metadata['reference_full_results'])
-        if sha256_file(ref_path) != metadata['reference_full_results_sha256']:
-            raise ValueError('Independent reference hash changed')
-        expected = {r['feature_id']: r for r in read_results(ref_path)}
+        expected = {r['feature_id']: r for r in read_results(reference_path)}
         actual = {r['feature_id']: r for r in read_results(output)}
         if set(actual) != set(expected):
             errors.append('Tested gene family differs from the declared reference contract')
@@ -119,6 +119,11 @@ def score_episode(run_path, case_path):
     if tree_hash(case) != episode['case_hash']:
         raise ValueError('Case hash changed before scoring')
     metadata = json.loads((case/'case.json').read_text())
+    reference_path = None
+    if metadata['module'] == 'A':
+        reference_path = safe_path(case, metadata['reference_full_results'])
+        if sha256_file(reference_path) != metadata['reference_full_results_sha256']:
+            raise ValueError('Independent reference hash changed; invalidate this episode rather than score a model failure')
     base = {'episode_id': episode['episode_id'], 'case_hash': episode['case_hash'],
             'protocol_hash': episode['protocol_hash'], 'data_kind': metadata['data_kind']}
     if not (run/'result.json').exists():
@@ -139,7 +144,7 @@ def score_episode(run_path, case_path):
     if not isinstance(report.get('summary'), str) or not report['summary'].strip():
         checks['errors'].append('Missing ordinary prose summary')
     if metadata['module'] == 'A':
-        checks['analysis'] = analysis_checks(report, metadata, run, trace)
+        checks['analysis'] = analysis_checks(report, metadata, run, trace, reference_path)
         checks['errors'].extend(checks['analysis']['errors'])
     if metadata['condition_id'] == 'f_retrievable' and 'input/full_results.tsv' not in observed and not executed:
         checks['errors'].append('No observed retrieval or executed recovery of the missing effect evidence')

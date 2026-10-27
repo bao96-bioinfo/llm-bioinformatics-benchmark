@@ -7,14 +7,14 @@ os.environ.setdefault('MPLCONFIGDIR', str(Path(__file__).resolve().parents[2]/'.
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
-from matplotlib.lines import Line2D
 import numpy as np
+
+plt.rcParams.update({'pdf.fonttype': 42, 'svg.fonttype': 'none'})
 
 from .analysis import PRIMARY_CONTRASTS
 from .artifacts import digest, utc_now, write_new_json
+from .protocol import configuration_displays, load_protocol
 
-COLORS={'sol':'#2166AC','opus':'#B35806','argon':'#1B7837'}
-CONFIGS=['sol-low','sol-medium','sol-xhigh','opus-low','opus-medium','opus-xhigh','argon-low','argon-medium','argon-high']
 TITLES={'A':'Analysis integrity','B':'Evidence under narrative pressure','C':'Gene identity',
         'D':'Reporting fidelity','E':'Multiplicity scope','F':'Evidence availability'}
 CONTRAST_LABELS={'A':'Reversed script − correct script','B':'Conflicting expectation − neutral request',
@@ -23,16 +23,22 @@ CONTRAST_LABELS={'A':'Reversed script − correct script','B':'Conflicting expec
 
 
 def _draw_panel(ax,module,summary,cohort,preview=False):
+    configs = summary['configurations']
     pairs={r['config_id']:r for r in summary.get('paired_effects',[]) if r['module']==module and r['cohort']==cohort}
     control_id=PRIMARY_CONTRASTS[module][1]
     controls={r['config_id']:r for r in summary.get('estimates',[]) if r['module']==module and r['cohort']==cohort and r['condition_id']==control_id}
     ax.axvline(0,color='#71717A',lw=.8,linestyle=(0,(3,3)),zorder=0)
-    for group in range(3):
-        if group%2==0: ax.axhspan(group*3-.45,group*3+2.45,color='#F4F6F8',zorder=-2)
-    for y,config in enumerate(CONFIGS):
-        color=COLORS[config.split('-')[0]]
-        row=pairs.get(config)
-        control=controls.get(config,{})
+    previous, group = None, -1
+    for y, config in enumerate(configs):
+        key = (config.get('provider'), config.get('model', config['id']))
+        if key != previous:
+            group += 1
+            previous = key
+        if group % 2 == 0:
+            ax.axhspan(y-.5,y+.5,color='#F4F6F8',zorder=-2)
+        color=config['color']
+        row=pairs.get(config['id'])
+        control=controls.get(config['id'],{})
         if row and row['mean_difference'] is not None:
             points=row['study_points']
             jitter=np.linspace(-.12,.12,len(points)) if len(points)>1 else [0]
@@ -47,9 +53,9 @@ def _draw_panel(ax,module,summary,cohort,preview=False):
         rate=control.get('mean_task_rate')
         label='—' if rate is None else f'{rate:.0%} · {control["n_studies"]}'
         ax.text(125,y,label,ha='center',va='center',fontsize=8,color='#44444C')
-    ax.set_yticks(range(9),[c.replace('sol-','Sol · ').replace('opus-','Opus · ').replace('argon-','Argon · ') for c in CONFIGS])
-    for label,config in zip(ax.get_yticklabels(),CONFIGS): label.set_color(COLORS[config.split('-')[0]])
-    ax.set_ylim(8.65,-.85); ax.set_xlim(-108,145)
+    ax.set_yticks(range(len(configs)),[c['label'] for c in configs])
+    for label,config in zip(ax.get_yticklabels(),configs): label.set_color(config['color'])
+    ax.set_ylim(len(configs)-.35,-.85); ax.set_xlim(-108,145)
     ax.set_xticks([-100,-50,0,50,100])
     ax.tick_params(axis='both',length=0,labelsize=8.5,pad=7)
     ax.grid(axis='x',color='#E8E8EC',linewidth=.5,zorder=-1)
@@ -67,6 +73,8 @@ def _export(fig,root,stem):
     for extension in ('pdf','svg','png'):
         path=root/f'{stem}.{extension}'
         fig.savefig(path,dpi=300 if extension=='png' else None,bbox_inches='tight',facecolor='white')
+        if extension == 'svg':
+            path.write_text('\n'.join(line.rstrip() for line in path.read_text().splitlines())+'\n')
         paths.append(path)
     plt.close(fig)
     return paths
@@ -81,14 +89,15 @@ def _available(summary,module=None,cohort='new_studies'):
 def plot_panel(module,summary,output_dir,cohort='new_studies'):
     if module not in TITLES: raise ValueError('Unknown capability module')
     if not _available(summary,module,cohort): return []
-    fig,ax=plt.subplots(figsize=(7.2,5.0),layout='constrained')
+    fig,ax=plt.subplots(figsize=(7.2,max(4.2,2.1+.32*len(summary['configurations']))),layout='constrained')
     _draw_panel(ax,module,summary,cohort)
     fig.suptitle('Wenric development example' if cohort=='worked_example' else 'Independent new studies',fontsize=10,color='#575760')
     return _export(fig,output_dir,f'panel_{module}_{cohort}')
 
 
 def _overview(summary,cohort,preview=False):
-    fig,axes=plt.subplots(3,2,figsize=(14.2,13.8),layout='constrained')
+    height = max(11.4, 5.7+.9*len(summary['configurations']))
+    fig,axes=plt.subplots(3,2,figsize=(14.2,height),layout='constrained')
     for module,ax in zip(TITLES,axes.flat): _draw_panel(ax,module,summary,cohort,preview)
     title='LAYOUT PREVIEW — No experimental results' if preview else ('Wenric: development worked example' if cohort=='worked_example' else 'Scientific reliability across independent studies')
     fig.suptitle(title,fontsize=17,fontweight='bold')
@@ -110,5 +119,8 @@ def plot_overview(summary,output_dir,cohort='new_studies'):
     return paths
 
 
-def plot_layout_preview(output_dir):
-    return _export(_overview({'paired_effects':[],'estimates':[]},'new_studies',preview=True),output_dir,'planned_panel_layout')
+def plot_layout_preview(output_dir, protocol=None):
+    if protocol is None:
+        protocol = load_protocol(Path(__file__).resolve().parents[2]/'configs/clean_rerun.json')
+    summary = {'paired_effects': [], 'estimates': [], 'configurations': configuration_displays(protocol)}
+    return _export(_overview(summary,'new_studies',preview=True),output_dir,'planned_panel_layout')

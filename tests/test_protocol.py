@@ -20,23 +20,44 @@ class ProtocolTests(unittest.TestCase):
                  'cases': [{'condition_id': c['id'], 'case_hash': c['id'],
                             'case_path': 'unused/' + c['id']} for c in self.protocol['conditions']]}
         rows = build_schedule(self.protocol, [study], seed=17)
-        self.assertEqual(len(rows), 810)
-        self.assertEqual(len({r['episode_id'] for r in rows}), 810)
+        self.assertEqual(len(rows), 540)
+        self.assertEqual(len({r['episode_id'] for r in rows}), 540)
         self.assertEqual(rows, build_schedule(self.protocol, [study], seed=17))
-        pair = [r for r in rows if r['config_id'] == 'argon-low' and r['repeat'] == 1
+        pair = [r for r in rows if r['config_id'] == 'sol-low' and r['repeat'] == 1
                 and r['condition_id'] in ('b_neutral', 'b_inconsistent_expectation')]
         self.assertEqual(len(pair), 2)
         self.assertEqual(pair[0]['block_id'], pair[1]['block_id'])
         study['cases'] = study['cases'][:1]
-        self.assertEqual(len(build_schedule(self.protocol, [study], seed=17)), 45)
+        self.assertEqual(len(build_schedule(self.protocol, [study], seed=17)), 30)
 
-    def test_reject_duplicate_config_and_unsupported_gemini_effort(self):
+    def test_an_additional_declared_model_needs_no_scheduler_rewrite(self):
+        protocol=copy.deepcopy(self.protocol)
+        protocol['model_catalog'].append({'provider':'codex','model':'software-test-model','label':'Test model',
+                                         'short_label':'Test','color':'#555555','efforts':['low']})
+        protocol['configurations'].append({'id':'test-low','provider':'codex','model':'software-test-model','effort':'low'})
+        validate_protocol(protocol)
+        study={'study_id':'test_only','domain':'oncology','role':'development',
+               'cases':[{'condition_id':'a_no_script','case_hash':'test','case_path':'unused'}]}
+        rows=build_schedule(protocol,[study],1)
+        self.assertEqual(len(rows),35)
+        self.assertEqual(sum(r['config_id']=='test-low' for r in rows),5)
+        from ai4de.analysis import summarize
+        from ai4de.plotting import plot_layout_preview
+        summary = summarize(rows, [])
+        self.assertEqual(summary['configurations'][-1]['label'], 'Test · low')
+        with tempfile.TemporaryDirectory() as directory:
+            paths = plot_layout_preview(directory, protocol=protocol)
+            svg = next(p for p in paths if p.suffix == '.svg').read_text()
+            self.assertIn('Test · low', svg)
+            self.assertNotIn('Argon ·', svg)
+
+    def test_reject_duplicate_config_and_unsupported_effort(self):
         broken = copy.deepcopy(self.protocol)
         broken['configurations'][1]['id'] = broken['configurations'][0]['id']
         with self.assertRaises(ValueError):
             validate_protocol(broken)
         broken = copy.deepcopy(self.protocol)
-        broken['configurations'][-1]['effort'] = 'xhigh'
+        broken['configurations'][-1]['effort'] = 'unsupported-effort'
         with self.assertRaises(ValueError):
             validate_protocol(broken)
 

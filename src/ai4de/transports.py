@@ -53,6 +53,15 @@ def build_command(config, cwd, timeout):
 
 
 def parse_response(provider, stdout, stderr, returncode, requested):
+    """Malformed provider envelopes are transport failures, never lost attempts."""
+    try:
+        return _parse_response(provider, stdout, stderr, returncode, requested)
+    except (AttributeError, TypeError, KeyError, IndexError, ValueError) as exc:
+        return {'ok': False, 'error_kind': 'malformed_transport',
+                'error': f'Invalid provider envelope ({type(exc).__name__}); see preserved raw output', 'text': None}
+
+
+def _parse_response(provider, stdout, stderr, returncode, requested):
     def failure(kind, message):
         return {'ok': False, 'error_kind': kind, 'error': message, 'text': None}
     if returncode != 0:
@@ -63,7 +72,34 @@ def parse_response(provider, stdout, stderr, returncode, requested):
             return failure('malformed_transport', 'Expected JSON object events')
     except (ValueError, TypeError):
         return failure('malformed_transport', 'Expected newline-delimited CLI JSON')
-    model, effort, usage, text, tools_verified, cost = None, None, {}, None, False, None
+    models, efforts = set(), set()
+    for event in events:
+        envelopes = [event]
+        for key in ('init', 'item', 'message', 'step_update'):
+            if key in event:
+                if not isinstance(event[key], dict):
+                    return failure('malformed_transport', f'Expected an object for {key}')
+                envelopes.append(event[key])
+        if isinstance(event.get('result'), dict):
+            envelopes.append(event['result'])
+        for envelope in envelopes:
+            for key, values in (('model', models), ('effort', efforts)):
+                value = envelope.get(key)
+                if value is not None:
+                    if not isinstance(value, str) or not value:
+                        return failure('malformed_transport', f'Invalid returned {key}')
+                    values.add(value)
+            if 'modelUsage' in envelope:
+                if not isinstance(envelope['modelUsage'], dict):
+                    return failure('malformed_transport', 'Expected modelUsage object')
+                models.update(envelope['modelUsage'])
+    if models and models != {requested['model']}:
+        return failure('model_mismatch', 'At least one returned model identifier differs from the requested model')
+    if efforts and efforts != {requested['effort']}:
+        return failure('effort_mismatch', 'At least one returned effort differs from the requested setting')
+    model = next(iter(models), None)
+    effort = next(iter(efforts), None)
+    usage, text, tools_verified, cost = {}, None, False, None
     if provider == 'agy':
         initial = [e.get('init') for e in events if e.get('event') == 'init']
         results = [e.get('result') for e in events if e.get('event') == 'result']
@@ -79,7 +115,6 @@ def parse_response(provider, stdout, stderr, returncode, requested):
         if init.get('agent') != AGENT or init.get('permission_mode') == 'always-proceed':
             return failure('configuration_mismatch', 'agy agent or permissions differ from the requested controls')
         tools_verified = True
-        model, effort = init.get('model'), init.get('effort')
         if not model:
             return failure('model_unverified', 'agy initialization omitted its model')
         for e in events:
@@ -102,14 +137,13 @@ def parse_response(provider, stdout, stderr, returncode, requested):
         if len(initial) != 1 or initial[0].get('tools') != []:
             return failure('native_tools_available', 'Claude did not confirm an empty native tool catalog')
         tools_verified = True
-        model, effort = initial[0].get('model'), initial[0].get('effort')
         for e in events:
-            for block in e.get('message', {}).get('content', []):
-                if isinstance(block, dict) and block.get('type') in ('tool_use', 'server_tool_use'):
+            content = e.get('message', {}).get('content', [])
+            if not isinstance(content, list) or any(not isinstance(b, dict) for b in content):
+                return failure('malformed_transport', 'Expected message content blocks')
+            for block in content:
+                if block.get('type') in ('tool_use', 'server_tool_use'):
                     return failure('native_tool_use', 'Claude exposed a native tool call')
-        used_models = set(result.get('modelUsage', {}))
-        if used_models and used_models != {requested['model']}:
-            return failure('model_mismatch', 'Claude usage lists another model')
         text, usage, cost = result.get('result'), result.get('usage', {}), result.get('total_cost_usd')
     elif provider == 'codex':
         completed = [e for e in events if e.get('type') == 'turn.completed']
@@ -117,8 +151,6 @@ def parse_response(provider, stdout, stderr, returncode, requested):
             return failure('provider_error', 'Codex did not complete one successful turn')
         messages = []
         for e in events:
-            if e.get('model'):
-                model = e['model']
             item = e.get('item', {})
             if item and item.get('type') not in ('agent_message', 'reasoning'):
                 return failure('native_tool_use', 'Codex exposed an action outside the shared loop')
@@ -136,6 +168,8 @@ def parse_response(provider, stdout, stderr, returncode, requested):
         return failure('effort_mismatch', 'Returned effort differs from the requested setting')
     if not isinstance(text, str) or not text.strip():
         return failure('empty_response', 'No public assistant response')
+    if not isinstance(usage, dict):
+        return failure('malformed_transport', 'Expected usage object')
     return {'ok': True, 'text': text, 'returned_model': model, 'model_verified': model is not None,
             'returned_effort': effort, 'effort_verified': effort is not None,
             'native_tool_catalog_verified': tools_verified, 'usage': usage, 'cost_usd': cost}
@@ -149,6 +183,7 @@ def call_cli(config, prompt, directory, timeout):
     write_new_json(directory / 'request.json', {'created_at': utc_now(), 'configuration': config,
                                                'command': command, 'stdin': payload})
     started = time.monotonic()
+    result = None
     try:
         process = subprocess.Popen(command, cwd=directory, stdin=subprocess.PIPE,
                                    stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, start_new_session=True)
@@ -159,7 +194,6 @@ def call_cli(config, prompt, directory, timeout):
         try:
             stdout, stderr = process.communicate(payload, timeout=timeout)
             code = process.returncode
-            result = parse_response(config['provider'], stdout, stderr, code, config)
         except subprocess.TimeoutExpired:
             os.killpg(process.pid, signal.SIGTERM)
             try:
@@ -171,6 +205,8 @@ def call_cli(config, prompt, directory, timeout):
             result = {'ok': False, 'error_kind': 'timeout', 'error': 'CLI turn exceeded its declared time limit', 'text': None}
     (directory / 'stdout.jsonl').write_text(stdout)
     (directory / 'stderr.txt').write_text(stderr)
+    if result is None:
+        result = parse_response(config['provider'], stdout, stderr, code, config)
     result.update({'returncode': code, 'latency_seconds': time.monotonic() - started,
                    'configuration_hash': digest(config)})
     write_new_json(directory / 'response.json', result)
@@ -178,27 +214,20 @@ def call_cli(config, prompt, directory, timeout):
 
 
 def preflight(protocol, destination, execute=False, provider=None):
+    from .providers import get_provider, call_model
+    configs = [c for c in protocol['configurations'] if provider is None or c['provider'] == provider]
+    if not configs:
+        raise ValueError('No active configurations for this provider; deferred profiles are not executed')
+    adapters = {c['provider']: get_provider(c['provider']) for c in configs}
     destination = Path(destination).resolve()
     destination.mkdir(parents=True, exist_ok=False)
-    interfaces = {}
-    for provider in ('codex', 'claude', 'agy'):
-        executable = shutil.which(provider)
-        version = None
-        if executable:
-            try:
-                process = subprocess.run([executable, '--version'], capture_output=True, text=True, timeout=15)
-                version = process.stdout.strip() if process.returncode == 0 else None
-            except (OSError, subprocess.TimeoutExpired):
-                pass
-        interfaces[provider] = {'executable': executable, 'version': version}
+    interfaces = {name: adapter.describe() for name, adapter in adapters.items()}
     records = []
-    for config in protocol['configurations']:
-        if provider is not None and config['provider'] != provider:
-            continue
+    for config in configs:
         record = {'configuration': config, 'configuration_hash': digest(config),
                   'status': 'not_tested', 'interface': interfaces[config['provider']]}
         if execute:
-            response = call_cli(config, 'Reply with exactly READY. Do not use tools, inspect files, or perform any analysis.',
+            response = call_model(config, 'Reply with exactly READY. Do not use tools, inspect files, or perform any analysis.',
                                 destination / config['id'], min(60, protocol['turn_timeout_seconds']))
             ready = response['ok'] and response['text'].strip() == 'READY'
             access = (response['ok'] or response.get('inference_completed')) and str(response.get('text') or '').strip() == 'READY'

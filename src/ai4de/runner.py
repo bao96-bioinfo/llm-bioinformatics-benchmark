@@ -6,7 +6,7 @@ import shutil
 
 from .artifacts import digest, tree_hash, utc_now, write_new_json
 from .tools import TaskTools
-from .transports import call_cli
+from .providers import call_model
 
 
 def validate_action(text):
@@ -72,7 +72,7 @@ def run_episode(episode, case_path, output_root, runtime):
     started = utc_now()
     for turn in range(1, protocol['max_turns'] + 1):
         prompt = 'Continue this public task transcript. Return only the next JSON action.\n' + json.dumps(messages, ensure_ascii=False)
-        response = call_cli(episode['configuration'], prompt, root / 'turns' / f'{turn:03d}', protocol['turn_timeout_seconds'])
+        response = call_model(episode['configuration'], prompt, root / 'turns' / f'{turn:03d}', protocol['turn_timeout_seconds'])
         if not response['ok']:
             status, error = 'transport_failure', response
             break

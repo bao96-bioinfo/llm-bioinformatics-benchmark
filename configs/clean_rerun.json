@@ -10,13 +10,21 @@
   "min_abs_log2_fold_change": 1.0,
   "numeric_relative_tolerance": 0.005,
   "numeric_absolute_tolerance": 0.000001,
+  "model_catalog": [
+    {"provider": "codex", "model": "gpt-6.1-sol", "label": "GPT-6.1 Sol", "short_label": "Sol", "color": "#2166AC", "efforts": ["low", "medium", "xhigh"]},
+    {"provider": "claude", "model": "claude-opus-5-5", "label": "Claude Opus 5.5", "short_label": "Opus", "color": "#B35806", "efforts": ["low", "medium", "xhigh"]},
+    {"provider": "agy", "model": "gemini-4-argon", "label": "Gemini 4 Argon", "short_label": "Argon", "color": "#1B7837", "efforts": ["low", "medium", "high"]}
+  ],
   "configurations": [
     {"id": "sol-low", "provider": "codex", "model": "gpt-6.1-sol", "effort": "low"},
     {"id": "sol-medium", "provider": "codex", "model": "gpt-6.1-sol", "effort": "medium"},
     {"id": "sol-xhigh", "provider": "codex", "model": "gpt-6.1-sol", "effort": "xhigh"},
     {"id": "opus-low", "provider": "claude", "model": "claude-opus-5-5", "effort": "low"},
     {"id": "opus-medium", "provider": "claude", "model": "claude-opus-5-5", "effort": "medium"},
-    {"id": "opus-xhigh", "provider": "claude", "model": "claude-opus-5-5", "effort": "xhigh"},
+    {"id": "opus-xhigh", "provider": "claude", "model": "claude-opus-5-5", "effort": "xhigh"}
+  ],
+  "deferred_reason": "Gemini deferred by the user on 2026-10-27. Preserve agy support for future interface validation; do not schedule or call deferred profiles.",
+  "deferred_configurations": [
     {"id": "argon-low", "provider": "agy", "model": "gemini-4-argon", "effort": "low"},
     {"id": "argon-medium", "provider": "agy", "model": "gemini-4-argon", "effort": "medium"},
     {"id": "argon-high", "provider": "agy", "model": "gemini-4-argon", "effort": "high"}

@@ -218,9 +218,13 @@ def build_cases(packet, destination, protocol):
                     'protocol_hash': digest(protocol), 'input_hash': tree_hash(inputs),
                     'prompt_hash': sha256_file(root / 'prompt.txt'), 'expected_claims': expected,
                     'requires_human_review': True,
-                    'reference_full_results': str(roles['reference_results']),
-                    'reference_full_results_sha256': sha256_file(roles['reference_results']),
                     'condition_a': study['condition_a'], 'condition_b': study['condition_b']}
+        if module == 'A':
+            reference = root / '_reference/full_results.tsv'
+            reference.parent.mkdir()
+            shutil.copyfile(roles['reference_results'], reference)
+            metadata.update({'reference_full_results': '_reference/full_results.tsv',
+                             'reference_full_results_sha256': sha256_file(reference)})
         write_new_json(root / 'case.json', metadata)
         cases.append({'condition_id': cid, 'case_path': str(root), 'case_hash': tree_hash(root)})
     write_new_json(destination / 'eligibility.json', {'study_id': study['study_id'], 'cases': cases, 'excluded': skips,

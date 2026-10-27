@@ -1,6 +1,6 @@
 # Phase 1 Evidence and Pilot Foundation Implementation Plan
 
-Status: historical plan, superseded in part by the user's clean-rerun instruction. Do not execute Task 1 as a plan to reuse historical experimental results. See the [clean-rerun design](../specs/2026-10-27-clean-rerun-design.md); the revised implementation plan must use fresh model outputs and the nine explicitly requested configurations, including Gemini 4 Argon through the `agy` CLI. This file is retained to document the earlier planning state.
+Status: historical plan, superseded in part by the user's clean-rerun instruction. Do not execute Task 1 as a plan to reuse historical experimental results. See the [clean-rerun design](../specs/2026-10-27-clean-rerun-design.md); the revised implementation uses fresh model outputs and six active GPT/Claude configurations, with Gemini deferred by the latest instruction. This file is retained to document the earlier planning state.
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 

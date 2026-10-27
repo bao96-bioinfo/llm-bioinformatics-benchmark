@@ -41,6 +41,13 @@ def study_interval(points, seed=20261027, repetitions=2000):
 
 
 def summarize(schedule, scores):
+    configurations = {}
+    for row in schedule:
+        display = row.get('configuration_display', {'id': row['config_id'], 'label': row['config_id'],
+                                                    'color': '#555555', 'order': 0})
+        if display['id'] != row['config_id'] or (display['id'] in configurations and configurations[display['id']] != display):
+            raise ValueError('Conflicting configuration metadata in the schedule')
+        configurations[display['id']] = display
     indexed = {r['episode_id']:r for r in schedule}
     observed = {s['episode_id']:s for s in scores}
     if len(indexed) != len(schedule) or len(observed) != len(scores):
@@ -103,6 +110,7 @@ def summarize(schedule, scores):
                           'mean_difference':domain_mean(points) if complete else None,
                           'ci':study_interval(points) if complete and group=='new_studies' else None})
     return {'schema_version':1, 'purpose':'scientific_replay', 'n_scheduled':len(schedule), 'n_attempted':len(scores),
+            'configurations':sorted(configurations.values(), key=lambda c: (c['order'], c['id'])),
             'n_missing':len(schedule)-len(scores), 'study_metrics':metrics, 'estimates':estimates, 'paired_effects':pairs,
             'weighting':'Equal studies within domain, then equal eligible domains; Wenric kept separate.',
             'interval_policy':'Domain-stratified study bootstrap, 2000 draws, seed 20261027; only with >=3 studies and >=2 per represented domain. No population interval for Wenric.',

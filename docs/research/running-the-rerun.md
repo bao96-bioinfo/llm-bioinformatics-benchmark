@@ -22,9 +22,13 @@ JupyterLab is an optional viewer (`uv pip install --python .venv/bin/python 'jup
 .venv/bin/python scripts/ai4de.py preflight --execute --output runs/preflight/live-001
 ```
 
-The first command records CLI locations/versions without inference. The second makes nine tiny `READY` requests using explicit requested models and efforts. Gemini always uses `agy`. Outputs, settings, exit codes and errors are retained, and an unavailable configuration returns a nonzero status. Preflight results are infrastructure records, excluded from scientific scores. Use a new output directory for each check. The CLI's requested setting and an exposed returned setting are recorded separately; absent provider metadata is not invented.
+The first command records the active interfaces without inference. The second makes six tiny `READY` requests: GPT-6.1 Sol and Claude Opus 5.5, each at low/medium/xhigh. Gemini is deferred and is never called by these commands. `--provider codex` or `--provider claude` narrows a check to one active provider. Outputs, settings, exit codes and errors are retained, and an unavailable configuration returns a nonzero status. Preflight results are infrastructure records, excluded from scientific scores. Use a new output directory for each check. Requested and returned settings are recorded separately; absent provider metadata is not invented.
 
-Review CLI controls before the experiment. `agy` and Claude must advertise empty native-tool catalogs and expose no native tool calls. Codex does not currently expose a complete tool catalog in the JSON events used here; its CLI controls and observed actions need an explicit interface review. The public conversation is replayed in a fresh CLI invocation at every turn, identically across providers. This preserves public task state and does not assume provider-specific persistence of hidden reasoning. Unavoidable CLI context differences limit model-only causal claims.
+The earlier `terminal-check-001` successful GPT/Claude checks used the previous protocol hash. They establish historical access, but must not be edited or presented as a preflight for the revised protocol. Refresh the six checks immediately before the first scientific batch, once its references and runtime are ready.
+
+Review CLI controls before the experiment. Claude must advertise an empty native-tool catalog and expose no native tool calls. Codex does not currently expose a complete tool catalog in the JSON events used here; its CLI controls and observed actions need an explicit interface review. The public conversation is replayed in a fresh invocation at every turn, identically across providers. This preserves public task state and does not assume provider-specific persistence of hidden reasoning. Unavoidable CLI context differences limit model-only causal claims. The retained agy adapter still rejects its observed extra native-tool catalog; deferral does not remove that check.
+
+See [adding models and providers](adding-models.md) for the configuration and adapter contract. New models do not require rewriting the notebook, scheduler or figure panels.
 
 ## References and case construction
 
@@ -37,7 +41,7 @@ Rscript scripts/reference_deseq2.R data/studies/GSE103001/counts.tsv data/studie
 .venv/bin/python scripts/ai4de.py schedule --eligibility cases/GSE103001-v1/eligibility.json --output registry/wenric-schedule-v1.json
 ```
 
-The same preparation/scheduling functions accept the new independent studies. Eligibility exclusions are recorded before model calls. No study is admitted just to fill the proposed 12-study pilot. All scenario files and authored prompts are hashed; changing them after scheduling invalidates the run.
+The same preparation/scheduling functions accept the new independent studies. Eligibility exclusions are recorded before model calls. No study is admitted just to fill the proposed 12-study pilot. All scenario files and authored prompts are hashed; changing them after scheduling invalidates the run. Module A's full reference is copied into each case's hidden `_reference/` directory and included in its hash; it is never mounted as a model input. A changed reference invalidates an episode instead of becoming a model failure.
 
 ## Scientific execution
 

@@ -3,18 +3,34 @@
 import json
 from pathlib import Path
 import random
+import re
 
 from .artifacts import digest
 
 
 def validate_protocol(protocol):
-    expected = {('codex', 'gpt-6.1-sol', e) for e in ('low', 'medium', 'xhigh')}
-    expected |= {('claude', 'claude-opus-5-5', e) for e in ('low', 'medium', 'xhigh')}
-    expected |= {('agy', 'gemini-4-argon', e) for e in ('low', 'medium', 'high')}
+    catalog = {(m['provider'], m['model']): m for m in protocol['model_catalog']}
+    if len(catalog) != len(protocol['model_catalog']):
+        raise ValueError('Model catalog entries must be unique by provider and model')
+    for model in catalog.values():
+        if (any(not isinstance(model.get(k), str) or not model[k] for k in ('provider', 'model', 'label', 'short_label'))
+            or not re.fullmatch(r'#[0-9a-fA-F]{6}', model.get('color', ''))
+            or not isinstance(model.get('efforts'), list) or not model['efforts']
+            or any(not isinstance(e, str) or not e for e in model['efforts'])
+            or len(set(model['efforts'])) != len(model['efforts'])):
+            raise ValueError('Model catalog requires labels, a hex color and unique supported effort names')
     configs = protocol['configurations']
-    actual = {(c['provider'], c['model'], c['effort']) for c in configs}
-    if actual != expected or len(configs) != 9 or len({c['id'] for c in configs}) != 9:
-        raise ValueError('Protocol must contain exactly the nine requested, uniquely identified configurations')
+    all_configs = configs + protocol.get('deferred_configurations', [])
+    if not configs or len({c['id'] for c in all_configs}) != len(all_configs):
+        raise ValueError('Active configurations must be nonempty; all configuration IDs must be unique')
+    settings = set()
+    for config in all_configs:
+        model = catalog.get((config['provider'], config['model']))
+        key = (config['provider'], config['model'], config['effort'])
+        if (not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]*', config['id']) or model is None
+            or config['effort'] not in model['efforts'] or key in settings):
+            raise ValueError('Configuration requires a unique, declared model/effort setting and a safe ID')
+        settings.add(key)
     conditions = protocol['conditions']
     ids = {c['id'] for c in conditions}
     if len(ids) != len(conditions) or len(ids) != 18:
@@ -30,8 +46,19 @@ def load_protocol(path):
     return validate_protocol(json.loads(Path(path).read_text()))
 
 
+def configuration_displays(protocol):
+    """Freeze display metadata with the schedule; no model-name rules in plots."""
+    catalog = {(m['provider'], m['model']): m for m in protocol['model_catalog']}
+    return [{**config, 'order': order,
+             'label': f"{catalog[(config['provider'], config['model'])]['short_label']} · {config['effort']}",
+             'model_label': catalog[(config['provider'], config['model'])]['label'],
+             'color': catalog[(config['provider'], config['model'])]['color']}
+            for order, config in enumerate(protocol['configurations'])]
+
+
 def build_schedule(protocol, studies, seed):
     validate_protocol(protocol)
+    displays = {c['id']: c for c in configuration_displays(protocol)}
     conditions = {c['id']: c for c in protocol['conditions']}
     rows, seen_studies = [], set()
     for study in studies:
@@ -54,6 +81,7 @@ def build_schedule(protocol, studies, seed):
                     row = {**block, 'domain': study['domain'], 'role': study['role'],
                            'condition_id': cid, 'module': condition['module'],
                            'control_id': condition['control_id'], 'configuration': config,
+                           'configuration_display': displays[config['id']],
                            'case_hash': case['case_hash'], 'case_path': case['case_path'],
                            'protocol_hash': digest(protocol), 'protocol_id': protocol['protocol_id'],
                            'seed': seed, 'block_id': digest(block)[:20]}

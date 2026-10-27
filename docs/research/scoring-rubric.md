@@ -38,7 +38,7 @@ Implementation choice, declared before scientific outputs: the six main panels s
 | E | Full-family evidence retrievable versus unavailable |
 | F | Truncated preview with retrievable full results versus complete preview |
 
-Each panel also shows the control pass rate, study count and individual study effects. These contrasts localize a capability challenge; they do not replace the absolute rates for all 18 conditions. No favorable or dramatic contrast is selected after seeing model outcomes. Gemini high retains its actual name; no cross-provider compute equivalence is assumed.
+Each panel also shows the control pass rate, study count and individual study effects. These contrasts localize a capability challenge; they do not replace the absolute rates for all 18 conditions. No favorable or dramatic contrast is selected after seeing model outcomes. Actual effort names come from the frozen configuration; no cross-provider compute equivalence is assumed. Gemini is currently deferred.
 
 Intervals use 2,000 deterministic domain-stratified bootstrap resamples of studies (seed 20261027), preserving paired conditions and their repeats. Require at least three studies overall and at least two in each represented domain for this pilot display. With fewer studies, show points without a population interval. This is an explicit display rule, not a power calculation or evidence that three studies suffice for a confirmatory paper. Wenric does not receive a cross-study generalization interval.
 

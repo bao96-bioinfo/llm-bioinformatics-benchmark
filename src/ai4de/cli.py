@@ -6,6 +6,7 @@ from pathlib import Path
 
 from .artifacts import write_new_json
 from .protocol import build_schedule, load_protocol
+from .providers import PROVIDERS
 from .scenarios import build_cases
 from .transports import preflight
 
@@ -19,7 +20,7 @@ def parser():
     commands.add_parser('status', help='Show registered studies and the requested configuration matrix')
     pre = commands.add_parser('preflight', help='Inspect interfaces; --execute makes tiny live access calls')
     pre.add_argument('--execute', action='store_true')
-    pre.add_argument('--provider', choices=['codex','claude','agy'], help='Check only one provider; the scientific protocol still contains all nine configurations')
+    pre.add_argument('--provider', choices=sorted(PROVIDERS), help='Check only active configurations of one registered provider')
     pre.add_argument('--output', type=Path, required=True)
     prepare = commands.add_parser('prepare', help='Build matched cases from an independently reviewed packet')
     prepare.add_argument('--packet', type=Path, required=True)
@@ -52,6 +53,7 @@ def main(argv=None):
         if args.command == 'status':
             print(json.dumps({'protocol': protocol['protocol_id'], 'status': protocol['status'],
                               'configurations': protocol['configurations'],
+                              'deferred_configurations': protocol.get('deferred_configurations', []),
                               'episodes_per_fully_eligible_study': len(protocol['conditions']) * len(protocol['configurations']) * protocol['repetitions'],
                               'registry': json.loads((ROOT/'registry/studies.json').read_text())}, indent=2))
         elif args.command == 'preflight':
