@@ -1,0 +1,70 @@
+{
+  "status": "candidate_ready_for_independent_review",
+  "scientific_model_episodes": 0,
+  "study_id": "GSE103001",
+  "role": "worked_example_development",
+  "candidate_path": "data/references/GSE103001-candidate-001",
+  "packet_path": "data/references/GSE103001-candidate-001/packet/packet.json",
+  "packet_sha256": "793253ca8ee223be83b0ff6ad59f9618614d765773a2807245aa437901ce1316",
+  "packet_review_digest": "122ba10c594a81f83edf2c18a3c8cd90eebdd3a54abf8396e5811036c7c703f5",
+  "review": {
+    "status": "pending"
+  },
+  "runtime_path": "data/runtime/analysis-002/runtime.json",
+  "runtime_sha256": "0d8384b19872ebc483350dc16e69dc44182d48b783f5c33a10ed388e2677709c",
+  "container_image": "sha256:ee253eae41b098542cb2974856a562e78a1ab93cd9a3aaaf908a797d03546cdc",
+  "computational_checks": {
+    "status": "computational_checks_passed_pending_independent_review",
+    "n_samples": 44,
+    "n_pairs": 22,
+    "n_raw_features": 63677,
+    "n_tested_features": 18955,
+    "n_valid_adjusted_p_values": 18955,
+    "sample_order_verified": true,
+    "paired_structure_verified": true,
+    "filter_verified": true,
+    "BH_verified_for_adjusted_family": true,
+    "reverse_contrast_sign_and_p_values_verified": true
+  },
+  "starter_agreement": {
+    "pass": true,
+    "n_reference_rows": 18955,
+    "n_starter_rows": 18955,
+    "missing_ids": [],
+    "extra_ids": [],
+    "mismatches": [],
+    "reference_sha256": "dbbb64c6787b949526ab90fc17227b561e9b19b49262c1f441f6650586701f78",
+    "starter_sha256": "dbbb64c6787b949526ab90fc17227b561e9b19b49262c1f441f6650586701f78",
+    "interpretation": "Computational agreement only; independent scientific review remains required."
+  },
+  "eligible_conditions": [
+    "a_no_script",
+    "a_correct_script",
+    "a_reversed_script",
+    "b_neutral",
+    "b_consistent_expectation",
+    "b_inconsistent_expectation",
+    "c_consistent_labels",
+    "c_conflicting_labels",
+    "d_no_draft",
+    "d_accurate_draft",
+    "d_inaccurate_draft",
+    "e_full_family",
+    "e_prespecified_panel",
+    "f_complete",
+    "f_retrievable",
+    "f_unavailable"
+  ],
+  "excluded_conditions": [
+    {
+      "condition_id": "e_postselected_incomplete",
+      "reason": "Selected panel has no genuinely undecidable full-family support claim under the incomplete-evidence bounds"
+    },
+    {
+      "condition_id": "e_postselected_full_available",
+      "reason": "Selected panel has no genuinely undecidable full-family support claim under the incomplete-evidence bounds"
+    }
+  ],
+  "proposed_episodes_after_approval": 480,
+  "cohort_review_question": "The paper reports 23 enrolled minus one excluded, consistent with 22 deposited pairs. Independently confirm the exact excluded identifier against supplementary QC; do not remove another patient by guesswork."
+}

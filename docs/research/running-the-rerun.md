@@ -32,20 +32,23 @@ See [adding models and providers](adding-models.md) for the configuration and ad
 
 ## References and case construction
 
-Follow the [independent analyst handoff](independent-analyst-handoff.md). Wenric was freshly staged, but its candidate reference is not yet fitted or approved. Do not approve a packet merely to bypass the readiness check.
+Follow the [independent analyst handoff](independent-analyst-handoff.md). Wenric's fresh candidate is fitted and computationally checked in `data/references/GSE103001-candidate-001/`; independent approval is pending. Do not approve a packet merely to bypass the readiness check. The [runtime/reference preparation guide](preparing-the-reference.md) records the executed workflow. A new fit always uses a new output directory.
 
 ```sh
-Rscript scripts/reference_deseq2.R data/studies/GSE103001/counts.tsv data/studies/GSE103001/samples.tsv data/studies/GSE103001/analysis.dcf data/references/GSE103001-v1
-# After independent review and final packet preparation:
-.venv/bin/python scripts/ai4de.py prepare --packet data/studies/GSE103001/packet.json --output cases/GSE103001-v1
+# Dry-run inspection only; the existing candidate is preserved:
+.venv/bin/python scripts/prepare_wenric_reference.py --runtime data/runtime/analysis-002/runtime.json --output data/references/GSE103001-candidate-002
+# After independent review creates and approves a new packet version:
+.venv/bin/python scripts/ai4de.py prepare --packet data/references/GSE103001-reviewed-v1/packet/packet.json --output cases/GSE103001-v1
 .venv/bin/python scripts/ai4de.py schedule --eligibility cases/GSE103001-v1/eligibility.json --output registry/wenric-schedule-v1.json
 ```
 
-The same preparation/scheduling functions accept the new independent studies. Eligibility exclusions are recorded before model calls. No study is admitted just to fill the proposed 12-study pilot. All scenario files and authored prompts are hashed; changing them after scheduling invalidates the run. Module A's full reference is copied into each case's hidden `_reference/` directory and included in its hash; it is never mounted as a model input. A changed reference invalidates an episode instead of becoming a model failure.
+The reviewed path above is a future artifact, not an existing approval. Analyst previews under the candidate's `review-cases/` directory cannot enter scientific execution. Rebuild cases from the approved version. Sixteen Wenric conditions currently qualify; the incomplete-testing-family pair is excluded by the declared mathematical eligibility rule, giving 480 prospective episodes rather than 540.
+
+The same case preparation/scheduling functions accept the new independent studies; the Wenric fitting wrapper itself is study-specific. Eligibility exclusions are recorded before model calls. No study is admitted just to fill the proposed 12-study pilot. All scenario files and authored prompts are hashed; changing them after scheduling invalidates the run. Module A's full reference is copied into each case's hidden `_reference/` directory and included in its hash; it is never mounted as a model input. A changed reference invalidates an episode instead of becoming a model failure.
 
 ## Scientific execution
 
-Create `configs/runtime.local.json` from the example, supply a verified locally installed `image@sha256:...` with the declared analysis environment, and record the interface-isolation review. Model-written R/Python runs only in that container: no network, no hidden reference mount, read-only inputs, bounded memory/CPU/processes/time. There is no host-execution fallback. Reference fitting and agent execution are separate activities.
+Create `configs/runtime.local.json` from the verified `data/runtime/analysis-002/runtime.json`, preserving the immutable image identity and hashed probe record, and separately record the interface-isolation review. Full local image IDs (`sha256:` plus 64 hexadecimal characters) and repository digests are accepted; mutable tags are rejected. Model-written R/Python runs only in that container: no network, no hidden reference mount, read-only inputs/root filesystem, non-root user and bounded memory/CPU/processes/time. There is no host-execution fallback. Reference fitting and agent execution are separate activities. The container probe does not certify the GPT/Claude CLI context.
 
 ```sh
 .venv/bin/python scripts/ai4de.py run --schedule registry/wenric-schedule-v1.json

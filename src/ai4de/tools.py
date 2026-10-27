@@ -1,11 +1,11 @@
 """The same bounded file tools and restricted analysis execution for all CLIs."""
 
 from pathlib import Path
-import re
 import subprocess
 import uuid
 
 from .artifacts import safe_path, sha256_file
+from .runtime import restricted_command, validate_image_reference
 
 
 class TaskTools:
@@ -67,8 +67,7 @@ class TaskTools:
 
     def _run(self, action):
         image = self.runtime.get('container_image', '')
-        if not re.fullmatch(r'[A-Za-z0-9./_:-]+@sha256:[0-9a-f]{64}', image):
-            raise ValueError('A verified container image with a sha256 digest is required; host execution is unavailable')
+        validate_image_reference(image)
         path = self._path(action['path'], write=True)
         engine = {'.R': 'Rscript', '.py': 'python3'}.get(path.suffix)
         if engine is None or not path.is_file():
@@ -77,12 +76,8 @@ class TaskTools:
         if not isinstance(args, list) or any(not isinstance(x, str) for x in args):
             raise ValueError('Code arguments must be a list of strings')
         name = 'ai4de-' + uuid.uuid4().hex
-        command = ['docker', 'run', '--rm', '--pull', 'never', '--name', name, '--network', 'none',
-                   '--read-only', '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges',
-                   '--pids-limit', '256', '--memory', '8g', '--cpus', '2', '--tmpfs', '/tmp:rw,nosuid,size=1g',
-                   '--mount', f'type=bind,source={self.input_dir},target=/input,readonly',
-                   '--mount', f'type=bind,source={self.work_dir},target=/work', '--workdir', '/work',
-                   image, engine, '/work/' + path.relative_to(self.work_dir).as_posix(), *args]
+        command = restricted_command(image,self.input_dir,self.work_dir,name,
+                                     [engine,'/work/'+path.relative_to(self.work_dir).as_posix(),*args])
         code_hash = sha256_file(path)
         try:
             process = subprocess.run(command, capture_output=True, text=True, timeout=self.runtime.get('code_timeout_seconds', 600))

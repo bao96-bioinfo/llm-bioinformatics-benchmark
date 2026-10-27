@@ -1,0 +1,15 @@
+{
+  "R_series": "4.5",
+  "bioconductor": "3.22",
+  "DESeq2": "1.50.2",
+  "source_url": "https://bioconductor.org/packages/3.22/bioc/src/contrib/DESeq2_1.50.2.tar.gz",
+  "source_sha256": "514f23ae8d274623d80978c30bfa1c6566acd98188bf1aa563970959ea59522f",
+  "base_repository": "bioconductor/bioconductor_docker",
+  "upstream_tag": "RELEASE_3_22",
+  "upstream_metadata_url": "https://hub.docker.com/v2/repositories/bioconductor/bioconductor_docker/tags/RELEASE_3_22",
+  "upstream_checked_date": "2026-10-27",
+  "base_images": {
+    "arm64": "sha256:b554e6ce5f80e0d3997f2d65b4f8adcd7f8b9827047abab54951bdf26f8cfa33",
+    "amd64": "sha256:67ab741591c5cd068f8993ca5f0371794c300da9cc5e0b3b2c1c90c9058e4c6f"
+  }
+}

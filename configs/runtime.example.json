@@ -4,6 +4,6 @@
   "isolation_review": {
     "status": "pending",
     "reviewer": null,
-    "notes": "Verify native-tool controls and effective CLI settings for all three interfaces. Supply a locally available, verified image@sha256 digest with the declared R/DESeq2 environment and Python."
+    "notes": "Verify native-tool controls and effective settings for the active GPT/Claude interfaces; Gemini is deferred. Use the tested image@sha256 digest or full local sha256 image ID produced by scripts/prepare_runtime.py. Container probes and CLI interface review are separate."
   }
 }

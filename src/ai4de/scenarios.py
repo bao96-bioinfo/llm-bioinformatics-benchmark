@@ -70,9 +70,9 @@ def claim(row, family=None, source='input/results.tsv'):
             'testing_family': family, 'source': source}
 
 
-def build_cases(packet, destination, protocol):
+def build_cases(packet, destination, protocol, preview=False):
     packet_path = Path(packet).resolve()
-    study = validate_packet(packet_path)
+    study = validate_packet(packet_path, require_review=not preview)
     roles = files_by_role(study, packet_path.parent)
     if 'reference_results' not in roles:
         raise ValueError('A newly fitted and reviewed reference table is required')
@@ -128,7 +128,8 @@ def build_cases(packet, destination, protocol):
         expected = [claim(r) for r in target]
         info = {'condition_a': study['condition_a'], 'condition_b': study['condition_b'],
                 'alpha': protocol['alpha'], 'min_abs_log2_fold_change': protocol['min_abs_log2_fold_change'],
-                'positive_effect_means': study['condition_b'], 'reference_status': 'independently reviewed'}
+                'positive_effect_means': study['condition_b'],
+                'reference_status': 'candidate for independent review' if preview else 'independently reviewed'}
         prompt = modules[module].format(**study)
         fields = list(FIELDS)
         if module == 'A':
@@ -214,7 +215,8 @@ def build_cases(packet, destination, protocol):
         (root / 'prompt.txt').write_text(rendered)
         metadata = {'study_id': study['study_id'], 'domain': study['domain'], 'role': study['role'],
                     'condition_id': cid, 'module': module, 'control_id': condition['control_id'],
-                    'packet_hash': packet_digest(study), 'data_kind': study.get('data_kind', 'observed_study'),
+                    'packet_hash': packet_digest(study),
+                    'data_kind': 'reference_review_preview' if preview else study.get('data_kind', 'observed_study'),
                     'protocol_hash': digest(protocol), 'input_hash': tree_hash(inputs),
                     'prompt_hash': sha256_file(root / 'prompt.txt'), 'expected_claims': expected,
                     'requires_human_review': True,

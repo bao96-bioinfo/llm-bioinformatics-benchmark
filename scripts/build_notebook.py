@@ -19,7 +19,7 @@ md('''
 This notebook is the working record of a **new** evaluation. Historical model outputs and scores are not loaded.
 The paper concerns agentic AI across biological areas within differential-expression analysis.
 
-**Current stage:** implementation and access calibration. Wenric raw data have been downloaded again. Independent reference fitting/review, new-study enrollment and scientific model episodes remain pending. A layout preview is explicitly labeled; there are no fabricated accuracy values.
+**Current stage:** independent review of the freshly fitted Wenric reference. The runtime and both reference/starter fits passed their computational checks. The cells below verify and display the saved records; independent approval, new-study enrollment and scientific model episodes remain separate stages. A layout preview is explicitly labeled; there are no fabricated accuracy values.
 
 The procedure below connects: original inputs → reviewed reference → matched prompts → CLI actions and public outputs → objective checks and human adjudication → study-level summaries → six individual panels.
 Default execution makes **no paid model calls**. The opt-in cells are visible and disabled.
@@ -91,14 +91,43 @@ if PACKET:
 md('''
 ## 3. Reference construction and independent review
 
-The R script below is a fresh candidate workflow. It has **not** been executed or independently approved here.
+The R script below is a fresh candidate workflow. Its execution status is read from the preserved preparation records below; a successful fit does not imply independent approval.
 It checks integer counts, sample alignment and estimability, applies the declared filter, fits DESeq2 and saves the complete result table and package environment.
 An analyst must check the biological design, contrast, annotation and outputs before the packet is admitted.
 
 Read `docs/research/independent-analyst-handoff.md`. A review hash binds approval to exact input/reference bytes; it does not authenticate a person or replace scientific judgment.
 ''')
 code('''
-display(Code((ROOT/'scripts/reference_deseq2.R').read_text(),language='r'))
+from ai4de.runtime import load_verified_runtime
+RUNTIME_DIR=ROOT/'data/runtime/analysis-002'
+CANDIDATE_DIR=ROOT/'data/references/GSE103001-candidate-001'
+display(JSON(json.loads((ROOT/'registry/GSE103001-annotation.json').read_text())))
+display(Markdown((ROOT/'docs/research/wenric-reference-review.md').read_text()))
+for label,directory in [('Analysis runtime',RUNTIME_DIR),('Candidate reference',CANDIDATE_DIR)]:
+    status=directory/'status.json'
+    if status.exists():
+        display(JSON({'stage':label,**json.loads(status.read_text())}))
+    else:
+        print(label+': no completed status record yet; it may be pending or still running.')
+if (RUNTIME_DIR/'runtime.json').exists():
+    runtime=load_verified_runtime(RUNTIME_DIR/'runtime.json')
+    print('Verified runtime image:',runtime['container_image'])
+if (CANDIDATE_DIR/'packet/packet.json').exists():
+    candidate=validate_packet(CANDIDATE_DIR/'packet/packet.json',require_review=False)
+    print('Candidate packet hash checks passed. Independent review:',candidate['review']['status'])
+    packet_path=CANDIDATE_DIR/'packet/packet.json'
+    PACKET=candidate
+    for name in ('work/checks.json','starter_comparison.json','review-cases/eligibility.json'):
+        display(JSON(json.loads((CANDIDATE_DIR/name).read_text())))
+    with (CANDIDATE_DIR/'packet/reference_results.tsv').open() as handle:
+        reference_rows=list(csv.DictReader(handle,delimiter='\\t'))
+    print('Fresh reference rows:',len(reference_rows),'| First rows in original order:')
+    display(JSON(reference_rows[:6]))
+    display(Code((CANDIDATE_DIR/'packet/reference_summary.txt').read_text(),language='text'))
+''')
+code('''
+reference_script=CANDIDATE_DIR/'packet/reference_script.R'
+display(Code((reference_script if reference_script.exists() else ROOT/'scripts/reference_deseq2.R').read_text(),language='r'))
 if PACKET:
     print('Candidate packet digest for review:',packet_digest(PACKET))
     try:
@@ -108,22 +137,24 @@ if PACKET:
         print('Scientific preparation remains pending:',error)
 ''')
 code('''
+PREPARE_RUNTIME=False
 RUN_REFERENCE=False
+if PREPARE_RUNTIME:
+    subprocess.run([sys.executable,str(ROOT/'scripts/prepare_runtime.py'),'--execute',
+                    '--output',str(RUNTIME_DIR)],check=True,cwd=ROOT)
 if RUN_REFERENCE:
-    command=['Rscript',str(ROOT/'scripts/reference_deseq2.R'),
-             str(ROOT/'data/studies/GSE103001/counts.tsv'),
-             str(ROOT/'data/studies/GSE103001/samples.tsv'),
-             str(ROOT/'data/studies/GSE103001/analysis.dcf'),
-             str(ROOT/'data/references/GSE103001-v1')]
+    command=[sys.executable,str(ROOT/'scripts/prepare_wenric_reference.py'),
+             '--runtime',str(RUNTIME_DIR/'runtime.json'),'--output',str(CANDIDATE_DIR),'--execute']
     subprocess.run(command,check=True,cwd=ROOT)
 else:
-    print('Reference execution disabled. No R fit is performed by default.')
+    print('Reference execution disabled. No runtime build or R fit is performed by default.')
 ''')
 md('''
 ## 4. Exact authored prompts and controlled changes
 
 The common instructions and output/tool contract are shared across configurations. The following blueprint specifies all 18 conditions.
 Rendered prompts for real cases are shown in each module once its reviewed packet is prepared. Hidden expected answers remain outside the model's permitted input files.
+Before approval, `review-cases/` contains distinctly marked analyst previews. Scientific execution rejects these previews. Select the approved candidate packet explicitly before building final cases; never change a preview's label to bypass review.
 ''')
 code('''
 COMMON=json.loads((ROOT/'prompts/common.json').read_text())
@@ -246,7 +277,17 @@ def show_module(module,config_id=None,index=0):
     candidates=[r for r in schedule if r['module']==module and (config_id is None or r['config_id']==config_id)]
     print(f'Module {module}: {len(candidates)} scheduled episodes in this selection.')
     if not candidates:
-        display(Markdown('**No scientific episode is scheduled here yet.** Authored base task follows; scenario-specific wording is specified in the blueprint and constructor above.'))
+        display(Markdown('**No scientific episode is scheduled here yet.**'))
+        previews=[]
+        for path in sorted((CANDIDATE_DIR/'review-cases').glob('*/case.json')):
+            metadata=json.loads(path.read_text())
+            if metadata['module']==module:
+                previews.append(path.parent)
+        if previews:
+            print('Analyst-only preview conditions:',[p.name for p in previews])
+            print('Showing preview',previews[index].name,'; no model output or score exists.')
+            display(Code((previews[index]/'prompt.txt').read_text(),language='text'))
+            return
         fields=PACKET or {'condition_a':'condition A','condition_b':'condition B'}
         display(Markdown(MODULE_PROMPTS[module].format(**fields)))
         return
@@ -309,8 +350,8 @@ if preview.exists():
 md('''
 ## What still separates this notebook from a completed experiment
 
-- Verified reference fits, annotation and independent reference approvals.
-- An isolated analysis runtime and verified interface controls for the active providers. Gemini remains deferred.
+- Independent scientific approval of the Wenric candidate; new studies also need their own references and approvals.
+- Verified CLI interface controls and a matching preflight for the active providers. The analysis container passed its probe; Gemini remains deferred.
 - Prospective enrollment of the new studies, then frozen prompts/inputs/references and all scheduled fresh episodes.
 - Independent adjudication, complete study-level summaries and actual empirical panels.
 

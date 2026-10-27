@@ -1,0 +1,22 @@
+{
+  "status": "pilot_feasibility_search_not_confirmatory_enrollment",
+  "database": "gds",
+  "geo_publication_cutoff": "2026/10/27",
+  "seed": 20261027,
+  "candidates_per_area": 20,
+  "excluded_accessions": ["GSE103001"],
+  "organisms": ["Homo sapiens", "Mus musculus"],
+  "development_areas": {
+    "oncology": ["cancer", "tumor", "carcinoma"],
+    "host_response_to_infection": ["infection", "infected", "virus", "viral", "bacterial"],
+    "noninfectious_inflammation": ["autoimmune", "arthritis", "lupus", "inflammatory bowel", "colitis"],
+    "metabolic_endocrine_cardiovascular": ["diabetes", "obesity", "metabolic", "endocrine", "cardiovascular", "heart"]
+  },
+  "notes": [
+    "Searches provide a broad keyword-conditioned candidate frame, not verified bulk-count studies.",
+    "Manual source screening must reject single-cell/pseudobulk, non-count data, insufficient biological replication, unavailable papers and unresolved cohort overlap.",
+    "Resolve overlapping area hits by the primary experimental question before enrollment; never use model performance.",
+    "Check all historical study/cohort overlaps before treating a candidate as new.",
+    "The two withheld areas are not searched for workflow development."
+  ]
+}
