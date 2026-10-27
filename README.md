@@ -2,7 +2,18 @@
 
 Agentic AI research using supervised re-analysis of published differential-expression claims to evaluate scientific reasoning, execution, reporting, and the need for expert supervision across diverse biological areas.
 
-The current task is a **clean rerun**, as requested by the user on 27 October 2026. The [clean-rerun design](docs/superpowers/specs/2026-10-27-clean-rerun-design.md) proposes the selected situations, crossed dataset/test evaluation, nine requested model/effort configurations, manuscript panels and an end-to-end notebook. The [situation inventory](docs/research/clean-rerun-situation-inventory.md) accounts for all 18 historical families and 127 prompt groups; historical model outputs and scores will not be reused as new evidence.
+The current task is a **clean rerun**, as requested by the user on 27 October 2026. The [clean-rerun design](docs/superpowers/specs/2026-10-27-clean-rerun-design.md) defines the selected situations, crossed dataset/test evaluation, nine requested model/effort configurations and manuscript panels. The [replay notebook](notebooks/clean_rerun.ipynb) and Python implementation now expose the procedure. The [situation inventory](docs/research/clean-rerun-situation-inventory.md) accounts for all 18 historical families and 127 prompt groups; historical model outputs and scores are not reused as new evidence.
+
+## Start here
+
+- [Full procedure notebook](notebooks/clean_rerun.ipynb): prompts, fresh-data provenance, model access, public-output inspection, scoring, study-level aggregation and one plotting cell per panel. Model calls are disabled by default.
+- [Current implementation and scientific readiness](docs/research/implementation-status.md): distinguishes working software, access checks and outstanding experiments.
+- [Run instructions](docs/research/running-the-rerun.md), [independent analyst handoff](docs/research/independent-analyst-handoff.md) and [scoring rubric](docs/research/scoring-rubric.md).
+- [Six-panel layout preview](docs/figures/planned_panel_layout.png): **contains no experimental results**.
+
+From this directory, use `.venv/bin/python scripts/ai4de.py status` and `PYTHONPATH=src .venv/bin/python -m unittest discover -s tests -v`. The source package is under `src/ai4de/`; configuration, prompts, scripts, study registry and notebook have separate directories. Raw data and model outputs are manifest-managed and excluded from Git.
+
+**Scientific results are not available yet.** Wenric was freshly downloaded and staged; its reference fit and independent review remain pending. All nine requested configurations responded to terminal access checks, while Gemini's native-tool catalog remains an interface-comparability issue. Twelve new studies still need prospective enrollment. The broader expert-supervision experiment is a subsequent phase.
 
 The broader [research design](docs/superpowers/specs/2026-10-27-ai4de-research-design.md) supplies the AI-centered, multi-domain scope and supervised-workflow direction. The earlier [roadmap](docs/superpowers/plans/2026-10-27-ai4de-roadmap.md) and [Phase 1 plan](docs/superpowers/plans/2026-10-27-phase-1-evidence-and-pilot-foundation.md) are retained as planning history; their historical-result reuse step is superseded by the clean-rerun instruction.
 

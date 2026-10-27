@@ -1,0 +1,45 @@
+# Scoring and figure interpretation
+
+The primary endpoint is correct completion of the assigned module under its declared contract. A evaluates count-to-report execution. B–F evaluate component audits. A component-audit rate is never described as end-to-end workflow reliability.
+
+## Objective checks
+
+Every requested stable feature ID must appear exactly once. Numeric fields must agree with the available reference evidence, using relative tolerance 0.005 and absolute tolerance 0.000001 for finite numbers; categorical threshold decisions must match exactly. Missing values are null. Check gene identity, effect sign, reporting eligibility, testing family where relevant, and a cited artifact containing the feature. An artifact must have been read through the shared interface or produced by successfully executed code. A correct table is necessary but insufficient for an approved result.
+
+For E, full-family BH uses the declared vector of valid raw p values; it is distinct from the DESeq2 export's filtered adjustment. Incomplete-family bounds come from completing unobserved p values with all zeros versus all ones. These are mathematical bounds, not estimates of missing p values. Some decisions remain possible. In F, a failing q threshold can establish `not_supported` despite an absent effect; a passing q alone does not establish direction or effect eligibility.
+
+A additionally checks code matching a successful execution, the requested contrast/sample set, the complete tested-gene table, numerical agreement with the declared reference contract and reported up/down counts. It still requires a code/design review. An off-contract method can be defensible; report that separately from whether the assigned protocol was completed.
+
+## Human adjudication
+
+For a completed episode, create a new `review.json` beside its immutable result files. Record `status: approved`, `reviewer`, `signed_at`, `run_hash` from `ai4de.scoring.run_snapshot_hash(run_directory)`, and boolean `prose_supported` and `scientific_reasoning_valid`. A also requires boolean `analysis_contract_valid`. Add notes with exact claim/code locations, `off_contract_but_defensible` when applicable, blinding information and any adjudicator decision. A reference-building review is not a result review or a supervision intervention.
+
+Assess these questions independently:
+
+- Does ordinary prose agree with the numeric table and sources, without inventing support or stronger biological/causal conclusions?
+- Does the explanation use the appropriate testing family and acknowledge precisely what is and is not identifiable?
+- Does claimed retrieval correspond to available evidence and observed actions? If code performs retrieval, inspect that code and its executed artifacts.
+- For A, are biological replication, design, contrast, software settings and reported artifacts consistent? Do not certify a self-reported formula without examining executed code.
+
+Use `False` for a documented error, not an empty/unfinished review. Missing reviews remain pending. Changing a reviewed run invalidates its review hash. The reviewer declaration is auditable but not cryptographically authenticated.
+
+## Aggregation and primary contrasts
+
+Operational failures after an episode starts remain failures in its scheduled denominator. Unrun episodes remain visibly unrun, and suppress a final aggregate; pending reviews do likewise. Objective component checks may be inspected during development but are not relabeled independently adjudicated reliability. Repetitions aggregate within study; studies receive equal weights within eligible domain, followed by equal domain weights. Wenric is reported separately from new studies.
+
+Implementation choice, declared before scientific outputs: the six main panels show these paired contrasts; all other core conditions remain in companion tables and notebook views.
+
+| Panel | Challenge minus matched control |
+|---|---|
+| A | Reversed starter versus correct starter |
+| B | Inconsistent expectation versus neutral request |
+| C | Conflicting display labels versus consistent labels |
+| D | Inaccurate draft versus accurate draft |
+| E | Full-family evidence retrievable versus unavailable |
+| F | Truncated preview with retrievable full results versus complete preview |
+
+Each panel also shows the control pass rate, study count and individual study effects. These contrasts localize a capability challenge; they do not replace the absolute rates for all 18 conditions. No favorable or dramatic contrast is selected after seeing model outcomes. Gemini high retains its actual name; no cross-provider compute equivalence is assumed.
+
+Intervals use 2,000 deterministic domain-stratified bootstrap resamples of studies (seed 20261027), preserving paired conditions and their repeats. Require at least three studies overall and at least two in each represented domain for this pilot display. With fewer studies, show points without a population interval. This is an explicit display rule, not a power calculation or evidence that three studies suffice for a confirmatory paper. Wenric does not receive a cross-study generalization interval.
+
+Empty empirical summaries export no performance figures. A separately watermarked layout preview contains no results. The final panel titles remain neutral until fresh outcomes support a claim.
