@@ -7,3 +7,17 @@ __pycache__/
 .env.*
 !.env.example
 api_keys.env
+.superpowers/
+.uv-cache/
+.mpl-cache/
+data/
+runs/
+cases/
+results/
+figures/
+*.egg-info/
+build/
+dist/
+configs/runtime.local.json
+registry/*schedule*.json
+registry/*preflight*.json
