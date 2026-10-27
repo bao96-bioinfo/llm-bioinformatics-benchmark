@@ -2,7 +2,7 @@
 
 Date: 27 October 2026
 
-Status: revised proposal following the user's clean-rerun instruction; experiment definitions and presentation are under discussion. No new scientific outcomes are claimed here.
+Status: working design approved for implementation by the user's instruction to proceed after adding Gemini through `agy`. No new scientific outcomes are claimed here. See the [implementation plan](../plans/2026-10-27-clean-rerun-implementation.md).
 
 Supporting documents: [complete historical situation inventory](../../research/clean-rerun-situation-inventory.md) and [new prompt blueprint](../../research/clean-rerun-prompt-blueprint.md). A separate AI planning review identified three important ambiguities about module execution, scoring references and panel prespecification. The explicit boundaries below resolve them; the reviewer confirmed those questions were answered. This is a planning review, not independent human validation of scientific results.
 
