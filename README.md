@@ -2,7 +2,7 @@
 
 Agentic AI research using supervised re-analysis of published differential-expression claims to evaluate scientific reasoning, execution, reporting, and the need for expert supervision across diverse biological areas.
 
-The project is in research-design discussion. The [research design proposal](docs/superpowers/specs/2026-10-27-ai4de-research-design.md) records the agreed direction and the proposed experimental protocol. It is not yet approved for implementation.
+The [research design](docs/superpowers/specs/2026-10-27-ai4de-research-design.md) has been accepted as the basis for the next stage. The [execution roadmap](docs/superpowers/plans/2026-10-27-ai4de-roadmap.md) separates preparation, independent references, agent evaluation, and the main study. The [Phase 1 implementation plan](docs/superpowers/plans/2026-10-27-phase-1-evidence-and-pilot-foundation.md) covers the existing-evidence map, pilot selection, and traceable study packets. Experimental settings still require the specified pilot calibration and protocol freeze.
 
 ## Agreed direction
 
@@ -27,6 +27,6 @@ Related work includes [ODDA](https://journals.plos.org/ploscompbiol/article?id=1
 
 ## Decisions still open
 
-The exact domain allocation, organism coverage, sampling frame, expert-review protocol, supervision comparisons, primary outcomes, statistical criteria, model configurations, and target journal are proposed or left open in the design document. Broad biological coverage within differential-expression analysis is agreed; expansion to other analytical task types is outside the current scope.
+The design supplies the working domain allocation, organism coverage, comparisons, and pilot size. Exact accessions, named reviewers, compatible software versions, model configurations, the main-study sample size, and the target journal remain to be established at the relevant milestones. Broad biological coverage within differential-expression analysis is agreed; expansion to other analytical task types is outside the current scope.
 
-A focused disease-specific application is outside the agreed direction. Independent cohorts may be used where they serve a defined agent-evaluation question, but biological replication is not the organizing objective of the paper. Controlled comparisons of agent assistance and transfer to held-out biological areas are proposals under discussion, not an approved experimental protocol.
+A focused disease-specific application is outside the agreed direction. Independent cohorts may be used where they serve a defined agent-evaluation question, but biological replication is not the organizing objective of the paper. The research design guides implementation; its acceptance does not imply that experiments or independent human reviews have already been performed.

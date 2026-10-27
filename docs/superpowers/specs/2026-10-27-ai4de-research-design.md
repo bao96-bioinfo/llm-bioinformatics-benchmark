@@ -2,7 +2,7 @@
 
 Date: 27 October 2026
 
-Status: proposal for scientific review; not an approved experimental protocol
+Status: accepted as the basis for implementation planning on 27 October 2026, following the user's instruction to proceed to the next step. Pilot calibration and the operational protocol freeze remain required before main evaluation.
 
 Planning-clarity check: a separate AI reviewer reported no important unanswered planning questions on 27 October 2026. Scientific references and outcomes still require the human review described below.
 
@@ -22,9 +22,9 @@ The intended contribution is an evaluation of scientific decisions and supervisi
 - Wet-lab work is unavailable. An independent computational analyst can potentially be arranged.
 - There are no practical limits on independent analyst time or model/API spending for the initial pilot. This removes a budget-driven reason to weaken the design; it does not determine the necessary sample size.
 
-### Proposed here, for review
+### Recommendations accepted as the planning basis
 
-The six domains, human/mouse scope, 12-study pilot, comparison conditions, review roles, endpoints, statistical targets, and model counts below are recommendations made by the assistant. They have not separately been approved by the user. No accession list, main-study sample size, model version, software lockfile, or journal is claimed to be settled.
+The six domains, human/mouse scope, 12-study pilot, comparison conditions, review roles, endpoints, statistical targets, and model counts below originated as recommendations made by the assistant. After discussing the continuity with the existing explorations, the user asked to proceed to the next step without raising concerns. They are the working basis for planning, rather than separate verbatim requirements supplied by the user. No accession list, main-study sample size, model version, software lockfile, or journal is claimed to be settled.
 
 ## 2. Approaches considered
 
@@ -214,7 +214,7 @@ All project artifacts remain in `ai4de`. Large downloadable data and generated r
 
 ## 14. Remaining choices and handoff
 
-Approval of this design would accept the proposed scope, comparisons and pilot as the basis for an execution plan. It would not assert that the pilot already succeeded or establish a publishable outcome.
+Acceptance of this design establishes the proposed scope, comparisons and pilot as the basis for an execution plan. It does not assert that the pilot already succeeded or establish a publishable outcome. See the [execution roadmap](../plans/2026-10-27-ai4de-roadmap.md) and [Phase 1 plan](../plans/2026-10-27-phase-1-evidence-and-pilot-foundation.md).
 
 The implementation planner can choose directory structure, schemas, deterministic validators, pinned compatible package versions and orchestration details. Select exact accessions using the sampling rules rather than by asking the user to nominate convenient studies. Select model IDs from the declared criteria and available access, then record them before running. Staffing names, a main-study sample size derived from the pilot, and the target venue remain to be recorded at their appropriate milestones. No additional resource cap needs to be requested unless the user's constraints change.
 
