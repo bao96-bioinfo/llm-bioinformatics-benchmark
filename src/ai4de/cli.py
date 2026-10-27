@@ -86,7 +86,8 @@ def main(argv=None):
                 return 0
             if not args.preflight:
                 raise ValueError('--execute requires --preflight')
-            runtime = json.loads(args.runtime.read_text())
+            from .runtime import load_verified_runtime
+            runtime = load_verified_runtime(args.runtime)
             runtime.update({'protocol': protocol, 'preflight': json.loads(args.preflight.read_text())})
             for episode in rows:
                 if (args.output / episode['episode_id']).exists():

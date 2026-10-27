@@ -257,8 +257,9 @@ for row in schedule:
         scores.append(score_episode(run,row['case_path']))
 summary=summarize(schedule,scores)
 print({k:summary[k] for k in ('n_scheduled','n_attempted','n_missing')})
-print('Completed objective checks:',sum(s['objective_pass'] for s in scores))
-print('Pending adjudication:',sum(s['task_pass'] is None for s in scores))
+print('Passed objective checks:',sum(s['objective_pass'] is True for s in scores))
+print('Pending adjudication:',sum(s['review_status']=='pending' for s in scores))
+print('Unresolved infrastructure failures:',summary['n_infrastructure_failures'])
 ''')
 code('''
 display(Code(inspect.getsource(summarize),language='python'))

@@ -1,11 +1,16 @@
 """The same bounded file tools and restricted analysis execution for all CLIs."""
 
 from pathlib import Path
+import re
 import subprocess
 import uuid
 
 from .artifacts import safe_path, sha256_file
 from .runtime import restricted_command, validate_image_reference
+
+
+def _text(value):
+    return value.decode(errors='replace') if isinstance(value,bytes) else value or ''
 
 
 class TaskTools:
@@ -79,15 +84,26 @@ class TaskTools:
         command = restricted_command(image,self.input_dir,self.work_dir,name,
                                      [engine,'/work/'+path.relative_to(self.work_dir).as_posix(),*args])
         code_hash = sha256_file(path)
+        result = {'code_path':action['path'],'code_sha256':code_hash,'container_image':image}
         try:
             process = subprocess.run(command, capture_output=True, text=True, timeout=self.runtime.get('code_timeout_seconds', 600))
-            return {'returncode': process.returncode, 'stdout': process.stdout, 'stderr': process.stderr,
-                    'code_path': action['path'], 'code_sha256': code_hash, 'container_image': image}
+            result.update({'returncode':process.returncode,'stdout':process.stdout,'stderr':process.stderr})
         except subprocess.TimeoutExpired as exc:
-            return {'returncode': None, 'error': 'code_timeout', 'code_path': action['path'],
-                    'code_sha256': code_hash, 'container_image': image,
-                    'stdout': (exc.stdout or b'').decode(errors='replace') if isinstance(exc.stdout, bytes) else exc.stdout or '',
-                    'stderr': (exc.stderr or b'').decode(errors='replace') if isinstance(exc.stderr, bytes) else exc.stderr or ''}
+            result.update({'returncode':None,'error':'code_timeout','stdout':_text(exc.stdout),'stderr':_text(exc.stderr)})
+        except OSError as exc:
+            result.update({'returncode':None,'error':'code_launch_error','infrastructure_error':'code_launch_error',
+                           'stdout':'','stderr':str(exc)})
         finally:
-            # Removes only this invocation's named container, including on timeout.
-            subprocess.run(['docker', 'rm', '-f', name], capture_output=True, timeout=15)
+            # Cleanup must never replace the primary run's output or error.
+            try:
+                cleanup=subprocess.run(['docker','rm','-f',name],capture_output=True,text=True,timeout=15)
+                absent=(cleanup.returncode==1 and re.search(r'No such container:\s*'+re.escape(name)+r'(?:\s|$)',_text(cleanup.stderr)))
+                status='removed' if cleanup.returncode==0 else ('already_absent' if absent else 'failed')
+                result['cleanup']={'status':status,'returncode':cleanup.returncode,
+                                   'stdout':_text(cleanup.stdout),'stderr':_text(cleanup.stderr)}
+            except (OSError,subprocess.TimeoutExpired) as exc:
+                result['cleanup']={'status':'failed','error':type(exc).__name__,'message':str(exc),
+                                   'stdout':_text(getattr(exc,'stdout',None)),'stderr':_text(getattr(exc,'stderr',None))}
+            if result['cleanup']['status']=='failed':
+                result.setdefault('infrastructure_error','container_cleanup_failed')
+        return result

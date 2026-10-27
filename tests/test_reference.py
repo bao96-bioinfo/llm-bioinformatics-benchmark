@@ -88,6 +88,8 @@ class ReferenceTests(unittest.TestCase):
             self.assertFalse(compare_reference_tables(ref,starter)['pass'])
             starter.write_text(header+'G1\tInf\t0.01\t0.02\nG2\t-3\t0.03\t0.03\n')
             with self.assertRaises(ValueError): compare_reference_tables(ref,starter)
+            starter.write_text(header+'G1\t2\t0.01\t0.02\nG1\t2\t0.01\t0.02\n')
+            with self.assertRaisesRegex(ValueError,'unique'): compare_reference_tables(ref,starter)
 
 
 if __name__=='__main__': unittest.main()

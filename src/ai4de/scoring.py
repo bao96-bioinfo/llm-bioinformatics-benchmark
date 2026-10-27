@@ -131,6 +131,9 @@ def score_episode(run_path, case_path):
     result = json.loads((run/'result.json').read_text())
     if result['episode_id'] != episode['episode_id']:
         raise ValueError('Result identity differs from the scheduled episode')
+    if result['status']=='infrastructure_failure':
+        return {**base,'status':result['status'],'objective_pass':None,'task_pass':None,
+                'review_status':'infrastructure_hold'}
     if result['status'] != 'completed':
         return {**base, 'status':result['status'], 'objective_pass':False, 'task_pass':False, 'review_status':'not_applicable'}
     trace = json.loads((run/'trace.json').read_text())

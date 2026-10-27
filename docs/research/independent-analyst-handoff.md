@@ -2,6 +2,8 @@
 
 This packet is for a computational analyst who has not inspected the evaluated agents' outputs. No wet-lab work is requested. Software-generated candidate references do not constitute independent review. See [preparation commands](preparing-the-reference.md) and the [source reconciliation note](wenric-reference-review.md).
 
+For an invitation and a scoped workload estimate, use the [analyst brief](analyst-brief.md). The initial Wenric review is estimated at 8–12 focused hours; later model-output adjudication is separate and needs a measured time pilot.
+
 ## First worked example
 
 The completed candidate is at `data/references/GSE103001-candidate-001/`. Begin with `status.json`, then `packet/packet.json`, `packet/source_review.md`, `packet/computational_checks.json` and `review-cases/eligibility.json`. The tracked summary is [GSE103001-reference-candidate.json](../../registry/GSE103001-reference-candidate.json). This is a pending scientific review, not a request to endorse a model result.

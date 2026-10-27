@@ -50,8 +50,8 @@ def validate_probe(probe):
     return probe
 
 
-def load_verified_runtime(path):
-    runtime=json.loads(Path(path).read_text())
+def validate_runtime(runtime):
+    """Verify runtime evidence for both file-based and direct runner callers."""
     validate_image_reference(runtime.get('container_image'))
     record=runtime.get('runtime_probe',{})
     if record.get('status')!='passed': raise ValueError('A completed runtime probe is required')
@@ -61,6 +61,10 @@ def load_verified_runtime(path):
     if probe.get('container_image')!=runtime['container_image']: raise ValueError('Runtime image differs from the probed image')
     validate_probe(probe)
     return runtime
+
+
+def load_verified_runtime(path):
+    return validate_runtime(json.loads(Path(path).read_text()))
 
 
 def run_logged(command, directory, timeout):

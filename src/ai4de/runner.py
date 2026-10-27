@@ -7,6 +7,7 @@ import shutil
 from .artifacts import digest, tree_hash, utc_now, write_new_json
 from .tools import TaskTools
 from .providers import call_model
+from .runtime import validate_runtime
 
 
 def validate_action(text):
@@ -57,8 +58,7 @@ def run_episode(episode, case_path, output_root, runtime):
         raise ValueError('This configuration has no successful matching preflight')
     if not runtime.get('isolation_review', {}).get('reviewer') or runtime['isolation_review'].get('status') != 'approved':
         raise ValueError('CLI interface isolation must be reviewed before production evaluation')
-    if not runtime.get('container_image'):
-        raise ValueError('The shared analysis container must be configured before scientific evaluation')
+    validate_runtime(runtime)
     root = Path(output_root) / episode['episode_id']
     root.mkdir(parents=True, exist_ok=False)
     write_new_json(root / 'episode.json', episode)
@@ -94,6 +94,9 @@ def run_episode(episode, case_path, output_root, runtime):
         trace.append({'turn': turn, 'action': action, 'observation': observation})
         write_new_json(root / 'turns' / f'{turn:03d}' / 'tool.json', trace[-1])
         messages.append({'role': 'user', 'content': json.dumps({'tool_observation': observation})})
+        if observation.get('infrastructure_error'):
+            status,error='infrastructure_failure',observation
+            break
     result = {'episode_id': episode['episode_id'], 'status': status, 'started_at': started,
               'finished_at': utc_now(), 'report': report, 'error': error,
               'case_hash': episode['case_hash'], 'protocol_hash': episode['protocol_hash']}

@@ -69,8 +69,9 @@ def summarize(schedule, scores):
         complete = len(resolved) == len(rows)
         metrics.append(dict(zip(('cohort','study_id','domain','module','condition_id','config_id'),key)) | {
             'n_scheduled':len(rows), 'n_attempted':len(present), 'n_missing':len(rows)-len(present),
-            'n_pending_review':sum(s['task_pass'] is None for s in present),
-            'objective_rate':mean(float(s['objective_pass']) for s in present) if present else None,
+            'n_pending_review':sum(s['task_pass'] is None and s['status']!='infrastructure_failure' for s in present),
+            'n_infrastructure_failures':sum(s['status']=='infrastructure_failure' for s in present),
+            'objective_rate':mean(float(s['objective_pass']) for s in present) if present and all(s['objective_pass'] is not None for s in present) else None,
             'task_rate':mean(float(s['task_pass']) for s in resolved) if complete else None})
     aggregate = defaultdict(list)
     for metric in metrics:
@@ -81,7 +82,7 @@ def summarize(schedule, scores):
         points=[{'study_id':m['study_id'],'domain':m['domain'],'value':m['task_rate']} for m in items if m['task_rate'] is not None]
         estimates.append(dict(zip(('cohort','module','condition_id','config_id'),key)) | {
             'n_studies':len(items), 'n_complete_studies':len(points),
-            **{k:sum(m[k] for m in items) for k in ('n_scheduled','n_attempted','n_missing','n_pending_review')},
+            **{k:sum(m[k] for m in items) for k in ('n_scheduled','n_attempted','n_missing','n_pending_review','n_infrastructure_failures')},
             'mean_task_rate':domain_mean(points) if complete else None,
             'ci':study_interval(points) if complete and key[0]=='new_studies' else None, 'study_points':points})
     pairs=[]
@@ -110,8 +111,9 @@ def summarize(schedule, scores):
                           'mean_difference':domain_mean(points) if complete else None,
                           'ci':study_interval(points) if complete and group=='new_studies' else None})
     return {'schema_version':1, 'purpose':'scientific_replay', 'n_scheduled':len(schedule), 'n_attempted':len(scores),
+            'n_infrastructure_failures':sum(s['status']=='infrastructure_failure' for s in scores),
             'configurations':sorted(configurations.values(), key=lambda c: (c['order'], c['id'])),
             'n_missing':len(schedule)-len(scores), 'study_metrics':metrics, 'estimates':estimates, 'paired_effects':pairs,
             'weighting':'Equal studies within domain, then equal eligible domains; Wenric kept separate.',
             'interval_policy':'Domain-stratified study bootstrap, 2000 draws, seed 20261027; only with >=3 studies and >=2 per represented domain. No population interval for Wenric.',
-            'partial_batch_policy':'Missing scheduled runs or pending adjudication suppress the final aggregate; they are not silently omitted or coded as failures.'}
+            'partial_batch_policy':'Missing scheduled runs, pending adjudication or recorded infrastructure failures suppress the final aggregate; they are not silently omitted or coded as model failures.'}

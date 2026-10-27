@@ -57,6 +57,8 @@ Create `configs/runtime.local.json` from the verified `data/runtime/analysis-002
 
 Without `--execute`, this only reports the number of selected episodes. Existing episode directories are preserved; interrupted attempts require an explicitly identified new attempt/protocol decision, never overwriting an initial result. Keep infrastructure failures separate from scheduled scientific failures. Do not claim a model succeeded because a later manual retry succeeded.
 
+The launcher verifies the runtime probe hash, package evidence and image binding before creating an episode or calling a provider. A container launch or cleanup infrastructure error preserves the primary stdout/stderr and separate cleanup diagnostics, stops further model calls in that episode, and leaves its objective/task scores unresolved. Summary records retain the scheduled denominator and infrastructure count while suppressing the final estimate; an operational repair must not silently convert the original attempt into a model failure or success.
+
 ## Replay, review and plotting
 
 ```sh

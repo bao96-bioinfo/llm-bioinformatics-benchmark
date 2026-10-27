@@ -63,7 +63,8 @@ def prepare(runtime_path, output, execute=False):
             write_new_json(log/'response.json',result)
             (log/'stdout.txt').write_text(result.get('stdout',''))
             (log/'stderr.txt').write_text(result.get('stderr',''))
-            if result.get('returncode')!=0: raise RuntimeError(f'{stage} failed; inspect {log}')
+            if result.get('returncode')!=0 or result.get('infrastructure_error'):
+                raise RuntimeError(f'{stage} failed; inspect {log}')
         stage='compare_starter'
         comparison=compare_reference_tables(work/'reference-fit/results.tsv',work/'starter-fit/results.tsv')
         write_new_json(output/'starter_comparison.json',comparison)

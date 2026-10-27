@@ -45,7 +45,7 @@
 
 - [x] Write failing tests for conflicting repeated stable IDs, transcript-only rows, missing gene names and unmatched count identifiers.
 - [x] Download/verify the original Ensembl release-75 GTF; build the codebook without changing staged counts.
-- [x] Inspect original GEO metadata and the primary paper/supplements; reconcile patient exclusions where possible and document remaining scientific questions.
+- [x] Inspect original GEO metadata and the primary paper; identify supplemental QC Table S12 for independent exclusion-identity reconciliation and document the remaining scientific question.
 
 ### Task 3: Candidate fits, computational checks and analyst package
 
@@ -56,7 +56,7 @@
 - [x] Test missing/duplicated/nonfinite result rows, changed signs and adjusted-p discrepancies against hand-specified fixture tables.
 - [x] Author the standalone correct starter, run instructions and exact candidate-packet assembly. Execute the fresh fit and starter comparison when a verified runtime is available; otherwise leave the execution stage explicitly pending with one concrete terminal path.
 - [x] Add mathematical consistency/reverse-contrast checks, source/sample audit and the original metadata to the analyst package. Computational agreement does not authorize human approval.
-- [ ] Update notebook/readiness notes from actual artifacts, run the full suite and sequential notebook check, obtain one fresh whole-change code review, fix important findings and commit. Preserve the local branch and scientific review boundary.
+- [x] Update notebook/readiness notes from actual artifacts, run the full suite and sequential notebook check, obtain one fresh whole-change code review, fix important findings and commit. Preserve the local branch and scientific review boundary.
 
 ## Parallel research preparation
 
