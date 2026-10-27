@@ -2,7 +2,9 @@
 
 Agentic AI research using supervised re-analysis of published differential-expression claims to evaluate scientific reasoning, execution, reporting, and the need for expert supervision across diverse biological areas.
 
-The [research design](docs/superpowers/specs/2026-10-27-ai4de-research-design.md) has been accepted as the basis for the next stage. The [execution roadmap](docs/superpowers/plans/2026-10-27-ai4de-roadmap.md) separates preparation, independent references, agent evaluation, and the main study. The [Phase 1 implementation plan](docs/superpowers/plans/2026-10-27-phase-1-evidence-and-pilot-foundation.md) covers the existing-evidence map, pilot selection, and traceable study packets. Experimental settings still require the specified pilot calibration and protocol freeze.
+The current task is a **clean rerun**, as requested by the user on 27 October 2026. The [clean-rerun design](docs/superpowers/specs/2026-10-27-clean-rerun-design.md) proposes the selected situations, crossed dataset/test evaluation, six requested model/effort configurations, manuscript panels and an end-to-end notebook. The [situation inventory](docs/research/clean-rerun-situation-inventory.md) accounts for all 18 historical families and 127 prompt groups; historical model outputs and scores will not be reused as new evidence.
+
+The broader [research design](docs/superpowers/specs/2026-10-27-ai4de-research-design.md) supplies the AI-centered, multi-domain scope and supervised-workflow direction. The earlier [roadmap](docs/superpowers/plans/2026-10-27-ai4de-roadmap.md) and [Phase 1 plan](docs/superpowers/plans/2026-10-27-phase-1-evidence-and-pilot-foundation.md) are retained as planning history; their historical-result reuse step is superseded by the clean-rerun instruction.
 
 ## Agreed direction
 
@@ -12,6 +14,8 @@ The [research design](docs/superpowers/specs/2026-10-27-ai4de-research-design.md
 - Keep the analytical task family fixed to bulk RNA-seq differential-expression analysis while sampling diverse biological domains. The user selected this scope on 27 October 2026.
 - Study a supervised workflow in which an agent proposes and performs analyses and an expert checks consequential scientific decisions.
 - Preserve the agent's initial decisions, human corrections, and final results separately.
+- Generate fresh model outputs for `gpt-6.1-sol` and `claude-opus-5-5`, each at `low`, `medium`, and `xhigh` effort. Use previous explorations to identify situations, not to populate new result tables or figures.
+- Provide a Jupyter notebook showing prompts, public model outputs, scoring, summaries, and plotting code for every individual figure panel.
 - Develop a contribution distinct from ODDA through rigorous evaluation of published-claim assessments and the supervision they require.
 - Work computationally with public data. New wet-lab experiments are unavailable.
 - An independent analyst can potentially be arranged; the reviewer, review workload, and allocation of responsibilities remain to be agreed.

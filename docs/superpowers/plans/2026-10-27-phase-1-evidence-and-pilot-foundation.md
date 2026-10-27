@@ -1,5 +1,7 @@
 # Phase 1 Evidence and Pilot Foundation Implementation Plan
 
+Status: historical plan, superseded in part by the user's clean-rerun instruction. Do not execute Task 1 as a plan to reuse historical experimental results. See the [clean-rerun design](../specs/2026-10-27-clean-rerun-design.md); the revised implementation plan must use fresh model outputs and the six explicitly requested configurations. This file is retained to document the earlier planning state.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Prepare a traceable 12-study candidate pilot and independent-analysis handoff, grounded in a documented account of what the existing explorations already establish.

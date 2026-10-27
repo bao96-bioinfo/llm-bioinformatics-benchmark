@@ -1,5 +1,7 @@
 # ai4de execution roadmap
 
+Status: historical roadmap, revised by the user's clean-rerun instruction. The [clean-rerun design](../specs/2026-10-27-clean-rerun-design.md) takes precedence for situation selection, model/effort configurations, fresh results, notebook transparency and figures. Historical responses and scores are not reusable evaluation results.
+
 Date: 27 October 2026
 
 Basis: [accepted research design](../specs/2026-10-27-ai4de-research-design.md).
