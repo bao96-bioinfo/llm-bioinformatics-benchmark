@@ -14,7 +14,7 @@ data/
 runs/
 cases/
 results/
-figures/
+/figures/
 *.egg-info/
 build/
 dist/
