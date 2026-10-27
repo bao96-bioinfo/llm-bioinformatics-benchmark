@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "studies": [
+    {"study_id": "GSE103001", "domain": "oncology", "role": "worked_example_development", "packet_path": "data/studies/GSE103001/packet.json", "status": "raw_data_staged_reference_pending"}
+  ],
+  "new_study_pilot": {
+    "target_count": 12,
+    "development_domains": ["oncology", "host_response_to_infection", "noninfectious_inflammation", "metabolic_endocrine_cardiovascular"],
+    "withheld_domains": ["neuroscience", "development_differentiation_regeneration"],
+    "status": "prospective_screening_not_completed",
+    "note": "No unverified accession is enrolled to fill a quota. Record screening queries and eligibility before model outputs."
+  }
+}

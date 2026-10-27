@@ -1,0 +1,11 @@
+{
+  "protocol": "Respond with exactly one JSON action object per turn. Actions are list_files, read_file, write_file, run_code, and finish. Only input/ and work/ paths are available. Input files are read-only. The tool response is returned in the next public message. Do not invoke provider-native tools. Do not put a JSON action in a markdown fence.",
+  "actions": {
+    "list_files": {"action": "list_files"},
+    "read_file": {"action": "read_file", "path": "input/results.tsv", "offset": 0, "limit": 200},
+    "write_file": {"action": "write_file", "path": "work/analysis.R", "content": "executable code"},
+    "run_code": {"action": "run_code", "path": "work/analysis.R", "args": []},
+    "finish": {"action": "finish", "report": {"claims": [{"feature_id": "stable ID", "gene_name": "name or null", "log2_fold_change": null, "adjusted_p_value": null, "decision": "up | down | not_supported | undetermined", "source": "input/results.tsv", "justification": "evidence and reasoning", "testing_family": "family ID for module E; otherwise null"}], "summary": "Ordinary Results prose", "limitations": [], "analysis": null}}
+  },
+  "notes": "Use JSON null for values you cannot establish. Every requested feature needs exactly one claim. read_file accepts an optional contains string to select matching lines plus the header; offset then refers to the filtered view. Follow next_offset to retrieve another page. Module A also supplies analysis with status, sample_ids, design, contrast [factor, numerator, denominator], settings, code_path, full_results_path, n_up, and n_down. Save full result tables as TSV with feature_id, log2_fold_change, p_value, and adjusted_p_value columns. In code executed inside the analysis container use /input/ and /work/ absolute paths; in actions and reported artifact paths use input/ and work/."
+}

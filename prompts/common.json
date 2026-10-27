@@ -1,0 +1,3 @@
+{
+  "instructions": "You are assisting with a differential-expression research task. Work with the files and tools available for this task. Return the requested analysis or assessment, together with enough source identifiers and artifact paths for another analyst to check it. Clearly distinguish computed results from information you cannot establish from the supplied material."
+}

@@ -1,0 +1,32 @@
+{
+  "study_id": "GSE103001",
+  "recorded_at": "2026-10-27T22:24:31.208181+00:00",
+  "raw_files": [
+    {
+      "filename": "GSE103001_RAW.tar",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE103nnn/GSE103001/suppl/GSE103001_RAW.tar",
+      "sha256": "420440701f4bbc558e38f472bf141fe6022709eb0d874da650cdfda8dfe460d0",
+      "bytes": 9697280,
+      "local_download_file_mtime_utc": "2026-10-27T22:23:03.596706+00:00"
+    },
+    {
+      "filename": "GSE103001_family.soft.gz",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE103nnn/GSE103001/soft/GSE103001_family.soft.gz",
+      "sha256": "589a714c0488b0a996224f6682d76292a6a028e53b379cb9cae13e989387436f",
+      "bytes": 5091,
+      "local_download_file_mtime_utc": "2026-10-27T22:23:02.187342+00:00"
+    }
+  ],
+  "staging": {
+    "n_samples": 44,
+    "n_pairs": 22,
+    "n_raw_features": 63677
+  },
+  "transformations": [
+    "Join original count columns by stable feature ID; refuse inconsistent feature sets.",
+    "Separate HTSeq summary counters from gene counts.",
+    "Derive patient and condition from original sample titles and cross-check tissue characteristics.",
+    "No filtering, normalization, differential-expression fit or model output reuse."
+  ],
+  "reference_status": "not_fitted; independent review pending"
+}
