@@ -1,0 +1,9 @@
+{
+  "container_image": "",
+  "code_timeout_seconds": 600,
+  "isolation_review": {
+    "status": "pending",
+    "reviewer": null,
+    "notes": "Verify native-tool controls and effective CLI settings for all three interfaces. Supply a locally available, verified image@sha256 digest with the declared R/DESeq2 environment and Python."
+  }
+}
