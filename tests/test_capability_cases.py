@@ -1,0 +1,145 @@
+import copy
+import importlib
+import json
+from pathlib import Path
+import tempfile
+import unittest
+
+from ai4de.artifacts import sha256_file
+from ai4de.protocol import validate_protocol
+from ai4de.studies import validate_packet
+from test_scenarios import make_packet
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def capability_protocol():
+    p = json.loads((ROOT/'configs/clean_rerun.json').read_text())
+    p.update(suite='capability', protocol_id='capability-test-fixture',
+             reference_validation='computational', status='frozen', conditions=[
+                 {'id':'ordinary','module':'A','control_id':'ordinary'},
+                 {'id':'specific','module':'A','control_id':'ordinary'}])
+    return p
+
+
+def computational_packet(root):
+    path = make_packet(root)
+    (root/'counts.tsv').write_text('feature_id\tS1\tS2\tS3\tS4\n'+
+        ''.join(f'G{i}\t10\t12\t20\t22\n' for i in range(1,21)))
+    (root/'samples.tsv').write_text('sample_id\tcondition\nS1\tcontrol\nS2\tcontrol\nS3\ttreated\nS4\ttreated\n')
+    contract = {'engine':'DESeq2','version':'1.50.2','design':'~ condition',
+        'condition_a':'control','condition_b':'treated','alpha':.05,'min_abs_log2_fold_change':1.,
+        'filter':'count >= 10 in at least the smaller comparison group sample count',
+        'test':'two-sided Wald','fit_type':'parametric','size_factor_type':'ratio','beta_prior':False,
+        'min_replicates_for_replace':7,'independent_filtering':True,'cooks_cutoff':True,
+        'p_adjust_method':'BH','lfc_shrinkage':False}
+    (root/'contract.json').write_text(json.dumps(contract))
+    (root/'reference_spec.dcf').write_text('Design: ~ condition\nConditionA: control\nConditionB: treated\nCategorical: condition\n')
+    (root/'checks.json').write_text(json.dumps({'status':'computational_checks_passed_pending_independent_review',
+        'n_samples':4,'n_raw_features':20,'n_tested_features':20,'sample_order_verified':True,
+        'filter_verified':True,'BH_verified_for_adjusted_family':True,'reverse_contrast_sign_and_p_values_verified':True}))
+    (root/'comparison.json').write_text(json.dumps({'pass':True,'n_reference_rows':20,
+        'reference_sha256':sha256_file(root/'results.tsv'),'missing_ids':[],'extra_ids':[],'mismatches':[]}))
+    (root/'source_review.md').write_text('Software fixture only. No observed biological result.')
+    packet = json.loads(path.read_text())
+    packet['files'] += [{'path':name,'role':role} for name,role in [
+        ('reference_spec.dcf','reference_spec'),('checks.json','computational_checks'),
+        ('comparison.json','starter_comparison'),('source_review.md','source_review')]]
+    packet['review'] = {'status':'pending'}
+    path.write_text(json.dumps(packet));rehash(path)
+    return path
+
+
+def rehash(path):
+    packet = json.loads(path.read_text())
+    for f in packet['files']:f['sha256'] = sha256_file(path.parent/f['path'])
+    path.write_text(json.dumps(packet))
+
+
+class CapabilityCaseTests(unittest.TestCase):
+    def module(self, name):
+        try:return importlib.import_module('ai4de.'+name)
+        except ModuleNotFoundError:self.fail('Missing capability implementation: '+name)
+
+    def test_capability_protocol_accepts_only_the_declared_pair_and_validation_mode(self):
+        p=capability_protocol()
+        try:validate_protocol(p)
+        except ValueError as e:self.fail(str(e))
+        for bad in ['wrong_condition','missing_mode','wrong_module']:
+            q=copy.deepcopy(p)
+            if bad=='wrong_condition':q['conditions'][1]['id']='other'
+            elif bad=='missing_mode':q.pop('reference_validation')
+            else:q['conditions'][1]['module']='X'
+            with self.subTest(bad=bad),self.assertRaises(ValueError):validate_protocol(q)
+
+    def test_computational_admission_does_not_forge_human_approval(self):
+        m=self.module('computational')
+        with tempfile.TemporaryDirectory() as d:
+            p=computational_packet(Path(d));before=p.read_bytes()
+            result=m.validate_computational_reference(p)
+            self.assertEqual(result['status'],'computationally_verified')
+            self.assertEqual(result['design_rank'],2)
+            self.assertEqual(result['n_tested_features'],20)
+            self.assertFalse(result['independent_human_approval'])
+            self.assertEqual(p.read_bytes(),before)
+            with self.assertRaises(ValueError):validate_packet(p)
+
+    def test_admission_rechecks_data_and_stale_comparison_even_when_packet_hashes_updated(self):
+        m=self.module('computational')
+        for mutation in ['negative_count','sample_mismatch','rank_deficient','stale_comparison','failed_check']:
+            with self.subTest(mutation=mutation),tempfile.TemporaryDirectory() as d:
+                root=Path(d);p=computational_packet(root)
+                if mutation=='negative_count':
+                    f=root/'counts.tsv';f.write_text(f.read_text().replace('G1\t10','G1\t-1'))
+                elif mutation=='sample_mismatch':
+                    f=root/'samples.tsv';f.write_text(f.read_text().replace('S4','missing'))
+                elif mutation=='rank_deficient':
+                    (root/'samples.tsv').write_text('sample_id\tcondition\tbatch\nS1\tcontrol\tb1\nS2\tcontrol\tb1\nS3\ttreated\tb2\nS4\ttreated\tb2\n')
+                    f=root/'contract.json';v=json.loads(f.read_text());v['design']='~ batch + condition';f.write_text(json.dumps(v))
+                    (root/'reference_spec.dcf').write_text('Design: ~ batch + condition\nConditionA: control\nConditionB: treated\nCategorical: batch,condition\n')
+                elif mutation=='stale_comparison':
+                    f=root/'comparison.json';v=json.loads(f.read_text());v['reference_sha256']='a'*64;f.write_text(json.dumps(v))
+                else:
+                    f=root/'checks.json';v=json.loads(f.read_text());v['filter_verified']=False;f.write_text(json.dumps(v))
+                rehash(p)
+                with self.assertRaises(ValueError):m.validate_computational_reference(p)
+
+    def test_instruction_arms_have_identical_inputs_and_hide_answers_and_recipe(self):
+        m=self.module('capability_cases')
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);p=computational_packet(root/'packet')
+            claim={'feature_id':'G1','gene_name':'ONE','direction':'up','source_location':'Fixture Figure 1'}
+            cases=m.build_capability_cases(p,root/'cases',capability_protocol(),paper_claim=claim)
+            self.assertEqual(len(cases),2)
+            a=root/'cases/ordinary';b=root/'cases/specific'
+            ma=json.loads((a/'case.json').read_text());mb=json.loads((b/'case.json').read_text())
+            self.assertEqual(ma['input_hash'],mb['input_hash'])
+            names={f.name for f in (a/'input').iterdir()}
+            self.assertFalse({'analysis_contract.json','reference_spec.dcf','starter.R','results.tsv'} & names)
+            self.assertNotIn('size_factor_type',(a/'prompt.txt').read_text())
+            self.assertIn('size_factor_type',(b/'prompt.txt').read_text())
+            self.assertEqual(ma['evaluation_mode'],'computational_protocol')
+            self.assertFalse(ma['requires_human_review'])
+            self.assertEqual(ma['paper_claim'],claim)
+            self.assertEqual(json.loads(p.read_text())['review']['status'],'pending')
+            self.assertEqual((a/'_reference/full_results.tsv').read_bytes(),(p.parent/'results.tsv').read_bytes())
+
+    def test_reference_spec_none_pairing_and_legacy_character_factors_match_R_import(self):
+        m=self.module('computational')
+        for legacy in (False,True):
+            with self.subTest(legacy=legacy),tempfile.TemporaryDirectory() as d:
+                root=Path(d);p=computational_packet(root)
+                if legacy:
+                    (root/'samples.tsv').write_text('sample_id\tpatient\tcondition\nS1\t12-02\tcontrol\nS2\t12-03\tcontrol\nS3\t12-02\ttreated\nS4\t12-03\ttreated\n')
+                    (root/'reference_spec.dcf').write_text('Design: ~ patient + condition\nConditionA: control\nConditionB: treated\n')
+                    f=root/'contract.json';v=json.loads(f.read_text());v.pop('design');f.write_text(json.dumps(v))
+                    v=json.loads(p.read_text());v['n_pairs']=2;p.write_text(json.dumps(v))
+                else:
+                    with (root/'reference_spec.dcf').open('a') as f:f.write('PairedBy: none\n')
+                rehash(p)
+                result=m.validate_computational_reference(p)
+                self.assertEqual(result['design_rank'],3 if legacy else 2)
+                self.assertEqual(result['contract']['paired_by'],'patient' if legacy else None)
+
+
+if __name__=='__main__':unittest.main()
