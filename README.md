@@ -20,7 +20,7 @@ We report code/artifact completion, structured-report fidelity and numerical ref
 
 **External analyst recruitment is optional for this primary experiment.** The user-approved 28 October amendment replaced the mandatory human-review gate with explicit computational reference admission for this suite only. Historical review records remain pending and unchanged. The older human-reviewed challenge and supervision workflows remain optional extensions; the [analyst brief](docs/research/analyst-brief.md), [coordinator workflow](docs/research/coordinator-workflow.md) and [older notebook](notebooks/clean_rerun.ipynb) describe those workflows.
 
-**No scientific agent performance result is claimed by preparation or software tests.** All 13 references pass the new computational admission checks. The first batch must still be executed through the authenticated model CLIs and Docker. Missing results never become illustrative accuracy bars. Repeats are aggregated within study, studies within domain, and domains equally; Wenric stays separate.
+**The first execution checkpoint contains 32 attempted episodes:** 26 finished, five response-format failures and one provider-capacity hold. Another 748 remain unattempted. See the [partial results and continuation instructions](docs/research/capability-progress-001.md); these unbalanced initial counts are not final performance estimates. All 13 references pass computational admission. Missing results never become illustrative accuracy bars. Repeats are aggregated within study, studies within domain, and domains equally; Wenric stays separate.
 
 ## Run locally
 

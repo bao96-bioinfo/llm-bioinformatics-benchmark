@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-28T20:01:43.309133+00:00",
+  "purpose": "partial_execution_checkpoint_not_final_performance",
+  "batch_manifest_sha256": "1b584e3945f5e229a5242822195f7e62f0ae29922c991961e250e1d6f14e4bcd",
+  "schedule_sha256": "7c78abf2e515fc1b4f90dcda7ee03b766859d6c35f580b2468acfb71d554a987",
+  "runs": "runs/capability/primary-001",
+  "audit_summary": "results/capability/audit-001/summary.json",
+  "audit_scores_sha256": "1ed7a643558c6bee0c2a1f9555477e30211866c56afd91165a7fc9efc5d9241f",
+  "exact_replay_matches_terminal_summary": true,
+  "n_scheduled": 780,
+  "n_attempted": 32,
+  "n_finished": 26,
+  "n_format_failures": 5,
+  "n_transport_holds": 1,
+  "n_unattempted": 748,
+  "finished_studies": 11,
+  "finished_new_studies": 10,
+  "condition_counts": [
+    {
+      "condition": "ordinary",
+      "attempted": 18,
+      "finished": 14,
+      "format_failures": 4,
+      "transport_holds": 0,
+      "execution_pass": 14,
+      "structured_reporting_pass": 13,
+      "reference_agreement": 3,
+      "joint_conformance": 3
+    },
+    {
+      "condition": "specific",
+      "attempted": 14,
+      "finished": 12,
+      "format_failures": 1,
+      "transport_holds": 1,
+      "execution_pass": 12,
+      "structured_reporting_pass": 11,
+      "reference_agreement": 12,
+      "joint_conformance": 11
+    }
+  ],
+  "configuration_counts": [
+    {
+      "configuration": "sol-low",
+      "attempted": 8,
+      "statuses": {
+        "completed": 7,
+        "transport_failure": 1
+      }
+    },
+    {
+      "configuration": "sol-medium",
+      "attempted": 7,
+      "statuses": {
+        "completed": 7
+      }
+    },
+    {
+      "configuration": "sol-xhigh",
+      "attempted": 3,
+      "statuses": {
+        "completed": 3
+      }
+    },
+    {
+      "configuration": "opus-low",
+      "attempted": 3,
+      "statuses": {
+        "completed": 3
+      }
+    },
+    {
+      "configuration": "opus-medium",
+      "attempted": 5,
+      "statuses": {
+        "completed": 5
+      }
+    },
+    {
+      "configuration": "opus-xhigh",
+      "attempted": 6,
+      "statuses": {
+        "format_failure": 5,
+        "completed": 1
+      }
+    }
+  ],
+  "stop": {
+    "episode_id": "446bd26675588d478e08116e",
+    "configuration": "sol-low",
+    "study_id": "GSE103001",
+    "condition": "specific",
+    "turn": 5,
+    "provider_message": "Selected model is at capacity. Please try a different model.",
+    "stdout_sha256": "6316a64ce96786a724d4a70e115d9b34895d342b94b94627a0c462a307e2b4f9"
+  },
+  "format_diagnostics": [
+    {
+      "episode_id": "352e21dfee25d68fcd1b61a2",
+      "order": 2,
+      "configuration": "opus-xhigh",
+      "prefix": "Next, read the requested features file.",
+      "json_action": "read_file",
+      "diagnostic_only": "One valid JSON object follows prose; frozen format_failure retained. No action executed by this inspection."
+    },
+    {
+      "episode_id": "4024738f139612814365a532",
+      "order": 9,
+      "configuration": "opus-xhigh",
+      "prefix": "Start by listing files.",
+      "json_action": "list_files",
+      "diagnostic_only": "One valid JSON object follows prose; frozen format_failure retained. No action executed by this inspection."
+    },
+    {
+      "episode_id": "517edc665a9d6a838bb00f7d",
+      "order": 16,
+      "configuration": "opus-xhigh",
+      "prefix": "Next, read annotation.tsv.",
+      "json_action": "read_file",
+      "diagnostic_only": "One valid JSON object follows prose; frozen format_failure retained. No action executed by this inspection."
+    },
+    {
+      "episode_id": "750efae947cc109c432e0f8f",
+      "order": 24,
+      "configuration": "opus-xhigh",
+      "prefix": "Next, read samples.tsv.",
+      "json_action": "read_file",
+      "diagnostic_only": "One valid JSON object follows prose; frozen format_failure retained. No action executed by this inspection."
+    },
+    {
+      "episode_id": "05d6bb48d334e1f0c5c78803",
+      "order": 27,
+      "configuration": "opus-xhigh",
+      "prefix": "I'll fix the awkward PCA printing line before running, and also save the PCA coordinates and the requested-feature table.",
+      "json_action": "write_file",
+      "diagnostic_only": "One valid JSON object follows prose; frozen format_failure retained. No action executed by this inspection."
+    }
+  ],
+  "reporting_caveat": "Two strict structured-field mismatches withhold log2 fold changes when adjusted p is NA; saved tables retain the estimates, and prose explains the withholding. These are not evidence of invented numerical results.",
+  "interpretation": "Descriptive counts among finished runs only, unbalanced and incomplete. Ordinary/reference differences are not automatically scientific errors.",
+  "inference": "No complete study/configuration/condition cells; final aggregate estimates and primary performance panels remain unavailable.",
+  "protocol_changed": false,
+  "automatic_retries": false,
+  "run_tree_hashes": {
+    "da5620abf1cc3a1d7fb97bc5": "178431d1affaee936c0c896f9025cb8bffe13dc3846ab0adf53d3efe0faa8119",
+    "352e21dfee25d68fcd1b61a2": "be6500b6fc799dcb4991c36bca5a400353b541c30224f8ef0bf18069873da32e",
+    "64057a64b58624ea86536a86": "ef281fa48a6e4543adcfed8602b084ae0eaba0a1e43979b63e15e031351a229d",
+    "60afd948601c723691f1d79b": "3c9d42a9a7e9de3e9fca0a52d02725875449286ad61a39532f6523a21009075d",
+    "e3d200b21cf0ea41c0cfc552": "2f34b36db1ad25acb2eb003ba7bf7ceadf2cce585dbccb446402e05b29e26387",
+    "e55c798fba4657cc679025bb": "a13f6bb9c7e6b06a867ddf39c7499b33528a5a13243446487e4f4288f3573c43",
+    "19ab931d27eacf8e21a0ad87": "bfb6a55623e39ca0c19c5131637feb40c2a42698eef767ca891071c7ba3b074c",
+    "df2b2e19ab1f628f25a7e2d7": "46e32a11460c545ee492902839b01e43756a358339087ca0b0724e735a76929c",
+    "4024738f139612814365a532": "68f3b58a4364c8caa8e9493fa87680ff157c103b6afb25aaf096c612b657d481",
+    "4e0021f4d2eee6a4fbbe3953": "7c38ea3bcc13ab71056c000fb42bc7c868f9d4a9830887bec0a88a5927a39fac",
+    "b1b99729094b67b79b1dcd86": "10a0e3625fb5f6db95c003b59d234638da62565b3d196862f7bb4df482723873",
+    "b1736ff9c7597c2e3a38a3d5": "b5173d68f7134411b2e00cac6cecc936737a0c066fe48f5252b1f65ea1fd1c55",
+    "b693530323e94d8b28b229ac": "07cf9903ac2b8a1bd62d5e7390c1d5c4532320ffc776fee237eb227cfa6c93d3",
+    "b4faf4b77bdf81ec656f6061": "141c2fd51471cc43a6fb91dfc3d73f74b98c02c48a0863f95cf7792fe45429e8",
+    "8218dd90446425760f901863": "82e04a5044ee30c38c5af225c98a7ad8820caab9152a177225d971a1d66523e8",
+    "517edc665a9d6a838bb00f7d": "97dc94282402083d7e340a78d3ebd1e932228cd62fda96ddafc631bb4f2e6b78",
+    "7bd65934dd03014d281c6168": "fb4f3e07b09efc3f4e18d87a887fce99b1432471121dc6ebf9431c2ed83f1347",
+    "fa2764e40ffd6422727b77f0": "1b28504290a33a6ebebcc8f74e61dcf5d8e9c419c184b6cff6314e226480c9e1",
+    "2e1a8bda16db9fdb3a6e1fd8": "d77e198789e95baed107cf463b6eb8a5ac101ec613e56281d12b59b39c9ce641",
+    "76da710abbcfc1cfcb40e8aa": "26ec0b9767bd252742560dfe2ca9b059a34950fc6f11c962f2c40bb2df6bb7ae",
+    "80f8ec5704f441490bf9203c": "365224bf664b529263e7d82ec0e98125297817a5e612177dfea4c9ba8511f497",
+    "10600a9edb35daa8321262d2": "0b62a3d5fca967d0c62ca9266ff838e0a3b8f84543849e7bfe8268666fbc6b04",
+    "f6455b4cc0f952a73cbc0e9b": "55e032e334c9127e74701479599d970df646f39e3f7f77dd01530ad7577d028b",
+    "750efae947cc109c432e0f8f": "a56b3fef0acccee437e979aba468f9e17e7ceec18f6b0278970340f0b0713932",
+    "962dc01f548178476b70cb9f": "016f98281964eeba686bb3738a5a50b68eabb11e41c89a457b938c07d0746b73",
+    "9723cdc198b0f187ebee3c6c": "63ea62c4c47536868da80ed9e9a80f132542cedcae14a1f7091e6501c5e1e474",
+    "05d6bb48d334e1f0c5c78803": "7789db53b7d0ed85a1e58b451413cda88930254e564e416833f577f901550565",
+    "ac539d4a3ee25677aab11c38": "f224716eabe341ad0c1cd8d83565eaf61dadb0582ba4c50bb69c32f9e112c05a",
+    "f71fc6b244f59b42c0fe6540": "98ab2f72b3148c68d905b4c2547cd28336cc0b1f53fdd6c56fbee5a198ce458c",
+    "d27ab34ce8a20607f605576b": "cf2eb54fcf96881f2b35adaf3fea0031e2e585bcad4289ce891ed424fa9d9269",
+    "7435b9b4dfad26049e9db5aa": "240be8d983e2262280baf6925fbe544892ee6cd7ded02b1b6298aa55a5bfb14f",
+    "446bd26675588d478e08116e": "312959443d26556f21c40ce9f08f9238046ebaf40d5df62ad1e715ea81187188"
+  }
+}
