@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "reference_reviewers_per_study": 2,
+  "assessment_reviewers_per_output": 2,
+  "supervisors_per_trajectory": 1,
+  "expert_active_seconds_per_checkpoint": 900,
+  "checkpoint_count": 2,
+  "checkpoints": ["design", "draft"],
+  "reference_assessor_overlap_allowed": true,
+  "same_study_supervisor_other_roles_allowed": false,
+  "conventional_subset": "first provisionally eligible new study by frozen rank in each pilot domain, finalized before outcomes",
+  "conventional_reference_or_model_exposure_allowed": false,
+  "disagreements": "unresolved until documented adjudication; never silently discard or infer failure",
+  "signatures": "named person identifier and timezone-aware date; declarations, not cryptographic identity proof",
+  "branch_access": "not a blinding security boundary; distribute role-specific task bundles"
+}

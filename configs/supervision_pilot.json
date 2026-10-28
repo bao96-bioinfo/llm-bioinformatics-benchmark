@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "protocol_id": "supervision-pilot-v1-development",
+  "status": "development_not_frozen",
+  "configurations_from": "clean_rerun.json",
+  "repetitions": 2,
+  "arms": ["self_review", "expert"],
+  "checkpoints": ["design", "draft"],
+  "revisions_per_checkpoint": 1,
+  "expert_active_seconds_per_checkpoint": 900,
+  "stage_turn_limits": {"design": 8, "design_revision": 4, "draft": 32, "final": 8},
+  "design_tools": ["list_files", "read_file"],
+  "self_review_tools_at_design_revision": ["list_files", "read_file"],
+  "shared_prefix": "one immutable design proposal reused by both arms; record its cost once per pair",
+  "token_budget_claim": "No equal hard token ceiling claimed; common action/turn policy and actual provider usage are recorded.",
+  "human_takeover": "retain outcome and effort but classify separately from agent completion",
+  "worked_example": "GSE103001 is reported separately from new-study estimates"
+}

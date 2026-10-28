@@ -45,7 +45,7 @@ def validate_episode(episode, protocol):
     return metadata
 
 
-def run_episode(episode, case_path, output_root, runtime):
+def validate_launch(episode, case_path, runtime):
     protocol = runtime['protocol']
     if Path(case_path).resolve() != Path(episode['case_path']).resolve():
         raise ValueError('Episode case path differs from schedule')
@@ -59,6 +59,12 @@ def run_episode(episode, case_path, output_root, runtime):
     if not runtime.get('isolation_review', {}).get('reviewer') or runtime['isolation_review'].get('status') != 'approved':
         raise ValueError('CLI interface isolation must be reviewed before production evaluation')
     validate_runtime(runtime)
+    return metadata
+
+
+def run_episode(episode, case_path, output_root, runtime):
+    protocol=runtime['protocol']
+    metadata=validate_launch(episode,case_path,runtime)
     root = Path(output_root) / episode['episode_id']
     root.mkdir(parents=True, exist_ok=False)
     write_new_json(root / 'episode.json', episode)

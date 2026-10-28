@@ -26,6 +26,12 @@ if (!is.numeric(matrix_counts) || anyNA(matrix_counts) || any(!is.finite(matrix_
     any(matrix_counts < 0) || any(matrix_counts != floor(matrix_counts)) || any(matrix_counts > .Machine$integer.max)) stop("Counts must be finite nonnegative integers")
 storage.mode(matrix_counts) <- "integer"
 rownames(samples) <- samples$sample_id
+if ("Categorical" %in% colnames(spec)) {
+  for (column in strsplit(spec[1, "Categorical"], ",", fixed = TRUE)[[1]]) {
+    if (!column %in% names(samples)) stop("Missing categorical covariate")
+    samples[[column]] <- factor(samples[[column]])
+  }
+}
 samples$condition <- factor(samples$condition, levels = c(condition_a, condition_b))
 design <- as.formula(spec[1, "Design"])
 model <- model.matrix(design, data = samples)

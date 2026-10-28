@@ -64,7 +64,13 @@ def validate_runtime(runtime):
 
 
 def load_verified_runtime(path):
-    return validate_runtime(json.loads(Path(path).read_text()))
+    path=Path(path).resolve()
+    runtime=json.loads(path.read_text())
+    probe=Path(runtime.get('runtime_probe',{}).get('path',''))
+    if not probe.is_absolute():
+        from .artifacts import safe_path
+        runtime['runtime_probe']['path']=str(safe_path(path.parent,probe))
+    return validate_runtime(runtime)
 
 
 def run_logged(command, directory, timeout):

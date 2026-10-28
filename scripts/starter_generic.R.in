@@ -1,0 +1,37 @@
+#!/usr/bin/env Rscript
+# Generated standalone starter: the contract is a candidate until human review.
+suppressPackageStartupMessages(library(DESeq2))
+stopifnot(as.character(packageVersion("DESeq2")) == "1.50.2")
+args <- commandArgs(trailingOnly = TRUE)
+if (!length(args)) args <- c("/input/counts.tsv", "/input/samples.tsv", "/work/analysis")
+if (length(args) != 3L || file.exists(args[3])) stop("Expected counts, samples, new output directory")
+count_data <- read.delim(args[1], check.names = FALSE, stringsAsFactors = FALSE)
+sample_data <- read.delim(args[2], check.names = FALSE, stringsAsFactors = FALSE)
+stopifnot(names(count_data)[1] == "feature_id", !anyDuplicated(count_data$feature_id),
+          !anyDuplicated(sample_data$sample_id), !anyDuplicated(names(count_data)[-1]),
+          setequal(names(count_data)[-1], sample_data$sample_id),
+          setequal(unique(sample_data$condition), c(@@A@@, @@B@@)))
+count_matrix <- as.matrix(count_data[, sample_data$sample_id, drop = FALSE])
+rownames(count_matrix) <- count_data$feature_id
+stopifnot(is.numeric(count_matrix), !anyNA(count_matrix), all(is.finite(count_matrix)),
+          all(count_matrix >= 0), all(count_matrix == floor(count_matrix)), all(count_matrix <= .Machine$integer.max))
+storage.mode(count_matrix) <- "integer"
+rownames(sample_data) <- sample_data$sample_id
+@@FACTORS@@
+sample_data$condition <- factor(sample_data$condition, levels = c(@@A@@, @@B@@))
+design_formula <- @@DESIGN@@
+design_matrix <- model.matrix(design_formula, sample_data)
+stopifnot(qr(design_matrix)$rank == ncol(design_matrix), nrow(design_matrix) > ncol(design_matrix))
+keep <- rowSums(count_matrix >= 10L) >= min(table(sample_data$condition))
+dds <- DESeqDataSetFromMatrix(count_matrix[keep, , drop = FALSE], sample_data, design_formula)
+dds <- DESeq(dds, test = "Wald", fitType = "parametric", sfType = "ratio", betaPrior = FALSE,
+             minReplicatesForReplace = 7L, parallel = FALSE)
+contrast <- c("condition", @@B@@, @@A@@)
+fit <- results(dds, contrast = contrast, alpha = .05, independentFiltering = TRUE,
+               cooksCutoff = TRUE, pAdjustMethod = "BH", parallel = FALSE)
+result <- data.frame(feature_id = rownames(fit), base_mean = fit$baseMean,
+                     log2_fold_change = fit$log2FoldChange, lfc_se = fit$lfcSE,
+                     statistic = fit$stat, p_value = fit$pvalue, adjusted_p_value = fit$padj)
+dir.create(args[3], recursive = TRUE)
+write.table(result, file.path(args[3], "results.tsv"), sep = "\t", quote = FALSE, row.names = FALSE, na = "NA")
+capture.output(sessionInfo(), file = file.path(args[3], "sessionInfo.txt"))
