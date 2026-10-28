@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-28T18:57:57.162800+00:00",
+  "implementation_commit": "8a76bddb0af5e744bee1685d6b8ecccc515e39ac",
+  "review_base": "16a7cb5",
+  "review_head": "dd197c0",
+  "fresh_reviewer": "gpt-6-astra automated software review",
+  "important_findings": 3,
+  "fixed_with_red_green_regressions": 3,
+  "critical_findings": 0,
+  "deferred_minor_findings": 0,
+  "tests": {
+    "passed": 134,
+    "log_sha256": "ee2faf1041dd078b6889789a2b881f3b8911834cb127e028babd2693fef786b6"
+  },
+  "notebooks": {
+    "agentic_de_capability_code_cells": 17,
+    "clean_rerun_code_cells": 48,
+    "mode": "sequential interpreter execution, not Jupyter server startup",
+    "model_and_docker_calls": 0,
+    "log_sha256": "39bfad3832b98aaa95358d2f8dbc22015f2b533d9e44a5a2a353ca81b935723e"
+  },
+  "release_manifest_sha256": "1b584e3945f5e229a5242822195f7e62f0ae29922c991961e250e1d6f14e4bcd",
+  "all_13_original_fit_receipts_verified": true,
+  "live_new_protocol_preflight": "pending_authenticated_terminal",
+  "scientific_model_runs": 0,
+  "report": "docs/research/capability-software-review.md"
+}

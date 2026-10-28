@@ -6,6 +6,8 @@ The user confirmed agentic AI capability as the primary contribution, with publi
 
 The revised software includes separate artifact-execution, structured-report and full-table agreement endpoints; a frozen 780-episode batch builder; append-only execution with fresh preflight; explicit missingness; six individual/composed figure exports; and a [primary procedure notebook](../../notebooks/agentic_de_capability.ipynb). All 13 existing candidates pass computational admission. Original human-review statuses are unchanged. One publication target (GSE96566 Nppb, all-zero staged counts) is retained as filtered out and unassessed, not substituted after inspecting agent outcomes.
 
+The final [software review](capability-software-review.md) identified three issues, all fixed with failing-then-passing regressions. The complete suite passes 134 tests; 17 primary and 48 historical notebook code cells replay successfully. The [frozen release record](../../registry/capability-release.json) records 26 cases and 780 scheduled episodes. Historical fitting receipts are validated without modifying or regenerating them.
+
 **Actual scientific agent episodes and empirical performance estimates are still pending.** Reference preparation, tests and historical arithmetic integration checks are not agent DE results. The launch command and bounded interpretation are in the [current run guide](running-capability-evaluation.md). The old readiness report applies to the earlier handoff release and must not be used as verification of revised software.
 
 ## Historical handoff checkpoint

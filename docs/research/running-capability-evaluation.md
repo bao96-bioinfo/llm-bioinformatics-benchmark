@@ -8,6 +8,8 @@ The primary question is whether agents can perform and faithfully report DE anal
 
 The original candidate packets retain their human-review status. A separate computational validator checks file hashes, raw integer counts, sample correspondence, filtering, design estimability, original fit checks, starter agreement and the tested feature family. The release copies case inputs and hidden references, freezes a randomized complete schedule and records software hashes. No original candidate or prior run is overwritten. A modified protocol, prompt, scientific implementation or case requires a new release before new model calls.
 
+Keep each candidate in its original computation directory: `packet/packet.json` alongside the parent `status.json`, `source_hashes.json` and `logs/` execution receipts. Admission binds the complete candidate to the original completed fit and verifies pre-execution inputs/scripts; copying only a packet directory omits required historical provenance. The release does not synthesize old fitting records from current hashes.
+
 The ordinary request leaves the statistical workflow to the agent. The specific request supplies the declared DESeq2 recipe. Both receive the same counts, metadata and requested genes; both write and execute their own code. Model actions use the shared bounded interface. The container holds R 4.5.2, DESeq2 1.50.2 and Bioconductor 3.22. The common runtime is `data/runtime/evaluation-001/runtime.json`; its recorded probe and engineering review concern execution isolation, not independent scientific adjudication.
 
 ## Prepare and inspect, with no model calls
