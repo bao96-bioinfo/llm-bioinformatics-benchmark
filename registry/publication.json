@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "status": "published_and_verified",
+  "verified_at": "2026-10-28T01:37:16.441270+00:00",
+  "repository": "bao96-bioinfo/llm-bioinformatics-benchmark",
+  "visibility": "private",
+  "default_branch": "main",
+  "repository_archived": false,
+  "archive_commit": "4c291d5fc13c7b09d2c7ab5413c951047889e77a",
+  "initial_publication_commits": {
+    "main": "85d412252e89b5287ec6af9ebb905495683c7b64",
+    "analyst-request": "946484984b7361b40dbf1f7ed57d113478aa4106"
+  },
+  "history_preserving_merge": "96dce12",
+  "publication_method": "Normal atomic fast-forward main update and new orphan analyst-request branch; no forced ref replacement.",
+  "analyst_package_id": "1bc263d8b7c17cff6fe9114cbd0abe1a40d11fc3d463a9b4672a4d6d05b7e5e5",
+  "analyst_files": 137,
+  "analyst_studies": 13,
+  "analyst_zip_bytes": 18928222,
+  "analyst_zip_sha256": "e5616eb8d5f1de9f190f00803e176a4a4f74080a262494d1ae52e666000f79bc",
+  "validation": {
+    "all_author_readiness_gates": "passed",
+    "software_tests": 111,
+    "notebook_code_cells": 48,
+    "active_configurations_preflight": 6,
+    "provider_stage_checks": 2,
+    "fresh_zip_extraction_and_isolated_python": "passed outside original checkout",
+    "compressed_original_input_hashes": "passed",
+    "git_tree_matches_verified_export": true,
+    "github_connector_manifest_matches": true,
+    "fresh_remote_git_clone": "Not completed: Git clone could not resolve github.com in the agent session.",
+    "source_note_whitespace": "Three copied source_review.md files retain blank EOF lines to preserve reviewed artifact bytes; all other whitespace checks pass."
+  },
+  "analyst_invitations_sent": false,
+  "independent_scientific_approval": false,
+  "scientific_model_results": false,
+  "next_human_step": "Assign named reviewers/supervisors and prior-exposure records; distribute role-specific tasks under the complete engagement brief."
+}

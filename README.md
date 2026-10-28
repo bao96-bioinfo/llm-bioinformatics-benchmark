@@ -10,7 +10,7 @@ Scientific reliability of agentic AI across differential-expression analysis tas
 - [Current status](docs/research/implementation-status.md) and [pilot study registry](registry/pilot_studies.json): evidence and remaining work.
 - [Design](docs/superpowers/specs/2026-10-27-complete-analyst-handoff-design.md), [scoring rubric](docs/research/scoring-rubric.md), [run instructions](docs/research/running-the-rerun.md), [provider extensions](docs/research/adding-models.md).
 
-The intended GitHub arrangement is `main` for this project, `archive` for the original explorations, and `analyst-request` for the small standalone analyst toolkit. The archive preserves the old head. Publication status is recorded separately; a development branch is not a ready-to-invite claim.
+The private GitHub repository now has [main](https://github.com/bao96-bioinfo/llm-bioinformatics-benchmark/tree/main) for this project, [archive](https://github.com/bao96-bioinfo/llm-bioinformatics-benchmark/tree/archive) preserving the original explorations, and [analyst-request](https://github.com/bao96-bioinfo/llm-bioinformatics-benchmark/tree/analyst-request) for the standalone analyst toolkit. [Author-side readiness](registry/readiness.json) passes; [publication verification](registry/publication.json) records the inspected commits and download checks. Named independent reviews still precede scientific model evaluation.
 
 ## Scope
 
