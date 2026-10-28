@@ -5,7 +5,7 @@ from pathlib import Path
 import shutil
 
 from .artifacts import digest, safe_path, sha256_file, write_new_json, utc_now
-from .studies import validate_packet, files_by_role
+from .studies import validate_packet, files_by_role, packet_digest
 
 ROOT=Path(__file__).resolve().parents[2]
 NEUTRAL_ROLES={'counts','samples','annotation','analysis_contract','reference_spec','source_review','original_metadata'}
@@ -38,10 +38,16 @@ def export_task(task,files,output):
 
 
 def export_toolkit(packet_paths,output,readiness):
+    packets=[(Path(p),validate_packet(p,require_review=False)) for p in packet_paths]
+    inventory={p['study_id']:packet_digest(p) for _,p in packets}
+    if len(inventory)!=len(packets):raise ValueError('Duplicate exported study')
+    if readiness.get('ready') and (not inventory or len(inventory)!=readiness.get('n_planned_studies')
+            or inventory!=readiness.get('binding',{}).get('packet_digests')):
+        raise ValueError('Ready export must contain the exact complete verified packet inventory')
     output=Path(output);output.mkdir(parents=True,exist_ok=False)
     for name in ('analyst.py','README.md','TASKS.md','form.html'):
         copy_checked(ROOT/'analyst_package'/name,output/name)
-    for name in ('__init__.py','artifacts.py','runtime.py','review_workflow.py'):
+    for name in ('__init__.py','artifacts.py','runtime.py','review_workflow.py','tools.py'):
         copy_checked(ROOT/'src/ai4de'/name,output/'_kit/ai4de'/name)
     for name in ('Dockerfile','install.R','check_runtime.R','probe_runtime.py','versions.json'):
         copy_checked(ROOT/'runtime'/name,output/'runtime'/name)
@@ -49,8 +55,7 @@ def export_toolkit(packet_paths,output,readiness):
         copy_checked(ROOT/'scripts'/name,output/'scripts'/name)
     copy_checked(ROOT/'configs/review_policy.json',output/'review_policy.json')
     studies=[]
-    for packet_path in packet_paths:
-        packet_path=Path(packet_path);packet=validate_packet(packet_path,require_review=False)
+    for packet_path,packet in packets:
         sid=packet['study_id'];destination=safe_path(output,'studies/'+sid)
         destination.mkdir(parents=True,exist_ok=False)
         roles=files_by_role(packet,packet_path.parent);inputs={}
@@ -79,7 +84,7 @@ def export_toolkit(packet_paths,output,readiness):
     (output/'.gitignore').write_text('__pycache__/\n*.pyc\nwork/\nreturns/\ndata/runtime/\n')
     files={p.relative_to(output).as_posix():sha256_file(p) for p in sorted(output.rglob('*')) if p.is_file()}
     manifest={'schema_version':1,'created_at':utc_now(),'purpose':'neutral_analyst_toolkit',
-              'ready_to_invite':bool(readiness.get('ready')),'files':files}
+              'ready_to_invite':bool(readiness.get('ready')),'study_packet_digests':inventory,'files':files}
     manifest['package_id']=digest(manifest)
     write_new_json(output/'manifest.json',manifest)
     return output/'manifest.json'

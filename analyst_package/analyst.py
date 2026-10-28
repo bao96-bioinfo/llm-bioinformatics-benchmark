@@ -102,8 +102,8 @@ def bundle(work,output):
 
 def analyze(work,runtime_path):
     """An optional reproducibility check, explicitly not an independent analysis."""
-    from ai4de.runtime import load_verified_runtime,restricted_command,run_logged
-    import uuid
+    from ai4de.runtime import load_verified_runtime
+    from ai4de.tools import TaskTools
     work=Path(work).resolve();task=json.loads((work/'task.json').read_text())
     if task['kind']=='conventional':raise ValueError('Conventional comparison requires your independent workflow; do not run the supplied reference recipe first')
     if task['kind']!='reference':raise ValueError('Checkpoint/assessment roles cannot run a hidden reference fit')
@@ -113,10 +113,15 @@ def analyze(work,runtime_path):
         if not (inputs/name).is_file():raise ValueError('Task lacks input/'+name)
     script=analysis/'reference_rerun.R'
     if not script.exists():shutil.copyfile(ROOT/'scripts/reference_deseq2.R',script)
-    name='ai4de-analyst-'+uuid.uuid4().hex
-    command=restricted_command(runtime['container_image'],inputs,analysis,name,
-        ['Rscript','/work/reference_rerun.R','/input/counts.tsv','/input/samples.tsv','/input/analysis.dcf','/work/reference_rerun'])
-    run_logged(command,analysis/'reference_rerun_logs',3600)
+    logs=analysis/'reference_rerun_logs';logs.mkdir(parents=True,exist_ok=False)
+    action={'action':'run_code','path':'work/reference_rerun.R',
+            'args':['/input/counts.tsv','/input/samples.tsv','/input/analysis.dcf','/work/reference_rerun']}
+    write_new_json(logs/'request.json',{'action':action,'container_image':runtime['container_image'],'timeout_seconds':3600})
+    result=TaskTools(inputs,analysis,{**runtime,'code_timeout_seconds':3600}).dispatch(action)
+    write_new_json(logs/'response.json',result)
+    (logs/'stdout.txt').write_text(result.get('stdout',''));(logs/'stderr.txt').write_text(result.get('stderr',''))
+    if result.get('returncode')!=0 or result.get('infrastructure_error'):
+        raise RuntimeError('Reference rerun failed; preserved execution and cleanup details: '+str(logs))
     return {'status':'reference_recipe_rerun','independent_review_completed':False,
             'next':'Audit the scientific design and sources, preserve your independent analysis and explain agreement/disagreement.'}
 
@@ -161,7 +166,7 @@ def main():
             from ai4de.runtime import prepare_runtime
             result=prepare_runtime(args.output,execute=True,reuse_build=args.reuse_build)
         print(json.dumps(result,indent=2));return 2 if result.get('status')=='failed' else 0
-    except (ValueError,OSError,KeyError,TypeError) as exc:
+    except (ValueError,OSError,KeyError,TypeError,RuntimeError) as exc:
         print(str(exc),file=sys.stderr);return 2
 
 if __name__=='__main__':raise SystemExit(main())

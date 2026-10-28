@@ -62,6 +62,8 @@ def build_schedule(protocol, studies, seed):
     validate_protocol(protocol)
     displays = {c['id']: c for c in configuration_displays(protocol)}
     conditions = {c['id']: c for c in protocol['conditions']}
+    self_review_protocol=(json.loads((Path(__file__).resolve().parents[2]/'configs/supervision_pilot.json').read_text())
+                          if protocol.get('suite')=='supplementary' else None)
     rows, seen_studies = [], set()
     for study in studies:
         sid = study['study_id']
@@ -87,6 +89,8 @@ def build_schedule(protocol, studies, seed):
                            'case_hash': case['case_hash'], 'case_path': case['case_path'],
                            'protocol_hash': digest(protocol), 'protocol_id': protocol['protocol_id'],
                            'seed': seed, 'block_id': digest(block)[:20]}
+                    if self_review_protocol is not None:
+                        row.update({'execution_workflow':'self_review','self_review_protocol':self_review_protocol})
                     row['episode_id'] = digest(row)[:24]
                     rows.append(row)
     random.Random(seed).shuffle(rows)

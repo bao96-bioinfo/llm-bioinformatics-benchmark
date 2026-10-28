@@ -12,6 +12,36 @@ from test_staging import source_fixture
 
 
 class AnalystExportTests(unittest.TestCase):
+    def test_optional_reference_timeout_cleans_container_and_keeps_partial_logs(self):
+        import importlib.util
+        from unittest.mock import patch
+        from ai4de.analyst_export import export_toolkit,export_task
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);export_toolkit([],root/'kit',{'ready':False})
+            files={}
+            for name in ('counts.tsv','samples.tsv','analysis.dcf'):
+                p=root/name;p.write_text('software fixture');files['input/'+name]=p
+            export_task({'task_id':'t','study_id':'fixture','kind':'reference','assigned_reviewers':['person'],'artifact_hash':'a'*64},files,root/'assignment')
+            spec=importlib.util.spec_from_file_location('analyst_timeout_fixture',root/'kit/analyst.py')
+            module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+            module.start(root/'assignment','person',root/'work')
+            with patch('ai4de.runtime.load_verified_runtime',return_value={'container_image':'sha256:'+'a'*64}),patch('subprocess.run',side_effect=[
+                subprocess.TimeoutExpired('docker run',1,output=b'partial stdout',stderr=b'partial stderr'),
+                subprocess.CompletedProcess(['docker','rm'],0,'','')]) as run:
+                with self.assertRaises(RuntimeError):module.analyze(root/'work',root/'unused-runtime')
+                self.assertEqual(run.call_count,2)
+            logs=root/'work/analysis/reference_rerun_logs'
+            self.assertEqual((logs/'stdout.txt').read_text(),'partial stdout')
+            self.assertEqual(json.loads((logs/'response.json').read_text())['cleanup']['status'],'removed')
+
+    def test_empty_or_partial_download_cannot_inherit_a_ready_label(self):
+        from ai4de.analyst_export import export_toolkit
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            with self.assertRaises(ValueError):
+                export_toolkit([],root/'empty',{'ready':True,'n_planned_studies':13})
+            self.assertFalse((root/'empty').exists())
+
     def test_fresh_download_runs_without_installed_project_and_has_no_private_outputs(self):
         from ai4de.analyst_export import export_toolkit
         with tempfile.TemporaryDirectory() as d:

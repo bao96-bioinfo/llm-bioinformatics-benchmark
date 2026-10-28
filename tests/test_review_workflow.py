@@ -34,7 +34,7 @@ class ReviewWorkflowTests(unittest.TestCase):
 
     def test_prior_reference_exposure_disqualifies_supervisor_even_after_role_reassignment(self):
         from ai4de.review_workflow import validate_exposures
-        for role,person,exposure in [('supervision','expert','reference'),('conventional','baseline','model_output')]:
+        for role,person,exposure in [('supervision','expert','reference'),('supervision','expert','model_output'),('conventional','baseline','model_output')]:
             with self.subTest(role=role),self.assertRaises(ValueError):
                 validate_exposures(roster(),[{'study_id':'fixture','person_id':person,'kind':exposure}])
         validate_exposures(roster(),[{'study_id':'other','person_id':'expert','kind':'reference'}])

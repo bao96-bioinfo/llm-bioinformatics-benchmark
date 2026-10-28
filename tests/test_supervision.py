@@ -1,4 +1,5 @@
 import json
+import shutil
 from pathlib import Path
 import tempfile
 import unittest
@@ -10,6 +11,69 @@ from test_review_workflow import roster
 
 
 class SupervisionTests(unittest.TestCase):
+    def test_supplementary_cli_executes_both_saved_self_review_checkpoints(self):
+        from ai4de.cli import main
+        from ai4de.challenges import challenge_protocol
+        from ai4de.protocol import build_schedule
+        from ai4de.artifacts import digest
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);_,case,runtime=episode_fixture(root)
+            protocol=challenge_protocol(runtime['protocol'])
+            metadata=json.loads((case/'case.json').read_text())
+            metadata.update({'condition_id':'unchanged','module':'A','protocol_hash':digest(protocol)})
+            (case/'case.json').write_text(json.dumps(metadata))
+            rows=build_schedule(protocol,[{'study_id':metadata['study_id'],'domain':'oncology','role':'development',
+                'cases':[{'condition_id':'unchanged','case_path':str(case),'case_hash':tree_hash(case)}]}],1)
+            row=rows[0];runtime['protocol']=protocol
+            runtime['preflight']={'protocol_hash':digest(protocol),'records':[{'status':'ready','configuration_hash':digest(row['configuration'])}]}
+            for name,data in [('protocol',protocol),('schedule',[row]),('runtime',runtime),('preflight',runtime['preflight'])]:
+                (root/(name+'.json')).write_text(json.dumps(data))
+            argv=['--protocol',str(root/'protocol.json'),'run','--schedule',str(root/'schedule.json'),
+                  '--runtime',str(root/'runtime.json'),'--preflight',str(root/'preflight.json'),'--output',str(root/'runs'),'--execute']
+            with patch('ai4de.runner.call_model',side_effect=self.provider) as core,patch('ai4de.supervision.call_model',side_effect=self.provider) as staged:
+                self.assertEqual(main(argv),0)
+                self.assertEqual(staged.call_count,4)
+                core.assert_not_called()
+                self.assertEqual(main(argv),0);self.assertEqual(staged.call_count,4)
+            saved=root/'runs/.trajectories'/row['episode_id']
+            self.assertTrue((saved/'arms/self_review/design_revision/result.json').is_file())
+            self.assertTrue((saved/'arms/self_review/final/result.json').is_file())
+            self.assertFalse((saved/'arms/expert').exists())
+            view=json.loads((root/'runs'/row['episode_id']/'episode.json').read_text())
+            self.assertEqual(view['episode_id'],row['episode_id'])
+            self.assertEqual(view['block_id'],row['block_id'])
+
+    def test_intact_stages_from_another_pair_cannot_resume_or_be_relabelled(self):
+        from ai4de.supervision import advance_pair,materialize_arm,checkpoint_task
+        for whole_chain in (False,True):
+            with self.subTest(whole_chain=whole_chain),tempfile.TemporaryDirectory() as d,patch('ai4de.supervision.call_model',side_effect=self.provider):
+                root=Path(d);a=root/'a';b=root/'b';a.mkdir();b.mkdir()
+                ar,aa,_=self.setup_pair(a);br,ba,_=self.setup_pair(b)
+                for _ in range(3 if whole_chain else 1):advance_pair(a/'pair','self_review',ar,aa,[],execute=True)
+                if whole_chain:
+                    shutil.rmtree(b/'pair/shared');shutil.copytree(a/'pair/shared',b/'pair/shared')
+                shutil.copytree(a/'pair/arms',b/'pair/arms')
+                with patch('ai4de.supervision.call_model',side_effect=self.provider) as provider:
+                    with self.assertRaises(ValueError):advance_pair(b/'pair','self_review',br,ba,[],execute=True)
+                    provider.assert_not_called()
+                with self.assertRaises(ValueError):checkpoint_task(b/'pair','expert','design')
+                if whole_chain:
+                    with self.assertRaises(ValueError):materialize_arm(b/'pair','self_review',root/'false-view')
+
+    def test_provider_outage_does_not_resolve_either_supervision_arm(self):
+        from ai4de.supervision_analysis import collect_supervision,summarize_supervision
+        from ai4de.artifacts import digest
+        with tempfile.TemporaryDirectory() as d,patch('ai4de.supervision.call_model',return_value={'ok':False,'error_kind':'provider_error'}):
+            root=Path(d);self.setup_pair(root)
+            pair=json.loads((root/'pair/pair.json').read_text());pid=pair['pair_id']
+            (root/'runs').mkdir();(root/'pair').rename(root/'runs'/pid)
+            schedule=[{**pair['episode'],'pair_id':pid,'supervision_protocol_hash':digest(pair['supervision_protocol'])}]
+            records=collect_supervision(schedule,root/'runs',root/'views')
+            for arm in ('self_review','expert'):self.assertIsNone(records[0][arm]['task_pass'])
+            result=summarize_supervision(schedule,records)
+            self.assertIsNone(result['estimates'][0]['mean_difference'])
+            self.assertEqual(result['estimates'][0]['n_resolved_pairs'],0)
+
     def test_collector_retains_waiting_pairs_without_duplicating_shared_calls(self):
         from ai4de.supervision_analysis import collect_supervision
         from ai4de.artifacts import digest

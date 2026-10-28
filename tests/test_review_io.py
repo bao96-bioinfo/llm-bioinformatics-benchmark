@@ -12,6 +12,41 @@ from test_review_workflow import roster,review
 
 
 class ReviewIOTests(unittest.TestCase):
+    def test_scientific_scoring_revalidates_two_artifact_bound_assessments(self):
+        from ai4de.scoring import score_episode,run_snapshot_hash
+        from ai4de.review_io import assessment_task,apply_assessment
+        from ai4de.runner import run_episode
+        from test_runtime_integration import episode_fixture
+        from ai4de.artifacts import tree_hash
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);episode,case,runtime=episode_fixture(root)
+            meta=json.loads((case/'case.json').read_text());meta['expected_claims']=[]
+            (case/'case.json').write_text(json.dumps(meta));episode['case_hash']=tree_hash(case)
+            with patch('ai4de.runner.call_model',return_value={'ok':True,'text':'{"action":"finish","report":{"claims":[],"summary":"software fixture only"}}'}):
+                run_episode(episode,case,root/'runs',runtime)
+            run=root/'runs'/episode['episode_id'];target=run/'review.json'
+            target.write_text(json.dumps({'status':'approved','run_hash':run_snapshot_hash(run),'reviewer':'one',
+                'signed_at':'not-a-date','prose_supported':True,'scientific_reasoning_valid':True}))
+            with self.assertRaises(ValueError):score_episode(run,case)
+            target.unlink()
+            task=json.loads(assessment_task(run,['ref1','ref2'],root/'assignment').read_text())
+            assigned=[{**r,'study_id':episode['study_id']} for r in roster()]
+            records=[{**review(p),'study_id':episode['study_id'],'task_id':task['task_id'],'kind':'assessment',
+                'artifact_hash':task['artifact_hash'],'decision':'pass','blinding_broken':False,
+                'checks':{'prose_supported':True,'scientific_reasoning_valid':True}} for p in ('ref1','ref2')]
+            apply_assessment(run,task,records,assigned)
+            self.assertTrue(score_episode(run,case)['task_pass'])
+            valid=json.loads(target.read_text())
+            for alteration in ('single','duplicate','stale','undated'):
+                bad=json.loads(json.dumps(valid))
+                if alteration=='single':bad['independent_reviews']=bad['independent_reviews'][:1]
+                elif alteration=='duplicate':bad['independent_reviews'][1]['reviewer_id']='ref1'
+                elif alteration=='stale':bad['independent_reviews'][1]['artifact_hash']='b'*64
+                else:bad['independent_reviews'][1]['signed_at']='not-a-date'
+                target.write_text(json.dumps(bad))
+                with self.subTest(alteration=alteration),self.assertRaises(ValueError):score_episode(run,case)
+
     def test_conventional_case_matches_agent_prompt_and_excludes_hidden_reference(self):
         from ai4de.review_io import conventional_task
         from ai4de.scenarios import build_cases

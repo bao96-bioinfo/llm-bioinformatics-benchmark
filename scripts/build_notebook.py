@@ -439,16 +439,19 @@ for panel,label in [('quality','G · paired reliable completion'),('time','H · 
 md('''
 ## 12. Supplementary checks and returning analyst work
 
-Omitted pairing is tested only where a paired design is supported. Five supplementary transformations plus an unchanged control use the first eligible new study per domain: requested contrast reversal, row order, a missing comparison group, complete constructed condition/batch confounding and reduced replication. These constructed scenarios are not defects attributed to the source studies. Two units/group are not an automatic-refusal task; new fits and human review are required.
+Omitted pairing is tested only where a paired design is supported. Five supplementary transformations plus an unchanged control use the first eligible new study per domain: requested contrast reversal, row order, a missing comparison group, complete constructed condition/batch confounding and reduced replication. These constructed scenarios are not defects attributed to the source studies. Two units/group are not an automatic-refusal task; new fits and human review are required. The supplementary launcher executes design, design self-review, analysis draft and final self-review as saved stages. Omitted pairing retains the core action loop.
 
 Analysts use `analyst.py doctor`, `start`, the local form, `validate` and `bundle` from the standalone branch. The coordinator checks the roster before exports, validates the exact return ZIP against the task, and preserves disagreements. Read the full [team brief](../docs/research/analyst-brief.md) and [coordinator workflow](../docs/research/coordinator-workflow.md). No invitation or upload is sent automatically.
 ''')
 code('''
 from ai4de.challenges import challenge_protocol
+from ai4de.supervision import run_self_review_episode
 display(JSON(challenge_protocol(PROTOCOL)))
 display(JSON(challenge_protocol(PROTOCOL,omitted_pairing=True)))
-release_status=ROOT/'data/references/review-release-001/status.json'
-display(JSON(json.loads(release_status.read_text()))) if release_status.exists() else print('Supplementary live-reference release is pending.')
+display(Code(inspect.getsource(run_self_review_episode),language='python'))
+for relative in PILOT.get('supplementary_releases',[]):
+    release_status=ROOT/relative
+    display(JSON(json.loads(release_status.read_text()))) if release_status.exists() else print('Supplementary live-reference release is pending:',relative)
 ''')
 md('''
 ## 13. Supplementary results and individual panels

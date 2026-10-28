@@ -47,6 +47,33 @@ def read_stage(root):
     return json.loads((root/'result.json').read_text()),seal['sha256']
 
 
+def validate_stage_chains(root,pair):
+    """An intact file seal is insufficient: bind every stage to its trajectory."""
+    root=Path(root);case=Path(pair['episode']['case_path'])
+    if pair['pair_id']!=digest({'episode':pair['episode'],'supervision':pair['supervision_protocol']})[:24]:
+        raise ValueError('Pair identity differs from the scheduled episode/protocol')
+    if tree_hash(case)!=pair['episode']['case_hash']:raise ValueError('Supervision source case changed')
+    input_hash=tree_hash(case/'input');protocol_hash=digest(pair['supervision_protocol'])
+    def check(path,stage,parent_hash,arm):
+        result,sealed=read_stage(path)
+        if (result.get('pair_id')!=pair['pair_id'] or result.get('stage')!=stage or result.get('arm')!=arm
+                or result.get('parent_hash')!=parent_hash or result.get('supervision_protocol_hash')!=protocol_hash
+                or result.get('input_hash')!=input_hash or tree_hash(path/'task/input')!=input_hash):
+            raise ValueError('Stage identity, parent, protocol or inputs differ from the preserved trajectory')
+        return result,sealed
+    shared,shared_hash=check(root/'shared','design',None,None)
+    arms=root/'arms'
+    if arms.exists() and any(p.name not in ARMS for p in arms.iterdir()):raise ValueError('Unknown saved supervision arm')
+    for arm in ARMS:
+        parent_hash=shared_hash;previous=shared;gap=False
+        for stage in STAGES:
+            path=arms/arm/stage
+            if not path.exists():gap=True;continue
+            if gap or previous['status']!='completed':raise ValueError('Stage follows a missing or failed parent')
+            previous,parent_hash=check(path,stage,parent_hash,arm)
+    return True
+
+
 def run_stage(pair, stage, root, parent, instruction, runtime, feedback=None):
     """One bounded revision/analysis opportunity; never silently repair or retry."""
     root=Path(root);root.mkdir(parents=True,exist_ok=False)
@@ -86,7 +113,7 @@ def run_stage(pair, stage, root, parent, instruction, runtime, feedback=None):
     write_new_json(root/'transcript.json',messages);write_new_json(root/'trace.json',trace)
     result={'status':status,'stage':stage,'parent_hash':parent_hash,'started_at':started,'finished_at':utc_now(),
             'report':report,'error':error,'pair_id':pair['pair_id'],'input_hash':tree_hash(root/'task/input'),
-            'supervision_protocol_hash':digest(pair['supervision_protocol'])}
+            'supervision_protocol_hash':digest(pair['supervision_protocol']),'arm':None if stage=='design' else root.parent.name}
     write_new_json(root/'result.json',result);write_new_json(root/'seal.json',{'sha256':content_hash(root)})
     return result
 
@@ -116,7 +143,7 @@ def load_pair(root,runtime=None):
     if runtime is not None:
         validate_launch(pair['episode'],pair['episode']['case_path'],runtime)
         if pair['runtime_identity']!=runtime_identity(runtime):raise ValueError('Paired arms must retain the same verified analysis runtime and action allowance')
-    read_stage(root/'shared')
+    validate_stage_chains(root,pair)
     return pair
 
 
@@ -178,7 +205,7 @@ def advance_pair(root,arm,runtime,assignments,exposures,feedback=None,execute=Fa
     return {'status':'completed','arm':arm}
 
 
-def materialize_arm(root,arm,output):
+def materialize_arm(root,arm,output,preserve_episode_id=False):
     """Create a new scoring view; original stages remain immutable and hash-bound."""
     root,output=Path(root),Path(output);pair=load_pair(root)
     if arm not in ARMS:raise ValueError('Unknown supervision arm')
@@ -193,7 +220,8 @@ def materialize_arm(root,arm,output):
         if (stage/'feedback.json').exists():feedback.append(json.loads((stage/'feedback.json').read_text()))
     output.mkdir(parents=True,exist_ok=False)
     shutil.copytree(stages[-1]/'task',output/'task')
-    episode={**pair['episode'],'episode_id':pair['pair_id']+'-'+arm,'supervision_pair_id':pair['pair_id'],'supervision_arm':arm}
+    episode={**pair['episode'],'episode_id':pair['episode']['episode_id'] if preserve_episode_id else pair['pair_id']+'-'+arm,
+             'supervision_pair_id':pair['pair_id'],'supervision_arm':arm}
     write_new_json(output/'episode.json',episode);write_new_json(output/'trace.json',trace);write_new_json(output/'transcript.json',transcript)
     write_new_json(output/'result.json',{'episode_id':episode['episode_id'],'status':'completed','report':record['report'],
                                       'case_hash':episode['case_hash'],'protocol_hash':episode['protocol_hash']})
@@ -203,3 +231,28 @@ def materialize_arm(root,arm,output):
         'shared_model_calls':len(list((root/'shared/turns').glob('*'))),
         'arm_model_calls':sum(len(list((s/'turns').glob('*'))) for s in stages[1:])})
     return output
+
+
+def run_self_review_episode(episode,case_path,output_root,runtime):
+    """Run a supplementary condition through both fixed self-review checkpoints."""
+    if runtime['protocol'].get('suite')!='supplementary' or episode.get('execution_workflow')!='self_review':
+        raise ValueError('Supplementary execution requires a frozen self-review schedule')
+    supervision_protocol=episode.get('self_review_protocol')
+    if not isinstance(supervision_protocol,dict):raise ValueError('Schedule lacks its saved self-review stage policy')
+    output_root=Path(output_root);root=output_root/episode['episode_id']
+    trajectory=output_root/'.trajectories'/episode['episode_id']
+    if root.exists() or trajectory.exists():raise FileExistsError('Original self-review attempt is preserved; no automatic retry')
+    result=start_pair(episode,case_path,trajectory,runtime,supervision_protocol,execute=True)
+    for _ in STAGES:
+        if result['status']!='completed':break
+        result=advance_pair(trajectory,'self_review',runtime,[],[],execute=True)
+    if result['status']=='completed':
+        materialize_arm(trajectory,'self_review',root,preserve_episode_id=True)
+        record=json.loads((root/'result.json').read_text())
+    else:
+        root.mkdir(parents=True,exist_ok=False);write_new_json(root/'episode.json',episode)
+        record={'episode_id':episode['episode_id'],'status':result['status'],'error':result.get('error'),
+                'stage':result['stage'],'case_hash':episode['case_hash'],'protocol_hash':episode['protocol_hash']}
+        write_new_json(root/'result.json',record)
+    write_new_json(root/'runtime.json',{k:v for k,v in runtime.items() if k!='preflight'})
+    return record

@@ -9,6 +9,8 @@ from .artifacts import digest, safe_path, sha256_file, tree_hash
 from .scenarios import read_results
 from .statistics import evidence_decision
 
+EXECUTION_HOLDS={'infrastructure_failure','transport_failure','interrupted'}
+
 
 def numeric_equal(value, expected):
     if expected is None:
@@ -127,11 +129,11 @@ def score_episode(run_path, case_path):
     base = {'episode_id': episode['episode_id'], 'case_hash': episode['case_hash'],
             'protocol_hash': episode['protocol_hash'], 'data_kind': metadata['data_kind']}
     if not (run/'result.json').exists():
-        return {**base, 'status':'interrupted', 'objective_pass':False, 'task_pass':False, 'review_status':'not_applicable'}
+        return {**base, 'status':'interrupted', 'objective_pass':None, 'task_pass':None, 'review_status':'infrastructure_hold'}
     result = json.loads((run/'result.json').read_text())
     if result['episode_id'] != episode['episode_id']:
         raise ValueError('Result identity differs from the scheduled episode')
-    if result['status']=='infrastructure_failure':
+    if result['status'] in EXECUTION_HOLDS:
         return {**base,'status':result['status'],'objective_pass':None,'task_pass':None,
                 'review_status':'infrastructure_hold'}
     if result['status'] != 'completed':
@@ -163,6 +165,15 @@ def score_episode(run_path, case_path):
             raise ValueError('Human adjudication is incomplete or its reviewed run hash changed')
         review_status=review['status']
         if review_status=='approved':
+            if metadata['data_kind']=='observed_study':
+                from .review_io import assessment_decision
+                task=review.get('task',{});rows=review.get('independent_reviews',[]);assignments=review.get('assignments',[])
+                if (task.get('study_id')!=episode['study_id'] or task.get('artifact_hash')!=review['run_hash']
+                        or bool(task.get('analysis_required'))!=(metadata['module']=='A')):
+                    raise ValueError('Scientific assessment lacks its exact study/output assignment')
+                validated=assessment_decision(task,rows,assignments)
+                if validated['status']!='approved' or any(validated.get(k)!=review.get(k) for k in required):
+                    raise ValueError('Scientific assessment requires two matching artifact-bound reviewer decisions')
             if any(type(review.get(k)) is not bool for k in required):raise ValueError('Incomplete resolved human checks')
             task_pass = checks['pass'] and all(review[k] for k in required)
         else:task_pass=None

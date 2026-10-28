@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "all_sources_selected_references_incomplete",
+  "status": "all_13_candidates_computed_pending_independent_review",
   "planned_new_studies": 12,
   "planned_worked_examples": 1,
   "studies": [
@@ -148,7 +148,10 @@
       "specification": "configs/studies/GSE194273.json",
       "staged_packet": "data/studies/GSE194273-candidate-001/packet.json",
       "reference_review": "pending",
-      "reference_status": "not_computed"
+      "reference_status": "candidate_ready_for_independent_review",
+      "reference_preparation_record": "data/references/aging-release-001/base/GSE194273/status.json",
+      "candidate_packet": "data/references/aging-release-001/base/GSE194273/packet/packet.json",
+      "preview_eligibility": "data/references/aging-release-001/base/GSE194273/review-cases/eligibility.json"
     },
     {
       "study_id": "GSE305898",
@@ -159,7 +162,10 @@
       "specification": "configs/studies/GSE305898.json",
       "staged_packet": "data/studies/GSE305898-candidate-001/packet.json",
       "reference_review": "pending",
-      "reference_status": "not_computed"
+      "reference_status": "candidate_ready_for_independent_review",
+      "reference_preparation_record": "data/references/aging-release-001/base/GSE305898/status.json",
+      "candidate_packet": "data/references/aging-release-001/base/GSE305898/packet/packet.json",
+      "preview_eligibility": "data/references/aging-release-001/base/GSE305898/review-cases/eligibility.json"
     },
     {
       "study_id": "GSE240483",
@@ -170,7 +176,10 @@
       "specification": "configs/studies/GSE240483.json",
       "staged_packet": "data/studies/GSE240483-candidate-001/packet.json",
       "reference_review": "pending",
-      "reference_status": "not_computed"
+      "reference_status": "candidate_ready_for_independent_review",
+      "reference_preparation_record": "data/references/aging-release-001/base/GSE240483/status.json",
+      "candidate_packet": "data/references/aging-release-001/base/GSE240483/packet/packet.json",
+      "preview_eligibility": "data/references/aging-release-001/base/GSE240483/review-cases/eligibility.json"
     }
   ],
   "missing_slots": [],
@@ -187,5 +196,13 @@
   "scope_amendment": "registry/scope-amendment-aging-2026-10-27.json",
   "supplementary_release": "data/references/review-release-001/status.json",
   "supplementary_previews": "data/references/review-previews-002/reference_comparisons.json",
-  "supplementary_target_rule": "Select target IDs once from the unchanged base reference; all variants retain those IDs and use their own fitted or structural answers. Filtered-out targets remain undetermined."
+  "supplementary_target_rule": "Select target IDs once from the unchanged base reference; all variants retain those IDs and use their own fitted or structural answers. Filtered-out targets remain undetermined.",
+  "supplementary_releases": [
+    "data/references/review-release-001/status.json",
+    "data/references/aging-release-001/extra/status.json"
+  ],
+  "supplementary_preview_releases": [
+    "data/references/review-previews-002/reference_comparisons.json",
+    "data/references/aging-previews-001/reference_comparisons.json"
+  ]
 }

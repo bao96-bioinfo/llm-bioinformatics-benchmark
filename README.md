@@ -18,7 +18,7 @@ The pilot targets **12 new studies across four domains plus Wenric as a separate
 
 Six active configurations: GPT-6.1 Sol and Claude Opus 5.5, each low/medium/xhigh effort. Gemini through agy is deferred; provider adapters, schedules, summaries and notebook views remain extensible. Core capability tests use five repeats; paired expert versus self-review uses two repeats. Additional controlled transformations and omitted-pairing tests have separate denominators.
 
-**No scientific model results are available yet.** Ten candidate study references (Wenric plus nine new studies) have passed computational checks. Aging/senescence source screening is underway. All independent scientific approvals remain pending. Automated numerical agreement does not establish scientific correctness. Historical model outputs are not reused as fresh evidence.
+**No scientific model results are available yet.** All 13 candidate study references, four domains' supplementary candidates and six paired-study checks have passed author-side computational validation. The complete neutral analyst download is about 19 MB and passes isolated Python and input-hash checks. All independent scientific approvals remain pending. Automated numerical agreement does not establish scientific correctness. Historical model outputs are not reused as fresh evidence.
 
 ## Working layout
 

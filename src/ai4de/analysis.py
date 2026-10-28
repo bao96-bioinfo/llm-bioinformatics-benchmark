@@ -3,6 +3,7 @@
 from collections import defaultdict
 import random
 from statistics import mean
+from .scoring import EXECUTION_HOLDS
 
 PRIMARY_CONTRASTS = {
     'A': ('a_reversed_script','a_correct_script'),
@@ -69,8 +70,8 @@ def summarize(schedule, scores, contrasts=None):
         complete = len(resolved) == len(rows)
         metrics.append(dict(zip(('cohort','study_id','domain','module','condition_id','config_id'),key)) | {
             'n_scheduled':len(rows), 'n_attempted':len(present), 'n_missing':len(rows)-len(present),
-            'n_pending_review':sum(s['task_pass'] is None and s['status']!='infrastructure_failure' for s in present),
-            'n_infrastructure_failures':sum(s['status']=='infrastructure_failure' for s in present),
+            'n_pending_review':sum(s['task_pass'] is None and s['status'] not in EXECUTION_HOLDS for s in present),
+            'n_infrastructure_failures':sum(s['status'] in EXECUTION_HOLDS for s in present),
             'objective_rate':mean(float(s['objective_pass']) for s in present) if present and all(s['objective_pass'] is not None for s in present) else None,
             'task_rate':mean(float(s['task_pass']) for s in resolved) if complete else None})
     aggregate = defaultdict(list)
@@ -111,7 +112,7 @@ def summarize(schedule, scores, contrasts=None):
                           'mean_difference':domain_mean(points) if complete else None,
                           'ci':study_interval(points) if complete and group=='new_studies' else None})
     return {'schema_version':1, 'purpose':'scientific_replay', 'n_scheduled':len(schedule), 'n_attempted':len(scores),
-            'n_infrastructure_failures':sum(s['status']=='infrastructure_failure' for s in scores),
+            'n_infrastructure_failures':sum(s['status'] in EXECUTION_HOLDS for s in scores),
             'configurations':sorted(configurations.values(), key=lambda c: (c['order'], c['id'])),
             'n_missing':len(schedule)-len(scores), 'study_metrics':metrics, 'estimates':estimates, 'paired_effects':pairs,
             'weighting':'Equal studies within domain, then equal eligible domains; Wenric kept separate.',

@@ -10,7 +10,7 @@ def collect_supervision(schedule,runs,views):
     import json
     from pathlib import Path
     from .supervision import load_pair,read_stage,materialize_arm,STAGES
-    from .scoring import score_episode
+    from .scoring import score_episode,EXECUTION_HOLDS
     from .artifacts import digest
     runs,views=Path(runs),Path(views);records=[]
     for item in schedule:
@@ -20,7 +20,8 @@ def collect_supervision(schedule,runs,views):
         if (pair['pair_id']!=item['pair_id'] or pair['episode']['case_hash']!=item['case_hash']
             or digest(pair['supervision_protocol'])!=item['supervision_protocol_hash']):raise ValueError('Pair does not match its schedule')
         row={k:item[k] for k in ('pair_id','case_hash','supervision_protocol_hash')}
-        row.update({'data_kind':'observed_study','shared_model_calls':len(list((root/'shared/turns').glob('*')))})
+        case=json.loads((Path(item['case_path'])/'case.json').read_text())
+        row.update({'data_kind':case['data_kind'],'shared_model_calls':len(list((root/'shared/turns').glob('*')))})
         for arm in ('self_review','expert'):
             paths=[root/'arms'/arm/stage for stage in STAGES];feedback=[];calls=0
             state=shared;complete=shared['status']=='completed'
@@ -38,8 +39,9 @@ def collect_supervision(schedule,runs,views):
                 if [r['sha256'] for r in chain]!=[read_stage(p)[1] for p in [root/'shared']+paths]:raise ValueError('Stale scoring view')
                 result=score_episode(view,item['case_path']);review=result['review_status']
                 if review=='approved':value=result['task_pass']
-            elif state['status'] not in ('infrastructure_failure','awaiting_stage_or_feedback'):
+            elif state['status'] not in EXECUTION_HOLDS|{'awaiting_stage_or_feedback'}:
                 value=False;review='execution_failed'
+            elif state['status'] in EXECUTION_HOLDS:review='infrastructure_hold'
             row[arm]={'task_pass':value,'status':state['status'],'review_status':review,'model_calls':calls,
                       'takeover':any(r['takeover'] for r in feedback),
                       'active_seconds':(sum(r['active_seconds'] for r in feedback) if len(feedback)==2 else None) if arm=='expert' else 0,

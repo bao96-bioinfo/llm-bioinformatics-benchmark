@@ -99,6 +99,7 @@ def approve_reference(packet_path,task,reviews,assignments,output,exposures=()):
 
 
 def assessment_decision(task,reviews,assignments,required=2):
+    if task.get('kind')!='assessment':raise ValueError('Output adjudication requires an assessment task')
     rows=[validate_review(r,task,assignments) for r in reviews]
     people=[person_key(r['reviewer_id']) for r in rows]
     if len(people)!=len(set(people)):raise ValueError('Duplicate assessment reviewer')
@@ -109,6 +110,7 @@ def assessment_decision(task,reviews,assignments,required=2):
     else:status='approved'
     return {'status':status,'reviewer':', '.join(people),'signed_at':utc_now(),
             'run_hash':task['artifact_hash'],'independent_reviews':rows,
+            'task':task,'assignments':assignments,
             'blinding_broken':any(r.get('blinding_broken') for r in rows),
             **(rows[0]['checks'] if status=='approved' else {})}
 

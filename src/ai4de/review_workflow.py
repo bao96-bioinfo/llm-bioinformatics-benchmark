@@ -27,8 +27,8 @@ def validate_exposures(assignments, exposures):
         history.setdefault(key,set()).add(event['kind'])
     for row in assignments:
         seen=history.get((row['study_id'],person_key(row['person_id'])),set())
-        if 'supervision' in row['roles'] and seen&{'reference','conventional','model_identity'}:
-            raise ValueError('Supervisor was exposed to same-study reference, comparator or model identity')
+        if 'supervision' in row['roles'] and seen&{'reference','conventional','model_identity','model_output'}:
+            raise ValueError('Supervisor was exposed to same-study reference, comparator, model identity or prior output')
         if 'conventional' in row['roles'] and seen&{'reference','model_output','supervision'}:
             raise ValueError('Conventional analyst was exposed to same-study analysis or model outputs')
     return True

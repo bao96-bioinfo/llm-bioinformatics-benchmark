@@ -72,6 +72,8 @@ def main(argv=None):
             print(json.dumps({'scheduled_episodes': len(rows), 'path': str(args.output)}))
         elif args.command == 'run':
             from .runner import run_episode
+            if protocol.get('suite')=='supplementary':
+                from .supervision import run_self_review_episode as run_episode
             rows = json.loads(args.schedule.read_text())
             if args.config:
                 if args.config not in {c['id'] for c in protocol['configurations']}:
