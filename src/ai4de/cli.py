@@ -63,7 +63,11 @@ def main(argv=None):
                  'error': r.get('response', {}).get('error_kind')} for r in report['records']]}, indent=2))
             return 0 if not args.execute or all(r['status'] == 'ready' for r in report['records']) else 2
         elif args.command == 'prepare':
-            cases = build_cases(args.packet, args.output, protocol)
+            if protocol.get('suite')=='capability':
+                from .capability_cases import build_capability_cases
+                builder=build_capability_cases
+            else:builder=build_cases
+            cases = builder(args.packet, args.output, protocol)
             print(json.dumps({'cases_prepared': len(cases), 'eligibility': str(args.output/'eligibility.json')}, indent=2))
         elif args.command == 'schedule':
             studies = [json.loads(path.read_text()) for path in args.eligibility]
@@ -100,6 +104,9 @@ def main(argv=None):
         elif args.command == 'score':
             from .scoring import score_episode
             from .analysis import summarize
+            if protocol.get('suite')=='capability':
+                from .capability_scoring import score_capability_episode as score_episode
+                from .capability_analysis import summarize_capability as summarize
             schedule = json.loads(args.schedule.read_text())
             scores = []
             for row in schedule:
@@ -116,6 +123,8 @@ def main(argv=None):
             print(json.dumps({'scored_records': len(scores), 'summary': str(args.output/'summary.json')}))
         elif args.command == 'plot':
             from .plotting import plot_overview
+            if protocol.get('suite')=='capability':
+                from .capability_plotting import plot_capability_overview as plot_overview
             summary=json.loads(args.summary.read_text())
             if protocol.get('suite') in ('supplementary','omitted_pairing'):
                 from .plotting import plot_challenge_panel

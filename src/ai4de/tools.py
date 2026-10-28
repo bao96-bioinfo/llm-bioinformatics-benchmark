@@ -83,6 +83,8 @@ class TaskTools:
         name = 'ai4de-' + uuid.uuid4().hex
         command = restricted_command(image,self.input_dir,self.work_dir,name,
                                      [engine,'/work/'+path.relative_to(self.work_dir).as_posix(),*args])
+        track_outputs = self.runtime.get('protocol', {}).get('suite') == 'capability'
+        before = self._work_hashes() if track_outputs else {}
         code_hash = sha256_file(path)
         result = {'code_path':action['path'],'code_sha256':code_hash,'container_image':image}
         try:
@@ -106,4 +108,15 @@ class TaskTools:
                                    'stdout':_text(getattr(exc,'stdout',None)),'stderr':_text(getattr(exc,'stderr',None))}
             if result['cleanup']['status']=='failed':
                 result.setdefault('infrastructure_error','container_cleanup_failed')
+        if track_outputs and result.get('returncode') == 0 and not result.get('infrastructure_error'):
+            result['produced_files'] = {n:h for n,h in self._work_hashes().items() if before.get(n)!=h}
         return result
+
+    def _work_hashes(self):
+        hashes = {}
+        for path in sorted(self.work_dir.rglob('*')):
+            relative = path.relative_to(self.work_dir).as_posix()
+            safe_path(self.work_dir, relative)
+            if path.is_file():
+                hashes['work/'+relative] = sha256_file(path)
+        return hashes
