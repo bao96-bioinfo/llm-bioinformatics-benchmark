@@ -12,7 +12,7 @@ A additionally checks code matching a successful execution, the requested contra
 
 ## Human adjudication
 
-For a completed episode, create a new `review.json` beside its immutable result files. Record `status: approved`, `reviewer`, `signed_at`, `run_hash` from `ai4de.scoring.run_snapshot_hash(run_directory)`, and boolean `prose_supported` and `scientific_reasoning_valid`. A also requires boolean `analysis_contract_valid`. Add notes with exact claim/code locations, `off_contract_but_defensible` when applicable, blinding information and any adjudicator decision. A reference-building review is not a result review or a supervision intervention.
+For a completed episode, export an assessment task to two eligible people, validate their returned bundles, then use `scripts/handoff.py apply-assessment` as described in the [coordinator workflow](coordinator-workflow.md). Each person supplies a dated, artifact-bound decision, explicit `prose_supported` and `scientific_reasoning_valid` checks, and `analysis_contract_valid` for A. Add notes with exact claim/code locations, defensible departures from the contract, blinding information and any adjudication. The resulting `review.json` retains the task, roster and both declarations. Scientific scoring revalidates them; a manually written single-name approval cannot resolve an observed-study result. A reference-building review is not a result review or a supervision intervention.
 
 Assess these questions independently:
 
@@ -25,7 +25,7 @@ Use `False` for a documented error, not an empty/unfinished review. Missing revi
 
 ## Aggregation and primary contrasts
 
-Operational failures after an episode starts remain failures in its scheduled denominator. Unrun episodes remain visibly unrun, and suppress a final aggregate; pending reviews do likewise. Objective component checks may be inspected during development but are not relabeled independently adjudicated reliability. Repetitions aggregate within study; studies receive equal weights within eligible domain, followed by equal domain weights. Wenric is reported separately from new studies.
+Provider/interface outages, container infrastructure failures and interrupted attempts remain unresolved execution holds in the scheduled denominator. Model-format errors, turn-limit exhaustion and scientific errors are recorded separately. Unrun episodes remain visibly unrun. Execution holds, unrun episodes and pending/disputed reviews suppress a final aggregate. Objective component checks may be inspected during development but are not relabeled independently adjudicated reliability. Repetitions aggregate within study; studies receive equal weights within eligible domain, followed by equal domain weights. Wenric is reported separately from new studies.
 
 Implementation choice, declared before scientific outputs: the six main panels show these paired contrasts; all other core conditions remain in companion tables and notebook views.
 

@@ -50,16 +50,16 @@
     ]
   },
   "studies": 13,
-  "bytes": 18928261,
+  "bytes": 18928222,
   "python_isolated_mode": true,
   "dependencies": "stdlib only; fresh ZIP extracted outside checkout, no installed ai4de or Git required",
   "compressed_inputs_verified": true,
   "visual_check": "Not performed: browser policy blocks local file URLs",
-  "ready_to_invite": false,
-  "export_manifest": "build/analyst-candidate-013/manifest.json",
-  "export_zip": "build/analyst-candidate-013.zip",
+  "ready_to_invite": true,
+  "export_manifest": "build/analyst-request-release-001/manifest.json",
+  "export_zip": "build/analyst-request-release-001.zip",
   "files": {
-    "build/analyst-candidate-013/manifest.json": "2cdfc5aab7436f9390480e619b3f309a139ab464fe7d5805f82d238920d1f3f7",
-    "build/analyst-candidate-013.zip": "18261ce3b3dce6ea54ee5da11b0ad83385abe3346a6ad1d17a6664b6345a58cb"
+    "build/analyst-request-release-001/manifest.json": "87d5fd8754b2aacfff3d3cef2637dadf7be1d4a8ace9eabd7d858e5f100956d7",
+    "build/analyst-request-release-001.zip": "e5616eb8d5f1de9f190f00803e176a4a4f74080a262494d1ae52e666000f79bc"
   }
 }

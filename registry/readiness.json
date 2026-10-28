@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-10-28T01:34:42.171308+00:00",
+  "ready": true,
+  "status": "ready_for_initial_assignment",
+  "n_planned_studies": 13,
+  "n_selected_studies": 13,
+  "n_candidate_references": 13,
+  "studies": [
+    {
+      "study_id": "GSE103001",
+      "candidate_ready": true,
+      "error": null,
+      "independent_review": "pending"
+    },
+    {
+      "study_id": "GSE184233",
+      "candidate_ready": true,
+      "error": null,
+      "independent_review": "pending"
+    },
+    {
+      "study_id": "GSE190384",
+      "candidate_ready": true,
+      "error": null,
+      "independent_review": "pending"
+    },
+    {
+      "study_id": "GSE200616",
+      "candidate_ready": true,
+      "error": null,
+      "independent_review": "pending"
+    },
+    {
+      "study_id": "GSE218522",
+      "candidate_ready": true,
+      "error": null,
+      "independent_review": "pending"
+    },
+    {
+      "study_id": "GSE239853",
+      "candidate_ready": true,
+      "error": null,
+      "independent_review": "pending"
+    },
+    {
+      "study_id": "GSE254695",
+      "candidate_ready": true,
+      "error": null,
+      "independent_review": "pending"
+    },
+    {
+      "study_id": "GSE271603",
+      "candidate_ready": true,
+      "error": null,
+      "independent_review": "pending"
+    },
+    {
+      "study_id": "GSE322686",
+      "candidate_ready": true,
+      "error": null,
+      "independent_review": "pending"
+    },
+    {
+      "study_id": "GSE96566",
+      "candidate_ready": true,
+      "error": null,
+      "independent_review": "pending"
+    },
+    {
+      "study_id": "GSE194273",
+      "candidate_ready": true,
+      "error": null,
+      "independent_review": "pending"
+    },
+    {
+      "study_id": "GSE305898",
+      "candidate_ready": true,
+      "error": null,
+      "independent_review": "pending"
+    },
+    {
+      "study_id": "GSE240483",
+      "candidate_ready": true,
+      "error": null,
+      "independent_review": "pending"
+    }
+  ],
+  "evidence": {
+    "software_tests": true,
+    "fresh_download": true,
+    "live_integration": true,
+    "supplementary_references": true
+  },
+  "missing": [],
+  "binding": {
+    "registry_hash": "0d7d32579c6e1242865675ad1a0ae12dc86a3afd8c0c7c07ffed4b5eb6178496",
+    "protocol_hash": "6d40f26be0accb01b7ed6059a9ebe780a39cb452bebc7315e449eeb182d87b2b",
+    "packet_digests": {
+      "GSE103001": "122ba10c594a81f83edf2c18a3c8cd90eebdd3a54abf8396e5811036c7c703f5",
+      "GSE184233": "483acb080695aa8ece6abd3f7fbc7432f13e1825839ebd9e0893f14a963ec6a5",
+      "GSE190384": "9eca46a0fce71dd943c5acb6b0088cf584db8dc1d1776d10a7390bca4901aad0",
+      "GSE200616": "91fa83c01c223b13d59d614ea2b2fab37e5c21d8da838b60c7f162b0fe3e90af",
+      "GSE218522": "b76d3e33385d60de8fe88ed0f6ba8e95c6ed8670dea7b5ff61abc4a2051f4592",
+      "GSE239853": "d34517d0bab236786c09c70e980dd0d068605ea4560ecc4b3095368a4e86dc20",
+      "GSE254695": "ea17f1b1f20fe4899795d45d20df802e14034f3b34d868d3cbdc112a886d03be",
+      "GSE271603": "6d6e747979b61ef06e3b7455915f53f4a01de95d76554e47073c2ac5da5e2dc4",
+      "GSE322686": "335fe8854af83dedaf07ddba2df642eb1eee8ab0a90a85ba43837244c2ccac15",
+      "GSE96566": "5aa8fa72b5dea9d75259ff58a847af1e50a2c132bd8dc8b317db04f66b8a9a9e",
+      "GSE194273": "227ba3e4a47a980d4d830eca98a6997297c0824f25626e98c665b2afe9842618",
+      "GSE305898": "f8b9cb3950e3b602e36bbbc708bca6d010535b9c9cae30302df5c197e64d139d",
+      "GSE240483": "7389ea105fe9fed59b9230932aed72e5a2e9629550382e77ab26732e90a617e3"
+    },
+    "preview_sha256": {
+      "GSE103001": "ccaf42904c4a35123d71757a1e5185265324091d1ef73b31ba0b4c9d08efa71b",
+      "GSE184233": "1023c50a3d28fd146d25159db5c5b426d01a2f89b11182ce952ad8e8249edd5a",
+      "GSE190384": "f24ad4b3d5a61afcbaf9c5d06b315a7035c8c6c29cc15aefa26a460e2c481771",
+      "GSE200616": "cbbd4479a09e7978c6ccc4cc5d48d70751355d71d553d2d330ff96ef1bc50d0c",
+      "GSE218522": "b786eda2f3617b1145298f56fd7417e7c9598a161149d1c784f07148d4b46231",
+      "GSE239853": "f14a3be1d41635775f4ddfe887c429d15c26cbc2e3c1598aa9ce1df51a38170b",
+      "GSE254695": "2af2092d4b4a2ccddc0f36070e8d45672837bbe8e865495a70e884c2bbaaf39c",
+      "GSE271603": "a807f919fe198fdb1ad1ccc099bae8bb2c7ef14d9681303ff7666c857147dca9",
+      "GSE322686": "5ecba0a7a5c6584bc4e4c16a4b23c561b8528184ed710e4ba0545eef6428eecc",
+      "GSE96566": "1bdf54a10271e06fd2bdb1ef8a6ba14671aad56edfe9f08d9ec8ba2e97fa4365",
+      "GSE194273": "c7f724adf2447c06ed29b4f0af6132672e8167ee0d7cbf0dcfa7281e4dc4b70f",
+      "GSE305898": "cfd3d980afc675613be4083859672c33c3ae1977139af1e472568a1aa00d1d92",
+      "GSE240483": "65153e9cf331beadad62027fa6a7806578e21886aa319429466d3783456944da"
+    },
+    "paired_studies": [
+      "GSE103001",
+      "GSE194273",
+      "GSE239853",
+      "GSE254695",
+      "GSE271603",
+      "GSE305898"
+    ],
+    "supplementary_studies": [
+      "GSE194273",
+      "GSE239853",
+      "GSE254695",
+      "GSE271603"
+    ]
+  },
+  "independent_approval": "Not granted by this checker. Actual named analyst reviews precede scientific model runs.",
+  "model_results": "Not implied by readiness. Expert-dependent outputs are generated in later stages of the same assignment."
+}

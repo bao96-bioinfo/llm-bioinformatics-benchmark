@@ -4,7 +4,7 @@
   "tests_passed": 111,
   "notebook_code_cells_executed": 48,
   "test_command": "PYTHONPATH=src .venv/bin/python -m unittest discover -s tests -v",
-  "notebook_command": ".venv/bin/python scripts/check_notebook.py notebooks/clean_rerun.ipynb --output build/notebook-release-001.ipynb",
+  "notebook_command": ".venv/bin/python scripts/check_notebook.py notebooks/clean_rerun.ipynb --output build/notebook-final-ready-002.ipynb",
   "notebook_scope": "Sequential code cells in a fresh interpreter; no Jupyter server/kernel startup test.",
   "review": "One fresh whole-change review, followed by one tested fix pass covering six important issues and the optional rerun cleanup issue.",
   "visual_form_check": "Not performed: browser URL policy rejected local file URLs; no workaround used.",
@@ -85,6 +85,11 @@
     "tests/test_scenarios.py": "ccfabab3abda2ed889c181858c1d6d3388db142cf8f0c88a012cd99b4ebb73b6",
     "tests/test_staging.py": "6d1b95654dfc227b74238334c22929abcc96bbdf006aea03cc09f4979334dcf7",
     "tests/test_supervision.py": "8e9fd92448f762efc2b9d91ef4c638b6f444f2623feb1bea42e8292c98874e19",
-    "tests/test_supervision_analysis.py": "db871bf8231e890309b2c533315f20f2ee32019e2fd566de488ba7d718608daf"
-  }
+    "tests/test_supervision_analysis.py": "db871bf8231e890309b2c533315f20f2ee32019e2fd566de488ba7d718608daf",
+    "build/notebook-final-ready-002.ipynb": "db9b173598c8dcd421d64249cb03570f4b47b4b32545d2088af7184290121072",
+    "build/verification-notebook-final-002.log": "3040b2a7159c42a8f8d7062914450894d8bcac615f11793a0e4f263b1eb88893",
+    "build/verification-merged-001.log": "e402ca55fc77a0000e945136d1fb11c2431090285e04b116cdc044b3db15f7f5",
+    "docs/research/scoring-rubric.md": "7f235d2a6ade8f879c98daa4762689b46e5b01cd79b8ca404e2f6818982c7088"
+  },
+  "merged_tree_tests_passed": 111
 }

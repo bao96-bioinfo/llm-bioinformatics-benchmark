@@ -2,6 +2,8 @@
 
 Run commands from the `ai4de` repository. The current development protocol is not yet a frozen scientific batch. No old model outputs are runtime dependencies.
 
+This page uses Wenric for concrete command examples. The [coordinator workflow](coordinator-workflow.md) governs the complete 13-study pilot, two-reviewer approvals, supplementary self-review execution and human-supervision assignment.
+
 ## Local environment
 
 `requirements-verified.txt` records the exact Python packages used for software/notebook verification (Python 3.12.15, macOS arm64). They were installed into the new `.venv` from a project-local copy of cached packages; the old project's environment was not imported. Universal online `uv sync` resolution was unavailable in the current restricted session. This is a verified environment snapshot, not a claim that all platforms are tested.
