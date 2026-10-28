@@ -1,49 +1,49 @@
 # AI4DE
 
-**Agentic AI capability in differential-expression analysis, demonstrated through reanalysis of published studies.** The primary research question is whether agents can perform high-quality, reproducible analyses across varied settings, and how their performance changes with analytical guidance and model effort. Published-study reanalyses provide the empirical evidence for this AI claim.
-
-The manuscript and main figures should lead with agent performance: analytical decisions, executed code, reproducible results, faithful conclusions and reliability across studies. Instruction comparisons, controlled challenges and verification interventions explain that performance and its limits. Biological findings provide context for the demonstrations; disease-specific discovery is not the central contribution. These priorities were confirmed by the user on 28 October 2026 and are recorded in [standing project requirements](AGENTS.md).
-
-This framing update does not itself change the execution gates or create results. The implementation and analyst materials below still describe the previously prepared human-review workflow; its role is being reconsidered in the current design discussion.
+**Agentic AI capability in differential-expression analysis, demonstrated through reanalysis of published studies.** We evaluate whether agents can execute reproducible DE workflows, faithfully report their results, and maintain performance across studies, instruction conditions and reasoning efforts. Published-study reanalyses provide the demonstrations for this AI claim.
 
 ## Start here
 
-- [Full procedure notebook](notebooks/clean_rerun.ipynb): prompts, saved public outputs, scoring, summaries and one plotting cell per panel. Model calls are off by default.
-- [Complete analyst brief](docs/research/analyst-brief.md): one engagement covering reference review, conventional analysis, supervision and blinded assessment, with workload assumptions.
-- [Coordinator workflow](docs/research/coordinator-workflow.md): assignments, returned reviews, approval gates and staged execution.
-- [Current status](docs/research/implementation-status.md) and [pilot study registry](registry/pilot_studies.json): evidence and remaining work.
-- [Design](docs/superpowers/specs/2026-10-27-complete-analyst-handoff-design.md), [scoring rubric](docs/research/scoring-rubric.md), [run instructions](docs/research/running-the-rerun.md), [provider extensions](docs/research/adding-models.md).
+- [Primary procedure notebook](notebooks/agentic_de_capability.ipynb): reference checks, every prompt, saved agent outputs and code, scoring, study summaries and six individual figure panels. Model calls are off by default.
+- [Run the capability experiment](docs/research/running-capability-evaluation.md): preparation, one terminal execution command, safe continuation and result replay.
+- [Current status](docs/research/implementation-status.md), [protocol](configs/capability.json), [design](docs/superpowers/specs/2026-10-28-agentic-capability-design.md) and [standing project requirements](AGENTS.md).
 
-The private GitHub repository now has [main](https://github.com/bao96-bioinfo/llm-bioinformatics-benchmark/tree/main) for this project, [archive](https://github.com/bao96-bioinfo/llm-bioinformatics-benchmark/tree/archive) preserving the original explorations, and [analyst-request](https://github.com/bao96-bioinfo/llm-bioinformatics-benchmark/tree/analyst-request) for the standalone analyst toolkit. [Author-side readiness](registry/readiness.json) passes; [publication verification](registry/publication.json) records the inspected commits and download checks. Named independent reviews still precede scientific model evaluation.
+## Primary experiment
 
-## Scope
+The core comparison is **ordinary analysis requests versus specific analytical instructions**, using identical visible input data. Both conditions require agents to write and execute their own code and save complete result tables and structured reports. The specific condition additionally provides the declared statistical recipe. Neither condition receives reference results, reference scripts or published gene directions.
 
-The pilot targets **12 new studies across four domains plus Wenric as a separate worked example**. Domains are oncology, noninfectious inflammation, metabolic/endocrine/cardiovascular biology, and aging/senescence. The user-approved [prospective amendment](registry/scope-amendment-aging-2026-10-27.json) replaces infection with aging/senescence before model outcomes. Neuroscience and developmental biology remain withheld from workflow development.
+The planned batch has **780 fresh episodes**: 12 new studies across four domains plus Wenric as a separate worked example, two instruction conditions, six model settings and five repeats. GPT-6.1 Sol and Claude Opus 5.5 each use low, medium and xhigh effort. Gemini through agy is deferred. Provider interfaces and figure metadata remain extensible; see [adding models](docs/research/adding-models.md).
 
-Six active configurations: GPT-6.1 Sol and Claude Opus 5.5, each low/medium/xhigh effort. Gemini through agy is deferred; provider adapters, schedules, summaries and notebook views remain extensible. Core capability tests use five repeats; paired expert versus self-review uses two repeats. Additional controlled transformations and omitted-pairing tests have separate denominators.
+The four domains are oncology, noninfectious inflammation, metabolic/endocrine/cardiovascular biology and aging/senescence. These are diverse evaluation settings, not four biological discovery programs. Domain labels do not imply strict separation: for example, GSE271603 includes a neuroinflammatory context. The prospective [aging amendment](registry/scope-amendment-aging-2026-10-27.json) and original selection records remain available.
 
-**No scientific model results are available yet.** All 13 candidate study references, four domains' supplementary candidates and six paired-study checks have passed author-side computational validation. The complete neutral analyst download is about 19 MB and passes isolated Python and input-hash checks. All independent scientific approvals remain pending. Automated numerical agreement does not establish scientific correctness. Historical model outputs are not reused as fresh evidence.
+We report code/artifact completion, structured-report fidelity and numerical reference agreement separately. Their conjunction is **computational workflow conformance**. Agreement with a scripted reference is not measured human performance or universal scientific validity. An ordinary-arm methodological difference is not automatically an error. Arbitrary prose and causal claims are not automatically adjudicated.
 
-## Working layout
+**External analyst recruitment is optional for this primary experiment.** The user-approved 28 October amendment replaced the mandatory human-review gate with explicit computational reference admission for this suite only. Historical review records remain pending and unchanged. The older human-reviewed challenge and supervision workflows remain optional extensions; the [analyst brief](docs/research/analyst-brief.md), [coordinator workflow](docs/research/coordinator-workflow.md) and [older notebook](notebooks/clean_rerun.ipynb) describe those workflows.
+
+**No scientific agent performance result is claimed by preparation or software tests.** All 13 references pass the new computational admission checks. The first batch must still be executed through the authenticated model CLIs and Docker. Missing results never become illustrative accuracy bars. Repeats are aggregated within study, studies within domain, and domains equally; Wenric stays separate.
+
+## Run locally
+
+Use the existing Python 3.12 environment, or install `requirements-verified.txt` into a new environment. Author-side data and the immutable runtime image must be prepared locally; large artifacts are excluded from Git. The [run guide](docs/research/running-capability-evaluation.md) explains these prerequisites and the staged source limitations.
+
+```sh
+.venv/bin/python scripts/run_capability_evaluation.py prepare --output data/capability/release-001
+.venv/bin/python scripts/run_capability_evaluation.py run --batch data/capability/release-001 --output runs/capability/primary-001
+```
+
+The second command is a dry run. Add `--execute` in an authenticated terminal to refresh all six access checks, run the frozen batch and export a versioned summary and empirical figures. Existing attempts are never overwritten. The script stops on infrastructure failures; inspect those before continuing.
+
+```sh
+PYTHONPATH=src:tests .venv/bin/python -m unittest discover -s tests -v
+```
 
 | Directory | Contents |
 |---|---|
-| `src/ai4de/` | Staging, references, agent loops, scoring, human review and exports |
+| `src/ai4de/` | Staging, references, shared agent loop, capability scoring, optional human workflows |
 | `configs/`, `prompts/`, `registry/` | Versioned protocols, source specifications, prompts and provenance |
-| `scripts/` | Explicit preparation, execution and coordinator commands |
-| `analyst_package/` | Source templates for the standalone analyst branch |
-| `notebooks/` | Procedure and figure replay |
+| `scripts/` | Explicit preparation, execution, replay and optional coordinator commands |
+| `notebooks/` | Primary capability notebook and earlier supporting workflow |
 | `tests/` | Software fixtures; never scientific observations |
-| `data/`, `cases/`, `runs/`, `results/` | Local immutable artifacts, excluded from Git |
+| `data/`, `runs/`, `results/`, `figures/` | Local immutable inputs/runs and derived outputs, excluded from Git |
 
-From a fresh author checkout, create a Python environment and install `requirements-verified.txt`; this records the tested Python 3.12 environment, not a universal platform lock. Run:
-
-```sh
-python scripts/ai4de.py status
-PYTHONPATH=src python -m unittest discover -s tests -v
-python scripts/check_readiness.py --output build/readiness.json
-```
-
-Readiness deliberately exits nonzero when required evidence is missing. The author checkout alone does not include large local reference/model artifacts. The generated analyst branch bundles compact count inputs and provenance; individual role bundles carry the additional material needed for the assigned work. Analysts need neither the author's environment nor model credentials.
-
-The [research plan draft](docs/references/Research_Plan_Draft.docx), [original broader design](docs/superpowers/specs/2026-10-27-ai4de-research-design.md) and earlier plans are retained as history. Current clean-rerun and full-handoff specifications supersede earlier instructions to reuse exploratory outcomes or request Wenric-only review.
+GitHub [main](https://github.com/bao96-bioinfo/llm-bioinformatics-benchmark/tree/main) hosts this project; [archive](https://github.com/bao96-bioinfo/llm-bioinformatics-benchmark/tree/archive) preserves the old explorations; [analyst-request](https://github.com/bao96-bioinfo/llm-bioinformatics-benchmark/tree/analyst-request) retains the optional standalone analyst toolkit. Earlier handoff readiness and publication records apply to their recorded commits, not to this revised capability protocol. Historical model outputs are never reused as fresh evaluation evidence.

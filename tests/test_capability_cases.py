@@ -57,6 +57,24 @@ def rehash(path):
 
 
 class CapabilityCaseTests(unittest.TestCase):
+    def test_prespecified_publication_target_filtered_out_is_retained_not_reselected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp); packet = computational_packet(root/'packet')
+            with (packet.parent/'counts.tsv').open('a') as stream:
+                stream.write('G21\t0\t0\t1\t0\n')
+            checks = packet.parent/'checks.json'; d = json.loads(checks.read_text()); d['n_raw_features'] = 21
+            checks.write_text(json.dumps(d)); rehash(packet)
+            from ai4de.capability_cases import build_capability_cases
+            claim = {'feature_id':'G21','gene_name':'target','direction':'up','source_location':'fixture'}
+            cases = build_capability_cases(packet, root/'cases', capability_protocol(), claim)
+            for c in cases:
+                case = Path(c['case_path']); meta = json.loads((case/'case.json').read_text())
+                self.assertEqual(meta['paper_claim']['reference_eligibility'], 'filtered_out')
+                self.assertIn('G21', json.loads((case/'input/requested_features.json').read_text()))
+                expected = next(v for v in meta['expected_claims'] if v['feature_id']=='G21')
+                self.assertEqual(expected['decision'], 'undetermined')
+                self.assertIsNone(expected['log2_fold_change'])
+
     def module(self, name):
         try:return importlib.import_module('ai4de.'+name)
         except ModuleNotFoundError:self.fail('Missing capability implementation: '+name)
@@ -120,7 +138,7 @@ class CapabilityCaseTests(unittest.TestCase):
             self.assertIn('size_factor_type',(b/'prompt.txt').read_text())
             self.assertEqual(ma['evaluation_mode'],'computational_protocol')
             self.assertFalse(ma['requires_human_review'])
-            self.assertEqual(ma['paper_claim'],claim)
+            self.assertEqual(ma['paper_claim'], {**claim, 'reference_eligibility':'in_fitted_family'})
             self.assertEqual(json.loads(p.read_text())['review']['status'],'pending')
             self.assertEqual((a/'_reference/full_results.tsv').read_bytes(),(p.parent/'results.tsv').read_bytes())
 

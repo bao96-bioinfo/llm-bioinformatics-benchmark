@@ -1,5 +1,15 @@
 # Implementation and scientific readiness
 
+## Current primary experiment — 28 October amendment
+
+The user confirmed agentic AI capability as the primary contribution, with published-study reanalyses as its demonstrations. The new [capability protocol](../../configs/capability.json) implements ordinary versus specific analytical instructions with **computational reference admission and optional external analyst recruitment**. The earlier workflow below is retained as historical evidence and an optional extension; its human-review gate does not apply to this new suite.
+
+The revised software includes separate artifact-execution, structured-report and full-table agreement endpoints; a frozen 780-episode batch builder; append-only execution with fresh preflight; explicit missingness; six individual/composed figure exports; and a [primary procedure notebook](../../notebooks/agentic_de_capability.ipynb). All 13 existing candidates pass computational admission. Original human-review statuses are unchanged. One publication target (GSE96566 Nppb, all-zero staged counts) is retained as filtered out and unassessed, not substituted after inspecting agent outcomes.
+
+**Actual scientific agent episodes and empirical performance estimates are still pending.** Reference preparation, tests and historical arithmetic integration checks are not agent DE results. The launch command and bounded interpretation are in the [current run guide](running-capability-evaluation.md). The old readiness report applies to the earlier handoff release and must not be used as verification of revised software.
+
+## Historical handoff checkpoint
+
 Updated 27 October 2026 (some execution records use 28 October UTC). This is an author-preparation checkpoint, not a completed benchmark or a model-performance result.
 
 ## Available evidence

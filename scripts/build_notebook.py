@@ -16,6 +16,8 @@ def code(text): cells.append(nbf.v4.new_code_cell(textwrap.dedent(text).strip())
 md('''
 # AI4DE · Clean rerun, from prompts to panels
 
+**Historical/supporting workflow:** the primary experiment is now in `agentic_de_capability.ipynb`, under the user-approved 28 October amendment. That computational-reference suite does not require analyst recruitment. The human-review gates and supervision steps below apply only to these older, optional protocols.
+
 This notebook is the working record of a **new** evaluation. Historical model outputs and scores are not loaded.
 The paper concerns agentic AI across biological areas within differential-expression analysis.
 

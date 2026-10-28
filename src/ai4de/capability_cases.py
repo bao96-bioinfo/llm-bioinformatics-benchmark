@@ -37,7 +37,15 @@ def build_capability_cases(packet_path, destination, protocol, paper_claim=None)
             raise ValueError('Paper comparison requires an explicit source and direction')
         target = next((r for r in rows if r['feature_id']==paper_claim['feature_id']), None)
         if target is None:
-            raise ValueError('Paper target is absent from the fitted reference; define its eligibility explicitly')
+            with roles['counts'].open() as stream:
+                present = any(r['feature_id']==paper_claim['feature_id'] for r in csv.DictReader(stream,delimiter='\t'))
+            if not present:
+                raise ValueError('Paper target is absent from the raw count matrix; resolve its identity before release')
+            target = {'feature_id':paper_claim['feature_id'], 'gene_name':annotation.get(paper_claim['feature_id']),
+                      'log2_fold_change':None, 'p_value':None, 'adjusted_p_value':None}
+            paper_claim = {**paper_claim, 'reference_eligibility':'filtered_out'}
+        else:
+            paper_claim = {**paper_claim, 'reference_eligibility':'in_fitted_family'}
         if target['gene_name'] is not None and target['gene_name'] != paper_claim['gene_name']:
             raise ValueError('Paper feature identity differs from annotation')
         target['gene_name'] = paper_claim['gene_name']
