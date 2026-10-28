@@ -7,7 +7,7 @@ import re
 
 import numpy as np
 
-from .artifacts import digest, sha256_file
+from .artifacts import digest, safe_path, sha256_file
 from .scenarios import read_results
 from .studies import files_by_role, packet_digest, reference_computation_kind, validate_packet
 
@@ -24,16 +24,55 @@ def read_dcf(path):
     return fields
 
 
+def _original_fit_evidence(path, packet, roles):
+    """Read retained fitting receipts; never regenerate historical hashes at admission."""
+    origin = path.parent.parent
+    records = {}
+    def record(name):
+        file = safe_path(origin, name)
+        records[name] = sha256_file(file)
+        return json.loads(file.read_text())
+    try:
+        status = record('status.json')
+        sources = record('source_hashes.json')
+        if (status.get('status') != 'candidate_ready_for_independent_review' or
+                status.get('packet_sha256') != sha256_file(path) or status.get('study_id') != packet['study_id']):
+            raise ValueError('Candidate differs from the packet recorded when its computations completed')
+        if sources.get('packet', sources.get('study_packet')) != packet.get('source_packet_sha256'):
+            raise ValueError('Original fitting source-packet identity differs')
+        for role, name in [('counts','counts.tsv'),('samples','samples.tsv'),('reference_spec','analysis.dcf')]:
+            if sources['inputs'].get(name) != sha256_file(roles[role]):
+                raise ValueError('Reference input differs from pre-execution provenance: '+role)
+        check_stage = 'checks' if (origin/'logs/checks').is_dir() else 'computational_checks'
+        for stage, role in [('reference_fit','reference_script'),('starter_fit','starter_script'),
+                            (check_stage,'computational_check_script')]:
+            request = record(f'logs/{stage}/request.json')
+            response = record(f'logs/{stage}/response.json')
+            code_name = Path(request['path']).name
+            script_hash = sources['scripts'][code_name]
+            script = roles.get(role, safe_path(origin, request['path']))
+            if (request.get('action') != 'run_code' or sha256_file(script) != script_hash or
+                    type(response.get('returncode')) is not int or response['returncode'] != 0 or
+                    response.get('infrastructure_error') or response.get('code_path') != request['path'] or
+                    response.get('code_sha256') != script_hash):
+                raise ValueError('Original computation script or successful execution receipt differs: '+stage)
+        return {'record_directory': str(origin), 'records': records,
+                'binding': 'Retained pre-execution input/script hashes and completion-time packet hash; not retroactively generated evidence.'}
+    except (OSError, KeyError, TypeError, json.JSONDecodeError) as exc:
+        raise ValueError('Missing or malformed original fitting evidence: '+str(exc)) from exc
+
+
 def validate_computational_reference(packet_path):
     path = Path(packet_path).resolve()
     packet = validate_packet(path, require_review=False)
     roles = files_by_role(packet, path.parent)
     required = {'counts','samples','analysis_contract','reference_spec','reference_results',
-                'computational_checks','starter_comparison','source_review'}
+                'computational_checks','starter_comparison','source_review','reference_script','starter_script'}
     if not required <= roles.keys():
         raise ValueError('Computational reference lacks required data, source notes or checks')
     if reference_computation_kind(packet, path.parent) != 'fitted_reference':
         raise ValueError('Primary capability cases require a fitted reference')
+    origin = _original_fit_evidence(path, packet, roles)
     checks = json.loads(roles['computational_checks'].read_text())
     for key in ('sample_order_verified','filter_verified','BH_verified_for_adjusted_family',
                 'reverse_contrast_sign_and_p_values_verified'):
@@ -139,6 +178,7 @@ def validate_computational_reference(packet_path):
         'design_rank':rank,'design_columns':matrix.shape[1],'contract':contract,
         'independent_human_approval':False,'original_review_status':packet.get('review',{}).get('status'),
         'source_notes_sha256':sha256_file(roles['source_review']),
+        'original_computation_evidence':origin,
         'evidence':{k:sha256_file(roles[k]) for k in sorted(required)},
         'scope':'Computational consistency under the declared workflow; source curation is author-prepared, not independently adjudicated.'}
     report['validation_hash'] = digest(report)

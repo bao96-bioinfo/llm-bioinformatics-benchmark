@@ -162,7 +162,7 @@ def run_release(batch, runtime_path, output, execute=False, limit=None):
 
 def summarize_release(batch, runs, output):
     release = load_release(batch); runs = Path(runs)
-    scores = [score_capability_episode(runs/r['episode_id'], r['case_path'])
+    scores = [score_capability_episode(runs/r['episode_id'], r['case_path'], scheduled_episode=r)
               for r in release['schedule'] if (runs/r['episode_id']).exists()]
     summary = summarize_capability(release['schedule'], scores)
     output = Path(output); output.mkdir(parents=True, exist_ok=False)

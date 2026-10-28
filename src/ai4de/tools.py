@@ -84,7 +84,7 @@ class TaskTools:
         command = restricted_command(image,self.input_dir,self.work_dir,name,
                                      [engine,'/work/'+path.relative_to(self.work_dir).as_posix(),*args])
         track_outputs = self.runtime.get('protocol', {}).get('suite') == 'capability'
-        before = self._work_hashes() if track_outputs else {}
+        before = self._work_snapshots() if track_outputs else {}
         code_hash = sha256_file(path)
         result = {'code_path':action['path'],'code_sha256':code_hash,'container_image':image}
         try:
@@ -109,14 +109,20 @@ class TaskTools:
             if result['cleanup']['status']=='failed':
                 result.setdefault('infrastructure_error','container_cleanup_failed')
         if track_outputs and result.get('returncode') == 0 and not result.get('infrastructure_error'):
-            result['produced_files'] = {n:h for n,h in self._work_hashes().items() if before.get(n)!=h}
+            after = self._work_snapshots()
+            changed = {n:s for n,s in after.items() if before.get(n) != s}
+            result['produced_files'] = {n:s['sha256'] for n,s in changed.items()}
+            result['output_write_evidence'] = {n:{'before':before.get(n),'after':s} for n,s in changed.items()}
+            result['output_evidence_scope'] = 'Content or filesystem write-metadata changes during execution; not semantic validation of the analysis code.'
         return result
 
-    def _work_hashes(self):
+    def _work_snapshots(self):
         hashes = {}
         for path in sorted(self.work_dir.rglob('*')):
             relative = path.relative_to(self.work_dir).as_posix()
             safe_path(self.work_dir, relative)
             if path.is_file():
-                hashes['work/'+relative] = sha256_file(path)
+                info = path.stat()
+                hashes['work/'+relative] = {'sha256':sha256_file(path), 'mtime_ns':info.st_mtime_ns,
+                    'ctime_ns':info.st_ctime_ns, 'inode':info.st_ino, 'size':info.st_size}
         return hashes

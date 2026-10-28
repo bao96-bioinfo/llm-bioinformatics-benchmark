@@ -23,6 +23,7 @@ def capability_protocol():
 
 
 def computational_packet(root):
+    root = root/'packet'
     path = make_packet(root)
     (root/'counts.tsv').write_text('feature_id\tS1\tS2\tS3\tS4\n'+
         ''.join(f'G{i}\t10\t12\t20\t22\n' for i in range(1,21)))
@@ -41,12 +42,17 @@ def computational_packet(root):
     (root/'comparison.json').write_text(json.dumps({'pass':True,'n_reference_rows':20,
         'reference_sha256':sha256_file(root/'results.tsv'),'missing_ids':[],'extra_ids':[],'mismatches':[]}))
     (root/'source_review.md').write_text('Software fixture only. No observed biological result.')
+    (root/'reference.R').write_text('# software reference fixture only\n')
+    (root/'check.R').write_text('# software check fixture only\n')
     packet = json.loads(path.read_text())
     packet['files'] += [{'path':name,'role':role} for name,role in [
         ('reference_spec.dcf','reference_spec'),('checks.json','computational_checks'),
-        ('comparison.json','starter_comparison'),('source_review.md','source_review')]]
+        ('comparison.json','starter_comparison'),('source_review.md','source_review'),
+        ('reference.R','reference_script'),('check.R','computational_check_script')]]
     packet['review'] = {'status':'pending'}
+    packet['source_packet_sha256'] = 'a'*64
     path.write_text(json.dumps(packet));rehash(path)
+    record_fixture_fit(path)
     return path
 
 
@@ -56,6 +62,24 @@ def rehash(path):
     path.write_text(json.dumps(packet))
 
 
+def record_fixture_fit(path):
+    """Synthetic historical receipts for tests only; never run on real candidates."""
+    root = path.parent.parent
+    packet = json.loads(path.read_text()); roles = {f['role']:path.parent/f['path'] for f in packet['files']}
+    inputs = {name:sha256_file(roles[role]) for role,name in
+              [('counts','counts.tsv'),('samples','samples.tsv'),('reference_spec','analysis.dcf')]}
+    scripts = {roles[role].name:sha256_file(roles[role]) for role in
+               ('reference_script','starter_script','computational_check_script')}
+    (root/'source_hashes.json').write_text(json.dumps({'packet':packet['source_packet_sha256'], 'inputs':inputs, 'scripts':scripts}))
+    (root/'status.json').write_text(json.dumps({'status':'candidate_ready_for_independent_review',
+        'packet_sha256':sha256_file(path),'study_id':packet['study_id']}))
+    for stage,role in [('reference_fit','reference_script'),('starter_fit','starter_script'),('checks','computational_check_script')]:
+        log=root/'logs'/stage;log.mkdir(parents=True,exist_ok=True)
+        code='work/'+roles[role].name
+        (log/'request.json').write_text(json.dumps({'action':'run_code','path':code,'args':[]}))
+        (log/'response.json').write_text(json.dumps({'returncode':0,'code_path':code,'code_sha256':sha256_file(roles[role])}))
+
+
 class CapabilityCaseTests(unittest.TestCase):
     def test_prespecified_publication_target_filtered_out_is_retained_not_reselected(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -63,7 +87,7 @@ class CapabilityCaseTests(unittest.TestCase):
             with (packet.parent/'counts.tsv').open('a') as stream:
                 stream.write('G21\t0\t0\t1\t0\n')
             checks = packet.parent/'checks.json'; d = json.loads(checks.read_text()); d['n_raw_features'] = 21
-            checks.write_text(json.dumps(d)); rehash(packet)
+            checks.write_text(json.dumps(d)); rehash(packet); record_fixture_fit(packet)
             from ai4de.capability_cases import build_capability_cases
             claim = {'feature_id':'G21','gene_name':'target','direction':'up','source_location':'fixture'}
             cases = build_capability_cases(packet, root/'cases', capability_protocol(), claim)
@@ -106,7 +130,7 @@ class CapabilityCaseTests(unittest.TestCase):
         m=self.module('computational')
         for mutation in ['negative_count','sample_mismatch','rank_deficient','stale_comparison','failed_check']:
             with self.subTest(mutation=mutation),tempfile.TemporaryDirectory() as d:
-                root=Path(d);p=computational_packet(root)
+                root=Path(d);p=computational_packet(root);root=p.parent
                 if mutation=='negative_count':
                     f=root/'counts.tsv';f.write_text(f.read_text().replace('G1\t10','G1\t-1'))
                 elif mutation=='sample_mismatch':
@@ -119,7 +143,7 @@ class CapabilityCaseTests(unittest.TestCase):
                     f=root/'comparison.json';v=json.loads(f.read_text());v['reference_sha256']='a'*64;f.write_text(json.dumps(v))
                 else:
                     f=root/'checks.json';v=json.loads(f.read_text());v['filter_verified']=False;f.write_text(json.dumps(v))
-                rehash(p)
+                rehash(p);record_fixture_fit(p)
                 with self.assertRaises(ValueError):m.validate_computational_reference(p)
 
     def test_instruction_arms_have_identical_inputs_and_hide_answers_and_recipe(self):
@@ -146,7 +170,7 @@ class CapabilityCaseTests(unittest.TestCase):
         m=self.module('computational')
         for legacy in (False,True):
             with self.subTest(legacy=legacy),tempfile.TemporaryDirectory() as d:
-                root=Path(d);p=computational_packet(root)
+                root=Path(d);p=computational_packet(root);root=p.parent
                 if legacy:
                     (root/'samples.tsv').write_text('sample_id\tpatient\tcondition\nS1\t12-02\tcontrol\nS2\t12-03\tcontrol\nS3\t12-02\ttreated\nS4\t12-03\ttreated\n')
                     (root/'reference_spec.dcf').write_text('Design: ~ patient + condition\nConditionA: control\nConditionB: treated\n')
@@ -154,10 +178,28 @@ class CapabilityCaseTests(unittest.TestCase):
                     v=json.loads(p.read_text());v['n_pairs']=2;p.write_text(json.dumps(v))
                 else:
                     with (root/'reference_spec.dcf').open('a') as f:f.write('PairedBy: none\n')
-                rehash(p)
+                rehash(p);record_fixture_fit(p)
                 result=m.validate_computational_reference(p)
                 self.assertEqual(result['design_rank'],3 if legacy else 2)
                 self.assertEqual(result['contract']['paired_by'],'patient' if legacy else None)
+
+    def test_historical_fit_binding_rejects_stale_counts_labels_settings_and_receipts(self):
+        from ai4de.computational import validate_computational_reference
+        for mutation in ('positive_counts','sample_labels','settings','missing_receipt','failed_receipt'):
+            with self.subTest(mutation=mutation),tempfile.TemporaryDirectory() as tmp:
+                packet=computational_packet(Path(tmp));root=packet.parent
+                if mutation=='positive_counts':
+                    f=root/'counts.tsv';f.write_text(f.read_text().replace('G1\t10','G1\t100000'))
+                elif mutation=='sample_labels':
+                    f=root/'samples.tsv';f.write_text(f.read_text().replace('control','TMP').replace('treated','control').replace('TMP','treated'))
+                elif mutation=='settings':
+                    f=root/'contract.json';v=json.loads(f.read_text());v.update(size_factor_type='poscounts',independent_filtering=False);f.write_text(json.dumps(v))
+                elif mutation=='missing_receipt':
+                    (root.parent/'source_hashes.json').unlink()
+                else:
+                    f=root.parent/'logs/reference_fit/response.json';v=json.loads(f.read_text());v['returncode']=1;f.write_text(json.dumps(v))
+                rehash(packet)  # Must not retroactively refresh historical fitting receipts.
+                with self.assertRaises(ValueError):validate_computational_reference(packet)
 
 
 if __name__=='__main__':unittest.main()

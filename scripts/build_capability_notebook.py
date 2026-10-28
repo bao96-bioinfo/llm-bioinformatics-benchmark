@@ -189,7 +189,7 @@ The following cells expose scoring logic and per-episode diagnostics, not only a
 code('''
 display(HTML('<details><summary>Episode scorer implementation</summary><pre>'
     +html.escape(inspect.getsource(score_capability_episode))+'</pre></details>'))
-scores = [score_capability_episode(RUNS/r['episode_id'], r['case_path'])
+scores = [score_capability_episode(RUNS/r['episode_id'], r['case_path'], scheduled_episode=r)
           for r in schedule if (RUNS/r['episode_id']).exists()]
 summary = summarize_capability(schedule, scores)
 table(scores)

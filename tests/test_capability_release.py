@@ -8,7 +8,7 @@ from unittest.mock import patch
 from ai4de.artifacts import sha256_file
 from ai4de.capability_analysis import summarize_capability
 from test_capability_analysis import records
-from test_capability_cases import capability_protocol, computational_packet, rehash
+from test_capability_cases import capability_protocol, computational_packet, rehash, record_fixture_fit
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -24,7 +24,7 @@ class CapabilityReleaseTests(unittest.TestCase):
         packet = computational_packet(root/'packet')
         # Isolated synthetic fixture, representing observed input only for launch-boundary tests.
         doc = json.loads(packet.read_text()); doc['data_kind'] = 'observed_study'
-        packet.write_text(json.dumps(doc)); rehash(packet)
+        packet.write_text(json.dumps(doc)); rehash(packet); record_fixture_fit(packet)
         protocol = capability_protocol(); protocol['repetitions'] = 1
         p = root/'protocol.json'; p.write_text(json.dumps(protocol))
         registry = root/'registry.json'
@@ -112,6 +112,25 @@ class CapabilityReleaseTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 plotting.plot_capability_overview(summarize_capability(schedule,scores), out)
             self.assertEqual(sha256_file(out/'overview.pdf'), original)
+
+    def test_empty_and_truncated_initialization_are_holds_but_completed_corruption_is_rejected(self):
+        mod=self.module()
+        for record in (None,'{"episode_id":'):
+            with self.subTest(record=record),tempfile.TemporaryDirectory() as tmp:
+                root=Path(tmp);batch=self.prepare(root);release=mod.load_release(batch)
+                episode=release['schedule'][0];run=root/'runs'/episode['episode_id'];run.mkdir(parents=True)
+                if record is not None:(run/'episode.json').write_text(record)
+                summary=mod.summarize_release(batch,root/'runs',root/'summary')
+                self.assertEqual(summary['n_execution_holds'],1)
+                self.assertEqual(summary['n_attempted'],1)
+                self.assertEqual(summary['n_missing'],11)
+                score=json.loads((root/'summary/scores.json').read_text())[0]
+                self.assertEqual(score['status'],'interrupted')
+                self.assertIsNone(score['workflow_conformance'])
+                self.assertIsNone(summary['estimates'][0]['mean'])
+                (run/'result.json').write_text(json.dumps({'episode_id':episode['episode_id'],'status':'completed'}))
+                with self.assertRaises(ValueError):
+                    mod.summarize_release(batch,root/'runs',root/'corrupt-summary')
 
 
 if __name__ == '__main__': unittest.main()

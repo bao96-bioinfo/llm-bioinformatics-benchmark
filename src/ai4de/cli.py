@@ -112,7 +112,8 @@ def main(argv=None):
             for row in schedule:
                 run = args.runs / row['episode_id']
                 if run.exists():
-                    scores.append(score_episode(run, row['case_path']))
+                    scores.append(score_episode(run, row['case_path'], **({'scheduled_episode':row}
+                        if protocol.get('suite')=='capability' else {})))
             args.output.mkdir(parents=True, exist_ok=False)
             write_new_json(args.output/'scores.json', scores)
             if protocol.get('suite') in ('supplementary','omitted_pairing'):

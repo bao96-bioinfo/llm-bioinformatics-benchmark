@@ -116,5 +116,22 @@ class CapabilityScoringTests(unittest.TestCase):
                     'protocol':{'suite':'capability'}}).dispatch({'action':'run_code','path':'work/fit.R'})
             self.assertEqual(result.get('produced_files'),{'work/results.tsv':sha256_file(work/'results.tsv')})
 
+    def test_successful_byte_identical_rerun_binds_results_to_final_code(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            run,case=capability_run(Path(tmp));work=run/'task/work';code=work/'fit.R';output=work/'results.tsv'
+            code.write_text(code.read_text()+'# diagnostic comment\n')
+            def process(command,**kwargs):
+                if command[1]=='run':output.write_text(output.read_text())
+                return subprocess.CompletedProcess(command,0,'','')
+            with patch('ai4de.tools.subprocess.run',side_effect=process):
+                observation=TaskTools(run/'task/input',work,{'container_image':'sha256:'+'a'*64,
+                    'protocol':{'suite':'capability'}}).dispatch({'action':'run_code','path':'work/fit.R'})
+            trace=json.loads((run/'trace.json').read_text())
+            trace.insert(-1,{'action':{'action':'run_code','path':'work/fit.R'},'observation':observation})
+            (run/'trace.json').write_text(json.dumps(trace))
+            result=self.scorer()(run,case)
+            self.assertTrue(result['execution_pass'],result.get('diagnostics'))
+            self.assertTrue(result['workflow_conformance'])
+
 
 if __name__=='__main__':unittest.main()

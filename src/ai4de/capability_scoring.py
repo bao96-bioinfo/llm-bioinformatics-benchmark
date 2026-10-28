@@ -29,9 +29,18 @@ def _duration(result):
     except (ValueError,KeyError,TypeError,AttributeError):return None
 
 
-def score_capability_episode(run_path, case_path):
+def score_capability_episode(run_path, case_path, scheduled_episode=None):
     run,case=Path(run_path),Path(case_path)
-    episode=json.loads((run/'episode.json').read_text())
+    initialization_interrupted = False
+    try:
+        episode=json.loads((run/'episode.json').read_text())
+    except (FileNotFoundError,json.JSONDecodeError) as exc:
+        if scheduled_episode is None or (run/'result.json').exists():
+            raise ValueError('Missing or corrupt episode identity; a completed record cannot be reassigned') from exc
+        episode=scheduled_episode
+        initialization_interrupted=True
+    if scheduled_episode is not None and episode != scheduled_episode:
+        raise ValueError('Saved episode differs from its frozen schedule identity')
     if tree_hash(case)!=episode['case_hash']:
         raise ValueError('Case changed after scheduling')
     metadata=json.loads((case/'case.json').read_text())
@@ -43,6 +52,9 @@ def score_capability_episode(run_path, case_path):
     if sha256_file(reference_path)!=metadata['reference_full_results_sha256']:
         raise ValueError('Computational reference changed')
     base=_base(episode,metadata)
+    if initialization_interrupted:
+        return {**base,'status':'interrupted',**dict.fromkeys(ENDPOINTS),
+                'interruption_stage':'initialization','identity_basis':'frozen_schedule; no completed result exists'}
     if not (run/'result.json').exists():
         return {**base,'status':'interrupted',**dict.fromkeys(ENDPOINTS)}
     result=json.loads((run/'result.json').read_text())
