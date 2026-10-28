@@ -158,11 +158,13 @@ def score_episode(run_path, case_path):
         required = ['prose_supported', 'scientific_reasoning_valid']
         if metadata['module'] == 'A':
             required.append('analysis_contract_valid')
-        if (review.get('status') != 'approved' or not review.get('reviewer') or not review.get('signed_at')
-            or review.get('run_hash') != run_snapshot_hash(run)
-            or any(type(review.get(k)) is not bool for k in required)):
+        if (review.get('status') not in ('approved','pending','unresolved') or not review.get('reviewer') or not review.get('signed_at')
+            or review.get('run_hash') != run_snapshot_hash(run)):
             raise ValueError('Human adjudication is incomplete or its reviewed run hash changed')
-        review_status = 'approved'
-        task_pass = checks['pass'] and all(review[k] for k in required)
+        review_status=review['status']
+        if review_status=='approved':
+            if any(type(review.get(k)) is not bool for k in required):raise ValueError('Incomplete resolved human checks')
+            task_pass = checks['pass'] and all(review[k] for k in required)
+        else:task_pass=None
     return {**base, 'status':'completed', 'objective_pass':checks['pass'], 'task_pass':task_pass,
             'review_status':review_status, 'checks':checks, 'review':review}

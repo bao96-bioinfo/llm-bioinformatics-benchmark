@@ -33,9 +33,11 @@ def validate_protocol(protocol):
         settings.add(key)
     conditions = protocol['conditions']
     ids = {c['id'] for c in conditions}
-    if len(ids) != len(conditions) or len(ids) != 18:
-        raise ValueError('Expected 18 uniquely identified core conditions')
-    if any(c['control_id'] not in ids or c['module'] not in 'ABCDEF' for c in conditions):
+    suite=protocol.get('suite','core')
+    expected={'core':18,'supplementary':6,'omitted_pairing':2}.get(suite)
+    if expected is None or len(ids) != len(conditions) or len(ids) != expected:
+        raise ValueError('Unexpected condition count for the declared protocol suite')
+    if any(c['control_id'] not in ids or c['module'] not in ('ABCDEF' if suite=='core' else 'AX') for c in conditions):
         raise ValueError('Invalid module or missing control condition')
     if type(protocol['repetitions']) is not int or protocol['repetitions'] < 1:
         raise ValueError('Repetitions must be a positive integer')

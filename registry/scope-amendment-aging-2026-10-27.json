@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-28T00:59:55.880179+00:00",
+  "decision": "User explicitly replaced infection with aging/senescence, retaining 12 new studies plus Wenric.",
+  "replaced_domain": "host_response_to_infection",
+  "replacement_domain": "aging_senescence",
+  "reason": "Automatic safety review interrupted infection source screening; not a scientific exclusion or a model-performance result.",
+  "original_frames_preserved": true,
+  "model_outcomes_generated": false,
+  "new_frame_required": true,
+  "seed": 20261027,
+  "geo_publication_cutoff": "2026/10/27",
+  "withheld_domains": [
+    "neuroscience",
+    "developmental_biology"
+  ],
+  "selection_rule": "Same deterministic source-ranking and eligibility criteria; first eligible new study supplies conventional and supplementary subset."
+}

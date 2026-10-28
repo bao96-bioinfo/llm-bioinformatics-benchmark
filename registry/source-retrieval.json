@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "purpose": "explicit_retrieval_and_derived_artifact_reconstruction",
+  "overrides": {
+    "632871dd842568087e53af8019d4d2fa5e74660184bfda06e3f8b5044c251d29": {
+      "download_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE254nnn/GSE254695/soft/GSE254695_family.soft.gz",
+      "note": "Exact file retrieval URL; original candidate source-specification bytes remain preserved."
+    },
+    "47ff1620914b2b5ab1dedbde37af335b64d0357e58baf5e3deb8d16c2d4b51a6": {
+      "download_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE218522&targ=all&form=text&view=full",
+      "note": "Exact file retrieval URL; original candidate source-specification bytes remain preserved."
+    },
+    "4d0f551fe3e40abf6a8c918a96a86bccdc167163af95957608bde179f32e7c07": {
+      "download_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE96566&targ=all&form=text&view=full",
+      "note": "Exact file retrieval URL; original candidate source-specification bytes remain preserved."
+    },
+    "721e430abf482ad64c555b027ba500cdf42bc2cca4d6ca1009c1801de3c30699": {
+      "transformation": "original_symbol_codebook",
+      "source_path": "data/raw/GSE96566/GSE96561_MI_TAC_raw_counts.txt.gz",
+      "source_sha256": "132416bd815ac7f03e5aff33c03861c42181965db57c9d7415c2f1c4ea1f0e1d",
+      "note": "Derived locally from original gene_id and gene columns; preserve unique original names only, leaving multiple/repeated symbols unknown."
+    }
+  }
+}

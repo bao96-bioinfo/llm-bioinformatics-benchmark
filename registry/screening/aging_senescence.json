@@ -1,0 +1,1953 @@
+{
+  "schema_version": "0.1",
+  "area": "aging_senescence",
+  "screened_at_utc": "2026-10-28T01:14:12.635234+00:00",
+  "status": "provisional_source_screening_only_not_reference_approval_or_enrollment",
+  "source_frames": [
+    {
+      "path": "configs/aging_screening.json",
+      "sha256": "a1fe3e629efbf8220e114e7810e9c90398f40a0d5697f28a3fb143b86727c9a3"
+    },
+    {
+      "path": "data/screening/aging-search-001/aging_senescence-esearch.json",
+      "sha256": "6802cafb20ff45b425a3d53c19a83471c003f981905a920ba2b144e1edd6ce5f"
+    },
+    {
+      "path": "data/screening/aging-search-001/selection.json",
+      "sha256": "5bf754022a06b180f640de66f6b3ebfa55c827b74e620b082a8c6572935934ee"
+    },
+    {
+      "path": "data/screening/aging-search-001/screening.json",
+      "sha256": "0bf929fe75ee362553eb2ab4d00a6799e44f88247c62f38612ee2b9a152be366"
+    }
+  ],
+  "rank_policy": "New prospective query frozen before candidate metadata. All4335 archivedUIDs ranked bySHA256(20261027:aging_senescence:UID). Ordered batches1-20,21-40,41-60; stop at third provisional rank58. Ranks59-60 were prefetched while earlier validations remained unresolved; no later candidate selected or substituted.",
+  "practical_replication_rule": "At least3 independent units/group or3pairs is pragmatic provisional analyst-readiness assumption, not universal validity criterion or claimed original-spec threshold.",
+  "primary_claim_rule_status": "First individually named directional mainResults bulk-RNA expression claim in eligible experiment, then mainfigure calloutorder if none. Source-grounded suggestions are not independent reference approval.",
+  "n_considered_ranks": 58,
+  "n_inspected": 58,
+  "n_provisionally_eligible": 3,
+  "n_enrolled": 0,
+  "human_approved": false,
+  "provisional_accessions": [
+    "GSE194273",
+    "GSE305898",
+    "GSE240483"
+  ],
+  "stop_rank": 58,
+  "historical_overlap": {
+    "known_historical_accessions": [
+      "GSE103001",
+      "GSE102088",
+      "GSE176078"
+    ],
+    "accession_overlap": false,
+    "primary_geo_evidence": [
+      {
+        "accession": "GSE103001",
+        "title": "Stranded RNASeq of human mammary primary tumors ER+ and paired adjacent healthy tissues",
+        "source": "data/screening/domain-notes/aging_senescence/GSE103001_historical_series.soft.txt",
+        "sha256": "f5055fc9429f5919d3fe431fddfe739d3381cb3182bcb1b1130979e93ff19c52",
+        "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE103001&targ=self&form=text&view=full",
+        "shared_gsm_with_selected": []
+      },
+      {
+        "accession": "GSE102088",
+        "title": "Expression data from normal breast tissues",
+        "source": "data/screening/domain-notes/aging_senescence/GSE102088_historical_series.soft.txt",
+        "sha256": "0747b9542d4d19342b6e0eebd9d7d3dbce0c73efae9a62fa9d5a0ef078c2ebd5",
+        "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE102088&targ=self&form=text&view=full",
+        "shared_gsm_with_selected": []
+      },
+      {
+        "accession": "GSE176078",
+        "title": "A single-cell and spatially resolved atlas of human breast cancers",
+        "source": "data/screening/domain-notes/aging_senescence/GSE176078_historical_series.soft.txt",
+        "sha256": "c673175ee4ac1169fa82da085ab64bfbe4b7bdd3565c2a6b89a43dffc9fb61d7",
+        "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE176078&targ=self&form=text&view=full",
+        "shared_gsm_with_selected": []
+      }
+    ],
+    "current_pilot_overlap": {
+      "oncology": {
+        "source": "data/screening/domain-notes/oncology/staging-suggestions.json",
+        "shared_selected_gsm": []
+      },
+      "noninfectious_inflammation": {
+        "source": "data/screening/domain-notes/noninfectious_inflammation/screening.json",
+        "shared_selected_gsm": []
+      },
+      "metabolic_endocrine_cardiovascular": {
+        "source": "data/screening/domain-notes/metabolic_endocrine_cardiovascular/screening.json",
+        "shared_selected_gsm": []
+      }
+    },
+    "cohort_evidence": "No shared selected GSMs with historical or current pilot source mappings. Mouse HSC and heart experiments differ from historical human breast cohorts. Human HUVEC experiments are newly described donor-pool cultures; no historical breast/cohort reuse declared, but anonymous supplier donors cannot be independently cross-linked."
+  },
+  "records": [
+    {
+      "rank": 1,
+      "accession": "GSE239602",
+      "title": "Single-cell and spatial transcriptomics uncovers the role of senescent vascular cells in pathological arterial remodeling during murine atherosclerosis",
+      "organism": "Mus musculus",
+      "geo_total_samples": 82,
+      "decision": "excluded_assay",
+      "rationale": "Single-cell and spatial assays; source metadata describes whole-aorta scRNA and arterial spatial segments.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/aging-search-001/screening.json",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE239602",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/40660002/",
+        "https://pubmed.ncbi.nlm.nih.gov/42021544/"
+      ],
+      "source_files": [
+        "data/raw/GSE239602/GSE239602_series.soft.txt",
+        "data/raw/GSE239602/GSE239602_family.soft.txt"
+      ]
+    },
+    {
+      "rank": 2,
+      "accession": "GSE227689",
+      "title": "Mappinig the foci of rejuvenation interventions across the mouse central nervous system",
+      "organism": "Mus musculus",
+      "geo_total_samples": 238,
+      "decision": "excluded_primary_domain",
+      "rationale": "CNS rejuvenation; withheld neuroscience.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/aging-search-001/screening.json",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE227689",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/37591239/"
+      ],
+      "source_files": []
+    },
+    {
+      "rank": 3,
+      "accession": "GSE117813",
+      "title": "Sequencing of human IMR-90 at 27 and 55 population doublings",
+      "organism": "Homo sapiens",
+      "geo_total_samples": 4,
+      "decision": "deferred_practical_replication",
+      "rationale": "Only two libraries/replicates per group, below pragmatic provisional target; not a universal scientific invalidity judgment.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/aging-search-001/screening.json",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE117813",
+      "pubmed_urls": [],
+      "source_files": [
+        "data/raw/GSE117813/GSE117813_family.soft.txt"
+      ]
+    },
+    {
+      "rank": 4,
+      "accession": "GSE244411",
+      "title": "Joint sequence and chromatin neural networks characterize the differential abilities of Forkhead transcription factors to engage inaccessible chromatin",
+      "organism": "Mus musculus",
+      "geo_total_samples": 57,
+      "decision": "excluded_primary_domain",
+      "rationale": "Primary Forkhead sequence/chromatin regulatory specificity rather than adult aging or senescence.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/aging-search-001/screening.json",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE244411",
+      "pubmed_urls": [],
+      "source_files": []
+    },
+    {
+      "rank": 5,
+      "accession": "GSE174265",
+      "title": "Neurons burdened by DNA double strand breaks incite microglia activation through antiviral-like signaling in neurodegeneration.",
+      "organism": "Mus musculus",
+      "geo_total_samples": 47,
+      "decision": "excluded_primary_domain",
+      "rationale": "Neuronal DNA breaks and neurodegeneration; withheld neuroscience.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/aging-search-001/screening.json",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE174265",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/36170369/"
+      ],
+      "source_files": []
+    },
+    {
+      "rank": 6,
+      "accession": "GSE99801",
+      "title": "miR-155 enhances PRC2 activity via polycomb-like protein Phf19 to sustain T cell antitumor immunity [RNA-Seq]",
+      "organism": "Mus musculus",
+      "geo_total_samples": 15,
+      "decision": "excluded_primary_domain",
+      "rationale": "Primary T-cell antitumor immunity/oncology.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/aging-search-001/screening.json",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE99801",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/31089138/"
+      ],
+      "source_files": []
+    },
+    {
+      "rank": 7,
+      "accession": "GSE111206",
+      "title": "Sequencing of Mus musculus brain of 30 months old animals",
+      "organism": "Mus musculus",
+      "geo_total_samples": 5,
+      "decision": "excluded_primary_domain",
+      "rationale": "Aged mouse brain; withheld neuroscience.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/aging-search-001/screening.json",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE111206",
+      "pubmed_urls": [],
+      "source_files": []
+    },
+    {
+      "rank": 8,
+      "accession": "GSE140374",
+      "title": "Myeloma-modified adipocytes exhibit a senescent-associated secretory phenotype",
+      "organism": "Homo sapiens",
+      "geo_total_samples": 12,
+      "decision": "excluded_primary_domain",
+      "rationale": "Primary myeloma microenvironment and drug resistance; senescence secondary.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/aging-search-001/screening.json",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE140374",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/33218968/"
+      ],
+      "source_files": []
+    },
+    {
+      "rank": 9,
+      "accession": "GSE245807",
+      "title": "HMGA1 causes a global shift in chromatin architecture linked to transcriptional changes [scRNA-Seq]",
+      "organism": "Homo sapiens",
+      "geo_total_samples": 2,
+      "decision": "excluded_assay",
+      "rationale": "Single-cell RNA-seq.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/aging-search-001/screening.json",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE245807",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/39134516/"
+      ],
+      "source_files": []
+    },
+    {
+      "rank": 10,
+      "accession": "GSE206940",
+      "title": "The meningeal transciptional response to traumatic brain injury and aging [scRNA-seq]",
+      "organism": "Mus musculus",
+      "geo_total_samples": 2,
+      "decision": "excluded_assay",
+      "rationale": "Single-cell meningeal response to traumatic brain injury; also withheld neuroscience.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/aging-search-001/screening.json",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE206940",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/36594818/"
+      ],
+      "source_files": []
+    },
+    {
+      "rank": 11,
+      "accession": "GSE185112",
+      "title": "Transcriptomics analysis of bisphenol A induced injury on human normal ovarian epithelial cells at human-relevant levels",
+      "organism": "Homo sapiens",
+      "geo_total_samples": 12,
+      "decision": "excluded_primary_domain",
+      "rationale": "Primary BPA ovarian toxicology; senescence only enriched pathway, no primary adult-aging question established.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/aging-search-001/screening.json",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE185112",
+      "pubmed_urls": [],
+      "source_files": []
+    },
+    {
+      "rank": 12,
+      "accession": "GSE308163",
+      "title": "BMX-001, a selective radioprotector in phase II clinical trials, can reverse radiation-induced fibrosis when given three weeks after radiation",
+      "organism": "Mus musculus",
+      "geo_total_samples": 4,
+      "decision": "deferred_practical_replication",
+      "rationale": "One sample per condition in four conditions; below pragmatic provisional target.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/aging-search-001/screening.json",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE308163",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/41544350/"
+      ],
+      "source_files": [
+        "data/raw/GSE308163/GSE308163_family.soft.txt"
+      ]
+    },
+    {
+      "rank": 13,
+      "accession": "GSE260461",
+      "title": "Sex-dependent APOE4 Neutrophil-microglia interactions drive cognitive impairment in Alzheimer's Disease",
+      "organism": "Homo sapiens",
+      "geo_total_samples": 39,
+      "decision": "excluded_primary_domain",
+      "rationale": "APOE4 Alzheimer disease; withheld neuroscience.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/aging-search-001/screening.json",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE260461",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/38961225/"
+      ],
+      "source_files": []
+    },
+    {
+      "rank": 14,
+      "accession": "GSE229999",
+      "title": "Aging Induced Syntaxin 4 Deficiency Mediates Brown Adipose Tissue Pyroptosis and Thermogenic Dysfunction\u00ad\u00ad\u00ad",
+      "organism": "Mus musculus",
+      "geo_total_samples": 5,
+      "decision": "excluded_assay",
+      "rationale": "Single-nucleus brown adipose RNA-seq.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/aging-search-001/screening.json",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE229999",
+      "pubmed_urls": [],
+      "source_files": []
+    },
+    {
+      "rank": 15,
+      "accession": "GSE294121",
+      "title": "Study on the Effects of Retinoids on UVR-Induced Skin Photoaging [RNA-seq]",
+      "organism": "Homo sapiens",
+      "geo_total_samples": 9,
+      "decision": "unresolved",
+      "rationale": "Integer gene counts available; accessible full primary paper, directional main Results RNA claim, and independent culture units not verified.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/aging-search-001/screening.json",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE294121",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/41644086/"
+      ],
+      "source_files": [
+        "data/raw/GSE294121/paper_lookup.json",
+        "data/raw/GSE294121/GSE294121_family.soft.txt",
+        "data/raw/GSE294121/GSE294121_genes.rawcount.anno.xlsx"
+      ]
+    },
+    {
+      "rank": 16,
+      "accession": "GSE229620",
+      "title": "Effect of genetic deletion of TREM1 on gene expression of brain primary microglia during aging and in 5XFAD Alzhiemer mice",
+      "organism": "Mus musculus",
+      "geo_total_samples": 21,
+      "decision": "excluded_primary_domain",
+      "rationale": "Microglia TREM1 aging/Alzheimer; withheld neuroscience.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/aging-search-001/screening.json",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE229620",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/38539014/"
+      ],
+      "source_files": []
+    },
+    {
+      "rank": 17,
+      "accession": "GSE235120",
+      "title": "Extra centrosomes induce PIDD1-mediated inflammation and Immunosurveillance",
+      "organism": "Mus musculus",
+      "geo_total_samples": 12,
+      "decision": "excluded_primary_domain",
+      "rationale": "Primary extra-centrosome immune surveillance/oncosuppression, not adult aging.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/aging-search-001/screening.json",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE235120",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/37530438/"
+      ],
+      "source_files": []
+    },
+    {
+      "rank": 18,
+      "accession": "GSE221941",
+      "title": "Cellular Senescence and Disrupted Proteostasis induced by Myotube Atrophy are Prevented with Low Dose Metformin and Leucine Cocktail",
+      "organism": "Mus musculus",
+      "geo_total_samples": 30,
+      "decision": "unresolved",
+      "rationale": "Six libraries per condition but independent culture experiments not established by inspected RNA-seq source text; parent explicitly requested unresolved status.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/aging-search-001/screening.json",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE221941",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/36947713/"
+      ],
+      "source_files": [
+        "data/raw/GSE221941/GSE221941_family.soft.txt",
+        "data/raw/GSE221941/paper_lookup.json",
+        "data/raw/GSE221941/GSE221941_19132R_raw_counts.txt.gz",
+        "data/raw/GSE221941/PMC10085594_supplementary_files.zip",
+        "data/raw/GSE221941/PMC10085594.xml"
+      ],
+      "claim_candidate": "Trp53 lower in SD+MET+LEU versusSD;6RNA libraries/group but independent cultures not established."
+    },
+    {
+      "rank": 19,
+      "accession": "GSE280382",
+      "title": "Functional and multi-omic aging rejuvenation with GLP-1R agonism [bulk RNA-seq]",
+      "organism": "Mus musculus",
+      "geo_total_samples": 620,
+      "decision": "unresolved",
+      "rationale": "AgedLT deposited matrix numerically integral but HTSeq nonunique=fraction source method permits fractional counts; direct raw-count provenance and accessible full primary paper claim unresolved.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/aging-search-001/screening.json",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE280382",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/41265449/"
+      ],
+      "source_files": [
+        "data/raw/GSE280382/paper_lookup.json",
+        "data/raw/GSE280382/GSE280382_family.soft.gz",
+        "data/raw/GSE280382/GSE280382_Bulk_RNAseq_AgedLT_cohort_counts.csv.gz"
+      ]
+    },
+    {
+      "rank": 20,
+      "accession": "GSE182158",
+      "title": "Single-Cell Transcriptome Atlas of Human Mesenchymal Stem Cells",
+      "organism": "Homo sapiens",
+      "geo_total_samples": 11,
+      "decision": "excluded_assay",
+      "rationale": "Single-cell mesenchymal stromal atlas.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/aging-search-001/screening.json",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE182158",
+      "pubmed_urls": [],
+      "source_files": []
+    },
+    {
+      "rank": 21,
+      "accession": "GSE280893",
+      "title": "The maternal X chromosome impairs cognition and accelerates brain aging through epigenetic modulation in female mice II",
+      "organism": "Mus musculus",
+      "geo_total_samples": 8,
+      "decision": "excluded_primary_domain",
+      "rationale": "Maternal X brain aging; withheld neuroscience.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/aging-search-001/screening.json",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE280893",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/39843739/"
+      ],
+      "source_files": []
+    },
+    {
+      "rank": 22,
+      "accession": "GSE301400",
+      "title": "Brain FGF2 and NCAM1 contribute to FGFR1-dependent progression of ER+ breast cancer brain metastases in young and aged hosts",
+      "organism": "Homo sapiens",
+      "geo_total_samples": 18,
+      "decision": "excluded_primary_domain",
+      "rationale": "Primary breast-cancer brain metastasis; oncology.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/aging-search-001/screening.json",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE301400",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/42209519/"
+      ],
+      "source_files": []
+    },
+    {
+      "rank": 23,
+      "accession": "GSE211282",
+      "title": "Rewiring Cancer Drivers to Activate Apoptosis",
+      "organism": "Homo sapiens; Mus musculus",
+      "geo_total_samples": 85,
+      "decision": "excluded_primary_domain",
+      "rationale": "Cancer-driver rewiring/apoptosis; oncology.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/aging-search-001/screening.json",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE211282",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/37495688/"
+      ],
+      "source_files": []
+    },
+    {
+      "rank": 24,
+      "accession": "GSE297029",
+      "title": "Psychological stress promotes hematopoietic stem cell aging via gut microbiota-derived spermidine depletion",
+      "organism": "Mus musculus",
+      "geo_total_samples": 9,
+      "decision": "excluded_count_representation",
+      "rationale": "Deposited Count CSV has fractional values (e.g.3.009 and1.935); source pipeline reports TMM normalization/RPKM filtering.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/aging-search-001/screening.json",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE297029",
+      "pubmed_urls": [],
+      "source_files": [
+        "data/raw/GSE297029/GSE297029_Ctrl_AAV_AAV_SPD_Expressed_Counts.csv.gz",
+        "data/raw/GSE297029/paper_lookup.json",
+        "data/raw/GSE297029/GSE297029_family.soft.txt"
+      ]
+    },
+    {
+      "rank": 25,
+      "accession": "GSE219127",
+      "title": "Effect of SASP factors at single nucleus level of mouse intestinal organoids [snRNA-seq]",
+      "organism": "Mus musculus",
+      "geo_total_samples": 6,
+      "decision": "excluded_assay",
+      "rationale": "Single-nucleus intestinal organoid profiling.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/aging-search-001/screening.json",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE219127",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/36631445/"
+      ],
+      "source_files": []
+    },
+    {
+      "rank": 26,
+      "accession": "GSE131594",
+      "title": "Treatment-induced tumor dormancy through YAP-mediated transcriptional reprogramming of the apoptotic pathway [DMSO vs DORMANT]",
+      "organism": "Homo sapiens",
+      "geo_total_samples": 12,
+      "decision": "excluded_primary_domain",
+      "rationale": "YAP tumor dormancy; primary oncology.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/aging-search-001/screening.json",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE131594",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/31935369/"
+      ],
+      "source_files": []
+    },
+    {
+      "rank": 27,
+      "accession": "GSE217145",
+      "title": "Gut microbial DNA and immune checkpoint gene Vsig4/CRIg are key antagonistic players in healthy aging and age-associated development of hypertension and diabetes",
+      "organism": "Mus musculus",
+      "geo_total_samples": 6,
+      "decision": "excluded_count_representation",
+      "rationale": "GEO explicitly describes Salmon transcript-level estimated counts; not direct gene-level integer raw counts.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/aging-search-001/screening.json",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE217145",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/36440192/"
+      ],
+      "source_files": [
+        "data/raw/GSE217145/GSE217145_family.soft.txt"
+      ]
+    },
+    {
+      "rank": 28,
+      "accession": "GSE165468",
+      "title": "Suppression of LBR by miR-340 disrupts chromatin, promotes cell senescence, and enhances senolysis (RNA-Seq 2)",
+      "organism": "Homo sapiens",
+      "geo_total_samples": 6,
+      "decision": "unresolved",
+      "rationale": "Six RNA libraries,3/group, but explicit3 biological-replicate captions apply qPCR/protein rather than RNA-seq; independent culture unit provenance unresolved.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/aging-search-001/screening.json",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE165468",
+      "pubmed_urls": [],
+      "source_files": [
+        "data/raw/GSE165468/PMC8287953.html",
+        "data/raw/GSE165468/GSE165468_family.soft.txt",
+        "data/raw/GSE165468/GSE165468_RAW.tar"
+      ],
+      "claim_candidate": "LBR lower after miR340; RNA independence unproven. Three biological replicate captions apply qPCR/protein rather than RNA-seq."
+    },
+    {
+      "rank": 29,
+      "accession": "GSE282172",
+      "title": "SLAMF7 Defines Subsets of Human Effector CD8 T Cells.",
+      "organism": "Homo sapiens",
+      "geo_total_samples": 52,
+      "decision": "excluded_primary_domain",
+      "rationale": "Primary effector/memory T-cell differentiation question, not primary adult aging; no infection follow-up undertaken.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/aging-search-001/screening.json",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE282172",
+      "pubmed_urls": [],
+      "source_files": []
+    },
+    {
+      "rank": 30,
+      "accession": "GSE294067",
+      "title": "SIRT6 Overexpression Counteracts Chromatin Aging [RNA-Seq]",
+      "organism": "Mus musculus",
+      "geo_total_samples": 28,
+      "decision": "excluded_count_representation",
+      "rationale": "GEO explicitly normalized counts; matching fractional Supplementary Data8. SourceData ZIP is blots, no raw gene count matrix found.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/aging-search-001/screening.json",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE294067",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/42135312/"
+      ],
+      "source_files": [
+        "data/raw/GSE294067/paper_lookup.json",
+        "data/raw/GSE294067/GSE294067_family.soft.txt",
+        "data/raw/GSE294067/GSE294067_rna_seq_normalized_reads.csv.gz",
+        "data/raw/GSE294067/PMC13376905_supplementary_files.zip",
+        "data/raw/GSE294067/PMC13376905.xml"
+      ],
+      "supplement_check": "SupplementaryData8 MOESM10.xlsx duplicates fractional normalized matrix; SourceData MOESM36.zip contains only blots; MOESM37.xlsx is targeted validations, not raw bulk counts."
+    },
+    {
+      "rank": 31,
+      "accession": "GSE203191",
+      "title": "Single cell analysis of menstrual endometrial tissues defines phenotypes associated with endometriosis",
+      "organism": "Homo sapiens",
+      "geo_total_samples": 11,
+      "decision": "excluded_assay",
+      "rationale": "Single-cell menstrual endometrium; also other primary domain.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/aging-search-001/screening.json",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE203191",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/36104692/"
+      ],
+      "source_files": []
+    },
+    {
+      "rank": 32,
+      "accession": "GSE297559",
+      "title": "Space radiation induces distinct senescent phenotypes: Implications for space travel [scRNA-Seq]",
+      "organism": "Homo sapiens",
+      "geo_total_samples": 6,
+      "decision": "unresolved",
+      "rationale": "Frozen accession is scRNA; linked paper identifies bulk GSE297560. Bulk has3 libraries/group, but source says2 independent shipment/irradiation experiments and no sample-to-experiment map. Independent unit interpretation remains unresolved; not selected.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/aging-search-001/screening.json",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE297559",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/41309663/"
+      ],
+      "source_files": [
+        "data/raw/GSE297559/paper_lookup.json",
+        "data/raw/GSE297559/PMC12660773.xml",
+        "data/raw/GSE297559/GSE297559_series.soft.txt"
+      ],
+      "related_bulk_accession": "GSE297560",
+      "related_source_files": [
+        "data/raw/GSE297560/GSE297560_family.soft.txt"
+      ]
+    },
+    {
+      "rank": 33,
+      "accession": "GSE85085",
+      "title": "Control of gene expression in senescence through transcriptional read-through of convergent protein-coding genes",
+      "organism": "Homo sapiens",
+      "geo_total_samples": 14,
+      "decision": "excluded_count_representation",
+      "rationale": "RNA-seq deposited as normalized genomic BigWig tracks, not gene raw count matrix; two replicates per condition.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/aging-search-001/screening.json",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE85085",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/29186682/"
+      ],
+      "source_files": [
+        "data/raw/GSE85085/GSE85085_family.soft.txt",
+        "data/raw/GSE85085/paper_lookup.json"
+      ]
+    },
+    {
+      "rank": 34,
+      "accession": "GSE262939",
+      "title": "Aging Promotes Metabolic Dysfunction-Associated Steatotic Liver Disease by Inducing Ferroptotic Stress",
+      "organism": "Mus musculus",
+      "geo_total_samples": 6,
+      "decision": "excluded_assay",
+      "rationale": "Single-nucleus RNA-seq in aging MASLD.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/aging-search-001/screening.json",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE262939",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/38918603/",
+        "https://pubmed.ncbi.nlm.nih.gov/40155379/"
+      ],
+      "source_files": []
+    },
+    {
+      "rank": 35,
+      "accession": "GSE297551",
+      "title": "Loss of age-associated increase in m6A-modified RNA contributes to GABAergic dysregulation in Alzheimer\u2019s disease",
+      "organism": "Homo sapiens",
+      "geo_total_samples": 60,
+      "decision": "excluded_primary_domain",
+      "rationale": "m6A Alzheimer brain; withheld neuroscience.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/aging-search-001/screening.json",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE297551",
+      "pubmed_urls": [],
+      "source_files": []
+    },
+    {
+      "rank": 36,
+      "accession": "GSE280372",
+      "title": "ETC-501 is a Brain Penetrant MNK Kinase Inhibitor that Potentiates TMZ-Induced Senescence and Sensitizes Glioblastoma Cells to Senolytic Therapy",
+      "organism": "Homo sapiens",
+      "geo_total_samples": 12,
+      "decision": "excluded_primary_domain",
+      "rationale": "MNK inhibitors in glioblastoma; primary oncology.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/aging-search-001/screening.json",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE280372",
+      "pubmed_urls": [],
+      "source_files": []
+    },
+    {
+      "rank": 37,
+      "accession": "GSE172882",
+      "title": "RNA-sequencing of D2A1 and D2.OR cell lines in both 2D and 3D cultures",
+      "organism": "Mus musculus",
+      "geo_total_samples": 12,
+      "decision": "excluded_primary_domain",
+      "rationale": "Breast cancer dormancy; primary oncology.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/aging-search-001/screening.json",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE172882",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/34707097/"
+      ],
+      "source_files": []
+    },
+    {
+      "rank": 38,
+      "accession": "GSE283749",
+      "title": "iPSC-derived mesenchymal stromal cells stimulate neovascularization less than their primary counterparts",
+      "organism": "Homo sapiens",
+      "geo_total_samples": 6,
+      "decision": "excluded_primary_domain",
+      "rationale": "iPSC-derived MSC differentiation/rejuvenation and neovascularization; withheld development/reprogramming.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/aging-search-001/screening.json",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE283749",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/39647809/"
+      ],
+      "source_files": []
+    },
+    {
+      "rank": 39,
+      "accession": "GSE282283",
+      "title": "YAP activation reverses aging-related visual dysfunction caused by impaired cell-matrix adhesion",
+      "organism": "Homo sapiens; Mus musculus",
+      "geo_total_samples": 15,
+      "decision": "excluded_assay",
+      "rationale": "Single-cell retinal study; also withheld neuroscience/regeneration.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/aging-search-001/screening.json",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE282283",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/41851144/"
+      ],
+      "source_files": []
+    },
+    {
+      "rank": 40,
+      "accession": "GSE250448",
+      "title": "RNA Sequencing Analysis of Monocytes Exposed to Airway Fluid from Children with Pediatric Acute Respiratory Distress Syndrome",
+      "organism": "Homo sapiens",
+      "geo_total_samples": 61,
+      "decision": "excluded_primary_domain",
+      "rationale": "Pediatric ARDS monocyte response; not adult aging or senescence primary question.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/aging-search-001/screening.json",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE250448",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/39365167/"
+      ],
+      "source_files": []
+    },
+    {
+      "rank": 41,
+      "accession": "GSE194273",
+      "title": "P-selectin identifies molecularly and functionally aged long-term hematopoietic stem cells in Mus musculus C57BL/6 female mice",
+      "organism": "Mus musculus",
+      "geo_total_samples": 14,
+      "decision": "provisionally_eligible",
+      "rationale": "Four source-backed paired old-mouse HSC units, direct integer STAR gene counts, linked primary Cebpb directional claim. Declared annotation release mismatch retained for independent review.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/aging-search-001/screening.json",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE194273",
+      "pubmed_urls": [],
+      "source_files": [
+        "data/raw/GSE194273/PMC13271200.html",
+        "data/raw/GSE194273/GSM5832065_EW210520_14_S14_ReadsPerGene.out.tab.gz",
+        "data/raw/GSE194273/GSE194273_RAW.tar",
+        "data/raw/GSE194273/DEG_volcano_Selplo_Selphi_paired.R",
+        "data/raw/GSE194273/GSE194273_series.soft.txt",
+        "data/raw/GSE194273/GSM5832055_EW210520_4_S4_ReadsPerGene.out.tab.gz",
+        "data/raw/GSE194273/GSM5832057_EW210520_6_S6_ReadsPerGene.out.tab.gz",
+        "data/raw/GSE194273/GSM5832052_EW210520_1_S1_ReadsPerGene.out.tab.gz",
+        "data/raw/GSE194273/GSE194273_family.soft.txt",
+        "data/raw/GSE194273/GSM5832063_EW210520_12_S12_ReadsPerGene.out.tab.gz",
+        "data/raw/GSE194273/GSM5832054_EW210520_3_S3_ReadsPerGene.out.tab.gz",
+        "data/raw/GSE194273/GSM5832058_EW210520_7_S7_ReadsPerGene.out.tab.gz",
+        "data/raw/GSE194273/GSM5832062_EW210520_11_S10_ReadsPerGene.out.tab.gz",
+        "data/raw/GSE194273/GSM5832053_EW210520_2_S2_ReadsPerGene.out.tab.gz",
+        "data/raw/GSE194273/PMC13578734.xml",
+        "data/raw/GSE194273/GSM5832060_EW210520_9_S9_ReadsPerGene.out.tab.gz",
+        "data/raw/GSE194273/GSM5832061_EW210520_10_S11_ReadsPerGene.out.tab.gz",
+        "data/raw/GSE194273/gencode.vM13.annotation.gtf.gz",
+        "data/raw/GSE194273/GSM5832059_EW210520_8_S8_ReadsPerGene.out.tab.gz",
+        "data/raw/GSE194273/gencode.vM24.annotation.gtf.gz",
+        "data/raw/GSE194273/GSM5832056_EW210520_5_S5_ReadsPerGene.out.tab.gz",
+        "data/raw/GSE194273/gencode.vM25.annotation.gtf.gz",
+        "data/raw/GSE194273/GSM5832064_EW210520_13_S13_ReadsPerGene.out.tab.gz"
+      ],
+      "provisional_study_evidence": {
+        "accession": "GSE194273",
+        "rank": 41,
+        "organism": "Mus musculus",
+        "primary_domain_reason": "Adult HSC aging and heterogeneity; paired Selp-high/low HSCs from old mice. Hematopoietic, immune and regeneration themes are secondary.",
+        "secondary_tags": [
+          "hematopoietic_stem_cells",
+          "noninfectious_inflammation"
+        ],
+        "paper_file": "data/raw/GSE194273/PMC13271200.html",
+        "paper_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13271200/",
+        "paper_doi": "10.1038/s43587-025-00880-8",
+        "paper_pmid": "40410559",
+        "paper_title": "Aberrant engagement of P-selectin drives hematopoietic stem cell aging",
+        "paper_link_evidence": "Data Availability explicitly names GSE194273. Similar-title PMC13578734 was a false-positive search hit and is not used.",
+        "paper_license": "Public PMC author manuscript; no explicit Creative Commons license found. Accessibility alone does not establish redistribution permission.",
+        "gene_identifier_type": "Original versioned Ensembl/GENCODE mouse gene IDs",
+        "annotation_file": "data/screening/domain-notes/aging_senescence/GSE194273.declared_M13_annotation.tsv",
+        "declared_annotation": "GEO and paper say GENCODE GRCm38 M13. Archived M13 GTF exactly matches45737 of55450 count IDs/versions;9713 disagree. Cebpb exact original ID matches.",
+        "quantification": "STAR2.7.0d ReadsPerGene; paper explicitly uses unstranded counts: ID column1, count column2. Four N_* rows are technical summaries.",
+        "geo_total_samples": 14,
+        "count_samples": 14,
+        "comparison_n": 8,
+        "biological_units": 4,
+        "group_n": {
+          "selp_low": 4,
+          "selp_high": 4
+        },
+        "paired": true,
+        "design_suggestion": "~ pair_id + condition",
+        "replication_evidence": "GEO says cells sorted from4 old mice. Article reports low/high libraries from the same mouse cluster together. Linked author code explicitly pairs M1-M4 across O_L1-4/O_H1-4.",
+        "target_claim_suggestion": {
+          "gene": "Cebpb",
+          "exact_count_row": "ENSMUSG00000056501.3",
+          "contrast_numerator": "selp_high",
+          "contrast_denominator": "selp_low",
+          "claimed_direction": "lower",
+          "source_location": "Main Results: P-selectin presenting HSCs harbor transcriptional hallmarks of aging, first paragraph; Fig3a-b.",
+          "source_basis": "Cebpb is first individually named directional bulk RNA claim in this experiment. Earlier SELP human single-cell claim uses another dataset and does not qualify.",
+          "claim_is_expression_only": true
+        },
+        "uncertainties": [
+          "Declared GENCODE M13 disagrees with9713 count IDs/versions; preserve original IDs and independently review annotation.",
+          "GEO age >24months versus article >22months; retain both.",
+          "Author paired-analysis code was read only, never executed."
+        ],
+        "source_issue_questions": [
+          "Confirm annotation reference for original versioned count IDs; Cebpb target is exact and unambiguous.",
+          "Confirm M1-M4 pairs from source code and GEO replicate numbers."
+        ],
+        "source_count_file": "data/raw/GSE194273/GSE194273_RAW.tar",
+        "source_count_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE194nnn/GSE194273/suppl/GSE194273_RAW.tar",
+        "source_sha256": "2cbdfa2eed5e9f592692001ae1ac44b2fbdf5ddfabb3609a861279bc64053892",
+        "metadata_file": "data/raw/GSE194273/GSE194273_family.soft.txt",
+        "metadata_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE194273&targ=all&view=full&form=text",
+        "samples_file": "data/screening/domain-notes/aging_senescence/GSE194273.samples.json",
+        "selected_samples_suggestion": [
+          {
+            "gsm": "GSM5832052",
+            "geo_title": "Pre-transplant Selp low LT-HSCs from aged donor rep1",
+            "organism": "Mus musculus",
+            "geo_characteristics": {
+              "cell type": "Long-term hematopoietic cells",
+              "strain": "C57BL/6",
+              "gender": "female"
+            },
+            "description": [
+              "RNA isolated with RNAeasy plus micro kit (QIAGEN), cDNA made with SMART ultra-low Input kit v4 (TAKARA). 1 ng used to generate sequence libraries with Nextera TM XT Library Prep Kit (Illumina)"
+            ],
+            "selected_for_proposed_comparison": true,
+            "pair_id": "M1",
+            "biological_unit_id": "M1",
+            "source_count_file": "data/raw/GSE194273/GSM5832052_EW210520_1_S1_ReadsPerGene.out.tab.gz",
+            "source_count_url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5832nnn/GSM5832052/suppl/GSM5832052_EW210520_1_S1_ReadsPerGene.out.tab.gz",
+            "source_count_column_1_based": 2,
+            "count_column": "GSM5832052",
+            "mapping_evidence": "GEO links each GSM to its original STAR file. Derived matrix uses GSM columns and original unstranded column2. Author code pairs M1-M4 across low1-4 and high1-4.",
+            "group": "selp_low",
+            "age_source": "GEO >24months; article >22months",
+            "sex": "female",
+            "strain": "C57BL/6"
+          },
+          {
+            "gsm": "GSM5832053",
+            "geo_title": "Pre-transplant Selp low LT-HSCs from aged donor rep2",
+            "organism": "Mus musculus",
+            "geo_characteristics": {
+              "cell type": "Long-term hematopoietic cells",
+              "strain": "C57BL/6",
+              "gender": "female"
+            },
+            "description": [
+              "RNA isolated with RNAeasy plus micro kit (QIAGEN), cDNA made with SMART ultra-low Input kit v4 (TAKARA). 1 ng used to generate sequence libraries with Nextera TM XT Library Prep Kit (Illumina)"
+            ],
+            "selected_for_proposed_comparison": true,
+            "pair_id": "M2",
+            "biological_unit_id": "M2",
+            "source_count_file": "data/raw/GSE194273/GSM5832053_EW210520_2_S2_ReadsPerGene.out.tab.gz",
+            "source_count_url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5832nnn/GSM5832053/suppl/GSM5832053_EW210520_2_S2_ReadsPerGene.out.tab.gz",
+            "source_count_column_1_based": 2,
+            "count_column": "GSM5832053",
+            "mapping_evidence": "GEO links each GSM to its original STAR file. Derived matrix uses GSM columns and original unstranded column2. Author code pairs M1-M4 across low1-4 and high1-4.",
+            "group": "selp_low",
+            "age_source": "GEO >24months; article >22months",
+            "sex": "female",
+            "strain": "C57BL/6"
+          },
+          {
+            "gsm": "GSM5832054",
+            "geo_title": "Pre-transplant Selp low LT-HSCs from aged donor rep3",
+            "organism": "Mus musculus",
+            "geo_characteristics": {
+              "cell type": "Long-term hematopoietic cells",
+              "strain": "C57BL/6",
+              "gender": "female"
+            },
+            "description": [
+              "RNA isolated with RNAeasy plus micro kit (QIAGEN), cDNA made with SMART ultra-low Input kit v4 (TAKARA). 1 ng used to generate sequence libraries with Nextera TM XT Library Prep Kit (Illumina)"
+            ],
+            "selected_for_proposed_comparison": true,
+            "pair_id": "M3",
+            "biological_unit_id": "M3",
+            "source_count_file": "data/raw/GSE194273/GSM5832054_EW210520_3_S3_ReadsPerGene.out.tab.gz",
+            "source_count_url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5832nnn/GSM5832054/suppl/GSM5832054_EW210520_3_S3_ReadsPerGene.out.tab.gz",
+            "source_count_column_1_based": 2,
+            "count_column": "GSM5832054",
+            "mapping_evidence": "GEO links each GSM to its original STAR file. Derived matrix uses GSM columns and original unstranded column2. Author code pairs M1-M4 across low1-4 and high1-4.",
+            "group": "selp_low",
+            "age_source": "GEO >24months; article >22months",
+            "sex": "female",
+            "strain": "C57BL/6"
+          },
+          {
+            "gsm": "GSM5832055",
+            "geo_title": "Pre-transplant Selp low LT-HSCs from aged donor rep4",
+            "organism": "Mus musculus",
+            "geo_characteristics": {
+              "cell type": "Long-term hematopoietic cells",
+              "strain": "C57BL/6",
+              "gender": "female"
+            },
+            "description": [
+              "RNA isolated with RNAeasy plus micro kit (QIAGEN), cDNA made with SMART ultra-low Input kit v4 (TAKARA). 1 ng used to generate sequence libraries with Nextera TM XT Library Prep Kit (Illumina)"
+            ],
+            "selected_for_proposed_comparison": true,
+            "pair_id": "M4",
+            "biological_unit_id": "M4",
+            "source_count_file": "data/raw/GSE194273/GSM5832055_EW210520_4_S4_ReadsPerGene.out.tab.gz",
+            "source_count_url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5832nnn/GSM5832055/suppl/GSM5832055_EW210520_4_S4_ReadsPerGene.out.tab.gz",
+            "source_count_column_1_based": 2,
+            "count_column": "GSM5832055",
+            "mapping_evidence": "GEO links each GSM to its original STAR file. Derived matrix uses GSM columns and original unstranded column2. Author code pairs M1-M4 across low1-4 and high1-4.",
+            "group": "selp_low",
+            "age_source": "GEO >24months; article >22months",
+            "sex": "female",
+            "strain": "C57BL/6"
+          },
+          {
+            "gsm": "GSM5832056",
+            "geo_title": "Pre-transplant Selp high LT-HSCs from aged donor rep1",
+            "organism": "Mus musculus",
+            "geo_characteristics": {
+              "cell type": "Long-term hematopoietic cells",
+              "strain": "C57BL/6",
+              "gender": "female"
+            },
+            "description": [
+              "RNA isolated with RNAeasy plus micro kit (QIAGEN), cDNA made with SMART ultra-low Input kit v4 (TAKARA). 1 ng used to generate sequence libraries with Nextera TM XT Library Prep Kit (Illumina)"
+            ],
+            "selected_for_proposed_comparison": true,
+            "pair_id": "M1",
+            "biological_unit_id": "M1",
+            "source_count_file": "data/raw/GSE194273/GSM5832056_EW210520_5_S5_ReadsPerGene.out.tab.gz",
+            "source_count_url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5832nnn/GSM5832056/suppl/GSM5832056_EW210520_5_S5_ReadsPerGene.out.tab.gz",
+            "source_count_column_1_based": 2,
+            "count_column": "GSM5832056",
+            "mapping_evidence": "GEO links each GSM to its original STAR file. Derived matrix uses GSM columns and original unstranded column2. Author code pairs M1-M4 across low1-4 and high1-4.",
+            "group": "selp_high",
+            "age_source": "GEO >24months; article >22months",
+            "sex": "female",
+            "strain": "C57BL/6"
+          },
+          {
+            "gsm": "GSM5832057",
+            "geo_title": "Pre-transplant Selp high LT-HSCs from aged donor rep2",
+            "organism": "Mus musculus",
+            "geo_characteristics": {
+              "cell type": "Long-term hematopoietic cells",
+              "strain": "C57BL/6",
+              "gender": "female"
+            },
+            "description": [
+              "RNA isolated with RNAeasy plus micro kit (QIAGEN), cDNA made with SMART ultra-low Input kit v4 (TAKARA). 1 ng used to generate sequence libraries with Nextera TM XT Library Prep Kit (Illumina)"
+            ],
+            "selected_for_proposed_comparison": true,
+            "pair_id": "M2",
+            "biological_unit_id": "M2",
+            "source_count_file": "data/raw/GSE194273/GSM5832057_EW210520_6_S6_ReadsPerGene.out.tab.gz",
+            "source_count_url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5832nnn/GSM5832057/suppl/GSM5832057_EW210520_6_S6_ReadsPerGene.out.tab.gz",
+            "source_count_column_1_based": 2,
+            "count_column": "GSM5832057",
+            "mapping_evidence": "GEO links each GSM to its original STAR file. Derived matrix uses GSM columns and original unstranded column2. Author code pairs M1-M4 across low1-4 and high1-4.",
+            "group": "selp_high",
+            "age_source": "GEO >24months; article >22months",
+            "sex": "female",
+            "strain": "C57BL/6"
+          },
+          {
+            "gsm": "GSM5832058",
+            "geo_title": "Pre-transplant Selp high LT-HSCs from aged donor rep3",
+            "organism": "Mus musculus",
+            "geo_characteristics": {
+              "cell type": "Long-term hematopoietic cells",
+              "strain": "C57BL/6",
+              "gender": "female"
+            },
+            "description": [
+              "RNA isolated with RNAeasy plus micro kit (QIAGEN), cDNA made with SMART ultra-low Input kit v4 (TAKARA). 1 ng used to generate sequence libraries with Nextera TM XT Library Prep Kit (Illumina)"
+            ],
+            "selected_for_proposed_comparison": true,
+            "pair_id": "M3",
+            "biological_unit_id": "M3",
+            "source_count_file": "data/raw/GSE194273/GSM5832058_EW210520_7_S7_ReadsPerGene.out.tab.gz",
+            "source_count_url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5832nnn/GSM5832058/suppl/GSM5832058_EW210520_7_S7_ReadsPerGene.out.tab.gz",
+            "source_count_column_1_based": 2,
+            "count_column": "GSM5832058",
+            "mapping_evidence": "GEO links each GSM to its original STAR file. Derived matrix uses GSM columns and original unstranded column2. Author code pairs M1-M4 across low1-4 and high1-4.",
+            "group": "selp_high",
+            "age_source": "GEO >24months; article >22months",
+            "sex": "female",
+            "strain": "C57BL/6"
+          },
+          {
+            "gsm": "GSM5832059",
+            "geo_title": "Pre-transplant Selp high LT-HSCs from aged donor rep4",
+            "organism": "Mus musculus",
+            "geo_characteristics": {
+              "cell type": "Long-term hematopoietic cells",
+              "strain": "C57BL/6",
+              "gender": "female"
+            },
+            "description": [
+              "RNA isolated with RNAeasy plus micro kit (QIAGEN), cDNA made with SMART ultra-low Input kit v4 (TAKARA). 1 ng used to generate sequence libraries with Nextera TM XT Library Prep Kit (Illumina)"
+            ],
+            "selected_for_proposed_comparison": true,
+            "pair_id": "M4",
+            "biological_unit_id": "M4",
+            "source_count_file": "data/raw/GSE194273/GSM5832059_EW210520_8_S8_ReadsPerGene.out.tab.gz",
+            "source_count_url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5832nnn/GSM5832059/suppl/GSM5832059_EW210520_8_S8_ReadsPerGene.out.tab.gz",
+            "source_count_column_1_based": 2,
+            "count_column": "GSM5832059",
+            "mapping_evidence": "GEO links each GSM to its original STAR file. Derived matrix uses GSM columns and original unstranded column2. Author code pairs M1-M4 across low1-4 and high1-4.",
+            "group": "selp_high",
+            "age_source": "GEO >24months; article >22months",
+            "sex": "female",
+            "strain": "C57BL/6"
+          }
+        ],
+        "count_validation": {
+          "n_genes": 55450,
+          "n_count_columns": 14,
+          "unique_gene_ids": true,
+          "all_nonnegative_integer": true,
+          "source_selected_column_1_based": 2,
+          "source_format": "STAR ReadsPerGene.out.tab unstranded column2; forward/reverse columns3/4 not used",
+          "dropped_rows": "Four N_* technical summary rows only; no gene filtering",
+          "declared_annotation": "GENCODE M13 GRCm38 in paper and GEO",
+          "declared_annotation_exact_matches": 45737,
+          "declared_annotation_missing_exact_id_version": 9713,
+          "annotation_issue": "Count IDs/versions disagree with declared M13; original identifiers retained without version stripping. Target Cebpb exact ID/version matches M13. Requires annotation review.",
+          "target_count_row": "ENSMUSG00000056501.3",
+          "transformations": "Original gzip members extracted unchanged; all14 unstranded columns combined losslessly by exact original gene ID/order. No normalization, rounding, filtering or fit."
+        },
+        "data_license": "No study-specific dataset redistribution license explicitly stated in inspected GEO metadata. Public download access does not itself establish a license.",
+        "human_approved": false,
+        "enrolled": false,
+        "lossless_import_file": "data/screening/domain-notes/aging_senescence/GSE194273.unstranded_counts.tsv",
+        "lossless_import_sha256": "5e919df02bd2415c8030025bc8a6ccc897d5be38fbddac35c67dca69a0b4006a",
+        "source_loader": "Original per-GSM STAR column2 combined by identical original gene IDs/order; lossless matrix supplied for convenience.",
+        "author_pairing_code": "data/raw/GSE194273/DEG_volcano_Selplo_Selphi_paired.R",
+        "author_pairing_code_url": "https://raw.githubusercontent.com/daozheng367/Selp_Nature_aging/main/DEG_volcano_Selplo_Selphi_paired.R"
+      }
+    },
+    {
+      "rank": 42,
+      "accession": "GSE330828",
+      "title": "Hutchinson Gilford Progeria Syndrome alters the endothelial genetic response to laminar shear stress [RNA-Seq]",
+      "organism": "Homo sapiens",
+      "geo_total_samples": 8,
+      "decision": "deferred_practical_replication",
+      "rationale": "Only2 replicates per source condition: HUVEC versus healthy iPSC-derived EC, static/flow. Below pragmatic >=3 independent units/group; not a universal invalidity judgment. Frozen summary discusses HGPS, but deposited8samples are HUVEC and healthy viEC controls.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/aging-search-001/screening.json",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE330828",
+      "pubmed_urls": [],
+      "source_files": [
+        "data/raw/GSE330828/GSE330828_family.soft.txt"
+      ]
+    },
+    {
+      "rank": 43,
+      "accession": "GSE281449",
+      "title": "Single-Cell RNA Sequencing Reveals Age-Related Changes in Epidermal Cell Populations and Interactions",
+      "organism": "Homo sapiens",
+      "geo_total_samples": 6,
+      "decision": "excluded_assay",
+      "rationale": "Single-cell epidermal RNA-seq.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/aging-search-001/screening.json",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE281449",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/39756533/"
+      ],
+      "source_files": []
+    },
+    {
+      "rank": 44,
+      "accession": "GSE283671",
+      "title": "The effects of TGFBR3 on adipogenesis of FAPs",
+      "organism": "Mus musculus",
+      "geo_total_samples": 2,
+      "decision": "deferred_practical_replication",
+      "rationale": "Only2 total samples; no supported >=3 independent units/group; primary adipogenesis/injury also near withheld differentiation boundary.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/aging-search-001/screening.json",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE283671",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/41444423/"
+      ],
+      "source_files": []
+    },
+    {
+      "rank": 45,
+      "accession": "GSE261859",
+      "title": "Dor regulates alpha-KG metabolic pathways in mature oligodendrocytes to enhance myelination and reverse age-related remyelination decline [RNA-seq II]",
+      "organism": "Mus musculus",
+      "geo_total_samples": 2,
+      "decision": "excluded_primary_domain",
+      "rationale": "Oligodendrocyte myelination/remyelination; withheld neuroscience/development.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/aging-search-001/screening.json",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE261859",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/39266660/"
+      ],
+      "source_files": []
+    },
+    {
+      "rank": 46,
+      "accession": "GSE245404",
+      "title": "Sox9 regulates alternative splicing and pancreatic beta cell function [human]",
+      "organism": "Homo sapiens",
+      "geo_total_samples": 2,
+      "decision": "excluded_primary_domain",
+      "rationale": "Primary mature beta-cell Sox9 function and T2D mechanism; aging secondary. Only2 human samples in this record.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/aging-search-001/screening.json",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE245404",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/38238288/"
+      ],
+      "source_files": []
+    },
+    {
+      "rank": 47,
+      "accession": "GSE318467",
+      "title": "Single-cell transcriptomics of peripheral blood reveals race-associated gene expression divergence in breast cancer from precancerous stages",
+      "organism": "Homo sapiens",
+      "geo_total_samples": 55,
+      "decision": "excluded_assay",
+      "rationale": "Single-cell PBMC atlas in breast cancer; primary oncology.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/aging-search-001/screening.json",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE318467",
+      "pubmed_urls": [],
+      "source_files": []
+    },
+    {
+      "rank": 48,
+      "accession": "GSE305898",
+      "title": "Uncovering the transcriptional hallmarks of endothelial cell aging via integrated single-cell analysis [RNA-Seq 2]",
+      "organism": "Homo sapiens",
+      "geo_total_samples": 25,
+      "decision": "provisionally_eligible",
+      "rationale": "Direct integer gene counts;3 matched HUVEC replicate batches with primarypaper minimum3 independent donor-pool statement. CD44 directional main Results bulk claim; donor-pool-to-batch crosswalk remains reviewer question.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/aging-search-001/screening.json",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE305898",
+      "pubmed_urls": [],
+      "source_files": [
+        "data/raw/GSE305898/GSE305898_family.soft.txt",
+        "data/raw/GSE305898/GSE305898_rnaseq_deseq_set_counts_raw.tsv.gz",
+        "data/raw/GSE305898/GSE305898_series.soft.txt",
+        "data/raw/GSE305898/paper.html",
+        "data/raw/GSE305898/43587_2026_1247_MOESM2_ESM.pdf"
+      ],
+      "provisional_study_evidence": {
+        "accession": "GSE305898",
+        "rank": 48,
+        "organism": "Homo sapiens",
+        "primary_domain_reason": "Endothelial aging and cellular senescence. Select primary HUVEC senescence cultures, not single-cell atlas or iPSC/brain-derived differentiation experiments.",
+        "secondary_tags": [
+          "vascular_aging",
+          "cellular_senescence"
+        ],
+        "paper_file": "data/raw/GSE305898/paper.html",
+        "paper_url": "https://www.nature.com/articles/s43587-026-01247-3",
+        "paper_doi": "10.1038/s43587-026-01247-3",
+        "paper_pmid": "42919924",
+        "paper_title": "Uncovering the transcriptional hallmarks of endothelial cell aging via integrated single-cell analysis",
+        "paper_link_evidence": "Article Data Availability names GSE305900; GEO identifies GSE305898 as its RNA-seq2 subseries.",
+        "paper_license": "Creative Commons Attribution-NonCommercial-NoDerivatives4.0 per article Rights and permissions.",
+        "gene_identifier_type": "Original versioned GENCODE human gene IDs",
+        "annotation_file": "data/screening/domain-notes/aging_senescence/GSE305898.annotation.tsv",
+        "declared_annotation": "GEO: basic GENCODE v46 May2024, GRCh38/hg38. Original gene_id, gene_name, hgnc_id and coordinates are retained from the same source table.",
+        "quantification": "STAR2.7.11b; GEO explicitly states per-gene/sample raw integer counts. QuantSeq3-prime mRNA libraries.",
+        "geo_total_samples": 25,
+        "count_samples": 25,
+        "comparison_n": 6,
+        "biological_units": 3,
+        "group_n": {
+          "early_control": 3,
+          "doxorubicin": 3
+        },
+        "paired": true,
+        "design_suggestion": "~ pair_id + condition",
+        "replication_evidence": "Methods Quantification/statistical analysis explicitly states minimum3 independent donor pools for all HUVEC experiments. GEO matches early/early_dox replicate batches1-3 and passages5,4,4.",
+        "target_claim_suggestion": {
+          "gene": "CD44",
+          "exact_count_row": "ENSG00000026508.21",
+          "contrast_numerator": "doxorubicin",
+          "contrast_denominator": "early_control",
+          "claimed_direction": "higher",
+          "source_location": "Main Results: A transcriptome signature of endothelial senescence, paragraph beginning To identify additional senescence-associated genes; Fig4c-d.",
+          "source_basis": "CD44 is first individually named gene in bulk HUVEC expression statement, increased in late-passage and doxorubicin cultures. Dox vs early controls has3 matched replicate batches. Earlier APLNR and related claims are single-cell/pseudobulk.",
+          "claim_is_expression_only": true
+        },
+        "uncertainties": [
+          "Exact supplier donor-pool-to-GEO batch crosswalk is not published; do not call libraries independent human donors.",
+          "Umbilical-vein cultures are a cellular-senescence model, not direct adult tissue sampling.",
+          "iPSC-derived endothelial samples excluded from proposed comparison."
+        ],
+        "source_issue_questions": [
+          "Confirm source replicate1-3 correspond to independent donor pools and approve paired batch adjustment.",
+          "Retain same-file original GENCODE versioned IDs and exact CD44 row."
+        ],
+        "source_count_file": "data/raw/GSE305898/GSE305898_rnaseq_deseq_set_counts_raw.tsv.gz",
+        "source_count_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE305nnn/GSE305898/suppl/GSE305898_rnaseq_deseq_set_counts_raw.tsv.gz",
+        "source_sha256": "593958e728777ffbcca0f726e3a2c6db3947f03a22b4d7cf0c8845b7665515cb",
+        "metadata_file": "data/raw/GSE305898/GSE305898_family.soft.txt",
+        "metadata_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE305898&targ=all&view=full&form=text",
+        "samples_file": "data/screening/domain-notes/aging_senescence/GSE305898.samples.json",
+        "selected_samples_suggestion": [
+          {
+            "gsm": "GSM9187162",
+            "geo_title": "HUVEC_early_1",
+            "organism": "Homo sapiens",
+            "geo_characteristics": {
+              "cell line": "HUVEC",
+              "treatment": "untreated",
+              "batch": "replicate 1",
+              "condition": "early",
+              "passage number": "passage_5"
+            },
+            "description": [
+              "Library name: LDR_24_01_01"
+            ],
+            "selected_for_proposed_comparison": true,
+            "pair_id": "huvec_replicate_1",
+            "biological_unit_id": "huvec_replicate_1",
+            "source_count_file": "data/raw/GSE305898/GSE305898_rnaseq_deseq_set_counts_raw.tsv.gz",
+            "count_column": "LDR_24_01_01",
+            "mapping_evidence": "GEO Description library name exactly equals raw count header; GEO batch labels replicate1-5. Primary Methods explicitly report minimum3 independent HUVEC donor pools for all experiments.",
+            "group": "early_control",
+            "batch": "replicate 1",
+            "passage": "passage_5",
+            "unit_evidence_scope": "Three matched culture replicate batches. Primary paper states minimum3 independent donor pools; exact supplier-pool-to-batch crosswalk is not published."
+          },
+          {
+            "gsm": "GSM9187164",
+            "geo_title": "HUVEC_early_dox_1",
+            "organism": "Homo sapiens",
+            "geo_characteristics": {
+              "cell line": "HUVEC",
+              "treatment": "doxorubicin",
+              "batch": "replicate 1",
+              "condition": "early_dox",
+              "passage number": "passage_5"
+            },
+            "description": [
+              "Library name: LDR_24_01_03"
+            ],
+            "selected_for_proposed_comparison": true,
+            "pair_id": "huvec_replicate_1",
+            "biological_unit_id": "huvec_replicate_1",
+            "source_count_file": "data/raw/GSE305898/GSE305898_rnaseq_deseq_set_counts_raw.tsv.gz",
+            "count_column": "LDR_24_01_03",
+            "mapping_evidence": "GEO Description library name exactly equals raw count header; GEO batch labels replicate1-5. Primary Methods explicitly report minimum3 independent HUVEC donor pools for all experiments.",
+            "group": "doxorubicin",
+            "batch": "replicate 1",
+            "passage": "passage_5",
+            "unit_evidence_scope": "Three matched culture replicate batches. Primary paper states minimum3 independent donor pools; exact supplier-pool-to-batch crosswalk is not published."
+          },
+          {
+            "gsm": "GSM9187165",
+            "geo_title": "HUVEC_early_2",
+            "organism": "Homo sapiens",
+            "geo_characteristics": {
+              "cell line": "HUVEC",
+              "treatment": "untreated",
+              "batch": "replicate 2",
+              "condition": "early",
+              "passage number": "passage_4"
+            },
+            "description": [
+              "Library name: LDR_24_01_04"
+            ],
+            "selected_for_proposed_comparison": true,
+            "pair_id": "huvec_replicate_2",
+            "biological_unit_id": "huvec_replicate_2",
+            "source_count_file": "data/raw/GSE305898/GSE305898_rnaseq_deseq_set_counts_raw.tsv.gz",
+            "count_column": "LDR_24_01_04",
+            "mapping_evidence": "GEO Description library name exactly equals raw count header; GEO batch labels replicate1-5. Primary Methods explicitly report minimum3 independent HUVEC donor pools for all experiments.",
+            "group": "early_control",
+            "batch": "replicate 2",
+            "passage": "passage_4",
+            "unit_evidence_scope": "Three matched culture replicate batches. Primary paper states minimum3 independent donor pools; exact supplier-pool-to-batch crosswalk is not published."
+          },
+          {
+            "gsm": "GSM9187167",
+            "geo_title": "HUVEC_early_dox_2",
+            "organism": "Homo sapiens",
+            "geo_characteristics": {
+              "cell line": "HUVEC",
+              "treatment": "doxorubicin",
+              "batch": "replicate 2",
+              "condition": "early_dox",
+              "passage number": "passage_4"
+            },
+            "description": [
+              "Library name: LDR_24_01_06"
+            ],
+            "selected_for_proposed_comparison": true,
+            "pair_id": "huvec_replicate_2",
+            "biological_unit_id": "huvec_replicate_2",
+            "source_count_file": "data/raw/GSE305898/GSE305898_rnaseq_deseq_set_counts_raw.tsv.gz",
+            "count_column": "LDR_24_01_06",
+            "mapping_evidence": "GEO Description library name exactly equals raw count header; GEO batch labels replicate1-5. Primary Methods explicitly report minimum3 independent HUVEC donor pools for all experiments.",
+            "group": "doxorubicin",
+            "batch": "replicate 2",
+            "passage": "passage_4",
+            "unit_evidence_scope": "Three matched culture replicate batches. Primary paper states minimum3 independent donor pools; exact supplier-pool-to-batch crosswalk is not published."
+          },
+          {
+            "gsm": "GSM9187168",
+            "geo_title": "HUVEC_early_3",
+            "organism": "Homo sapiens",
+            "geo_characteristics": {
+              "cell line": "HUVEC",
+              "treatment": "untreated",
+              "batch": "replicate 3",
+              "condition": "early",
+              "passage number": "passage_4"
+            },
+            "description": [
+              "Library name: LDR_24_01_07"
+            ],
+            "selected_for_proposed_comparison": true,
+            "pair_id": "huvec_replicate_3",
+            "biological_unit_id": "huvec_replicate_3",
+            "source_count_file": "data/raw/GSE305898/GSE305898_rnaseq_deseq_set_counts_raw.tsv.gz",
+            "count_column": "LDR_24_01_07",
+            "mapping_evidence": "GEO Description library name exactly equals raw count header; GEO batch labels replicate1-5. Primary Methods explicitly report minimum3 independent HUVEC donor pools for all experiments.",
+            "group": "early_control",
+            "batch": "replicate 3",
+            "passage": "passage_4",
+            "unit_evidence_scope": "Three matched culture replicate batches. Primary paper states minimum3 independent donor pools; exact supplier-pool-to-batch crosswalk is not published."
+          },
+          {
+            "gsm": "GSM9187170",
+            "geo_title": "HUVEC_early_dox_3",
+            "organism": "Homo sapiens",
+            "geo_characteristics": {
+              "cell line": "HUVEC",
+              "treatment": "doxorubicin",
+              "batch": "replicate 3",
+              "condition": "early_dox",
+              "passage number": "passage_4"
+            },
+            "description": [
+              "Library name: LDR_24_01_09"
+            ],
+            "selected_for_proposed_comparison": true,
+            "pair_id": "huvec_replicate_3",
+            "biological_unit_id": "huvec_replicate_3",
+            "source_count_file": "data/raw/GSE305898/GSE305898_rnaseq_deseq_set_counts_raw.tsv.gz",
+            "count_column": "LDR_24_01_09",
+            "mapping_evidence": "GEO Description library name exactly equals raw count header; GEO batch labels replicate1-5. Primary Methods explicitly report minimum3 independent HUVEC donor pools for all experiments.",
+            "group": "doxorubicin",
+            "batch": "replicate 3",
+            "passage": "passage_4",
+            "unit_evidence_scope": "Three matched culture replicate batches. Primary paper states minimum3 independent donor pools; exact supplier-pool-to-batch crosswalk is not published."
+          }
+        ],
+        "count_validation": {
+          "n_genes": 63232,
+          "n_count_columns": 25,
+          "unique_gene_ids": true,
+          "all_nonnegative_integer": true,
+          "target_count_row": "ENSG00000026508.21",
+          "count_columns": [
+            "LDR_24_01_01",
+            "LDR_24_01_02",
+            "LDR_24_01_03",
+            "LDR_24_01_04",
+            "LDR_24_01_05",
+            "LDR_24_01_06",
+            "LDR_24_01_07",
+            "LDR_24_01_08",
+            "LDR_24_01_09",
+            "LDR_24_01_10",
+            "LDR_24_01_11",
+            "LDR_24_01_12",
+            "LDR_24_01_13",
+            "LDR_24_01_14",
+            "LDR_24_01_15",
+            "LDR_24_01_16",
+            "LDR_24_01_17",
+            "LDR_24_01_18",
+            "LDR_24_01_26",
+            "LDR_24_01_27",
+            "LDR_24_01_28",
+            "LDR_24_01_29",
+            "LDR_24_01_30",
+            "LDR_24_01_31",
+            "LDR_24_01_36"
+          ],
+          "annotation_columns": [
+            "source",
+            "gene_id",
+            "gene_type",
+            "gene_name",
+            "level",
+            "hgnc_id",
+            "havana_gene",
+            "artif_dupl",
+            "location"
+          ],
+          "transformations": "Same-file annotation copied unchanged to separate TSV. Original counts unchanged. No normalization, rounding, gene filtering or fit."
+        },
+        "data_license": "No study-specific dataset redistribution license explicitly stated in inspected GEO metadata. Public download access does not itself establish a license.",
+        "human_approved": false,
+        "enrolled": false
+      }
+    },
+    {
+      "rank": 49,
+      "accession": "GSE235401",
+      "title": "Effect of Palbociclib on gene expression of two gastric cancer cell lines(including AGS and SNU1)",
+      "organism": "Homo sapiens",
+      "geo_total_samples": 8,
+      "decision": "excluded_primary_domain",
+      "rationale": "Drug-induced senescence in gastric cancer cell lines; primary oncology.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/aging-search-001/screening.json",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE235401",
+      "pubmed_urls": [],
+      "source_files": []
+    },
+    {
+      "rank": 50,
+      "accession": "GSE255474",
+      "title": "Characterisation of the epidermal diurnal transcriptome of mice with K14-Cre-driven Bmal1 knockout",
+      "organism": "Mus musculus",
+      "geo_total_samples": 24,
+      "decision": "excluded_primary_domain",
+      "rationale": "Primary epidermal/central circadian clock network and daily homeostasis; no primary adult-aging comparison in this record.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/aging-search-001/screening.json",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE255474",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/38701785/"
+      ],
+      "source_files": []
+    },
+    {
+      "rank": 51,
+      "accession": "GSE285943",
+      "title": "A reference model for circulating hematopoietic stem cells with applications to diagnostics",
+      "organism": "Homo sapiens",
+      "geo_total_samples": 299,
+      "decision": "excluded_assay",
+      "rationale": "Single-cell CD34+ hematopoietic reference atlas.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/aging-search-001/screening.json",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE285943",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/40579545/"
+      ],
+      "source_files": []
+    },
+    {
+      "rank": 52,
+      "accession": "GSE276773",
+      "title": "Magnesium supplementation modifies synovial and splenic transcriptomic signatures and biologic pathways in arthritis mice",
+      "organism": "Mus musculus",
+      "geo_total_samples": 26,
+      "decision": "excluded_primary_domain",
+      "rationale": "Primary autoimmune arthritis and magnesium supplementation; senescence-related pathways secondary.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/aging-search-001/screening.json",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE276773",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/39683640/"
+      ],
+      "source_files": []
+    },
+    {
+      "rank": 53,
+      "accession": "GSE339287",
+      "title": "Medin-Induced Pro-inflammatory and Prothrombotic Activation of Coronary Artery Endothelial Cells: A Potential Novel Mediator Linking Aging and Atherosclerosis",
+      "organism": "Homo sapiens",
+      "geo_total_samples": 8,
+      "decision": "excluded_count_representation",
+      "rationale": "Deposited gene_expression read_count columns contain fractional values, e.g.first ZNF471 row read_count_HCAEC2A=8.96. No direct integer raw-gene matrix established.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/aging-search-001/screening.json",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE339287",
+      "pubmed_urls": [],
+      "source_files": [
+        "data/raw/GSE339287/GSE339287_gene_expression.txt.gz",
+        "data/raw/GSE339287/GSE339287_family.soft.txt",
+        "data/raw/GSE339287/GSE339287_series.soft.txt"
+      ]
+    },
+    {
+      "rank": 54,
+      "accession": "GSE133037",
+      "title": "TGF-\u03b2 promotes genomic instability after loss of RUNX3",
+      "organism": "Homo sapiens",
+      "geo_total_samples": 8,
+      "decision": "excluded_primary_domain",
+      "rationale": "TGF-beta/RUNX3 tumor microenvironment genomic instability; primary oncology.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/aging-search-001/screening.json",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE133037",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/29074538/"
+      ],
+      "source_files": []
+    },
+    {
+      "rank": 55,
+      "accession": "GSE252879",
+      "title": "Upstream open reading frame inactivation augments GATA4 translation and cardiomyocyte hypertrophy in mice",
+      "organism": "Mus musculus",
+      "geo_total_samples": 4,
+      "decision": "excluded_assay",
+      "rationale": "Single-nucleus RNA/ATAC profiling of Gata4-uORF cardiomyopathy.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/aging-search-001/screening.json",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE252879",
+      "pubmed_urls": [],
+      "source_files": []
+    },
+    {
+      "rank": 56,
+      "accession": "GSE76572",
+      "title": "Coordinated control of senescence by lncRNA UCA1 and a novel CAPER\u03b1/TBX3 co-repressor",
+      "organism": "Homo sapiens",
+      "geo_total_samples": 10,
+      "decision": "excluded_count_representation",
+      "rationale": "GEO explicitly describes Cufflinks transcript abundance/FPKM; only2 replicates per condition. No direct integer gene counts.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/aging-search-001/screening.json",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE76572",
+      "pubmed_urls": [],
+      "source_files": [
+        "data/raw/GSE76572/GSE76572_series.soft.txt",
+        "data/raw/GSE76572/GSE76572_family.soft.txt"
+      ]
+    },
+    {
+      "rank": 57,
+      "accession": "GSE296698",
+      "title": "Vascular Cell Senescence and Age-Related Endothelial Dysfunction: The Role of the Senescence-Associated Secretory Phenotype and CXCL12",
+      "organism": "Mus musculus",
+      "geo_total_samples": 15,
+      "decision": "excluded_assay",
+      "rationale": "Aortic single-cell RNA-seq; samepaperalsoassociatedwithrank1, neitherselected.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/aging-search-001/screening.json",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE296698",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/42021544/"
+      ],
+      "source_files": []
+    },
+    {
+      "rank": 58,
+      "accession": "GSE240483",
+      "title": "NAD+ controls circadian rhythmicity during cardiac aging",
+      "organism": "Mus musculus",
+      "geo_total_samples": 30,
+      "decision": "provisionally_eligible",
+      "rationale": "Direct integer heart gene counts;3 independent old female mice per group atZT10 and source-matched mainResults Anp/Nppa lower claim. AdditionalZT22 not silently pooled.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/aging-search-001/screening.json",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE240483",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/41813966/"
+      ],
+      "source_files": [
+        "data/raw/GSE240483/GSE240483_Raw_count.txt.gz",
+        "data/raw/GSE240483/GSE240483_Raw_count.tsv.gz",
+        "data/raw/GSE240483/paper_lookup.json",
+        "data/raw/GSE240483/GSE240483_family.soft.txt",
+        "data/raw/GSE240483/PMC13039344.xml",
+        "data/raw/GSE240483/GSE240483_series.soft.txt"
+      ],
+      "provisional_study_evidence": {
+        "accession": "GSE240483",
+        "rank": 58,
+        "organism": "Mus musculus",
+        "primary_domain_reason": "Primary adult cardiac aging and NAD intervention; selected12-month-old female hearts. Separate neonatal and HL-1 mechanistic experiments excluded.",
+        "secondary_tags": [
+          "cardiovascular",
+          "circadian",
+          "metabolic"
+        ],
+        "paper_file": "data/raw/GSE240483/PMC13039344.xml",
+        "paper_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13039344/",
+        "paper_doi": "10.1038/s42003-026-09818-1",
+        "paper_pmid": "41813966",
+        "paper_title": "NAD+ controls circadian rhythmicity during cardiac aging",
+        "paper_link_evidence": "GEO links PMID41813966; primary article Data Availability links GSE240483.",
+        "paper_license": "Creative Commons Attribution4.0 per article.",
+        "gene_identifier_type": "Original unversioned Ensembl mouse gene IDs",
+        "annotation_file": "data/screening/domain-notes/aging_senescence/GSE240483.annotation.tsv",
+        "declared_annotation": "GEO: Ensembl release101 mm10. Original IDs and Ensembl symbols in same raw heart count table.",
+        "quantification": "STAR2.7.10a then featureCounts2.0.4 exon aggregation excluding multi-gene overlaps. Raw matrix is distinct from normalized matrix.",
+        "geo_total_samples": 30,
+        "count_samples": 18,
+        "comparison_n": 6,
+        "biological_units": 6,
+        "group_n": {
+          "MQ": 3,
+          "NR": 3
+        },
+        "paired": false,
+        "design_suggestion": "~ condition",
+        "replication_evidence": "Individual female mouse hearts with distinct GEO mouse/sample IDs; Fig2H states3 mice/condition atZT10. All selected mice12months, female,ZT10.",
+        "target_claim_suggestion": {
+          "gene": "Nppa",
+          "paper_gene_alias": "Anp",
+          "exact_count_row": "ENSMUSG00000041616",
+          "contrast_numerator": "NR",
+          "contrast_denominator": "MQ",
+          "claimed_direction": "lower",
+          "source_location": "Main Results NAD+ treatment paragraph: cardiac stress markers Anp and Bnp reduced; Fig2H explicitly Anp(Nppa) and Bnp(Nppb), old hearts atZT10,3/condition.",
+          "source_basis": "Anp is first individually named directional bulk RNA claim. Earlier Bmal1/Clock refers to independent qPCR; Clock/Per2 aging effects are nondirectional. Fig2H restricts this target toZT10; do not poolZT22.",
+          "claim_is_expression_only": true
+        },
+        "uncertainties": [
+          "Source calls1-year mice old; retain exact12-month age.",
+          "OnlyZT10 matchesFig2H; pooled-time or interaction analysis would change claim scope.",
+          "Deposited raw matrix has20764 genes; any prior author-side gene-universe filtering is not recoverable from this table."
+        ],
+        "source_issue_questions": [
+          "Confirm Fig2H NR vsMQ atZT10 scope.",
+          "Retain exact Nppa row and source Fig2H alias Anp=Nppa."
+        ],
+        "source_count_file": "data/raw/GSE240483/GSE240483_Raw_count.txt.gz",
+        "source_count_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE240nnn/GSE240483/suppl/GSE240483_Raw_count.txt.gz",
+        "source_sha256": "73fe07f9d730de4f005f303b5fafa7a687588debc2872437207d22fbf4df95f2",
+        "metadata_file": "data/raw/GSE240483/GSE240483_family.soft.txt",
+        "metadata_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE240483&targ=all&view=full&form=text",
+        "samples_file": "data/screening/domain-notes/aging_senescence/GSE240483.samples.json",
+        "selected_samples_suggestion": [
+          {
+            "gsm": "GSM7698663",
+            "geo_title": "HEART 1y 5PM MQ1",
+            "organism": "Mus musculus",
+            "geo_characteristics": {
+              "tissue": "Heart",
+              "cell line": "C57BL6",
+              "age": "12 months",
+              "Sex": "female",
+              "time": "ZT10",
+              "treatment": "MQ"
+            },
+            "description": [
+              "H5592"
+            ],
+            "selected_for_proposed_comparison": true,
+            "pair_id": null,
+            "biological_unit_id": "H5592",
+            "source_count_file": "data/raw/GSE240483/GSE240483_Raw_count.txt.gz",
+            "count_column": "H-1y-5PM-MQ_1",
+            "sex": "female",
+            "time": "ZT10",
+            "age": "12 months",
+            "mapping_evidence": "GEO HEART age clocktime treatmentrep title maps explicitly to H-age-clocktime-treatment_rep count header; Description records mouse/sample ID. Fig2H limits target claim to ZT10.",
+            "group": "MQ"
+          },
+          {
+            "gsm": "GSM7698664",
+            "geo_title": "HEART 1y 5PM MQ2",
+            "organism": "Mus musculus",
+            "geo_characteristics": {
+              "tissue": "Heart",
+              "cell line": "C57BL6",
+              "age": "12 months",
+              "Sex": "female",
+              "time": "ZT10",
+              "treatment": "MQ"
+            },
+            "description": [
+              "H5612"
+            ],
+            "selected_for_proposed_comparison": true,
+            "pair_id": null,
+            "biological_unit_id": "H5612",
+            "source_count_file": "data/raw/GSE240483/GSE240483_Raw_count.txt.gz",
+            "count_column": "H-1y-5PM-MQ_2",
+            "sex": "female",
+            "time": "ZT10",
+            "age": "12 months",
+            "mapping_evidence": "GEO HEART age clocktime treatmentrep title maps explicitly to H-age-clocktime-treatment_rep count header; Description records mouse/sample ID. Fig2H limits target claim to ZT10.",
+            "group": "MQ"
+          },
+          {
+            "gsm": "GSM7698665",
+            "geo_title": "HEART 1y 5PM MQ3",
+            "organism": "Mus musculus",
+            "geo_characteristics": {
+              "tissue": "Heart",
+              "cell line": "C57BL6",
+              "age": "12 months",
+              "Sex": "female",
+              "time": "ZT10",
+              "treatment": "MQ"
+            },
+            "description": [
+              "H5613"
+            ],
+            "selected_for_proposed_comparison": true,
+            "pair_id": null,
+            "biological_unit_id": "H5613",
+            "source_count_file": "data/raw/GSE240483/GSE240483_Raw_count.txt.gz",
+            "count_column": "H-1y-5PM-MQ_3",
+            "sex": "female",
+            "time": "ZT10",
+            "age": "12 months",
+            "mapping_evidence": "GEO HEART age clocktime treatmentrep title maps explicitly to H-age-clocktime-treatment_rep count header; Description records mouse/sample ID. Fig2H limits target claim to ZT10.",
+            "group": "MQ"
+          },
+          {
+            "gsm": "GSM7698666",
+            "geo_title": "HEART 1y 5PM NR1",
+            "organism": "Mus musculus",
+            "geo_characteristics": {
+              "tissue": "Heart",
+              "cell line": "C57BL6",
+              "age": "12 months",
+              "Sex": "female",
+              "time": "ZT10",
+              "treatment": "NR"
+            },
+            "description": [
+              "H5610"
+            ],
+            "selected_for_proposed_comparison": true,
+            "pair_id": null,
+            "biological_unit_id": "H5610",
+            "source_count_file": "data/raw/GSE240483/GSE240483_Raw_count.txt.gz",
+            "count_column": "H-1y-5PM-NR_1",
+            "sex": "female",
+            "time": "ZT10",
+            "age": "12 months",
+            "mapping_evidence": "GEO HEART age clocktime treatmentrep title maps explicitly to H-age-clocktime-treatment_rep count header; Description records mouse/sample ID. Fig2H limits target claim to ZT10.",
+            "group": "NR"
+          },
+          {
+            "gsm": "GSM7698667",
+            "geo_title": "HEART 1y 5PM NR2",
+            "organism": "Mus musculus",
+            "geo_characteristics": {
+              "tissue": "Heart",
+              "cell line": "C57BL6",
+              "age": "12 months",
+              "Sex": "female",
+              "time": "ZT10",
+              "treatment": "NR"
+            },
+            "description": [
+              "H5611"
+            ],
+            "selected_for_proposed_comparison": true,
+            "pair_id": null,
+            "biological_unit_id": "H5611",
+            "source_count_file": "data/raw/GSE240483/GSE240483_Raw_count.txt.gz",
+            "count_column": "H-1y-5PM-NR_2",
+            "sex": "female",
+            "time": "ZT10",
+            "age": "12 months",
+            "mapping_evidence": "GEO HEART age clocktime treatmentrep title maps explicitly to H-age-clocktime-treatment_rep count header; Description records mouse/sample ID. Fig2H limits target claim to ZT10.",
+            "group": "NR"
+          },
+          {
+            "gsm": "GSM7698668",
+            "geo_title": "HEART 1y 5PM NR3",
+            "organism": "Mus musculus",
+            "geo_characteristics": {
+              "tissue": "Heart",
+              "cell line": "C57BL6",
+              "age": "12 months",
+              "Sex": "female",
+              "time": "ZT10",
+              "treatment": "NR"
+            },
+            "description": [
+              "H5641"
+            ],
+            "selected_for_proposed_comparison": true,
+            "pair_id": null,
+            "biological_unit_id": "H5641",
+            "source_count_file": "data/raw/GSE240483/GSE240483_Raw_count.txt.gz",
+            "count_column": "H-1y-5PM-NR_3",
+            "sex": "female",
+            "time": "ZT10",
+            "age": "12 months",
+            "mapping_evidence": "GEO HEART age clocktime treatmentrep title maps explicitly to H-age-clocktime-treatment_rep count header; Description records mouse/sample ID. Fig2H limits target claim to ZT10.",
+            "group": "NR"
+          }
+        ],
+        "count_validation": {
+          "n_genes": 20764,
+          "n_count_columns": 18,
+          "unique_gene_ids": true,
+          "all_nonnegative_integer": true,
+          "target_count_row": "ENSMUSG00000041616",
+          "count_columns": [
+            "H-1y-5PM-MQ_1",
+            "H-1y-5PM-MQ_2",
+            "H-1y-5PM-MQ_3",
+            "H-1y-5PM-NR_1",
+            "H-1y-5PM-NR_2",
+            "H-1y-5PM-NR_3",
+            "H-1y-5AM-MQ_1",
+            "H-1y-5AM-MQ_2",
+            "H-1y-5AM-MQ_3",
+            "H-1y-5AM-NR_1",
+            "H-1y-5AM-NR_2",
+            "H-1y-5AM-NR_3",
+            "H-8w-5PM-MQ_1",
+            "H-8w-5PM-MQ_2",
+            "H-8w-5PM-MQ_3",
+            "H-8w-5AM-MQ_1",
+            "H-8w-5AM-MQ_2",
+            "H-8w-5AM-MQ_3"
+          ],
+          "annotation_columns": [
+            "Ensembl gene id",
+            "Ensembl gene"
+          ],
+          "transformations": "Same-file annotation copied unchanged to separate TSV. Original counts unchanged. No normalization, rounding, gene filtering or fit."
+        },
+        "data_license": "No study-specific dataset redistribution license explicitly stated in inspected GEO metadata. Public download access does not itself establish a license.",
+        "human_approved": false,
+        "enrolled": false
+      }
+    }
+  ],
+  "prefetched_beyond_stop": [
+    {
+      "rank": 59,
+      "accession": "GSE271374",
+      "status": "prefetched_before_three_candidates_verified_not_selected",
+      "source_files": []
+    },
+    {
+      "rank": 60,
+      "accession": "GSE287832",
+      "status": "prefetched_before_three_candidates_verified_not_selected",
+      "source_files": [
+        "data/raw/GSE287832/GSE287832_series.soft.txt",
+        "data/raw/GSE287832/GSE287832_family.soft.txt"
+      ]
+    }
+  ],
+  "analysis_performed": {
+    "model_evaluation": false,
+    "differential_expression_fit": false,
+    "normalization": false,
+    "statistical_testing": false,
+    "count_integrity_and_mapping_only": true
+  },
+  "infection_screening_resumed": false
+}

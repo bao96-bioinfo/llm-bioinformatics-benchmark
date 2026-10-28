@@ -1,0 +1,1020 @@
+{
+  "schema_version": "0.1",
+  "area": "metabolic_endocrine_cardiovascular",
+  "screened_at_utc": "2026-10-28T00:41:10.917072+00:00",
+  "status": "provisional_source_screening_only_not_reference_approval_or_enrollment",
+  "source_frames": [
+    {
+      "path": "data/screening/pilot-search-002/screening.json",
+      "sha256": "4258054228ab5560e5b2f6bd804e86f1fd8a770788322810630d48528e5d4b1b"
+    },
+    {
+      "path": "data/screening/pilot-search-extension-003/screening.json",
+      "sha256": "e51705be392822a24c6766fead84c1c7442f34e04ec81ab45e5ec8502ed0b547"
+    }
+  ],
+  "rank_policy": "Frozen ranks1-32 considered in order; stopped at third provisional candidate. Rank28 explicitly not investigated under parent task restriction. Ranks33+ not source-screened.",
+  "practical_replication_rule": "At least3 independent units/group or3pairs is a practical provisional pilot assumption, not a threshold in accepted research design or universal validity criterion.",
+  "primary_claim_rule_status": "Source-grounded proposed single-gene claims, not reference answers. Final deterministic claim choice and independent scientific sign-off remain pending.",
+  "n_considered_ranks": 32,
+  "n_inspected": 31,
+  "n_not_investigated": 1,
+  "n_provisionally_eligible": 3,
+  "n_enrolled": 0,
+  "human_approved": false,
+  "provisional_accessions": [
+    "GSE254695",
+    "GSE96566",
+    "GSE218522"
+  ],
+  "historical_overlap": {
+    "known_historical_accessions": [
+      "GSE103001",
+      "GSE102088",
+      "GSE176078"
+    ],
+    "accession_overlap": false,
+    "cohort_evidence": "No shared GSM identifiers. Known historical studies concern human breast tissues/tumors; selected mouse heart experiments are different organisms. Selected human T-cell study uses newly described anonymous blood-bank donor cultures; no reuse of historical breast cohorts or samples is declared. Anonymous individual identity cannot be independently cross-linked.",
+    "primary_geo_evidence": [
+      {
+        "accession": "GSE103001",
+        "title": "Stranded RNASeq of human mammary primary tumors ER+ and paired adjacent healthy tissues",
+        "taxid": "9606",
+        "shared_gsm_with_selected": [],
+        "source": "data/screening/domain-notes/metabolic_endocrine_cardiovascular/GSE103001_historical_series.soft.txt",
+        "sha256": "f5055fc9429f5919d3fe431fddfe739d3381cb3182bcb1b1130979e93ff19c52",
+        "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE103001&targ=self&form=text&view=full"
+      },
+      {
+        "accession": "GSE102088",
+        "title": "Expression data from normal breast tissues",
+        "taxid": "9606",
+        "shared_gsm_with_selected": [],
+        "source": "data/screening/domain-notes/metabolic_endocrine_cardiovascular/GSE102088_historical_series.soft.txt",
+        "sha256": "0747b9542d4d19342b6e0eebd9d7d3dbce0c73efae9a62fa9d5a0ef078c2ebd5",
+        "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE102088&targ=self&form=text&view=full"
+      },
+      {
+        "accession": "GSE176078",
+        "title": "A single-cell and spatially resolved atlas of human breast cancers",
+        "taxid": "9606",
+        "shared_gsm_with_selected": [],
+        "source": "data/screening/domain-notes/metabolic_endocrine_cardiovascular/GSE176078_historical_series.soft.txt",
+        "sha256": "c673175ee4ac1169fa82da085ab64bfbe4b7bdd3565c2a6b89a43dffc9fb61d7",
+        "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE176078&targ=self&form=text&view=full"
+      }
+    ]
+  },
+  "records": [
+    {
+      "rank": 1,
+      "accession": "GSE186909",
+      "title": "The murine liver x receptor is selectively modulated by different ligands to differentially alter tumor-associated myeloid cells [bulk RNA-seq]",
+      "organism": "Mus musculus",
+      "geo_total_samples": 46,
+      "decision": "excluded_primary_domain",
+      "rationale": "Primary question is LXR modulation of tumor-associated myeloid cells and mammary cancer metastasis. Oncology primary domain; lipid metabolism is a mechanism, not an independent metabolic-condition comparison.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/pilot-search-002/screening.json",
+      "initial_screen_origin": "parent source screen, independently checked against available source metadata",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE186909",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/35569056/"
+      ],
+      "data_license": "No dataset-specific redistribution license explicitly identified in inspected source metadata."
+    },
+    {
+      "rank": 2,
+      "accession": "GSE325898",
+      "title": "Selective Translation of ZNF281 as Part of the Integrated Stress Response System has Therapeutic Relevance for Cardio-Oncology",
+      "organism": "Homo sapiens; Mus musculus",
+      "geo_total_samples": 18,
+      "decision": "unresolved_not_selected",
+      "rationale": "GEO reports raw HTSeq cardiomyocyte RNA counts and three biological replicates per control/OE group. Paper PMID41984928 was identified, but accessible full text and a precise primary RNA gene claim were not established. EuropePMC reports no PMC/full-text record. Cardio-oncology overlap must remain explicit.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/pilot-search-002/screening.json",
+      "initial_screen_origin": "parent source screen, independently checked against available source metadata",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE325898",
+      "pubmed_urls": [],
+      "geo_source": "data/raw/GSE325898/GSE325898_family.soft.gz",
+      "metadata_sha256": "05cb1e34962684fa8470111189715066963fb8312281ca9e637f83347f79cb89",
+      "original_supplement_urls": [
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE325nnn/GSE325898/suppl/GSE325898_Htseq-count-A549.csv.gz",
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE325nnn/GSE325898/suppl/GSE325898_Htseq-count-znfoe-cm.csv.gz",
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE325nnn/GSE325898/suppl/GSE325898_RNA-seq-A549.csv.gz",
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE325nnn/GSE325898/suppl/GSE325898_RNA-seq-znfoe-cm.csv.gz",
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE325nnn/GSE325898/suppl/GSE325898_ZNFChIP-A549-Peak-Annotation.csv.gz",
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE325nnn/GSE325898/suppl/GSE325898_ZNFChIP-A549.bed.gz",
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE325nnn/GSE325898/suppl/GSE325898_ZNFChIP-Znfoe-cm.bed.gz",
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE325nnn/GSE325898/suppl/GSE325898_ZNFChIP-znfoecm-Peak-Annotation.csv.gz"
+      ],
+      "subseries_or_bioproject": [],
+      "data_license": "No dataset-specific redistribution license explicitly identified in inspected source metadata."
+    },
+    {
+      "rank": 3,
+      "accession": "GSE332798",
+      "title": "Perinatal morphine exposure induces chromatin and transcriptomic remodeling to alter immune and metabolic function",
+      "organism": "Mus musculus",
+      "geo_total_samples": 208,
+      "decision": "excluded_withheld_primary_domain",
+      "rationale": "Primary experiment is perinatal morphine exposure and adult brain responses. Neuroscience/development is withheld from workflow development; no worked task prepared.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/pilot-search-002/screening.json",
+      "initial_screen_origin": "parent source screen, independently checked against available source metadata",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE332798",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/42519314/"
+      ],
+      "data_license": "No dataset-specific redistribution license explicitly identified in inspected source metadata."
+    },
+    {
+      "rank": 4,
+      "accession": "GSE240520",
+      "title": "Identification of FDA-Approved Drugs that Induce Heart Regeneration in Mammals",
+      "organism": "Mus musculus",
+      "geo_total_samples": 22,
+      "decision": "excluded_withheld_primary_domain",
+      "rationale": "Primary question is induced heart regeneration. Development/differentiation/regeneration is withheld from workflow development.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/pilot-search-002/screening.json",
+      "initial_screen_origin": "parent source screen, independently checked against available source metadata",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE240520",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/39183959/"
+      ],
+      "data_license": "No dataset-specific redistribution license explicitly identified in inspected source metadata."
+    },
+    {
+      "rank": 5,
+      "accession": "GSE188130",
+      "title": "Promoter sequence and architecture determine expression variability and confer robustness to genetic variants [immortalized lymphoblastoid cell lines]",
+      "organism": "Homo sapiens",
+      "geo_total_samples": 108,
+      "decision": "excluded_primary_domain",
+      "rationale": "Primary question is promoter architecture and genetic robustness in lymphoblastoid cell lines, not a metabolic/endocrine/cardiovascular condition.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/pilot-search-002/screening.json",
+      "initial_screen_origin": "parent source screen, independently checked against available source metadata",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE188130",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/36377861/"
+      ],
+      "data_license": "No dataset-specific redistribution license explicitly identified in inspected source metadata."
+    },
+    {
+      "rank": 6,
+      "accession": "GSE225173",
+      "title": "Predicting age in single cells and low coverage DNA methylation data",
+      "organism": "Mus musculus",
+      "geo_total_samples": 250,
+      "decision": "excluded_assay",
+      "rationale": "Single-cell and low-coverage DNA methylation age prediction, outside gene-level bulk RNA count task family.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/pilot-search-002/screening.json",
+      "initial_screen_origin": "parent source screen, independently checked against available source metadata",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE225173",
+      "pubmed_urls": [],
+      "data_license": "No dataset-specific redistribution license explicitly identified in inspected source metadata."
+    },
+    {
+      "rank": 7,
+      "accession": "GSE45326",
+      "title": "Identification of expressed and conserved human non-coding RNAs",
+      "organism": "Homo sapiens",
+      "geo_total_samples": 12,
+      "decision": "excluded_task_family",
+      "rationale": "Twelve tissue transcriptomes processed using Cufflinks to identify noncoding RNAs. No replicated independent two-group raw gene-count comparison established.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/pilot-search-002/screening.json",
+      "initial_screen_origin": "parent source screen, independently checked against available source metadata",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE45326",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/24344320/"
+      ],
+      "data_license": "No dataset-specific redistribution license explicitly identified in inspected source metadata."
+    },
+    {
+      "rank": 8,
+      "accession": "GSE249403",
+      "title": "Spatial mapping of RNA turnover kinetics in the mouse brain [Spatial NT-seq]",
+      "organism": "Mus musculus",
+      "geo_total_samples": 20,
+      "decision": "excluded_assay_and_domain",
+      "rationale": "Spatial RNA-turnover profiling of mouse brain, outside bulk family and primarily neuroscience.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/pilot-search-002/screening.json",
+      "initial_screen_origin": "parent source screen, independently checked against available source metadata",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE249403",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/42675226/"
+      ],
+      "data_license": "No dataset-specific redistribution license explicitly identified in inspected source metadata."
+    },
+    {
+      "rank": 9,
+      "accession": "GSE316928",
+      "title": "Characterizing the metabolomes of microglia, astrocytes and neurons in ageing and Alzheimer’s brains",
+      "organism": "Mus musculus",
+      "geo_total_samples": 35,
+      "decision": "excluded_withheld_primary_domain",
+      "rationale": "Primary question is brain cell metabolomes in aging and Alzheimer disease; neuroscience withheld.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/pilot-search-002/screening.json",
+      "initial_screen_origin": "parent source screen, independently checked against available source metadata",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE316928",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/42062482/"
+      ],
+      "data_license": "No dataset-specific redistribution license explicitly identified in inspected source metadata."
+    },
+    {
+      "rank": 10,
+      "accession": "GSE262644",
+      "title": "Long-term Tolerance to Islet Transplantation via Targeted Reduction of beta cell-specific T cells",
+      "organism": "Mus musculus",
+      "geo_total_samples": 8,
+      "decision": "excluded_assay",
+      "rationale": "GSE262644 SOFT describes single-cell profiling of islet transplantation/tolerance, not independent bulk RNA libraries.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/pilot-search-002/screening.json",
+      "initial_screen_origin": "parent source screen, independently checked against available source metadata",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE262644",
+      "pubmed_urls": [],
+      "geo_source": "data/raw/GSE262644/GSE262644_family.soft.gz",
+      "metadata_sha256": "08bbb64eb6fd4012920711f647e9e32d5b125d36c560487810eccbcd0f518aa3",
+      "original_supplement_urls": [
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE262nnn/GSE262644/suppl/GSE262644_RAW.tar",
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE262nnn/GSE262644/suppl/GSE262644_merged_data.h5ad",
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE262nnn/GSE262644/suppl/GSE262644_merged_data.rds.gz",
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE262nnn/GSE262644/suppl/GSE262644_merged_gene_markers.tsv.gz"
+      ],
+      "subseries_or_bioproject": [
+        "BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1092693"
+      ],
+      "data_license": "No dataset-specific redistribution license explicitly identified in inspected source metadata."
+    },
+    {
+      "rank": 11,
+      "accession": "GSE322576",
+      "title": "Inflammatory arthritis immune related adverse events represent a unique autoimmune disease entity primarily driven by T cells, but likely not autoantibodies",
+      "organism": "Homo sapiens",
+      "geo_total_samples": 38,
+      "decision": "excluded_primary_domain",
+      "rationale": "Primary question is immune-checkpoint-inhibitor inflammatory arthritis and systemic autoimmunity. Primary noninfectious inflammation, not a metabolic condition.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/pilot-search-002/screening.json",
+      "initial_screen_origin": "parent source screen, independently checked against available source metadata",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE322576",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/41920990/"
+      ],
+      "data_license": "No dataset-specific redistribution license explicitly identified in inspected source metadata."
+    },
+    {
+      "rank": 12,
+      "accession": "GSE325445",
+      "title": "Impaired Glycolysis Leads to Defective Efferocytosis and Impaired Plaque Resolution in Tet2 Clonal Hematopoiesis",
+      "organism": "Mus musculus",
+      "geo_total_samples": 2,
+      "decision": "excluded_assay",
+      "rationale": "Single-cell aortic profiling; two GEO samples do not supply replicated bulk gene-count groups.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/pilot-search-002/screening.json",
+      "initial_screen_origin": "parent source screen, independently checked against available source metadata",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE325445",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/42708224/"
+      ],
+      "data_license": "No dataset-specific redistribution license explicitly identified in inspected source metadata."
+    },
+    {
+      "rank": 13,
+      "accession": "GSE293993",
+      "title": "Nuclear myosin 1 regulates platelet activation and immune response in mice",
+      "organism": "Mus musculus",
+      "geo_total_samples": 12,
+      "decision": "excluded_withheld_primary_domain",
+      "rationale": "Primary question is hematopoietic differentiation and lineage regulation by nuclear myosin 1. Development/differentiation boundary remains explicit.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/pilot-search-002/screening.json",
+      "initial_screen_origin": "parent source screen, independently checked against available source metadata",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE293993",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/41262046/"
+      ],
+      "data_license": "No dataset-specific redistribution license explicitly identified in inspected source metadata."
+    },
+    {
+      "rank": 14,
+      "accession": "GSE100391",
+      "title": "Comprehensive analysis of adrenocortical steroidogenesis in human and mouse",
+      "organism": "Mus musculus; Homo sapiens",
+      "geo_total_samples": 136,
+      "decision": "excluded_count_representation",
+      "rationale": "GEO processing explicitly uses RSEM transcript quantification. A file named counts does not establish directly observed integer gene counts; no declared estimated-count import is in this pilot task.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/pilot-search-002/screening.json",
+      "initial_screen_origin": "parent source screen, independently checked against available source metadata",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE100391",
+      "pubmed_urls": [],
+      "geo_source": "data/raw/GSE100391/GSE100391_family.soft.gz",
+      "metadata_sha256": "1a5802a70ad1af55e7f6885ba0fbb03b495291bb14c62f62648a7ee743126475",
+      "original_supplement_urls": [
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE100nnn/GSE100391/suppl/GSE100391_H295R_expression.txt.gz",
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE100nnn/GSE100391/suppl/GSE100391_H295R_mirna.txt.gz",
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE100nnn/GSE100391/suppl/GSE100391_ZFP36L2counts.txt.gz"
+      ],
+      "subseries_or_bioproject": [
+        "BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA391696",
+        "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRP110270"
+      ],
+      "data_license": "No dataset-specific redistribution license explicitly identified in inspected source metadata."
+    },
+    {
+      "rank": 15,
+      "accession": "GSE248687",
+      "title": "Mitochondrial regulation of bone homeostasis via mitochondria transfer [II]",
+      "organism": "Mus musculus",
+      "geo_total_samples": 6,
+      "decision": "excluded_count_representation",
+      "rationale": "Deposited workbook comes from StringTie/ballgown reconstructed transcript abundance and FPKM, with derived count values. No independently established direct raw integer gene-count matrix.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/pilot-search-002/screening.json",
+      "initial_screen_origin": "parent source screen, independently checked against available source metadata",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE248687",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/38877020/"
+      ],
+      "geo_source": "data/raw/GSE248687/GSE248687_family.soft.gz",
+      "metadata_sha256": "0b39f6ac87b2f0d24483bd0f8478b826eca5a5d63ef54a818cb6fbcb9cbbab30",
+      "original_supplement_urls": [
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE248nnn/GSE248687/suppl/GSE248687_1_genes_fpkm_expression.xlsx"
+      ],
+      "subseries_or_bioproject": [
+        "BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1045595"
+      ],
+      "data_license": "No dataset-specific redistribution license explicitly identified in inspected source metadata."
+    },
+    {
+      "rank": 16,
+      "accession": "GSE254695",
+      "title": "Eicosapentaenoic acid induces an anti-inflammatory transcriptomic landscape in T cells implicating a pathway independent of triglyceride lowering in cardiovascular risk reduction [RNA-seq]",
+      "organism": "Homo sapiens",
+      "geo_total_samples": 32,
+      "decision": "provisionally_eligible",
+      "rationale": "Original HTSeq gene-fragment integer counts, eight matched donors and exact batch/condition metadata; main paper explicitly reports CPT1A RNA-seq induction after EPA. Primary cardiovascular-risk/fatty-acid question with immune mechanism overlap.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/pilot-search-002/screening.json",
+      "initial_screen_origin": "parent source screen, independently checked against available source metadata",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE254695",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/40139879/"
+      ],
+      "geo_source": "data/raw/GSE254695/GSE254695_family.soft.gz",
+      "metadata_sha256": "632871dd842568087e53af8019d4d2fa5e74660184bfda06e3f8b5044c251d29",
+      "original_supplement_urls": [
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE254nnn/GSE254695/suppl/GSE254695_all_samples.fragments_per_gene.txt.gz"
+      ],
+      "subseries_or_bioproject": [
+        "SubSeries of: GSE254749",
+        "BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1071538"
+      ],
+      "data_license": "No dataset-specific redistribution license explicitly identified in inspected source metadata.",
+      "paper": {
+        "pmid": "40139879",
+        "pmcid": "PMC12013851",
+        "doi": "10.1016/j.jacbts.2024.09.002",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12013851/",
+        "local_full_text": "data/raw/GSE254695/PMC12013851.xml",
+        "license": "CC BY4.0 explicitly stated in full article"
+      },
+      "bulk_n_total": 32,
+      "primary_comparison_n": {
+        "EPA100": 8,
+        "EtOH": 8,
+        "independent_donors": 8,
+        "pairs": 8
+      },
+      "selected_count_source": {
+        "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE254nnn/GSE254695/suppl/GSE254695_all_samples.fragments_per_gene.txt.gz",
+        "file": "data/raw/GSE254695/GSE254695_all_samples.fragments_per_gene.txt.gz",
+        "format": "gzip TSV; feature ID then32 integer count columns",
+        "sha256": "7d7bdd61adaa78366956b35cc51a148654626522ded01adfff4f6b5918e2e008"
+      },
+      "contrast": "100 micromolar EPA versus ethanol vehicle in nonactivated CD4+ T cells after48hours",
+      "pairing_covariates": "Eight donor pairs; sequencing batch1/2 identifiable but highly unbalanced. Six female/two male donors per paper, no individual sex mapping; donor term accounts for fixed donor attributes.",
+      "annotation": {
+        "row_id": "unversioned human Ensembl gene IDs",
+        "assembly": "GRCh38",
+        "release": "Ensembl105",
+        "count_program": "HTSeq0.12.4",
+        "reference_file": "data/raw/GSE254695/Homo_sapiens.GRCh38.105.gtf.gz",
+        "reference_url": "https://ftp.ensembl.org/pub/release-105/gtf/homo_sapiens/Homo_sapiens.GRCh38.105.gtf.gz"
+      },
+      "primary_gene_claim": {
+        "gene": "CPT1A",
+        "count_id": "ENSG00000110090",
+        "direction": "higher after EPA than vehicle",
+        "location": "Results: Transcriptomic analysis of EPA exposed nonactivated CD4+ T cells; RNA-seq paragraph naming CPT1A/SLC25A20/ACADVL/ACAA2, and subsequent EPA upregulated-gene paragraph",
+        "basis": "First individually named gene in the explicit RNA-seq shared-upregulated list. Figure1B is a separate qPCR result and is not substituted for RNA-seq evidence."
+      },
+      "sample_mapping": "data/screening/domain-notes/metabolic_endocrine_cardiovascular/GSE254695_sample_mapping.tsv",
+      "count_validation": "data/raw/GSE254695/count_validation.json",
+      "primary_area_rationale": "Study tests fatty-acid effects motivated by cardiovascular risk reduction; CD4 immunomodulation is a secondary immune mechanism. Primary-domain assignment remains for curator sign-off.",
+      "uncertainties": [
+        "Batch identification depends on one cross-batch donor; record sensitivity/estimability concerns explicitly.",
+        "Published RNA analysis restricted to protein-coding genes using Ensembl105 biotype; full deposited matrix includes other biotypes. Independent reference must explicitly decide and document feature filtering.",
+        "Blood-bank donors are anonymous; exact ages and individual sex mapping are not available.",
+        "Shared donors also contribute ATAC assays in the linked study; these are not extra independent RNA subjects."
+      ]
+    },
+    {
+      "rank": 17,
+      "accession": "GSE146470",
+      "title": "The lipid handling capacity of subcutaneous fat is programmed by mTORC2 during development",
+      "organism": "Mus musculus",
+      "geo_total_samples": 18,
+      "decision": "excluded_withheld_primary_domain",
+      "rationale": "Primary question is mTORC2 programming of adipocyte differentiation during development; withheld development/differentiation boundary.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/pilot-search-002/screening.json",
+      "initial_screen_origin": "parent source screen, independently checked against available source metadata",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE146470",
+      "pubmed_urls": [],
+      "data_license": "No dataset-specific redistribution license explicitly identified in inspected source metadata."
+    },
+    {
+      "rank": 18,
+      "accession": "GSE73697",
+      "title": "Genome-wide RNA-sequencing of mouse islets 48 hour after transduction with adenoviruses expressing either GFP (control), or constitutively active forms of the transcription factors, Nfatc1 or Nfatc2.",
+      "organism": "Mus musculus",
+      "geo_total_samples": 15,
+      "decision": "excluded_count_representation",
+      "rationale": "GEO specifies RSEM quantification and median-by-ratio normalization. Deposited expression/posterior-probability workbook is not an established raw integer gene-count matrix.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/pilot-search-002/screening.json",
+      "initial_screen_origin": "parent source screen, independently checked against available source metadata",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE73697",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/27935966/"
+      ],
+      "geo_source": "data/raw/GSE73697/GSE73697_family.soft.gz",
+      "metadata_sha256": "09298fa88470c48ab557a61ce809cda635a60df93d31e8c0ce7b36ba497b06b4",
+      "original_supplement_urls": [
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE73nnn/GSE73697/suppl/GSE73697_Keller_et_al_2015_Supplementry_Table_1.xlsx.gz"
+      ],
+      "subseries_or_bioproject": [
+        "BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA297681",
+        "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRP064419"
+      ],
+      "data_license": "No dataset-specific redistribution license explicitly identified in inspected source metadata."
+    },
+    {
+      "rank": 19,
+      "accession": "GSE317301",
+      "title": "Repurposing Resmetirom suppresses MASH-associated hepatocellular carcinoma, with  mechanistic implications of MDK/LRP1-mediated metabolic reprogramming and immunosuppression",
+      "organism": "Mus musculus",
+      "geo_total_samples": 14,
+      "decision": "excluded_primary_domain",
+      "rationale": "Primary question is treatment of MASH-associated hepatocellular carcinoma. Oncology primary question despite metabolic mechanism.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/pilot-search-002/screening.json",
+      "initial_screen_origin": "parent source screen, independently checked against available source metadata",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE317301",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/41525571/"
+      ],
+      "data_license": "No dataset-specific redistribution license explicitly identified in inspected source metadata."
+    },
+    {
+      "rank": 20,
+      "accession": "GSE212559",
+      "title": "Group-specific cellular metabolism in Medulloblastoma",
+      "organism": "Homo sapiens",
+      "geo_total_samples": 6,
+      "decision": "excluded_primary_domain",
+      "rationale": "Primary question is medulloblastoma subgroup metabolism. Oncology primary domain.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/pilot-search-002/screening.json",
+      "initial_screen_origin": "parent source screen, independently checked against available source metadata",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE212559",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/37277823/"
+      ],
+      "data_license": "No dataset-specific redistribution license explicitly identified in inspected source metadata."
+    },
+    {
+      "rank": 21,
+      "accession": "GSE133833",
+      "title": "Allele-specific NKX2-5 binding underlies multiple genetic associations with human electrocardiographic traits",
+      "organism": "Homo sapiens",
+      "geo_total_samples": 32,
+      "decision": "excluded_task_family",
+      "rationale": "GEO reports allele-specific binding in a seven-person pedigree, with RNA data reanalyzed from GSE125540 and no clear independent replicated two-group expression contrast. GSE133833 supplements are peak/occupancy files; cell differentiation comparison would also cross the withheld boundary.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/pilot-search-extension-003/screening.json",
+      "initial_screen_origin": "continuation source screen",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE133833",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/31570892/"
+      ],
+      "geo_source": "data/raw/GSE133833/GSE133833_family.soft.txt",
+      "metadata_sha256": "01bc3849234514b5b20f9c47ee272911127b45bab6d907f251831d5a90a80e17",
+      "original_supplement_urls": [
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE133nnn/GSE133833/suppl/GSE133833_ATAC_iPSC-CM.bed.gz",
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE133nnn/GSE133833/suppl/GSE133833_ATAC_iPSC.bed.gz",
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE133nnn/GSE133833/suppl/GSE133833_H3K27ac_iPSC-CM.bed.gz",
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE133nnn/GSE133833/suppl/GSE133833_H3K27ac_iPSC.bed.gz",
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE133nnn/GSE133833/suppl/GSE133833_NKX22-5.bed.gz",
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE133nnn/GSE133833/suppl/GSE133833_RAW.tar",
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE133nnn/GSE133833/suppl/GSE133833_RNA_iPSC-CM_filtered_raw_counts.txt.gz",
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE133nnn/GSE133833/suppl/GSE133833_RNA_iPSCs_filtered_raw_counts.txt.gz"
+      ],
+      "subseries_or_bioproject": [
+        "Reanalysis of: GSM3576768",
+        "Reanalysis of: GSM3576769",
+        "Reanalysis of: GSM3576772",
+        "Reanalysis of: GSM3576775",
+        "Reanalysis of: GSM3576776",
+        "Reanalysis of: GSM3576777",
+        "Reanalysis of: GSM3576778",
+        "Reanalysis of: GSM3576780",
+        "Reanalysis of: GSM3576781",
+        "Reanalysis of: GSM3576784",
+        "Reanalysis of: GSM3576785",
+        "Reanalysis of: GSM3576766",
+        "Reanalysis of: GSM3576767",
+        "Reanalysis of: GSM3576770",
+        "Reanalysis of: GSM3576771",
+        "Reanalysis of: GSM3576773",
+        "Reanalysis of: GSM3576774",
+        "Reanalysis of: GSM3576779",
+        "Reanalysis of: GSM3576782",
+        "Reanalysis of: GSM3576783",
+        "Reanalysis of: GSM3576786",
+        "Reanalysis of: GSM3576860",
+        "Reanalysis of: GSM3576862",
+        "Reanalysis of: GSM3576863",
+        "Reanalysis of: GSM3576864",
+        "Reanalysis of: GSM3576869",
+        "Reanalysis of: GSM3576870",
+        "Reanalysis of: GSM3576871",
+        "Reanalysis of: GSM3576872",
+        "Reanalysis of: GSM3576873",
+        "Reanalysis of: GSM3576874",
+        "Reanalysis of: GSM3576877",
+        "Reanalysis of: GSM3576883",
+        "Reanalysis of: GSM3576884",
+        "Reanalysis of: GSM3576889",
+        "Reanalysis of: GSM3576890",
+        "Reanalysis of: GSM3576892",
+        "Reanalysis of: GSM3576900",
+        "Reanalysis of: GSM3576901",
+        "Reanalysis of: GSM3576903",
+        "Reanalysis of: GSM3576905",
+        "Reanalysis of: GSM3576906",
+        "Reanalysis of: GSM3576859",
+        "Reanalysis of: GSM3576861",
+        "Reanalysis of: GSM3576865",
+        "Reanalysis of: GSM3576866",
+        "Reanalysis of: GSM3576867",
+        "Reanalysis of: GSM3576868",
+        "Reanalysis of: GSM3576875",
+        "Reanalysis of: GSM3576876",
+        "Reanalysis of: GSM3576878",
+        "Reanalysis of: GSM3576879",
+        "Reanalysis of: GSM3576880",
+        "Reanalysis of: GSM3576881",
+        "Reanalysis of: GSM3576882",
+        "Reanalysis of: GSM3576885",
+        "Reanalysis of: GSM3576886",
+        "Reanalysis of: GSM3576887",
+        "Reanalysis of: GSM3576888",
+        "Reanalysis of: GSM3576891",
+        "Reanalysis of: GSM3576893",
+        "Reanalysis of: GSM3576894",
+        "Reanalysis of: GSM3576895",
+        "Reanalysis of: GSM3576896",
+        "Reanalysis of: GSM3576897",
+        "Reanalysis of: GSM3576898",
+        "Reanalysis of: GSM3576899",
+        "Reanalysis of: GSM3576902",
+        "Reanalysis of: GSM3576904",
+        "Reanalysis of: GSM3576805",
+        "Reanalysis of: GSM3576810",
+        "Reanalysis of: GSM3576811",
+        "Reanalysis of: GSM3576812",
+        "Reanalysis of: GSM3576813",
+        "Reanalysis of: GSM3576814",
+        "Reanalysis of: GSM3576816",
+        "Reanalysis of: GSM3576818",
+        "Reanalysis of: GSM3576820",
+        "Reanalysis of: GSM3576821",
+        "Reanalysis of: GSM3576824",
+        "Reanalysis of: GSM3576827",
+        "Reanalysis of: GSM3576828",
+        "Reanalysis of: GSM3576829",
+        "Reanalysis of: GSM3576830",
+        "Reanalysis of: GSM3576832",
+        "Reanalysis of: GSM3576833",
+        "Reanalysis of: GSM3576835",
+        "Reanalysis of: GSM3576837",
+        "Reanalysis of: GSM3576839",
+        "Reanalysis of: GSM3576841",
+        "Reanalysis of: GSM3576842",
+        "Reanalysis of: GSM3576844",
+        "Reanalysis of: GSM3576845",
+        "Reanalysis of: GSM3576847",
+        "Reanalysis of: GSM3576848",
+        "Reanalysis of: GSM3576854",
+        "Reanalysis of: GSM3576855",
+        "Reanalysis of: GSM3576858",
+        "Reanalysis of: GSM3576803",
+        "Reanalysis of: GSM3576804",
+        "Reanalysis of: GSM3576806",
+        "Reanalysis of: GSM3576807",
+        "Reanalysis of: GSM3576808",
+        "Reanalysis of: GSM3576809",
+        "Reanalysis of: GSM3576815",
+        "Reanalysis of: GSM3576817",
+        "Reanalysis of: GSM3576819",
+        "Reanalysis of: GSM3576822",
+        "Reanalysis of: GSM3576823",
+        "Reanalysis of: GSM3576825",
+        "Reanalysis of: GSM3576826",
+        "Reanalysis of: GSM3576831",
+        "Reanalysis of: GSM3576834",
+        "Reanalysis of: GSM3576836",
+        "Reanalysis of: GSM3576838",
+        "Reanalysis of: GSM3576840",
+        "Reanalysis of: GSM3576843",
+        "Reanalysis of: GSM3576846",
+        "Reanalysis of: GSM3576849",
+        "Reanalysis of: GSM3576850",
+        "Reanalysis of: GSM3576851",
+        "Reanalysis of: GSM3576852",
+        "Reanalysis of: GSM3576853",
+        "Reanalysis of: GSM3576856",
+        "Reanalysis of: GSM3576857",
+        "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRP107882",
+        "BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA554117"
+      ],
+      "data_license": "No dataset-specific redistribution license explicitly identified in inspected source metadata."
+    },
+    {
+      "rank": 22,
+      "accession": "GSE334407",
+      "title": "Physiologically relevant media are associated with overlapping metabolic responses in primary human hepatocytes and Huh7 cells",
+      "organism": "Homo sapiens",
+      "geo_total_samples": 30,
+      "decision": "unresolved_primary_gene_claim",
+      "rationale": "Clean deposited featureCounts matrices and five primary-hepatocyte donors are available. Main RNA-seq Results3.7 and supplementary Figure S1 report pathway enrichment; no unambiguous individually named RNA differential-expression claim was found. Do not substitute a pathway claim for the required gene-level task.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/pilot-search-extension-003/screening.json",
+      "initial_screen_origin": "continuation source screen",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE334407",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/42397153/"
+      ],
+      "geo_source": "data/raw/GSE334407/GSE334407_family.soft.txt",
+      "metadata_sha256": "abbfbfdfd4fe3dc95d8d663696dbf2347d9ff600a76e1a915e8127d178fd1cc4",
+      "original_supplement_urls": [
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE334nnn/GSE334407/suppl/GSE334407_Huh7_raw_counts.txt.gz",
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE334nnn/GSE334407/suppl/GSE334407_PHH_raw_counts.txt.gz"
+      ],
+      "subseries_or_bioproject": [
+        "BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1474965"
+      ],
+      "data_license": "No dataset-specific redistribution license explicitly identified in inspected source metadata."
+    },
+    {
+      "rank": 23,
+      "accession": "GSE96566",
+      "title": "BET bromodomain inhibition",
+      "organism": "Homo sapiens; Mus musculus",
+      "geo_total_samples": 33,
+      "decision": "provisionally_eligible",
+      "rationale": "Paper/GEO explicitly describe raw gene counts generated by featureCounts. TAC-JQ1 versus TAC-vehicle has three independent mice per group and Nppb direction in Figure3C. Original unique XLOC identifiers are retained; mixed/multiple gene annotations require explicit analyst eligibility review.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/pilot-search-extension-003/screening.json",
+      "initial_screen_origin": "continuation source screen",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE96566",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/28515341/"
+      ],
+      "geo_source": "data/raw/GSE96566/GSE96566_family.soft.txt",
+      "metadata_sha256": "4d0f551fe3e40abf6a8c918a96a86bccdc167163af95957608bde179f32e7c07",
+      "original_supplement_urls": [],
+      "subseries_or_bioproject": [
+        "SuperSeries of: GSE96560",
+        "SuperSeries of: GSE96561",
+        "BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA379010"
+      ],
+      "data_license": "No dataset-specific redistribution license explicitly identified in inspected source metadata.",
+      "selected_subseries": "GSE96561",
+      "paper": {
+        "pmid": "28515341",
+        "pmcid": "PMC5544253",
+        "doi": "10.1126/scitranslmed.aah5084",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5544253/",
+        "local_full_text": "data/raw/GSE96566/PMC5544253.html",
+        "license": "Public author manuscript accessible. No unrestricted article redistribution license established; EuropePMC labels article non-OA."
+      },
+      "bulk_n_total": 33,
+      "selected_source_file_n": 15,
+      "mouse_bulk_n_total": 21,
+      "primary_comparison_n": {
+        "TAC_JQ1": 3,
+        "TAC_veh": 3,
+        "independent_mice": 6
+      },
+      "selected_count_source": {
+        "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE96nnn/GSE96561/suppl/GSE96561_MI_TAC_raw_counts.txt.gz",
+        "file": "data/raw/GSE96566/GSE96561_MI_TAC_raw_counts.txt.gz",
+        "format": "gzip TSV; original XLOC ID, gene annotation and locus followed by15 integer count columns",
+        "sha256": "132416bd815ac7f03e5aff33c03861c42181965db57c9d7415c2f1c4ea1f0e1d"
+      },
+      "contrast": "JQ1 versus vehicle in TAC-stressed mouse left ventricles",
+      "pairing_covariates": "Independent age-matched male C57BL/6J mice, unpaired. No individual batch/cage covariates reported.",
+      "annotation": {
+        "row_id": "unique original XLOC identifiers with gene and locus annotation columns",
+        "assembly": "mm10",
+        "release": "GENCODE mouse vM4 with ENSMUSG00000092329/Gm20388 removed before counting per source",
+        "count_program": "featureCounts, Subread version not stated",
+        "reference_file": "data/raw/GSE96566/gencode.vM4.annotation.gtf.gz",
+        "reference_url": "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M4/gencode.vM4.annotation.gtf.gz",
+        "reference_note": "Downloaded unmodified release archive; not represented as the authors modified GTF. Original XLOC-to-symbol/locus mapping is authoritative for the deposited matrix."
+      },
+      "primary_gene_claim": {
+        "gene": "Nppb",
+        "count_id": "XLOC_022903",
+        "original_locus": "chr4:147985787-147987205",
+        "direction": "lower in TAC-JQ1 than TAC-vehicle",
+        "location": "Figure3C left TAC plot, named Nppb red stress induction and blue JQ1 reversal; accompanying RNA-seq Results and caption",
+        "basis": "First named RNA-seq callout when reading Figure3C upper-to-lower; source figure archived and visually checked. Earlier Figure1I is qPCR, not counted as RNA-seq evidence."
+      },
+      "sample_mapping": "data/screening/domain-notes/metabolic_endocrine_cardiovascular/GSE96566_sample_mapping.tsv",
+      "feature_annotations": "data/screening/domain-notes/metabolic_endocrine_cardiovascular/GSE96566_feature_annotations.tsv",
+      "count_validation": "data/raw/GSE96566/count_validation.json",
+      "primary_area_rationale": "Treatment of cardiac pressure-overload heart failure; inflammatory/profibrotic pathways are mechanisms within the cardiovascular question.",
+      "uncertainties": [
+        "577 rows carry multiple gene names and 17 repeated-symbol excesses exist despite unique XLOC IDs. Analyst must adjudicate gene-level eligibility; ambiguous rows cannot be arbitrarily renamed or merged.",
+        "XLOC numbering differs in the separately deposited Sham-only file. Never join those files by XLOC ID; the proposed comparison needs only MI_TAC_raw_counts.",
+        "GEO describes TAC harvest at20weeks after post-op week4 plus6weeks of treatment; main Figure1 protocol describes dosing fromday18 toweek8. Source timing discrepancy remains explicit and is not silently reconciled.",
+        "Paper Figure3A labels an MI-JQ1 replicate4 whereas deposited MI data/Figure3B show3; proposed TAC comparison has3 pergroup consistently and excludes MI.",
+        "Human iPSC-derived cardiomyocyte assays and reused external cell-signature datasets are excluded from this task."
+      ]
+    },
+    {
+      "rank": 24,
+      "accession": "GSE160940",
+      "title": "Oct1 cooperates with Smad transcription factors to promote mesodermal lineage specification [bulk RNA-seq]",
+      "organism": "Mus musculus",
+      "geo_total_samples": 18,
+      "decision": "excluded_withheld_primary_domain",
+      "rationale": "Primary question is mesodermal lineage specification and differentiation; withheld from workflow development.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/pilot-search-extension-003/screening.json",
+      "initial_screen_origin": "continuation source screen",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE160940",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/37071732/"
+      ],
+      "data_license": "No dataset-specific redistribution license explicitly identified in inspected source metadata."
+    },
+    {
+      "rank": 25,
+      "accession": "GSE288795",
+      "title": "The geroprotectors trametinib and rapamycin combine additively to extend mouse healthspan and lifespan",
+      "organism": "Mus musculus",
+      "geo_total_samples": 111,
+      "decision": "unresolved_primary_domain",
+      "rationale": "Primary experiment tests lifespan/healthspan geroprotection with rapamycin/trametinib and age-related kidney/muscle/spleen expression. No primary metabolic, endocrine or cardiovascular condition was established. This is a provisional domain-curation decision, not an assay-invalidity claim.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/pilot-search-extension-003/screening.json",
+      "initial_screen_origin": "continuation source screen",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE288795",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/40437307/"
+      ],
+      "geo_source": "data/raw/GSE288795/GSE288795_series.soft.txt",
+      "metadata_sha256": "f41d0f2f99549da379e21476480d33776b6d7d34447a5eb96e90930727dc3992",
+      "original_supplement_urls": [
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE288nnn/GSE288795/suppl/GSE288795_Gkioni_et_al.__2025_RNA_seq_count_data.xlsx",
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE288nnn/GSE288795/suppl/GSE288795_Sup_Table_2.xlsx"
+      ],
+      "subseries_or_bioproject": [
+        "BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1219486"
+      ],
+      "data_license": "No dataset-specific redistribution license explicitly identified in inspected source metadata."
+    },
+    {
+      "rank": 26,
+      "accession": "GSE118942",
+      "title": "Separation of breast cancer and organ microenvironment transcriptomes in metastases",
+      "organism": "Homo sapiens; Mus musculus",
+      "geo_total_samples": 128,
+      "decision": "excluded_primary_domain",
+      "rationale": "Primary question is breast-cancer metastasis and organ microenvironment; oncology.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/pilot-search-extension-003/screening.json",
+      "initial_screen_origin": "continuation source screen",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE118942",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/30841919/",
+        "https://pubmed.ncbi.nlm.nih.gov/32001757/"
+      ],
+      "data_license": "No dataset-specific redistribution license explicitly identified in inspected source metadata."
+    },
+    {
+      "rank": 27,
+      "accession": "GSE326016",
+      "title": "A single-cell atlas of diabetes-associated remodeling in the human corneal limbus",
+      "organism": "Homo sapiens",
+      "geo_total_samples": 6,
+      "decision": "excluded_assay",
+      "rationale": "Human diabetic limbus single-cell atlas, outside the bulk RNA task family.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/pilot-search-extension-003/screening.json",
+      "initial_screen_origin": "continuation source screen",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE326016",
+      "pubmed_urls": [],
+      "data_license": "No dataset-specific redistribution license explicitly identified in inspected source metadata."
+    },
+    {
+      "rank": 28,
+      "accession": "GSE186016",
+      "title": "Transcriptomic analysis of Francisella tularensis infected lungs from human AT-1 receptor expressing mice I",
+      "organism": "Mus musculus",
+      "geo_total_samples": 12,
+      "decision": "not_investigated_per_task_restriction",
+      "rationale": "Explicit parent instruction prohibited investigation of this off-domain infection record following an automatic safety-review block. No source retrieval, replacement infection research, or scientific eligibility adjudication performed for this rank.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/pilot-search-extension-003/screening.json",
+      "initial_screen_origin": "continuation source screen",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE186016",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/37266014/"
+      ]
+    },
+    {
+      "rank": 29,
+      "accession": "GSE132730",
+      "title": "Design logic of hypothalamus development mapped by single-cell RNA-seq",
+      "organism": "Mus musculus",
+      "geo_total_samples": 8,
+      "decision": "excluded_assay_and_withheld_domain",
+      "rationale": "Single-cell hypothalamus developmental atlas; outside bulk family and withheld development/neuroscience.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/pilot-search-extension-003/screening.json",
+      "initial_screen_origin": "continuation source screen",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE132730",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/32499648/",
+        "https://pubmed.ncbi.nlm.nih.gov/32442405/",
+        "https://pubmed.ncbi.nlm.nih.gov/36209152/",
+        "https://pubmed.ncbi.nlm.nih.gov/39366958/",
+        "https://pubmed.ncbi.nlm.nih.gov/40497964/"
+      ],
+      "data_license": "No dataset-specific redistribution license explicitly identified in inspected source metadata."
+    },
+    {
+      "rank": 30,
+      "accession": "GSE305091",
+      "title": "Tet2 modulates ER stress responses, β cell death, and autoimmunity in diabetes [scRNA-seq]",
+      "organism": "Mus musculus",
+      "geo_total_samples": 6,
+      "decision": "excluded_assay",
+      "rationale": "Single-cell islet study, outside bulk RNA task family.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/pilot-search-extension-003/screening.json",
+      "initial_screen_origin": "continuation source screen",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE305091",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/41782826/"
+      ],
+      "data_license": "No dataset-specific redistribution license explicitly identified in inspected source metadata."
+    },
+    {
+      "rank": 31,
+      "accession": "GSE146816",
+      "title": "Comparative transcriptomic analyses of developing melanocortin neurons reveal new regulators for the anorexigenic neuron identity",
+      "organism": "Mus musculus",
+      "geo_total_samples": 7,
+      "decision": "excluded_withheld_primary_domain",
+      "rationale": "Primary question is embryonic melanocortin neuronal identity and development; withheld development/neuroscience.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/pilot-search-extension-003/screening.json",
+      "initial_screen_origin": "continuation source screen",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE146816",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/32213554/"
+      ],
+      "data_license": "No dataset-specific redistribution license explicitly identified in inspected source metadata."
+    },
+    {
+      "rank": 32,
+      "accession": "GSE218522",
+      "title": "Gene expression following transverse aortic constriction in mice housed under normoxic or hypoxic conditions",
+      "organism": "Mus musculus",
+      "geo_total_samples": 24,
+      "decision": "provisionally_eligible",
+      "rationale": "Raw integer gene-symbol featureCounts matrix, exact numeric-library metadata bridge, six independent mice per group and explicit Myh6 RNA claim for hypoxia versus normoxia after TAC. Main and supplementary source material accessible.",
+      "enrolled": false,
+      "human_approved": false,
+      "source_frame": "data/screening/pilot-search-extension-003/screening.json",
+      "initial_screen_origin": "continuation source screen",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE218522",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/38293923/"
+      ],
+      "geo_source": "data/raw/GSE218522/GSE218522_family.soft.txt",
+      "metadata_sha256": "47ff1620914b2b5ab1dedbde37af335b64d0357e58baf5e3deb8d16c2d4b51a6",
+      "original_supplement_urls": [
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE218nnn/GSE218522/suppl/GSE218522_RawCountsAnnotated.xlsx"
+      ],
+      "subseries_or_bioproject": [
+        "BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA904231"
+      ],
+      "data_license": "No dataset-specific redistribution license explicitly identified in inspected source metadata.",
+      "paper": {
+        "pmid": "38293923",
+        "pmcid": "PMC11056135",
+        "doi": "10.1161/JAHA.123.033553",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11056135/",
+        "local_full_text": "data/raw/GSE218522/PMC11056135.xml",
+        "supplements": "data/raw/GSE218522/PMC11056135_supplementary_files.zip",
+        "license": "CC BY-NC-ND4.0 stated in article; original downloaded article/supplements preserved without adaptation."
+      },
+      "bulk_n_total": 24,
+      "primary_comparison_n": {
+        "Hypoxia_TAC": 6,
+        "Normoxia_TAC": 6,
+        "independent_mice": 12
+      },
+      "selected_count_source": {
+        "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE218nnn/GSE218522/suppl/GSE218522_RawCountsAnnotated.xlsx",
+        "file": "data/raw/GSE218522/GSE218522_RawCountsAnnotated.xlsx",
+        "format": "Excel RawCounts sheet; row2 numeric library IDs; A3:A40842 original gene symbols; B3:Y40842 integer counts",
+        "sha256": "8b29fd0b66c0297285ffd3e54bbe0864f5b6d6b36ad38cf346b4ad3df627679d"
+      },
+      "contrast": "Hypoxia versus normoxia among TAC-operated mice, 3days after surgery",
+      "pairing_covariates": "Independent terminal male C57BL/6J mice; no pairing. Surgery/time/sex/strain fixed in proposed subset. Individual age/batch/cage data unavailable.",
+      "annotation": {
+        "row_id": "unique original mouse gene symbols",
+        "assembly": "GRCm39",
+        "release": null,
+        "release_note": "Exact gene-annotation release/GTF not stated in main paper, DataS1 or GEO. Preserve original gene-symbol identifiers.",
+        "count_program": "featureCounts/subread2.0.0; STAR2.7.3a; megSAP v0.2-777-g581100f2 rc_annotate"
+      },
+      "primary_gene_claim": {
+        "gene": "Myh6",
+        "count_id": "Myh6",
+        "direction": "higher in Hypoxia_TAC than Normoxia_TAC",
+        "location": "Results subsection Hypoxia Attenuates the Transcriptional Response..., first named RNA-seq gene; Figure4 panelIV top bar (red upregulation)",
+        "basis": "First named gene in the relevant RNA-seq subsection, with exact group direction verified visually in Figure4. Earlier Figure1 ratio/qPCR endpoint at4weeks is a different assay/timepoint."
+      },
+      "sample_mapping": "data/screening/domain-notes/metabolic_endocrine_cardiovascular/GSE218522_sample_mapping.tsv",
+      "count_validation": "data/raw/GSE218522/count_validation.json",
+      "uncertainties": [
+        "GEO description identifies library numbers; two Hypoxia_TAC samples swap position between Excel and GEO ordering. Join by ID only.",
+        "Raw counts use gene symbols and exact original annotation release is unstated.",
+        "Main article describes randomization based on allocation in cages but individual cage/chamber batches are not supplied.",
+        "RNA-seq endpoint is3days, distinct from4week qPCR/functional endpoints and the separately analyzed human LVAD cohort."
+      ]
+    }
+  ],
+  "analysis_performed": "Source, format, integer, ID, cardinality and covariate matrix-rank checks only; no normalization, differential-expression fitting, agent evaluation or claim-outcome evaluation."
+}

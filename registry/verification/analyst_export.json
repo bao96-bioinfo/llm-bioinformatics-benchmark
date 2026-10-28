@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "purpose": "fresh_download_check",
+  "studies": 10,
+  "bytes": 14702796,
+  "python_isolated_mode": true,
+  "dependencies": "stdlib only; no installed ai4de, Git or original working directory",
+  "compressed_inputs_verified": true,
+  "visual_check": "not performed: browser policy blocks local file URLs",
+  "ready_to_invite": false,
+  "files": {
+    "build/analyst-preview-002.zip": "8a213633d155f1e323636aa3b58d7afed071feb9a9c52ffb3d89ef4f51b4729f",
+    "build/analyst-preview-002/manifest.json": "91d6ed5ebc92c58affd1f81ea003cac42d37847610388489105f7dc7f89d9d54"
+  }
+}

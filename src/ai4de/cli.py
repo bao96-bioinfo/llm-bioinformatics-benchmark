@@ -55,7 +55,7 @@ def main(argv=None):
                               'configurations': protocol['configurations'],
                               'deferred_configurations': protocol.get('deferred_configurations', []),
                               'episodes_per_fully_eligible_study': len(protocol['conditions']) * len(protocol['configurations']) * protocol['repetitions'],
-                              'registry': json.loads((ROOT/'registry/studies.json').read_text())}, indent=2))
+                              'registry': json.loads((ROOT/'registry/pilot_studies.json').read_text())}, indent=2))
         elif args.command == 'preflight':
             report = preflight(protocol, args.output, execute=args.execute, provider=args.provider)
             print(json.dumps({'report': str(args.output/'preflight.json'), 'records': [
@@ -106,11 +106,19 @@ def main(argv=None):
                     scores.append(score_episode(run, row['case_path']))
             args.output.mkdir(parents=True, exist_ok=False)
             write_new_json(args.output/'scores.json', scores)
-            write_new_json(args.output/'summary.json', summarize(schedule, scores))
+            if protocol.get('suite') in ('supplementary','omitted_pairing'):
+                from .challenges import summarize_challenges
+                summary=summarize_challenges(protocol,schedule,scores)
+            else:summary=summarize(schedule,scores)
+            write_new_json(args.output/'summary.json', summary)
             print(json.dumps({'scored_records': len(scores), 'summary': str(args.output/'summary.json')}))
         elif args.command == 'plot':
             from .plotting import plot_overview
-            files = plot_overview(json.loads(args.summary.read_text()), args.output)
+            summary=json.loads(args.summary.read_text())
+            if protocol.get('suite') in ('supplementary','omitted_pairing'):
+                from .plotting import plot_challenge_panel
+                files=[p for c in protocol['conditions'] if c['id']!=c['control_id'] for p in plot_challenge_panel(c['id'],summary,args.output)]
+            else:files = plot_overview(summary, args.output)
             print(json.dumps({'files': [str(f) for f in files], 'status': 'exported' if files else 'no_empirical_results'}))
     except (ValueError, OSError, KeyError) as exc:
         print(json.dumps({'error': type(exc).__name__, 'message': str(exc)}))

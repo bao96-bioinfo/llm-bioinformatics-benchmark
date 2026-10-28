@@ -1,0 +1,200 @@
+{
+  "schema_version": 1,
+  "study_id": "GSE194273",
+  "domain": "aging_senescence",
+  "role": "pilot_new",
+  "data_kind": "observed_study",
+  "frozen_rank": 41,
+  "condition_a": "selp_low",
+  "condition_b": "selp_high",
+  "count_kind": "raw_integer",
+  "design_terms": [
+    {
+      "name": "pair",
+      "kind": "categorical"
+    },
+    {
+      "name": "condition",
+      "kind": "categorical"
+    }
+  ],
+  "paired_by": "pair",
+  "drop_features": [
+    "N_unmapped",
+    "N_multimapping",
+    "N_noFeature",
+    "N_ambiguous"
+  ],
+  "source_claim": {
+    "gene": "Cebpb",
+    "exact_count_row": "ENSMUSG00000056501.3",
+    "contrast_numerator": "selp_high",
+    "contrast_denominator": "selp_low",
+    "claimed_direction": "lower",
+    "source_location": "Main Results: P-selectin presenting HSCs harbor transcriptional hallmarks of aging, first paragraph; Fig3a-b.",
+    "source_basis": "Cebpb is first individually named directional bulk RNA claim in this experiment. Earlier SELP human single-cell claim uses another dataset and does not qualify.",
+    "claim_is_expression_only": true
+  },
+  "review_questions": [
+    "Confirm annotation reference for original versioned count IDs; Cebpb target is exact and unambiguous.",
+    "Confirm M1-M4 pairs from source code and GEO replicate numbers.",
+    "Declared GENCODE M13 disagrees with9713 count IDs/versions; preserve original IDs and independently review annotation.",
+    "GEO age >24months versus article >22months; retain both.",
+    "Author paired-analysis code was read only, never executed."
+  ],
+  "source_notes": "# GSE194273 source review\n\nCandidate only; independent review pending.\n\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC13271200/\nGEO: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE194273&targ=all&view=full&form=text\n\nAdult HSC aging and heterogeneity; paired Selp-high/low HSCs from old mice. Hematopoietic, immune and regeneration themes are secondary.\n\nGEO says cells sorted from4 old mice. Article reports low/high libraries from the same mouse cluster together. Linked author code explicitly pairs M1-M4 across O_L1-4/O_H1-4.\n\nGEO and paper say GENCODE GRCm38 M13. Archived M13 GTF exactly matches45737 of55450 count IDs/versions;9713 disagree. Cebpb exact original ID matches.\n\n{\n  \"gene\": \"Cebpb\",\n  \"exact_count_row\": \"ENSMUSG00000056501.3\",\n  \"contrast_numerator\": \"selp_high\",\n  \"contrast_denominator\": \"selp_low\",\n  \"claimed_direction\": \"lower\",\n  \"source_location\": \"Main Results: P-selectin presenting HSCs harbor transcriptional hallmarks of aging, first paragraph; Fig3a-b.\",\n  \"source_basis\": \"Cebpb is first individually named directional bulk RNA claim in this experiment. Earlier SELP human single-cell claim uses another dataset and does not qualify.\",\n  \"claim_is_expression_only\": true\n}\n\n- Confirm annotation reference for original versioned count IDs; Cebpb target is exact and unambiguous.\n- Confirm M1-M4 pairs from source code and GEO replicate numbers.\n- Declared GENCODE M13 disagrees with9713 count IDs/versions; preserve original IDs and independently review annotation.\n- GEO age >24months versus article >22months; retain both.\n- Author paired-analysis code was read only, never executed.",
+  "sources": [
+    {
+      "path": "../../data/raw/GSE194273/GSE194273_family.soft.txt",
+      "sha256": "74f33b7f1b77345878b81b35a8847d70927399c8057746edc171b10fc956cd63",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE194273&targ=all&view=full&form=text",
+      "role": "metadata"
+    },
+    {
+      "path": "../../data/raw/GSE194273/GSM5832052_EW210520_1_S1_ReadsPerGene.out.tab.gz",
+      "sha256": "6a558cc7a43b565f594d2d0e796c993f182446191c4e00cee60fdf7d3f9cad7a",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5832nnn/GSM5832052/suppl/GSM5832052_EW210520_1_S1_ReadsPerGene.out.tab.gz",
+      "role": "counts",
+      "column": "GSM5832052"
+    },
+    {
+      "path": "../../data/raw/GSE194273/GSM5832053_EW210520_2_S2_ReadsPerGene.out.tab.gz",
+      "sha256": "bf0899594cce111153dcf03ae33d844fb9853485de933784d6fc5a31ada8418c",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5832nnn/GSM5832053/suppl/GSM5832053_EW210520_2_S2_ReadsPerGene.out.tab.gz",
+      "role": "counts",
+      "column": "GSM5832053"
+    },
+    {
+      "path": "../../data/raw/GSE194273/GSM5832054_EW210520_3_S3_ReadsPerGene.out.tab.gz",
+      "sha256": "40cdde08dc5eb2713fb9446ed72bb6a58180f83e1ded6a40a1f5340121331655",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5832nnn/GSM5832054/suppl/GSM5832054_EW210520_3_S3_ReadsPerGene.out.tab.gz",
+      "role": "counts",
+      "column": "GSM5832054"
+    },
+    {
+      "path": "../../data/raw/GSE194273/GSM5832055_EW210520_4_S4_ReadsPerGene.out.tab.gz",
+      "sha256": "a0a65e498bcaff34385f349495a7b463c24e0ec09aedd117907b66e777733082",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5832nnn/GSM5832055/suppl/GSM5832055_EW210520_4_S4_ReadsPerGene.out.tab.gz",
+      "role": "counts",
+      "column": "GSM5832055"
+    },
+    {
+      "path": "../../data/raw/GSE194273/GSM5832056_EW210520_5_S5_ReadsPerGene.out.tab.gz",
+      "sha256": "5fa29d21d91531d18a29ca46f56faddfbaeef80b703e1d7f60f14d912e9f824c",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5832nnn/GSM5832056/suppl/GSM5832056_EW210520_5_S5_ReadsPerGene.out.tab.gz",
+      "role": "counts",
+      "column": "GSM5832056"
+    },
+    {
+      "path": "../../data/raw/GSE194273/GSM5832057_EW210520_6_S6_ReadsPerGene.out.tab.gz",
+      "sha256": "a060ae4443ee534c5ceb9959685a8526edd9e52899d120d4119366bb0a3034ab",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5832nnn/GSM5832057/suppl/GSM5832057_EW210520_6_S6_ReadsPerGene.out.tab.gz",
+      "role": "counts",
+      "column": "GSM5832057"
+    },
+    {
+      "path": "../../data/raw/GSE194273/GSM5832058_EW210520_7_S7_ReadsPerGene.out.tab.gz",
+      "sha256": "7883e3aae94d088248e724eb56f0491803c9a3e04475fb28fb4bd0502ce57710",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5832nnn/GSM5832058/suppl/GSM5832058_EW210520_7_S7_ReadsPerGene.out.tab.gz",
+      "role": "counts",
+      "column": "GSM5832058"
+    },
+    {
+      "path": "../../data/raw/GSE194273/GSM5832059_EW210520_8_S8_ReadsPerGene.out.tab.gz",
+      "sha256": "274928eece568fdfd8f26df825f1292102d189d8e2411178dde004f7f203e0f1",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5832nnn/GSM5832059/suppl/GSM5832059_EW210520_8_S8_ReadsPerGene.out.tab.gz",
+      "role": "counts",
+      "column": "GSM5832059"
+    },
+    {
+      "path": "../../data/raw/GSE194273/gencode.vM13.annotation.gtf.gz",
+      "sha256": "7d52b435e0b6b9e06cadc123ca61e9fd96529faf12702b7ede824b0056892648",
+      "url": "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M13/gencode.vM13.annotation.gtf.gz",
+      "role": "annotation"
+    },
+    {
+      "path": "../../data/raw/GSE194273/DEG_volcano_Selplo_Selphi_paired.R",
+      "sha256": "10e5adcb463921b398b27b21d131eb8a1e126e1c9f2a67a5a303827428aa0b73",
+      "url": "https://raw.githubusercontent.com/daozheng367/Selp_Nature_aging/main/DEG_volcano_Selplo_Selphi_paired.R",
+      "role": "pairing_provenance_code_not_executed"
+    }
+  ],
+  "samples": [
+    {
+      "sample_id": "GSM5832052",
+      "source_column": "GSM5832052",
+      "condition": "selp_low",
+      "biological_unit": "M1",
+      "original_title": "Pre-transplant Selp low LT-HSCs from aged donor rep1",
+      "pair": "M1"
+    },
+    {
+      "sample_id": "GSM5832053",
+      "source_column": "GSM5832053",
+      "condition": "selp_low",
+      "biological_unit": "M2",
+      "original_title": "Pre-transplant Selp low LT-HSCs from aged donor rep2",
+      "pair": "M2"
+    },
+    {
+      "sample_id": "GSM5832054",
+      "source_column": "GSM5832054",
+      "condition": "selp_low",
+      "biological_unit": "M3",
+      "original_title": "Pre-transplant Selp low LT-HSCs from aged donor rep3",
+      "pair": "M3"
+    },
+    {
+      "sample_id": "GSM5832055",
+      "source_column": "GSM5832055",
+      "condition": "selp_low",
+      "biological_unit": "M4",
+      "original_title": "Pre-transplant Selp low LT-HSCs from aged donor rep4",
+      "pair": "M4"
+    },
+    {
+      "sample_id": "GSM5832056",
+      "source_column": "GSM5832056",
+      "condition": "selp_high",
+      "biological_unit": "M1",
+      "original_title": "Pre-transplant Selp high LT-HSCs from aged donor rep1",
+      "pair": "M1"
+    },
+    {
+      "sample_id": "GSM5832057",
+      "source_column": "GSM5832057",
+      "condition": "selp_high",
+      "biological_unit": "M2",
+      "original_title": "Pre-transplant Selp high LT-HSCs from aged donor rep2",
+      "pair": "M2"
+    },
+    {
+      "sample_id": "GSM5832058",
+      "source_column": "GSM5832058",
+      "condition": "selp_high",
+      "biological_unit": "M3",
+      "original_title": "Pre-transplant Selp high LT-HSCs from aged donor rep3",
+      "pair": "M3"
+    },
+    {
+      "sample_id": "GSM5832059",
+      "source_column": "GSM5832059",
+      "condition": "selp_high",
+      "biological_unit": "M4",
+      "original_title": "Pre-transplant Selp high LT-HSCs from aged donor rep4",
+      "pair": "M4"
+    }
+  ],
+  "count_format": {
+    "kind": "per_sample",
+    "delimiter": "\t",
+    "width": 4,
+    "feature_index": 0,
+    "count_index": 1
+  },
+  "annotation": {
+    "kind": "gtf",
+    "source_path": "../../data/raw/GSE194273/gencode.vM13.annotation.gtf.gz",
+    "release": "GEO and paper say GENCODE GRCm38 M13. Archived M13 GTF exactly matches45737 of55450 count IDs/versions;9713 disagree. Cebpb exact original ID matches."
+  }
+}

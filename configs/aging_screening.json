@@ -1,0 +1,43 @@
+{
+  "status": "prospectively_frozen_pilot_feasibility_search_not_enrollment",
+  "database": "gds",
+  "geo_publication_cutoff": "2026/10/27",
+  "seed": 20261027,
+  "candidates_per_area": 20,
+  "area": "aging_senescence",
+  "terms": [
+    "aging",
+    "ageing",
+    "senescence",
+    "senescent"
+  ],
+  "organisms": [
+    "Homo sapiens",
+    "Mus musculus"
+  ],
+  "excluded_accessions": [
+    "GSE96561",
+    "GSE96566",
+    "GSE102088",
+    "GSE103001",
+    "GSE176078",
+    "GSE184233",
+    "GSE190384",
+    "GSE200616",
+    "GSE218522",
+    "GSE239853",
+    "GSE254695",
+    "GSE271603",
+    "GSE322686"
+  ],
+  "query": "gse[ETYP] AND \"expression profiling by high throughput sequencing\"[GTYP] AND (\"Homo sapiens\"[ORGN] OR \"Mus musculus\"[ORGN]) AND (\"aging\"[All Fields] OR \"ageing\"[All Fields] OR \"senescence\"[All Fields] OR \"senescent\"[All Fields]) AND (\"1900/01/01\"[PDAT] : \"2026/10/27\"[PDAT]) NOT (GSE96561[ACCN] OR GSE96566[ACCN] OR GSE102088[ACCN] OR GSE103001[ACCN] OR GSE176078[ACCN] OR GSE184233[ACCN] OR GSE190384[ACCN] OR GSE200616[ACCN] OR GSE218522[ACCN] OR GSE239853[ACCN] OR GSE254695[ACCN] OR GSE271603[ACCN] OR GSE322686[ACCN])",
+  "ranking_rule": "Ascending SHA256 of UTF-8 seed:area:NCBI_UID; freeze complete captured UID list before screening. Continue same order after20 if needed.",
+  "claim_rule": "First individually named directional RNA-expression claim in qualifying main Results prose, otherwise main figure callouts in reading order; never based on reanalysis outcomes.",
+  "notes": [
+    "New user-authorized adult aging/senescence domain. Do not resume infection screening.",
+    "Exclude primary neuroscience/development/differentiation/regeneration and other-domain experiments.",
+    "At least3 independent units/group or3pairs is a pragmatic provisional pilot assumption.",
+    "Raw integer bulk gene counts, accessible linked primary paper, exact sample and gene mapping required.",
+    "Historical and current-pilot accession exclusions supplement cohort/sample overlap checks."
+  ]
+}

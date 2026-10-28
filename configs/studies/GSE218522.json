@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "study_id": "GSE218522",
+  "domain": "metabolic_endocrine_cardiovascular",
+  "role": "pilot_new",
+  "data_kind": "observed_study",
+  "frozen_rank": 32,
+  "condition_a": "Normoxia_TAC",
+  "condition_b": "Hypoxia_TAC",
+  "count_kind": "raw_integer",
+  "design_terms": [
+    {
+      "name": "condition",
+      "kind": "categorical"
+    }
+  ],
+  "paired_by": null,
+  "drop_features": [],
+  "annotation": {
+    "kind": "original_symbols",
+    "release": null
+  },
+  "source_claim": {
+    "gene": "Myh6",
+    "count_id": "Myh6",
+    "direction": "higher in Hypoxia_TAC than Normoxia_TAC",
+    "location": "Results subsection Hypoxia Attenuates the Transcriptional Response..., first named RNA-seq gene; Figure4 panelIV top bar (red upregulation)",
+    "basis": "First named gene in the relevant RNA-seq subsection, with exact group direction verified visually in Figure4. Earlier Figure1 ratio/qPCR endpoint at4weeks is a different assay/timepoint."
+  },
+  "review_questions": [
+    "GEO description identifies library numbers; two Hypoxia_TAC samples swap position between Excel and GEO ordering. Join by ID only.",
+    "Raw counts use gene symbols and exact original annotation release is unstated.",
+    "Main article describes randomization based on allocation in cages but individual cage/chamber batches are not supplied.",
+    "RNA-seq endpoint is3days, distinct from4week qPCR/functional endpoints and the separately analyzed human LVAD cohort."
+  ],
+  "source_notes": "# GSE218522 source review\n\nHypoxia versus normoxia among TAC-operated mice, 3days after surgery\n\nIndependent terminal male C57BL/6J mice; no pairing. Surgery/time/sex/strain fixed in proposed subset. Individual age/batch/cage data unavailable.\n\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC11056135/\n\n{\n  \"gene\": \"Myh6\",\n  \"count_id\": \"Myh6\",\n  \"direction\": \"higher in Hypoxia_TAC than Normoxia_TAC\",\n  \"location\": \"Results subsection Hypoxia Attenuates the Transcriptional Response..., first named RNA-seq gene; Figure4 panelIV top bar (red upregulation)\",\n  \"basis\": \"First named gene in the relevant RNA-seq subsection, with exact group direction verified visually in Figure4. Earlier Figure1 ratio/qPCR endpoint at4weeks is a different assay/timepoint.\"\n}\n\n- GEO description identifies library numbers; two Hypoxia_TAC samples swap position between Excel and GEO ordering. Join by ID only.\n- Raw counts use gene symbols and exact original annotation release is unstated.\n- Main article describes randomization based on allocation in cages but individual cage/chamber batches are not supplied.\n- RNA-seq endpoint is3days, distinct from4week qPCR/functional endpoints and the separately analyzed human LVAD cohort.\n\nProposed benchmark analysis retains deposited feature IDs and applies the common count filter. It is not a literal reproduction of the original paper.\n",
+  "sources": [
+    {
+      "path": "../../data/raw/GSE218522/GSE218522_family.soft.txt",
+      "sha256": "47ff1620914b2b5ab1dedbde37af335b64d0357e58baf5e3deb8d16c2d4b51a6",
+      "role": "metadata",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE218522"
+    },
+    {
+      "path": "../../data/raw/GSE218522/GSE218522_RawCountsAnnotated.xlsx",
+      "sha256": "8b29fd0b66c0297285ffd3e54bbe0864f5b6d6b36ad38cf346b4ad3df627679d",
+      "role": "counts",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE218nnn/GSE218522/suppl/GSE218522_RawCountsAnnotated.xlsx"
+    }
+  ],
+  "samples": [
+    {
+      "source_column": "99",
+      "sample_id": "GSM6749351",
+      "condition": "Normoxia_TAC",
+      "biological_unit": "GSM6749351",
+      "original_title": "Heart,  Normoxia_TAC_1"
+    },
+    {
+      "source_column": "100",
+      "sample_id": "GSM6749352",
+      "condition": "Normoxia_TAC",
+      "biological_unit": "GSM6749352",
+      "original_title": "Heart,  Normoxia_TAC_2"
+    },
+    {
+      "source_column": "102",
+      "sample_id": "GSM6749353",
+      "condition": "Normoxia_TAC",
+      "biological_unit": "GSM6749353",
+      "original_title": "Heart,  Normoxia_TAC_3"
+    },
+    {
+      "source_column": "103",
+      "sample_id": "GSM6749354",
+      "condition": "Normoxia_TAC",
+      "biological_unit": "GSM6749354",
+      "original_title": "Heart,  Normoxia_TAC_4"
+    },
+    {
+      "source_column": "104",
+      "sample_id": "GSM6749355",
+      "condition": "Normoxia_TAC",
+      "biological_unit": "GSM6749355",
+      "original_title": "Heart,  Normoxia_TAC_5"
+    },
+    {
+      "source_column": "106",
+      "sample_id": "GSM6749356",
+      "condition": "Normoxia_TAC",
+      "biological_unit": "GSM6749356",
+      "original_title": "Heart,  Normoxia_TAC_6"
+    },
+    {
+      "source_column": "79",
+      "sample_id": "GSM6749363",
+      "condition": "Hypoxia_TAC",
+      "biological_unit": "GSM6749363",
+      "original_title": "Heart,  Hypoxia_TAC_1"
+    },
+    {
+      "source_column": "82",
+      "sample_id": "GSM6749365",
+      "condition": "Hypoxia_TAC",
+      "biological_unit": "GSM6749365",
+      "original_title": "Heart,  Hypoxia_TAC_3"
+    },
+    {
+      "source_column": "80",
+      "sample_id": "GSM6749364",
+      "condition": "Hypoxia_TAC",
+      "biological_unit": "GSM6749364",
+      "original_title": "Heart,  Hypoxia_TAC_2"
+    },
+    {
+      "source_column": "86",
+      "sample_id": "GSM6749366",
+      "condition": "Hypoxia_TAC",
+      "biological_unit": "GSM6749366",
+      "original_title": "Heart,  Hypoxia_TAC_4"
+    },
+    {
+      "source_column": "87",
+      "sample_id": "GSM6749367",
+      "condition": "Hypoxia_TAC",
+      "biological_unit": "GSM6749367",
+      "original_title": "Heart,  Hypoxia_TAC_5"
+    },
+    {
+      "source_column": "88",
+      "sample_id": "GSM6749368",
+      "condition": "Hypoxia_TAC",
+      "biological_unit": "GSM6749368",
+      "original_title": "Heart,  Hypoxia_TAC_6"
+    }
+  ],
+  "count_format": {
+    "kind": "matrix",
+    "container": "xlsx",
+    "sheet_member": "xl/worksheets/sheet1.xml",
+    "first_row": 2,
+    "last_row": 40842,
+    "width": 25,
+    "feature_column": ""
+  }
+}

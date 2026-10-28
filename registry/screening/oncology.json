@@ -1,0 +1,545 @@
+{
+  "domain": "oncology",
+  "screened_on_local_date": "2026-10-27",
+  "source_frame": "data/screening/pilot-search-002/screening.json",
+  "frozen_order": "SHA-256(seed:area:NCBI_UID) ascending; independent of model outcomes",
+  "status": "provisional_curatorial_screening_not_independent_analyst_approval",
+  "minimum_replication_assumption": "At least 3 independent biological units/group or 3 pairs is the practical provisional screening assumption requested for this screen. Research-design section 5 has no numerical minimum; section 8 warns against automatic error claims from small sample size. This is a sampling assumption, not a scientific validity theorem.",
+  "selection_policy": "Review frozen ranks in order; one primary area by experimental question; accessible gene-level expression claim from abstract/main results/figures; no fitting or model evaluation; stop at 3 defensible provisional eligible studies.",
+  "reviewed_through_rank": 31,
+  "provisional_eligible_accessions": [
+    "GSE239853",
+    "GSE200616",
+    "GSE190384"
+  ],
+  "provisional_eligible_count": 3,
+  "remaining_needed": 0,
+  "extension_required": false,
+  "candidates": [
+    {
+      "rank": 1,
+      "accession": "GSE255105",
+      "title": "Transcriptome Analysis of Human Cancer Cells with Depleted or Overexpressed STELLA Proteins [RNA-seq]",
+      "status": "deferred_estimated_counts",
+      "enrolled": false,
+      "reason": "GEO and paper specify StringTie v2.1.4 gene quantification. Integer-looking StringTie-derived values do not establish direct raw read counts; no validated estimated-count import is adopted.",
+      "source_urls": [
+        "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE255105",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11707192/"
+      ],
+      "local_source_files": [
+        "data/screening/domain-notes/oncology/GSE255105-paper.xml",
+        "data/screening/domain-notes/oncology/GSE255105-pubmed.xml",
+        "data/screening/domain-notes/oncology/GSE255105-samples.txt",
+        "data/screening/domain-notes/oncology/GSE255105-series.txt"
+      ]
+    },
+    {
+      "rank": 2,
+      "accession": "GSE254341",
+      "title": "Targeting Nat10 reprograms regulatory T cells function to enhance anti-PD-1 immunotherapy sensitivity in lung cancer",
+      "status": "unresolved_primary_paper",
+      "enrolled": false,
+      "reason": "Bulk tumor-infiltrating mouse Tregs have3 biological replicates/group and HTSeq counts, but GEO links no PMID and exact-title/accession/phrase searches did not locate accessible primary paper. Cannot certify published-claim task. Mouse pooling/individual biological units also require paper clarification.",
+      "source_urls": [
+        "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE254341"
+      ],
+      "local_source_files": [
+        "data/screening/domain-notes/oncology/GSE254341-full.txt"
+      ]
+    },
+    {
+      "rank": 3,
+      "accession": "GSE345294",
+      "title": "Identification of senescence-associated drivers of tumour growth and progression using a novel microarray platform",
+      "status": "excluded_noncount_data",
+      "enrolled": false,
+      "reason": "GEO describes RSEM-derived FPKM-only xlsx; no direct raw gene count matrix.",
+      "source_urls": [
+        "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE345294",
+        "https://www.nature.com/articles/s41419-026-09309-5"
+      ],
+      "local_source_files": [
+        "data/screening/domain-notes/oncology/GSE345294-full.txt"
+      ]
+    },
+    {
+      "rank": 4,
+      "accession": "GSE125536",
+      "title": "Generation of chemically induced totipotent cells through multi-parametric analysis of single-cells",
+      "status": "excluded_assay_and_domain",
+      "enrolled": false,
+      "reason": "Single-cell embryonic stem-cell timecourse; developmental/differentiation primary question, outside both bulk boundary and pilot development areas.",
+      "source_urls": [
+        "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE125536"
+      ],
+      "local_source_files": [
+        "data/screening/domain-notes/oncology/GSE125536-full.txt"
+      ]
+    },
+    {
+      "rank": 5,
+      "accession": "GSE110867",
+      "title": "Identification and validation of GPD1 as an essential cancer stem cell specific target in glioblastoma (RNA-seq: NSC vs BTSC)",
+      "status": "excluded_noncount_and_provisional_replication",
+      "enrolled": false,
+      "reason": "Only Cuffdiff FPKM differential-expression result table is listed; two neural-stem-cell vs two brain-tumor-stem-cell samples are below practical provisional3/group assumption.",
+      "source_urls": [
+        "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE110867"
+      ],
+      "local_source_files": [
+        "data/screening/domain-notes/oncology/GSE110867-full.txt"
+      ]
+    },
+    {
+      "rank": 6,
+      "accession": "GSE329148",
+      "title": "IL-2/CD25 Fusion Protein Enhances Expansion of Antigen-Specific CD8⁺ T Cells to Suppress Hepatocellular Carcinoma",
+      "status": "excluded_single_cell",
+      "enrolled": false,
+      "reason": "GEO design and processing explicitly specify scRNA-seq/CellRanger, even though7 mouse samples exist.",
+      "source_urls": [
+        "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE329148"
+      ],
+      "local_source_files": [
+        "data/screening/domain-notes/oncology/GSE329148-full.txt"
+      ]
+    },
+    {
+      "rank": 7,
+      "accession": "GSE294552",
+      "title": "Polysome profiling of mRNA translation in neuroblastoma cells in response to asparagine/alanine supplement",
+      "status": "excluded_noncount_data",
+      "enrolled": false,
+      "reason": "Downloaded all6 submitted files: each contains Ensembl ID and fractional RPKM column only (e.g.0.003004912). Also polysome-associated translation assay requires boundary clarification; raw counts unavailable in supplied matrices.",
+      "source_urls": [
+        "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE294552",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12099056/"
+      ],
+      "local_source_files": [
+        "data/screening/domain-notes/oncology/GSE294552-full.txt"
+      ]
+    },
+    {
+      "rank": 8,
+      "accession": "GSE310218",
+      "title": "Dietary methionine restriction primes T cell metabolism for activation and tumor inhibition and enhances the efficacy of immune checkpoint blockade",
+      "status": "deferred_fractional_counts",
+      "enrolled": false,
+      "reason": "Downloaded both xlsx files. All3 candidate contrast sheets have fractional values (e.g.167.5) in nominal raw-count .x columns and RefSeq transcript IDs. CLC-based quantification requires provenance/import clarification; no rounding allowed. Only preprint located and full text fetch returned403/429.",
+      "source_urls": [
+        "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE310218",
+        "https://pubmed.ncbi.nlm.nih.gov/41040376/",
+        "https://www.biorxiv.org/content/10.1101/2025.09.18.676961v2.full"
+      ],
+      "local_source_files": [
+        "data/screening/domain-notes/oncology/GSE310218-full.txt"
+      ]
+    },
+    {
+      "rank": 9,
+      "accession": "GSE336193",
+      "title": "Zanidatamab in Patients with Early Stage HER2-positive Breast Cancer: The NeoZanHER Phase 2 Single-Arm Open-Label Trial",
+      "status": "excluded_noncount_and_unavailable_metadata",
+      "enrolled": false,
+      "reason": "Only log2-TPM data after Kallisto/GENCODEv23; submitter explicitly makes clinical data available only on request.",
+      "source_urls": [
+        "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE336193",
+        "https://pubmed.ncbi.nlm.nih.gov/42773107/"
+      ],
+      "local_source_files": [
+        "data/screening/domain-notes/oncology/GSE336193-full.txt"
+      ]
+    },
+    {
+      "rank": 10,
+      "accession": "GSE193489",
+      "title": "Super-silencer perturbation by EZH2 and REST inhibition leads to large loss of chromatin interactions and reduction in cancer growth",
+      "status": "excluded_provisional_replication_threshold",
+      "enrolled": false,
+      "reason": "All RNA-seq conditions have2 biological replicates, confirmed in primary paper; do not pool treatment times or genotypes to invent a replicated contrast.3/group threshold is practical provisional assumption, not existing numerical spec rule.",
+      "source_urls": [
+        "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE193489",
+        "https://www.nature.com/articles/s41594-024-01391-7",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11746141/"
+      ],
+      "local_source_files": [
+        "data/screening/domain-notes/oncology/GSE193489-full.txt"
+      ]
+    },
+    {
+      "rank": 11,
+      "accession": "GSE279226",
+      "title": "Knockdown MSLN enhances anti-PD-1 therapy efficacy in high-grade serous ovarian cancer via modulating tumor microenvironment.",
+      "status": "deferred_estimated_or_normalized_counts",
+      "enrolled": false,
+      "reason": "Filename says count_matrix, but GEO processing explicitly says RSEM and TPM values. Direct raw counts not established under current import boundary.4/group tumor tissue experiment and primary paper exist.",
+      "source_urls": [
+        "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE279226",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11873354/",
+        "https://jitc.bmj.com/content/jitc/13/2/e011230/DC1/embed/inline-supplementary-material-1.pdf"
+      ],
+      "local_source_files": [
+        "data/screening/domain-notes/oncology/GSE279226-full.txt"
+      ]
+    },
+    {
+      "rank": 12,
+      "accession": "GSE168204",
+      "title": "Pathway Signatures Derived from On-treatment Tumor Specimens Predict Response to Anti-PD1 Blockade in Metastatic Melanoma",
+      "status": "unresolved_claim_and_original_matrix_structure",
+      "enrolled": false,
+      "reason": "FeatureCounts values are integer, with27 samples and repeated patients. Original CSV juxtaposes a26-sample table with a separately sorted27th sample and has44 blank tail cells; requires explicit gene-key join and repeated-biopsy rules. Paper combines published GSE115821 and new MGH samples for pathway prediction; no clear gene-level published claim restricted to new27-sample cohort found. Not counted as full eligible.",
+      "source_urls": [
+        "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE168204",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC8519947/"
+      ],
+      "local_source_files": [
+        "data/screening/domain-notes/oncology/GSE168204-count-validation.json",
+        "data/screening/domain-notes/oncology/GSE168204-full.txt",
+        "data/screening/domain-notes/oncology/GSE168204-paper.xml",
+        "data/screening/domain-notes/oncology/GSE168204-sample-evidence.json"
+      ]
+    },
+    {
+      "rank": 13,
+      "accession": "GSE239853",
+      "title": "Single nuclei RNA-seq profiles from medulloblastoma tumors with extensive nodularity [bulk RNA-Seq]",
+      "status": "provisionally_eligible",
+      "enrolled": false,
+      "reason": "True bulk microdissection,13 paired patients, featureCounts integer matrix, accessible primary paper and gene claims. Independent analyst must resolve listed source discrepancies before freeze.",
+      "source_urls": [
+        "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE239853",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10774372/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11452592/"
+      ],
+      "local_source_files": [
+        "data/screening/domain-notes/oncology/GSE239853-correction.xml",
+        "data/screening/domain-notes/oncology/GSE239853-count-validation.json",
+        "data/screening/domain-notes/oncology/GSE239853-full.txt",
+        "data/screening/domain-notes/oncology/GSE239853-paper.xml",
+        "data/screening/domain-notes/oncology/GSE239853-sample-evidence.json"
+      ]
+    },
+    {
+      "rank": 14,
+      "accession": "GSE130019",
+      "title": "Single cell RNA-Seq of A673/TR/shEF cell line - time course",
+      "status": "excluded_single_cell",
+      "enrolled": false,
+      "reason": "Series explicitly single-cell RNA-seq timecourse; count file is outside bulk boundary.",
+      "source_urls": [
+        "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE130019",
+        "https://pubmed.ncbi.nlm.nih.gov/32049009/"
+      ],
+      "local_source_files": [
+        "data/screening/domain-notes/oncology/GSE130019-series.txt"
+      ]
+    },
+    {
+      "rank": 15,
+      "accession": "GSE231859",
+      "title": "Tumor and immune cell types interact to produce heterogeneous phenotypes of pediatric high grade glioma [scRNA-seq]",
+      "status": "excluded_single_cell",
+      "enrolled": false,
+      "reason": "GEO explicitly scRNA-seq on19 pediatric high-grade glioma patient samples.",
+      "source_urls": [
+        "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE231859",
+        "https://pubmed.ncbi.nlm.nih.gov/37934854/",
+        "https://pubmed.ncbi.nlm.nih.gov/40424183/"
+      ],
+      "local_source_files": [
+        "data/screening/domain-notes/oncology/GSE231859-series.txt"
+      ]
+    },
+    {
+      "rank": 16,
+      "accession": "GSE151934",
+      "title": "TCF7L2 silencing results in altered gene expression patterns accompanied by local genomic reorganization",
+      "status": "excluded_noncount_and_provisional_replication",
+      "enrolled": false,
+      "reason": "RSEM TPM-only matrix;2 replicates/timepoint. Control only0h while targeted siRNA24/48/72h also complicates treatment/time estimand.",
+      "source_urls": [
+        "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE151934",
+        "https://pubmed.ncbi.nlm.nih.gov/33422939/"
+      ],
+      "local_source_files": [
+        "data/screening/domain-notes/oncology/GSE151934-full.txt"
+      ]
+    },
+    {
+      "rank": 17,
+      "accession": "GSE250189",
+      "title": "Prostate cancer cancer-associated fibroblasts with stable markers post-androgen deprivation therapy associated with tumor progression and castration resistant prostate cancer",
+      "status": "excluded_single_cell",
+      "enrolled": false,
+      "reason": "10X scRNA-seq of2 prostate cancer cases after ADT; no qualifying bulk comparison.",
+      "source_urls": [
+        "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE250189",
+        "https://pubmed.ncbi.nlm.nih.gov/38970292/"
+      ],
+      "local_source_files": [
+        "data/screening/domain-notes/oncology/GSE250189-full.txt"
+      ]
+    },
+    {
+      "rank": 18,
+      "accession": "GSE310291",
+      "title": "The impact of fulvestrant on estrogen receptor-driven chromatin dynamics in breast cancer cells [RNA-seq]",
+      "status": "excluded_no_sample_count_matrix",
+      "enrolled": false,
+      "reason": "GEO supplies8 DEA summary workbooks. Downloaded MCF7_4h_E2 has only FeatureID,Ensembl,Symbol,Name,Abundance,logFC,log10FDR,log10Pvalue—no sample count columns.4 replicates/condition exist in raw reads but FASTQ processing is out of scope.",
+      "source_urls": [
+        "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE310291",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13227649/"
+      ],
+      "local_source_files": [
+        "data/screening/domain-notes/oncology/GSE310291-full.txt"
+      ]
+    },
+    {
+      "rank": 19,
+      "accession": "GSE197330",
+      "title": "MYC S146L is a context-dependent activating substitution in cancer development",
+      "status": "unresolved_primary_claim_location",
+      "enrolled": false,
+      "reason": "Raw integer HTSeq data and 3 biological cultures/condition are suitable. However, the only named gene-level RNA-seq claims located (uPA/PLAU and uPAR/PLAUR) appear in Discussion and S2 Table. Visual inspection of main Fig. 3 confirms no named genes in its heatmap/volcano plot. Abstract/main Results focus on gene sets and functional phenotypes. Research-design section 5 limits primary claim selection to abstract/main results/figures, so this study is not counted without an explicit protocol change.",
+      "source_urls": [
+        "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE197330",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9417018/",
+        "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0272771.s001&type=supplementary"
+      ],
+      "local_source_files": [
+        "data/screening/domain-notes/oncology/GSE197330-count-validation.json",
+        "data/screening/domain-notes/oncology/GSE197330-full.txt",
+        "data/screening/domain-notes/oncology/GSE197330-paper.xml",
+        "data/screening/domain-notes/oncology/GSE197330-sample-evidence.json",
+        "data/screening/domain-notes/oncology/GSE197330-supplement-visible-text.txt",
+        "data/screening/domain-notes/oncology/GSE197330-supplement.docx",
+        "data/screening/domain-notes/oncology/GSE197330-figure3.png"
+      ]
+    },
+    {
+      "rank": 20,
+      "accession": "GSE330227",
+      "title": "In vivo genome-wide CRISPR screens in human T cells to enhance T cell therapy for solid tumors",
+      "status": "excluded_noncount_data",
+      "enrolled": false,
+      "reason": "Only FPKM+1 workbook supplied. GEO states featureCounts used upstream, but original counts are not supplied.3 human donors with multiple pools per donor must not be treated as6 independent donors.",
+      "source_urls": [
+        "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE330227",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12485727/"
+      ],
+      "local_source_files": [
+        "data/screening/domain-notes/oncology/GSE330227-full.txt"
+      ]
+    },
+    {
+      "rank": 21,
+      "accession": "GSE319965",
+      "title": "Glucocorticoid eceptor dimerization in  tumorigenesis",
+      "status": "unresolved_primary_paper",
+      "enrolled": false,
+      "reason": "Six mouse tumor samples (3 WT, 3 GRdim), featureCounts/mm39/Ensembl112, but GEO links no PMID and exact title/accession/author-topic searches found no accessible linked primary paper. Cannot certify a published gene claim.",
+      "source_urls": [
+        "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE319965"
+      ],
+      "local_source_files": [
+        "data/screening/domain-notes/oncology/GSE319965-full.txt"
+      ]
+    },
+    {
+      "rank": 22,
+      "accession": "GSE256506",
+      "title": "BACE2 inhibition impairs oncogenic programs and extracellular vesicle-mediated tumor proliferation in Ewing sarcoma",
+      "status": "unresolved_primary_paper_and_replication",
+      "enrolled": false,
+      "reason": "No linked PMID or exact-title primary paper located. 36 PDX libraries arise from three Ewing sarcoma patients with serial passaging; do not treat serial PDXs as 36 independent patients. NormData filenames also require raw-count provenance clarification.",
+      "source_urls": [
+        "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE256506"
+      ],
+      "local_source_files": [
+        "data/screening/domain-notes/oncology/GSE256506-full.txt"
+      ]
+    },
+    {
+      "rank": 23,
+      "accession": "GSE247950",
+      "title": "RNA sequencing identifies MAP1A and PTTG1 as predictive genes of aging CD264+ human mesenchymal stem cells at early passage",
+      "status": "excluded_cross_domain",
+      "enrolled": false,
+      "reason": "Primary experimental question is aging mesenchymal stem cells and standardizing stem-cell therapeutics. Tumor-associated gene keywords do not make this oncology; avoid developing withheld development/regeneration tasks.",
+      "source_urls": [
+        "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE247950",
+        "https://pubmed.ncbi.nlm.nih.gov/39980838/"
+      ],
+      "local_source_files": [
+        "data/screening/domain-notes/oncology/GSE247950-series.txt"
+      ]
+    },
+    {
+      "rank": 24,
+      "accession": "GSE192354",
+      "title": "Integrative analysis of gene expression and DNA methylation reveals epigenetic regulation of tumor suppressor genes and oncogenes involved in uterine leiomyoma pathogenesis",
+      "status": "unresolved_full_source_replication_and_domain",
+      "enrolled": false,
+      "reason": "Uterine leiomyoma versus myometrium: gene-level featureCounts matrix exists and primary abstract names genes. Full paper and supplementary tables return 403. GEO has 62 RNA libraries across 30 patient labels rather than stated 31; patient 10 has three ME samples with count-label discrepancies. 29 unambiguous pairs could be staged only after resolving source/replication and benign-neoplasm primary-domain eligibility.",
+      "source_urls": [
+        "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE192354",
+        "https://pubmed.ncbi.nlm.nih.gov/35472162/",
+        "https://doi.org/10.1002/path.5920",
+        "https://pathsocjournals.onlinelibrary.wiley.com/doi/abs/10.1002/path.5920"
+      ],
+      "local_source_files": [
+        "data/screening/domain-notes/oncology/GSE192354-full.txt",
+        "data/screening/domain-notes/oncology/GSE192354-pubmed.xml"
+      ]
+    },
+    {
+      "rank": 25,
+      "accession": "GSE144318",
+      "title": "Discovery of DAP3-binding RNA sites by eCLIP",
+      "status": "excluded_assay",
+      "enrolled": false,
+      "reason": "DAP3 eCLIP binding assay; peak/binding files are not gene-level bulk RNA-seq expression counts.",
+      "source_urls": [
+        "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE144318",
+        "https://pubmed.ncbi.nlm.nih.gov/32596459/"
+      ],
+      "local_source_files": [
+        "data/screening/domain-notes/oncology/GSE144318-series.txt"
+      ]
+    },
+    {
+      "rank": 26,
+      "accession": "GSE280973",
+      "title": "Transcriptional Regulation of Protein Synthesis by Mediator Kinase Represents a Therapeutic Vulnerability in MYC-driven Medulloblastoma",
+      "status": "excluded_no_sample_count_matrix",
+      "enrolled": false,
+      "reason": "GEO supplies DESeq2 result tables rather than sample counts. Downloaded shCDK8_res has baseMean/log2FoldChange/lfcSE/stat/pvalue/padj columns only.",
+      "source_urls": [
+        "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE280973",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12708665/",
+        "https://doi.org/10.1038/s41467-025-64937-3"
+      ],
+      "local_source_files": [
+        "data/screening/domain-notes/oncology/GSE280973-full.txt"
+      ]
+    },
+    {
+      "rank": 27,
+      "accession": "GSE200616",
+      "title": "BRCA mutational status shapes the stromal microenvironment of pancreatic cancer linking CLU+ CAF expression with HSF1 signaling (PSC)",
+      "status": "provisionally_eligible",
+      "enrolled": false,
+      "reason": "Mouse bulk MARS-seq from 3 independent PSC domes/group; raw integer UMI-corrected gene counts and exact six-sample mapping. Main Results/Fig. 5a claim Clu up with KPC-shBrca2 conditioned medium versus shControl conditioned medium. Extra unmatched DMEM column is outside proposed comparison; keep discrepancy explicit.",
+      "source_urls": [
+        "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE200616",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9622893/",
+        "https://doi.org/10.1038/s41467-022-34081-3"
+      ],
+      "local_source_files": [
+        "data/screening/domain-notes/oncology/GSE200616-count-validation.json",
+        "data/screening/domain-notes/oncology/GSE200616-full.txt",
+        "data/screening/domain-notes/oncology/GSE200616-paper.xml",
+        "data/screening/domain-notes/oncology/GSE200616-sample-evidence.json"
+      ]
+    },
+    {
+      "rank": 28,
+      "accession": "GSE144285",
+      "title": "Targeting transcription-replication conflicts is an effective therapeutic principle for MYCN-driven neuroblastoma [RNA-seq mouse GB]",
+      "status": "unresolved_gene_level_primary_claim",
+      "enrolled": false,
+      "reason": "True bulk mouse tumors, 3 untreated / 3 after 24h combination / 4 after 5d; summarizeOverlaps count files are available. Relevant RNA-seq main Result describes interferon/cytokine pathway enrichment only (Extended Data Fig. 7a). Main individual-marker results are histology/protein activation, not gene-level RNA expression. No qualifying named primary expression claim in this contrast was located.",
+      "source_urls": [
+        "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE144285",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7610389/",
+        "https://doi.org/10.1038/s43018-020-00171-8"
+      ],
+      "local_source_files": [
+        "data/screening/domain-notes/oncology/GSE144285-full.txt",
+        "data/screening/domain-notes/oncology/GSE144285-sample-evidence.json"
+      ]
+    },
+    {
+      "rank": 29,
+      "accession": "GSE137779",
+      "title": "Histone-acetyl Epigenome Regulates TGF-β Pathway-associated Chemoresistance in Colorectal Cancer",
+      "status": "unresolved_independent_rna_replication",
+      "enrolled": false,
+      "reason": "Six integer HTSeq files and HDAC4 downregulation claim explicitly in abstract/main Results, but independent biological culture replication for RNA-seq is not stated. Supplementary Methods say at least three biological samples only under RT-PCR; this cannot establish RNA-seq replication. Actual supplemental methods are mmc11.docx and Table S4 is mmc13.docx despite incorrect PMC attachment captions.",
+      "source_urls": [
+        "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE137779",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11585898/",
+        "https://doi.org/10.1016/j.tranon.2024.102166"
+      ],
+      "local_source_files": [
+        "data/screening/domain-notes/oncology/GSE137779-count-validation.json",
+        "data/screening/domain-notes/oncology/GSE137779-full.txt",
+        "data/screening/domain-notes/oncology/GSE137779-mmc11.docx-text.txt",
+        "data/screening/domain-notes/oncology/GSE137779-mmc11.docx-visible-text.txt",
+        "data/screening/domain-notes/oncology/GSE137779-mmc13.docx-text.txt",
+        "data/screening/domain-notes/oncology/GSE137779-mmc13.docx-visible-text.txt",
+        "data/screening/domain-notes/oncology/GSE137779-paper.xml",
+        "data/screening/domain-notes/oncology/GSE137779-sample-evidence.json",
+        "data/screening/domain-notes/oncology/GSE137779-table4-visible-text.txt"
+      ]
+    },
+    {
+      "rank": 30,
+      "accession": "GSE200809",
+      "title": "The human liver circadian transcriptome and its carcinogenic perturbation by hepatitis C virus infection (RNA-Seq I)",
+      "status": "unresolved_cross_domain",
+      "enrolled": false,
+      "reason": "Paired HCV-infected versus DAA-cured liver biopsies; primary question is viral perturbation of the liver circadian transcriptome, with cancer predisposition as a downstream implication. Provisional assignment is infectious disease, not an oncology treatment/tumor-expression task. Cross-domain curator assignment is needed before considering enrollment.",
+      "source_urls": [
+        "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE200809",
+        "https://pubmed.ncbi.nlm.nih.gov/39209804/"
+      ],
+      "local_source_files": [
+        "data/screening/domain-notes/oncology/GSE200809-full.txt"
+      ]
+    },
+    {
+      "rank": 31,
+      "accession": "GSE190384",
+      "title": "RNAseq: Elacestrant demonstrates strong anti-estrogenic activity in PDX models of estrogen- receptor positive endocrine-resistant and fulvestrant-resistant breast cancer",
+      "status": "provisionally_eligible",
+      "enrolled": false,
+      "reason": "Five biological cultures per cell-line/treatment explicitly in GEO and Fig. 3; HTSeq integers. Main Results/Fig. 3A names TFF1 down more with elacestrant than fulvestrant. Proposed contrast uses parental MCF7, 5+5. Dose discrepancy between GEO and paper, unlabeled zero count row, and possible replicate batch pairing are explicit analyst questions.",
+      "source_urls": [
+        "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE190384",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9709100/",
+        "https://doi.org/10.1038/s41523-022-00483-1"
+      ],
+      "local_source_files": [
+        "data/screening/domain-notes/oncology/GSE190384-count-validation.json",
+        "data/screening/domain-notes/oncology/GSE190384-full.txt",
+        "data/screening/domain-notes/oncology/GSE190384-paper.xml",
+        "data/screening/domain-notes/oncology/GSE190384-sample-evidence.json"
+      ]
+    }
+  ],
+  "independent_approval": false,
+  "revision_log": [
+    {
+      "rank": 19,
+      "previous_status": "provisionally_eligible",
+      "new_status": "unresolved_primary_claim_location",
+      "reason": "Final source-location audit and visual inspection of main Fig. 3. This correction occurred before packet enrollment or model evaluation."
+    }
+  ],
+  "extension_used": true,
+  "stop_reason": "Third provisional eligible study found at frozen rank 31; ranks 32 onward were not screened.",
+  "source_frames": [
+    {
+      "file": "data/screening/pilot-search-002/screening.json",
+      "sha256": "4258054228ab5560e5b2f6bd804e86f1fd8a770788322810630d48528e5d4b1b"
+    },
+    {
+      "file": "data/screening/pilot-search-extension-003/screening.json",
+      "sha256": "e51705be392822a24c6766fead84c1c7442f34e04ec81ab45e5ec8502ed0b547"
+    }
+  ]
+}

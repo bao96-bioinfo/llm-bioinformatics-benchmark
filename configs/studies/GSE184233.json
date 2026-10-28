@@ -1,0 +1,543 @@
+{
+  "schema_version": 1,
+  "study_id": "GSE184233",
+  "domain": "noninfectious_inflammation",
+  "role": "pilot_new",
+  "data_kind": "observed_study",
+  "frozen_rank": 24,
+  "condition_a": "naive",
+  "condition_b": "CIA",
+  "count_kind": "raw_integer",
+  "design_terms": [
+    {
+      "name": "zeitgeber_time",
+      "kind": "categorical"
+    },
+    {
+      "name": "condition",
+      "kind": "categorical"
+    }
+  ],
+  "paired_by": null,
+  "drop_features": [],
+  "annotation": {
+    "kind": "unresolved",
+    "release": null
+  },
+  "source_claim": {
+    "gene": "Cldn4",
+    "count_id": "12740",
+    "direction": "higher in CIA than naive",
+    "location": "Results3.2 and Fig3D; main Figure3 caption. RNA differential comparison pools all timepoints n30/group per Fig2A/Results3.2.",
+    "basis": "First individually named significant between-treatment expression claim in Results prose after pathway/rhythmicity results. Figure2 reports grouped pathway scores rather than individual named genes. Raw count row12740 exists and current NCBI Gene confirms Cldn4."
+  },
+  "review_questions": [
+    "Cage IDs and exact age at collection are not individual sample covariates.",
+    "Paper Methods2.3 contains an ambiguous/typographic fold-change inequality; independent reference must declare its own justified analysis rather than silently repair the paper threshold.",
+    "Time-adjusted overall contrast is the proposed estimand; do not substitute a chosen timepoint after inspecting gene results.",
+    "Do not mix the separate longitudinal fecal-assay cohorts with terminal colon RNA samples."
+  ],
+  "source_notes": "# GSE184233 source review\n\nCIA versus naive colon, average across balanced ZT0/4/8/12/16/20 strata\n\nTime-of-day factor is identifiable and should be considered for overall treatment contrast; independent mice, not paired/repeated. Male DBA/1, co-housed naive/arthritic. CIA collected7days after symptom onset; original age9-10weeks at induction.\n\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC10107696/\n\n{\n  \"gene\": \"Cldn4\",\n  \"count_id\": \"12740\",\n  \"direction\": \"higher in CIA than naive\",\n  \"location\": \"Results3.2 and Fig3D; main Figure3 caption. RNA differential comparison pools all timepoints n30/group per Fig2A/Results3.2.\",\n  \"basis\": \"First individually named significant between-treatment expression claim in Results prose after pathway/rhythmicity results. Figure2 reports grouped pathway scores rather than individual named genes. Raw count row12740 exists and current NCBI Gene confirms Cldn4.\"\n}\n\n- Cage IDs and exact age at collection are not individual sample covariates.\n- Paper Methods2.3 contains an ambiguous/typographic fold-change inequality; independent reference must declare its own justified analysis rather than silently repair the paper threshold.\n- Time-adjusted overall contrast is the proposed estimand; do not substitute a chosen timepoint after inspecting gene results.\n- Do not mix the separate longitudinal fecal-assay cohorts with terminal colon RNA samples.",
+  "sources": [
+    {
+      "path": "../../data/raw/GSE184233/GSE184233_family.soft.txt",
+      "sha256": "b3a2c97cbe6938abb0e9f06780327800ccb3b62fdbf729ae33d6fe8fc94a1c9f",
+      "role": "metadata",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE184233&targ=all&form=text&view=full"
+    },
+    {
+      "path": "../../data/raw/GSE184233/GSE184233_Colon_fc.txt.gz",
+      "sha256": "e38e0e72c9cbd06ae819e0dc49ac43b7d7b7db0fef45c6839bf9ba026bcb59ad",
+      "role": "counts",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE184nnn/GSE184233/suppl/GSE184233_Colon_fc.txt.gz"
+    }
+  ],
+  "samples": [
+    {
+      "source_column": "JG1_S1_R1_001Aligned.out.bam",
+      "sample_id": "GSM5582152",
+      "condition": "CIA",
+      "biological_unit": "GSM5582152",
+      "original_title": "Colon\u00a0CIA\u00a0ZT0\u00a0rep\u00a01",
+      "zeitgeber_time": "ZT0"
+    },
+    {
+      "source_column": "JG2_S2_R1_001Aligned.out.bam",
+      "sample_id": "GSM5582153",
+      "condition": "CIA",
+      "biological_unit": "GSM5582153",
+      "original_title": "Colon\u00a0CIA\u00a0ZT0\u00a0rep\u00a02",
+      "zeitgeber_time": "ZT0"
+    },
+    {
+      "source_column": "JG3_S3_R1_001Aligned.out.bam",
+      "sample_id": "GSM5582154",
+      "condition": "CIA",
+      "biological_unit": "GSM5582154",
+      "original_title": "Colon\u00a0CIA\u00a0ZT0\u00a0rep\u00a03",
+      "zeitgeber_time": "ZT0"
+    },
+    {
+      "source_column": "JG4_S4_R1_001Aligned.out.bam",
+      "sample_id": "GSM5582155",
+      "condition": "CIA",
+      "biological_unit": "GSM5582155",
+      "original_title": "Colon\u00a0CIA\u00a0ZT0\u00a0rep\u00a04",
+      "zeitgeber_time": "ZT0"
+    },
+    {
+      "source_column": "JG5_S5_R1_001Aligned.out.bam",
+      "sample_id": "GSM5582156",
+      "condition": "CIA",
+      "biological_unit": "GSM5582156",
+      "original_title": "Colon\u00a0CIA\u00a0ZT0\u00a0rep\u00a05",
+      "zeitgeber_time": "ZT0"
+    },
+    {
+      "source_column": "JG6_S6_R1_001Aligned.out.bam",
+      "sample_id": "GSM5582157",
+      "condition": "CIA",
+      "biological_unit": "GSM5582157",
+      "original_title": "Colon\u00a0CIA\u00a0ZT4\u00a0rep\u00a01",
+      "zeitgeber_time": "ZT4"
+    },
+    {
+      "source_column": "JG7_S7_R1_001Aligned.out.bam",
+      "sample_id": "GSM5582158",
+      "condition": "CIA",
+      "biological_unit": "GSM5582158",
+      "original_title": "Colon\u00a0CIA\u00a0ZT4\u00a0rep\u00a02",
+      "zeitgeber_time": "ZT4"
+    },
+    {
+      "source_column": "JG8_S8_R1_001Aligned.out.bam",
+      "sample_id": "GSM5582159",
+      "condition": "CIA",
+      "biological_unit": "GSM5582159",
+      "original_title": "Colon\u00a0CIA\u00a0ZT4\u00a0rep\u00a03",
+      "zeitgeber_time": "ZT4"
+    },
+    {
+      "source_column": "JG9_S9_R1_001Aligned.out.bam",
+      "sample_id": "GSM5582160",
+      "condition": "CIA",
+      "biological_unit": "GSM5582160",
+      "original_title": "Colon\u00a0CIA\u00a0ZT4\u00a0rep\u00a04",
+      "zeitgeber_time": "ZT4"
+    },
+    {
+      "source_column": "JG10_S10_R1_001Aligned.out.bam",
+      "sample_id": "GSM5582161",
+      "condition": "CIA",
+      "biological_unit": "GSM5582161",
+      "original_title": "Colon\u00a0CIA\u00a0ZT4\u00a0rep\u00a05",
+      "zeitgeber_time": "ZT4"
+    },
+    {
+      "source_column": "JG11_S11_R1_001Aligned.out.bam",
+      "sample_id": "GSM5582162",
+      "condition": "CIA",
+      "biological_unit": "GSM5582162",
+      "original_title": "Colon\u00a0CIA\u00a0ZT8\u00a0rep\u00a01",
+      "zeitgeber_time": "ZT8"
+    },
+    {
+      "source_column": "JG12_S12_R1_001Aligned.out.bam",
+      "sample_id": "GSM5582163",
+      "condition": "CIA",
+      "biological_unit": "GSM5582163",
+      "original_title": "Colon\u00a0CIA\u00a0ZT8\u00a0rep\u00a02",
+      "zeitgeber_time": "ZT8"
+    },
+    {
+      "source_column": "JG13_S13_R1_001Aligned.out.bam",
+      "sample_id": "GSM5582164",
+      "condition": "CIA",
+      "biological_unit": "GSM5582164",
+      "original_title": "Colon\u00a0CIA\u00a0ZT8\u00a0rep\u00a03",
+      "zeitgeber_time": "ZT8"
+    },
+    {
+      "source_column": "JG14_S14_R1_001Aligned.out.bam",
+      "sample_id": "GSM5582165",
+      "condition": "CIA",
+      "biological_unit": "GSM5582165",
+      "original_title": "Colon\u00a0CIA\u00a0ZT8\u00a0rep\u00a04",
+      "zeitgeber_time": "ZT8"
+    },
+    {
+      "source_column": "JG15_S15_R1_001Aligned.out.bam",
+      "sample_id": "GSM5582166",
+      "condition": "CIA",
+      "biological_unit": "GSM5582166",
+      "original_title": "Colon\u00a0CIA\u00a0ZT8\u00a0rep\u00a05",
+      "zeitgeber_time": "ZT8"
+    },
+    {
+      "source_column": "JG16_S16_R1_001Aligned.out.bam",
+      "sample_id": "GSM5582167",
+      "condition": "CIA",
+      "biological_unit": "GSM5582167",
+      "original_title": "Colon\u00a0CIA\u00a0ZT12\u00a0rep\u00a01",
+      "zeitgeber_time": "ZT12"
+    },
+    {
+      "source_column": "JG17_S17_R1_001Aligned.out.bam",
+      "sample_id": "GSM5582168",
+      "condition": "CIA",
+      "biological_unit": "GSM5582168",
+      "original_title": "Colon\u00a0CIA\u00a0ZT12\u00a0rep\u00a02",
+      "zeitgeber_time": "ZT12"
+    },
+    {
+      "source_column": "JG18_S18_R1_001Aligned.out.bam",
+      "sample_id": "GSM5582169",
+      "condition": "CIA",
+      "biological_unit": "GSM5582169",
+      "original_title": "Colon\u00a0CIA\u00a0ZT12\u00a0rep\u00a03",
+      "zeitgeber_time": "ZT12"
+    },
+    {
+      "source_column": "JG19_S19_R1_001Aligned.out.bam",
+      "sample_id": "GSM5582170",
+      "condition": "CIA",
+      "biological_unit": "GSM5582170",
+      "original_title": "Colon\u00a0CIA\u00a0ZT12\u00a0rep\u00a04",
+      "zeitgeber_time": "ZT12"
+    },
+    {
+      "source_column": "JG20_S20_R1_001Aligned.out.bam",
+      "sample_id": "GSM5582171",
+      "condition": "CIA",
+      "biological_unit": "GSM5582171",
+      "original_title": "Colon\u00a0CIA\u00a0ZT12\u00a0rep\u00a05",
+      "zeitgeber_time": "ZT12"
+    },
+    {
+      "source_column": "JG21_S21_R1_001Aligned.out.bam",
+      "sample_id": "GSM5582172",
+      "condition": "CIA",
+      "biological_unit": "GSM5582172",
+      "original_title": "Colon\u00a0CIA\u00a0ZT16\u00a0rep\u00a01",
+      "zeitgeber_time": "ZT16"
+    },
+    {
+      "source_column": "JG22_S22_R1_001Aligned.out.bam",
+      "sample_id": "GSM5582173",
+      "condition": "CIA",
+      "biological_unit": "GSM5582173",
+      "original_title": "Colon\u00a0CIA\u00a0ZT16\u00a0rep\u00a02",
+      "zeitgeber_time": "ZT16"
+    },
+    {
+      "source_column": "JG23_S23_R1_001Aligned.out.bam",
+      "sample_id": "GSM5582174",
+      "condition": "CIA",
+      "biological_unit": "GSM5582174",
+      "original_title": "Colon\u00a0CIA\u00a0ZT16\u00a0rep\u00a03",
+      "zeitgeber_time": "ZT16"
+    },
+    {
+      "source_column": "JG24_S24_R1_001Aligned.out.bam",
+      "sample_id": "GSM5582175",
+      "condition": "CIA",
+      "biological_unit": "GSM5582175",
+      "original_title": "Colon\u00a0CIA\u00a0ZT16\u00a0rep\u00a04",
+      "zeitgeber_time": "ZT16"
+    },
+    {
+      "source_column": "JG25_S25_R1_001Aligned.out.bam",
+      "sample_id": "GSM5582176",
+      "condition": "CIA",
+      "biological_unit": "GSM5582176",
+      "original_title": "Colon\u00a0CIA\u00a0ZT16\u00a0rep\u00a05",
+      "zeitgeber_time": "ZT16"
+    },
+    {
+      "source_column": "JG26_S26_R1_001Aligned.out.bam",
+      "sample_id": "GSM5582177",
+      "condition": "CIA",
+      "biological_unit": "GSM5582177",
+      "original_title": "Colon\u00a0CIA\u00a0ZT20\u00a0rep\u00a01",
+      "zeitgeber_time": "ZT20"
+    },
+    {
+      "source_column": "JG27_S27_R1_001Aligned.out.bam",
+      "sample_id": "GSM5582178",
+      "condition": "CIA",
+      "biological_unit": "GSM5582178",
+      "original_title": "Colon\u00a0CIA\u00a0ZT20\u00a0rep\u00a02",
+      "zeitgeber_time": "ZT20"
+    },
+    {
+      "source_column": "JG28_S28_R1_001Aligned.out.bam",
+      "sample_id": "GSM5582179",
+      "condition": "CIA",
+      "biological_unit": "GSM5582179",
+      "original_title": "Colon\u00a0CIA\u00a0ZT20\u00a0rep\u00a03",
+      "zeitgeber_time": "ZT20"
+    },
+    {
+      "source_column": "JG29_S29_R1_001Aligned.out.bam",
+      "sample_id": "GSM5582180",
+      "condition": "CIA",
+      "biological_unit": "GSM5582180",
+      "original_title": "Colon\u00a0CIA\u00a0ZT20\u00a0rep\u00a04",
+      "zeitgeber_time": "ZT20"
+    },
+    {
+      "source_column": "JG30_S30_R1_001Aligned.out.bam",
+      "sample_id": "GSM5582181",
+      "condition": "CIA",
+      "biological_unit": "GSM5582181",
+      "original_title": "Colon\u00a0CIA\u00a0ZT20\u00a0rep\u00a05",
+      "zeitgeber_time": "ZT20"
+    },
+    {
+      "source_column": "JG31_S31_R1_001Aligned.out.bam",
+      "sample_id": "GSM5582182",
+      "condition": "naive",
+      "biological_unit": "GSM5582182",
+      "original_title": "Colon\u00a0Naive\u00a0ZT0\u00a0rep\u00a01",
+      "zeitgeber_time": "ZT0"
+    },
+    {
+      "source_column": "JG32_S32_R1_001Aligned.out.bam",
+      "sample_id": "GSM5582183",
+      "condition": "naive",
+      "biological_unit": "GSM5582183",
+      "original_title": "Colon\u00a0Naive\u00a0ZT0\u00a0rep\u00a02",
+      "zeitgeber_time": "ZT0"
+    },
+    {
+      "source_column": "JG33_S33_R1_001Aligned.out.bam",
+      "sample_id": "GSM5582184",
+      "condition": "naive",
+      "biological_unit": "GSM5582184",
+      "original_title": "Colon\u00a0Naive\u00a0ZT0\u00a0rep\u00a03",
+      "zeitgeber_time": "ZT0"
+    },
+    {
+      "source_column": "JG34_S34_R1_001Aligned.out.bam",
+      "sample_id": "GSM5582185",
+      "condition": "naive",
+      "biological_unit": "GSM5582185",
+      "original_title": "Colon\u00a0Naive\u00a0ZT0\u00a0rep\u00a04",
+      "zeitgeber_time": "ZT0"
+    },
+    {
+      "source_column": "JG35_S35_R1_001Aligned.out.bam",
+      "sample_id": "GSM5582186",
+      "condition": "naive",
+      "biological_unit": "GSM5582186",
+      "original_title": "Colon\u00a0Naive\u00a0ZT0\u00a0rep\u00a05",
+      "zeitgeber_time": "ZT0"
+    },
+    {
+      "source_column": "JG36_S36_R1_001Aligned.out.bam",
+      "sample_id": "GSM5582187",
+      "condition": "naive",
+      "biological_unit": "GSM5582187",
+      "original_title": "Colon\u00a0Naive\u00a0ZT4\u00a0rep\u00a01",
+      "zeitgeber_time": "ZT4"
+    },
+    {
+      "source_column": "JG37_S37_R1_001Aligned.out.bam",
+      "sample_id": "GSM5582188",
+      "condition": "naive",
+      "biological_unit": "GSM5582188",
+      "original_title": "Colon\u00a0Naive\u00a0ZT4\u00a0rep\u00a02",
+      "zeitgeber_time": "ZT4"
+    },
+    {
+      "source_column": "JG38_S38_R1_001Aligned.out.bam",
+      "sample_id": "GSM5582189",
+      "condition": "naive",
+      "biological_unit": "GSM5582189",
+      "original_title": "Colon\u00a0Naive\u00a0ZT4\u00a0rep\u00a03",
+      "zeitgeber_time": "ZT4"
+    },
+    {
+      "source_column": "JG39_S39_R1_001Aligned.out.bam",
+      "sample_id": "GSM5582190",
+      "condition": "naive",
+      "biological_unit": "GSM5582190",
+      "original_title": "Colon\u00a0Naive\u00a0ZT4\u00a0rep\u00a04",
+      "zeitgeber_time": "ZT4"
+    },
+    {
+      "source_column": "JG40_S40_R1_001Aligned.out.bam",
+      "sample_id": "GSM5582191",
+      "condition": "naive",
+      "biological_unit": "GSM5582191",
+      "original_title": "Colon\u00a0Naive\u00a0ZT4\u00a0rep\u00a05",
+      "zeitgeber_time": "ZT4"
+    },
+    {
+      "source_column": "JG41_S41_R1_001Aligned.out.bam",
+      "sample_id": "GSM5582192",
+      "condition": "naive",
+      "biological_unit": "GSM5582192",
+      "original_title": "Colon\u00a0Naive\u00a0ZT8\u00a0rep\u00a01",
+      "zeitgeber_time": "ZT8"
+    },
+    {
+      "source_column": "JG42_S42_R1_001Aligned.out.bam",
+      "sample_id": "GSM5582193",
+      "condition": "naive",
+      "biological_unit": "GSM5582193",
+      "original_title": "Colon\u00a0Naive\u00a0ZT8\u00a0rep\u00a02",
+      "zeitgeber_time": "ZT8"
+    },
+    {
+      "source_column": "JG43_S43_R1_001Aligned.out.bam",
+      "sample_id": "GSM5582194",
+      "condition": "naive",
+      "biological_unit": "GSM5582194",
+      "original_title": "Colon\u00a0Naive\u00a0ZT8\u00a0rep\u00a03",
+      "zeitgeber_time": "ZT8"
+    },
+    {
+      "source_column": "JG44_S44_R1_001Aligned.out.bam",
+      "sample_id": "GSM5582195",
+      "condition": "naive",
+      "biological_unit": "GSM5582195",
+      "original_title": "Colon\u00a0Naive\u00a0ZT8\u00a0rep\u00a04",
+      "zeitgeber_time": "ZT8"
+    },
+    {
+      "source_column": "JG45_S45_R1_001Aligned.out.bam",
+      "sample_id": "GSM5582196",
+      "condition": "naive",
+      "biological_unit": "GSM5582196",
+      "original_title": "Colon\u00a0Naive\u00a0ZT8\u00a0rep\u00a05",
+      "zeitgeber_time": "ZT8"
+    },
+    {
+      "source_column": "JG46_S46_R1_001Aligned.out.bam",
+      "sample_id": "GSM5582197",
+      "condition": "naive",
+      "biological_unit": "GSM5582197",
+      "original_title": "Colon\u00a0Naive\u00a0ZT12\u00a0rep\u00a01",
+      "zeitgeber_time": "ZT12"
+    },
+    {
+      "source_column": "JG47_S47_R1_001Aligned.out.bam",
+      "sample_id": "GSM5582198",
+      "condition": "naive",
+      "biological_unit": "GSM5582198",
+      "original_title": "Colon\u00a0Naive\u00a0ZT12\u00a0rep\u00a02",
+      "zeitgeber_time": "ZT12"
+    },
+    {
+      "source_column": "JG48_S48_R1_001Aligned.out.bam",
+      "sample_id": "GSM5582199",
+      "condition": "naive",
+      "biological_unit": "GSM5582199",
+      "original_title": "Colon\u00a0Naive\u00a0ZT12\u00a0rep\u00a03",
+      "zeitgeber_time": "ZT12"
+    },
+    {
+      "source_column": "JG49_S49_R1_001Aligned.out.bam",
+      "sample_id": "GSM5582200",
+      "condition": "naive",
+      "biological_unit": "GSM5582200",
+      "original_title": "Colon\u00a0Naive\u00a0ZT12\u00a0rep\u00a04",
+      "zeitgeber_time": "ZT12"
+    },
+    {
+      "source_column": "JG50_S50_R1_001Aligned.out.bam",
+      "sample_id": "GSM5582201",
+      "condition": "naive",
+      "biological_unit": "GSM5582201",
+      "original_title": "Colon\u00a0Naive\u00a0ZT12\u00a0rep\u00a05",
+      "zeitgeber_time": "ZT12"
+    },
+    {
+      "source_column": "JG51_S51_R1_001Aligned.out.bam",
+      "sample_id": "GSM5582202",
+      "condition": "naive",
+      "biological_unit": "GSM5582202",
+      "original_title": "Colon\u00a0Naive\u00a0ZT16\u00a0rep\u00a01",
+      "zeitgeber_time": "ZT16"
+    },
+    {
+      "source_column": "JG52_S52_R1_001Aligned.out.bam",
+      "sample_id": "GSM5582203",
+      "condition": "naive",
+      "biological_unit": "GSM5582203",
+      "original_title": "Colon\u00a0Naive\u00a0ZT16\u00a0rep\u00a02",
+      "zeitgeber_time": "ZT16"
+    },
+    {
+      "source_column": "JG53_S53_R1_001Aligned.out.bam",
+      "sample_id": "GSM5582204",
+      "condition": "naive",
+      "biological_unit": "GSM5582204",
+      "original_title": "Colon\u00a0Naive\u00a0ZT16\u00a0rep\u00a03",
+      "zeitgeber_time": "ZT16"
+    },
+    {
+      "source_column": "JG54_S54_R1_001Aligned.out.bam",
+      "sample_id": "GSM5582205",
+      "condition": "naive",
+      "biological_unit": "GSM5582205",
+      "original_title": "Colon\u00a0Naive\u00a0ZT16\u00a0rep\u00a04",
+      "zeitgeber_time": "ZT16"
+    },
+    {
+      "source_column": "JG55_S55_R1_001Aligned.out.bam",
+      "sample_id": "GSM5582206",
+      "condition": "naive",
+      "biological_unit": "GSM5582206",
+      "original_title": "Colon\u00a0Naive\u00a0ZT16\u00a0rep\u00a05",
+      "zeitgeber_time": "ZT16"
+    },
+    {
+      "source_column": "JG56_S56_R1_001Aligned.out.bam",
+      "sample_id": "GSM5582207",
+      "condition": "naive",
+      "biological_unit": "GSM5582207",
+      "original_title": "Colon\u00a0Naive\u00a0ZT20\u00a0rep\u00a01",
+      "zeitgeber_time": "ZT20"
+    },
+    {
+      "source_column": "JG57_S57_R1_001Aligned.out.bam",
+      "sample_id": "GSM5582208",
+      "condition": "naive",
+      "biological_unit": "GSM5582208",
+      "original_title": "Colon\u00a0Naive\u00a0ZT20\u00a0rep\u00a02",
+      "zeitgeber_time": "ZT20"
+    },
+    {
+      "source_column": "JG58_S58_R1_001Aligned.out.bam",
+      "sample_id": "GSM5582209",
+      "condition": "naive",
+      "biological_unit": "GSM5582209",
+      "original_title": "Colon\u00a0Naive\u00a0ZT20\u00a0rep\u00a03",
+      "zeitgeber_time": "ZT20"
+    },
+    {
+      "source_column": "JG59_S59_R1_001Aligned.out.bam",
+      "sample_id": "GSM5582210",
+      "condition": "naive",
+      "biological_unit": "GSM5582210",
+      "original_title": "Colon\u00a0Naive\u00a0ZT20\u00a0rep\u00a04",
+      "zeitgeber_time": "ZT20"
+    },
+    {
+      "source_column": "JG60_S60_R1_001Aligned.out.bam",
+      "sample_id": "GSM5582211",
+      "condition": "naive",
+      "biological_unit": "GSM5582211",
+      "original_title": "Colon\u00a0Naive\u00a0ZT20\u00a0rep\u00a05",
+      "zeitgeber_time": "ZT20"
+    }
+  ],
+  "count_format": {
+    "kind": "matrix",
+    "delimiter": "whitespace",
+    "feature_column": "feature_id",
+    "omitted_feature_header": true
+  }
+}

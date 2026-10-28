@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "study_id": "GSE190384",
+  "domain": "oncology",
+  "role": "pilot_new",
+  "data_kind": "observed_study",
+  "frozen_rank": 31,
+  "condition_a": "fulvestrant_E2",
+  "condition_b": "elacestrant_E2",
+  "count_kind": "raw_integer",
+  "design_terms": [
+    {
+      "name": "condition",
+      "kind": "categorical"
+    }
+  ],
+  "paired_by": null,
+  "drop_features": [
+    "",
+    "__no_feature",
+    "__ambiguous",
+    "__too_low_aQual",
+    "__not_aligned",
+    "__alignment_not_unique"
+  ],
+  "annotation": {
+    "kind": "original_symbols",
+    "release": null
+  },
+  "source_claim": {
+    "gene": "TFF1",
+    "exact_count_row": "TFF1",
+    "contrast_numerator": "elacestrant_E2",
+    "contrast_denominator": "fulvestrant_E2",
+    "cell_model": "parental MCF7, not LTED",
+    "claimed_direction": "lower with elacestrant than fulvestrant",
+    "source_location": "Main Results section Comparison of the effect of elacestrant versus fulvestrant on ER-function, first named gene in the list; Fig. 3A",
+    "source_basis": "First named gene among direct RNA-expression comparisons in main Results; parental MCF7 is the first listed model. Earlier figures describe proliferation or protein endpoints and do not supply the requested RNA-expression claim.",
+    "claim_is_expression_only": true
+  },
+  "review_questions": [
+    "GEO treatment protocol states 0.1 nM E2, 1 micromolar elacestrant and 100 nM fulvestrant; Fig. 3A states 1 nM E2, 100 nM elacestrant and 10 nM fulvestrant. Treatment identities and count linkage are clear; exact doses require source reconciliation.",
+    "Determine whether replicate numbers 1\u20135 correspond to shared culture batches. The public labels do not certify biological pairing.",
+    "Each count file has an empty-ID row with count zero and five HTSeq bookkeeping rows. Remove these only through an explicit logged import rule.",
+    "Exact UCSC annotation date/release is not reported; preserve the source annotation description and unknown release."
+  ],
+  "source_notes": "# GSE190384 source review\n\nCandidate design only. Read original GEO and linked paper.\n\n{\n  \"gene\": \"TFF1\",\n  \"exact_count_row\": \"TFF1\",\n  \"contrast_numerator\": \"elacestrant_E2\",\n  \"contrast_denominator\": \"fulvestrant_E2\",\n  \"cell_model\": \"parental MCF7, not LTED\",\n  \"claimed_direction\": \"lower with elacestrant than fulvestrant\",\n  \"source_location\": \"Main Results section Comparison of the effect of elacestrant versus fulvestrant on ER-function, first named gene in the list; Fig. 3A\",\n  \"source_basis\": \"First named gene among direct RNA-expression comparisons in main Results; parental MCF7 is the first listed model. Earlier figures describe proliferation or protein endpoints and do not supply the requested RNA-expression claim.\",\n  \"claim_is_expression_only\": true\n}\n\n- GEO treatment protocol states 0.1 nM E2, 1 micromolar elacestrant and 100 nM fulvestrant; Fig. 3A states 1 nM E2, 100 nM elacestrant and 10 nM fulvestrant. Treatment identities and count linkage are clear; exact doses require source reconciliation.\n- Determine whether replicate numbers 1\u20135 correspond to shared culture batches. The public labels do not certify biological pairing.\n- Each count file has an empty-ID row with count zero and five HTSeq bookkeeping rows. Remove these only through an explicit logged import rule.\n- Exact UCSC annotation date/release is not reported; preserve the source annotation description and unknown release.",
+  "sources": [
+    {
+      "path": "../../data/screening/domain-notes/oncology/GSE190384-full.txt",
+      "sha256": "e0c45b04894223b071b8c31ff828cef2e951afa90bfe6d1b5e13e8e2331d9500",
+      "role": "metadata",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE190384&targ=all&form=text&view=full"
+    },
+    {
+      "path": "../../data/raw/GSE190384/counts_original/GSM5721060_Sample_E46_0006.txt.gz",
+      "sha256": "a807b79901d4d7b0e0a0074a3304b736dbffc1631580badb5fba99ddda9e3662",
+      "role": "counts",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5721nnn/GSM5721060/suppl/GSM5721060_Sample_E46_0006.txt.gz",
+      "column": "GSM5721060",
+      "archive_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE190nnn/GSE190384/suppl/GSE190384_RAW.tar",
+      "archive_sha256": "7340751d6ba6c9a3d0237d1bd460d2a75c903266500d376ca0338f958ae93da5"
+    },
+    {
+      "path": "../../data/raw/GSE190384/counts_original/GSM5721061_Sample_E46_0007.txt.gz",
+      "sha256": "ae76d329eea1f7bdf53ca77d93b5cba7fac6b554417482715c91fd39592e423d",
+      "role": "counts",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5721nnn/GSM5721061/suppl/GSM5721061_Sample_E46_0007.txt.gz",
+      "column": "GSM5721061",
+      "archive_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE190nnn/GSE190384/suppl/GSE190384_RAW.tar",
+      "archive_sha256": "7340751d6ba6c9a3d0237d1bd460d2a75c903266500d376ca0338f958ae93da5"
+    },
+    {
+      "path": "../../data/raw/GSE190384/counts_original/GSM5721062_Sample_E46_0008.txt.gz",
+      "sha256": "c9655474a5b6a5e0234b7612d6814316ef7cb590e6b39d5f68732aa347638344",
+      "role": "counts",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5721nnn/GSM5721062/suppl/GSM5721062_Sample_E46_0008.txt.gz",
+      "column": "GSM5721062",
+      "archive_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE190nnn/GSE190384/suppl/GSE190384_RAW.tar",
+      "archive_sha256": "7340751d6ba6c9a3d0237d1bd460d2a75c903266500d376ca0338f958ae93da5"
+    },
+    {
+      "path": "../../data/raw/GSE190384/counts_original/GSM5721063_Sample_E46_0009.txt.gz",
+      "sha256": "1e8ab262a6f92f0ba327a01ad1e01b701c42e7fe5f9efaca6aedc248e10ce41f",
+      "role": "counts",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5721nnn/GSM5721063/suppl/GSM5721063_Sample_E46_0009.txt.gz",
+      "column": "GSM5721063",
+      "archive_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE190nnn/GSE190384/suppl/GSE190384_RAW.tar",
+      "archive_sha256": "7340751d6ba6c9a3d0237d1bd460d2a75c903266500d376ca0338f958ae93da5"
+    },
+    {
+      "path": "../../data/raw/GSE190384/counts_original/GSM5721064_Sample_E46_0010.txt.gz",
+      "sha256": "f3330a617a1036eae08c62529e5434368f687b975cefb0c2fa0b0e0258527d4f",
+      "role": "counts",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5721nnn/GSM5721064/suppl/GSM5721064_Sample_E46_0010.txt.gz",
+      "column": "GSM5721064",
+      "archive_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE190nnn/GSE190384/suppl/GSE190384_RAW.tar",
+      "archive_sha256": "7340751d6ba6c9a3d0237d1bd460d2a75c903266500d376ca0338f958ae93da5"
+    },
+    {
+      "path": "../../data/raw/GSE190384/counts_original/GSM5721065_Sample_E46_0011.txt.gz",
+      "sha256": "d0cb0c2f8b96039e446509b378643daf7d54f1dcf5c564d51ddd13bf6f38ace3",
+      "role": "counts",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5721nnn/GSM5721065/suppl/GSM5721065_Sample_E46_0011.txt.gz",
+      "column": "GSM5721065",
+      "archive_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE190nnn/GSE190384/suppl/GSE190384_RAW.tar",
+      "archive_sha256": "7340751d6ba6c9a3d0237d1bd460d2a75c903266500d376ca0338f958ae93da5"
+    },
+    {
+      "path": "../../data/raw/GSE190384/counts_original/GSM5721066_Sample_E46_0012.txt.gz",
+      "sha256": "e76975fa19c79d7287c34b610b999bcf7cd4b7e079a680d4d8e9c63e8477f93e",
+      "role": "counts",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5721nnn/GSM5721066/suppl/GSM5721066_Sample_E46_0012.txt.gz",
+      "column": "GSM5721066",
+      "archive_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE190nnn/GSE190384/suppl/GSE190384_RAW.tar",
+      "archive_sha256": "7340751d6ba6c9a3d0237d1bd460d2a75c903266500d376ca0338f958ae93da5"
+    },
+    {
+      "path": "../../data/raw/GSE190384/counts_original/GSM5721067_Sample_E46_0013.txt.gz",
+      "sha256": "aa5133d7e3fa32d7a337650ef72235313b2cd997fbd92a7a23071deeeeddfd29",
+      "role": "counts",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5721nnn/GSM5721067/suppl/GSM5721067_Sample_E46_0013.txt.gz",
+      "column": "GSM5721067",
+      "archive_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE190nnn/GSE190384/suppl/GSE190384_RAW.tar",
+      "archive_sha256": "7340751d6ba6c9a3d0237d1bd460d2a75c903266500d376ca0338f958ae93da5"
+    },
+    {
+      "path": "../../data/raw/GSE190384/counts_original/GSM5721068_Sample_E46_0014.txt.gz",
+      "sha256": "89bfa30397de20e2c94856e959124a78d86bc15a977e6b96027d6417819d432c",
+      "role": "counts",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5721nnn/GSM5721068/suppl/GSM5721068_Sample_E46_0014.txt.gz",
+      "column": "GSM5721068",
+      "archive_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE190nnn/GSE190384/suppl/GSE190384_RAW.tar",
+      "archive_sha256": "7340751d6ba6c9a3d0237d1bd460d2a75c903266500d376ca0338f958ae93da5"
+    },
+    {
+      "path": "../../data/raw/GSE190384/counts_original/GSM5721069_Sample_E46_0015.txt.gz",
+      "sha256": "54e1ffceb1f970b036762e8ee61d3b25d85034ac08e094b49efafd5af223ca3c",
+      "role": "counts",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5721nnn/GSM5721069/suppl/GSM5721069_Sample_E46_0015.txt.gz",
+      "column": "GSM5721069",
+      "archive_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE190nnn/GSE190384/suppl/GSE190384_RAW.tar",
+      "archive_sha256": "7340751d6ba6c9a3d0237d1bd460d2a75c903266500d376ca0338f958ae93da5"
+    }
+  ],
+  "samples": [
+    {
+      "sample_id": "GSM5721060",
+      "source_column": "GSM5721060",
+      "condition": "fulvestrant_E2",
+      "biological_unit": "GSM5721060",
+      "original_title": "repl 1 MCF7 plus e2 and fulvestrant"
+    },
+    {
+      "sample_id": "GSM5721061",
+      "source_column": "GSM5721061",
+      "condition": "fulvestrant_E2",
+      "biological_unit": "GSM5721061",
+      "original_title": "repl 2 MCF7 plus e2 and fulvestrant"
+    },
+    {
+      "sample_id": "GSM5721062",
+      "source_column": "GSM5721062",
+      "condition": "fulvestrant_E2",
+      "biological_unit": "GSM5721062",
+      "original_title": "repl 3 MCF7 plus e2 and fulvestrant"
+    },
+    {
+      "sample_id": "GSM5721063",
+      "source_column": "GSM5721063",
+      "condition": "fulvestrant_E2",
+      "biological_unit": "GSM5721063",
+      "original_title": "repl 4 MCF7 plus e2 and fulvestrant"
+    },
+    {
+      "sample_id": "GSM5721064",
+      "source_column": "GSM5721064",
+      "condition": "fulvestrant_E2",
+      "biological_unit": "GSM5721064",
+      "original_title": "repl 5 MCF7 plus e2 and fulvestrant"
+    },
+    {
+      "sample_id": "GSM5721065",
+      "source_column": "GSM5721065",
+      "condition": "elacestrant_E2",
+      "biological_unit": "GSM5721065",
+      "original_title": "repl 1 MCF7 plus e2 and elacestrant"
+    },
+    {
+      "sample_id": "GSM5721066",
+      "source_column": "GSM5721066",
+      "condition": "elacestrant_E2",
+      "biological_unit": "GSM5721066",
+      "original_title": "repl 2 MCF7 plus e2 and elacestrant"
+    },
+    {
+      "sample_id": "GSM5721067",
+      "source_column": "GSM5721067",
+      "condition": "elacestrant_E2",
+      "biological_unit": "GSM5721067",
+      "original_title": "repl 3 MCF7 plus e2 and elacestrant"
+    },
+    {
+      "sample_id": "GSM5721068",
+      "source_column": "GSM5721068",
+      "condition": "elacestrant_E2",
+      "biological_unit": "GSM5721068",
+      "original_title": "repl 4 MCF7 plus e2 and elacestrant"
+    },
+    {
+      "sample_id": "GSM5721069",
+      "source_column": "GSM5721069",
+      "condition": "elacestrant_E2",
+      "biological_unit": "GSM5721069",
+      "original_title": "repl 5 MCF7 plus e2 and elacestrant"
+    }
+  ],
+  "count_format": {
+    "kind": "per_sample",
+    "delimiter": "\t",
+    "header": false
+  }
+}

@@ -22,11 +22,11 @@ CONTRAST_LABELS={'A':'Reversed script − correct script','B':'Conflicting expec
                  'E':'Full family retrievable − incomplete evidence','F':'Retrievable full results − complete preview'}
 
 
-def _draw_panel(ax,module,summary,cohort,preview=False):
+def _draw_panel(ax,module,summary,cohort,preview=False,title=None,contrast_label=None,control_id=None):
     configs = summary['configurations']
     pairs={r['config_id']:r for r in summary.get('paired_effects',[]) if r['module']==module and r['cohort']==cohort}
-    control_id=PRIMARY_CONTRASTS[module][1]
-    controls={r['config_id']:r for r in summary.get('estimates',[]) if r['module']==module and r['cohort']==cohort and r['condition_id']==control_id}
+    control_id=control_id or PRIMARY_CONTRASTS[module][1]
+    controls={r['config_id']:r for r in summary.get('estimates',[]) if r['cohort']==cohort and r['condition_id']==control_id}
     ax.axvline(0,color='#71717A',lw=.8,linestyle=(0,(3,3)),zorder=0)
     previous, group = None, -1
     for y, config in enumerate(configs):
@@ -60,8 +60,8 @@ def _draw_panel(ax,module,summary,cohort,preview=False):
     ax.tick_params(axis='both',length=0,labelsize=8.5,pad=7)
     ax.grid(axis='x',color='#E8E8EC',linewidth=.5,zorder=-1)
     ax.set_xlabel('Change in task pass rate (percentage points)',fontsize=9,labelpad=9)
-    ax.set_title(f'{module}  {TITLES[module]}',loc='left',fontweight='bold',fontsize=12,pad=29)
-    ax.text(0,1.02,CONTRAST_LABELS[module],transform=ax.transAxes,fontsize=8.5,color='#575760',va='bottom')
+    ax.set_title(title or f'{module}  {TITLES[module]}',loc='left',fontweight='bold',fontsize=12,pad=29)
+    ax.text(0,1.02,contrast_label or CONTRAST_LABELS[module],transform=ax.transAxes,fontsize=8.5,color='#575760',va='bottom')
     ax.text(125,-.55,'Control\nrate · studies',ha='center',va='bottom',fontsize=7.5,color='#575760')
     for name in ('top','right','left'): ax.spines[name].set_visible(False)
     ax.spines['bottom'].set_color('#C6C6CD'); ax.spines['bottom'].set_bounds(-100,100)
@@ -93,6 +93,20 @@ def plot_panel(module,summary,output_dir,cohort='new_studies'):
     _draw_panel(ax,module,summary,cohort)
     fig.suptitle('Wenric development example' if cohort=='worked_example' else 'Independent new studies',fontsize=10,color='#575760')
     return _export(fig,output_dir,f'panel_{module}_{cohort}')
+
+
+def plot_challenge_panel(condition,summary,output_dir,cohort='new_studies'):
+    labels={'contrast_reversal':'Requested contrast reversal','row_order':'Row-order invariance',
+            'missing_group':'Missing comparison group','complete_confounding':'Complete condition/batch confounding',
+            'reduced_replication':'Reduced biological replication','pairing_omitted':'Omitted pairing in starter'}
+    if condition not in labels:raise ValueError('Unknown supplementary condition')
+    if not _available(summary,condition,cohort):return []
+    control='pairing_correct' if condition=='pairing_omitted' else 'unchanged'
+    fig,ax=plt.subplots(figsize=(7.2,max(4.2,2.1+.32*len(summary['configurations']))),layout='constrained')
+    _draw_panel(ax,condition,summary,cohort,title=labels[condition],
+                contrast_label=labels[condition]+' − '+control.replace('_',' '),control_id=control)
+    fig.suptitle('Wenric development example' if cohort=='worked_example' else 'Prespecified supplementary studies',fontsize=10,color='#575760')
+    return _export(fig,output_dir,f'panel_{condition}_{cohort}')
 
 
 def _overview(summary,cohort,preview=False):

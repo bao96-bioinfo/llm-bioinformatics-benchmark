@@ -75,7 +75,7 @@ class ProtocolTests(unittest.TestCase):
             data = root / 'results.tsv'
             data.write_text('feature_id\tlog2_fold_change\tp_value\tadjusted_p_value\nG1\t2\t0.01\t0.02\n')
             packet = {'schema_version': 1, 'study_id': 'test_only', 'domain': 'oncology',
-                      'role': 'development', 'condition_a': 'control', 'condition_b': 'treated',
+                      'role': 'development', 'condition_a': 'control', 'condition_b': 'treated', 'data_kind': 'software_fixture',
                       'files': [{'path': 'results.tsv', 'role': 'reference_results', 'sha256': sha256_file(data)}],
                       'review': {'status': 'pending'}}
             file = root / 'packet.json'

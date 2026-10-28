@@ -6,6 +6,9 @@ import json
 from pathlib import Path
 import re
 import shlex
+import shutil
+import xml.etree.ElementTree as ET
+import zipfile
 
 import numpy as np
 
@@ -15,6 +18,33 @@ from .scenarios import write_table
 
 
 def read_rows(path, fmt):
+    if fmt.get('container')=='xlsx':
+        ns='{http://schemas.openxmlformats.org/spreadsheetml/2006/main}'
+        first,last,width=fmt['first_row'],fmt['last_row'],fmt['width']
+        rows={}
+        with zipfile.ZipFile(path) as archive:
+            shared=[]
+            if 'xl/sharedStrings.xml' in archive.namelist():
+                shared=[''.join(node.itertext()) for node in ET.fromstring(archive.read('xl/sharedStrings.xml'))]
+            for element in ET.fromstring(archive.read(fmt['sheet_member'])).findall('.//'+ns+'row'):
+                number=int(element.attrib['r'])
+                if not first<=number<=last:continue
+                values=['']*width;seen=set()
+                for cell in element.findall(ns+'c'):
+                    address=cell.attrib['r'];letters=re.match('[A-Z]+',address).group();column=0
+                    for letter in letters:column=column*26+ord(letter)-64
+                    if column>width:continue
+                    if column in seen or cell.find(ns+'f') is not None:raise ValueError('Duplicate or formula count cell')
+                    seen.add(column)
+                    raw=cell.findtext(ns+'v','')
+                    if cell.attrib.get('t')=='s':raw=shared[int(raw)]
+                    elif cell.attrib.get('t')=='inlineStr':raw=''.join(cell.find(ns+'is').itertext())
+                    elif cell.attrib.get('t') in ('e','b'):raise ValueError('Error/boolean count cell')
+                    values[column-1]=raw
+                if number in rows:raise ValueError('Duplicate Excel row')
+                rows[number]=values
+        if set(rows)!=set(range(first,last+1)):raise ValueError('Declared Excel range has missing rows')
+        return [rows[i] for i in range(first,last+1)]
     opener=gzip.open if Path(path).suffix=='.gz' else open
     with opener(path,'rt',newline='') as stream:
         if fmt.get('delimiter')=='whitespace':
@@ -89,6 +119,9 @@ def load_counts(spec, paths):
             if not fid:raise ValueError('Blank feature ID requires explicit source-backed exclusion')
             records[fid]=[integer(row[i]) for i in indices]
     elif fmt['kind']=='per_sample':
+        width=fmt.get('width',2);feature_index=fmt.get('feature_index',0);count_index=fmt.get('count_index',1)
+        if any(type(i) is not int for i in (width,feature_index,count_index)) or width<2 or not 0<=feature_index<width or not 0<=count_index<width or feature_index==count_index:
+            raise ValueError('Per-sample columns require explicit distinct valid indices')
         source_map={s['column']:s for s in spec['sources'] if s['role']=='counts'}
         if len(source_map)!=len([s for s in spec['sources'] if s['role']=='counts']):raise ValueError('Duplicate count source column')
         baseline=None
@@ -98,12 +131,12 @@ def load_counts(spec, paths):
             if fmt.get('header'):rows=rows[1:]
             observed={};removed=set()
             for row in rows:
-                if len(row)!=2:raise ValueError('Per-sample input requires two explicit columns')
-                fid=row[0]
+                if len(row)!=width:raise ValueError('Per-sample input differs from its declared column width')
+                fid=row[feature_index]
                 if fid in observed or fid in removed:raise ValueError('Duplicate source feature')
                 if fid in drop:removed.add(fid);continue
                 if not fid:raise ValueError('Blank source feature')
-                observed[fid]=integer(row[1])
+                observed[fid]=integer(row[count_index])
             if removed!=drop:raise ValueError('Declared excluded features do not match source')
             if baseline is None:
                 baseline=set(observed);records={fid:[] for fid in observed};dropped=sorted(removed)
@@ -131,10 +164,16 @@ def stage_study(spec_path, output):
     annotation=spec.get('annotation',{});mapped={}
     if annotation.get('kind')=='gtf':mapped=read_gtf_genes(paths[annotation['source_path']])
     elif annotation.get('kind')=='table':
-        with paths[annotation['source_path']].open() as stream:
-            for row in csv.DictReader(stream,delimiter='\t'):
-                if row['feature_id'] in mapped:raise ValueError('Duplicate annotation ID')
-                mapped[row['feature_id']]=row
+        path=paths[annotation['source_path']];opener=gzip.open if path.suffix=='.gz' else open
+        feature_column=annotation.get('feature_column','feature_id');name_column=annotation.get('name_column','gene_name')
+        with opener(path,'rt') as stream:
+            reader=csv.DictReader(stream,delimiter='\t')
+            if not {feature_column,name_column}<=set(reader.fieldnames or []):raise ValueError('Declared annotation columns are missing')
+            for row in reader:
+                fid=row[feature_column]
+                if not fid or fid in mapped:raise ValueError('Missing/duplicate annotation ID')
+                mapped[fid]={'gene_name':row[name_column] if row[name_column] not in ('NA','NaN','') else None,
+                             'gene_biotype':row.get(annotation.get('biotype_column','gene_biotype'))}
     elif annotation.get('kind') not in ('original_symbols','unresolved'):raise ValueError('Explicit annotation strategy required')
     output.mkdir(parents=True)
     sample_fields=list(dict.fromkeys(['sample_id','condition','biological_unit']+[t['name'] for t in spec['design_terms']]+[k for s in spec['samples'] for k in s if k!='source_column']))
@@ -169,6 +208,13 @@ def stage_study(spec_path, output):
     roles={'counts.tsv':'counts','samples.tsv':'samples','annotation.tsv':'annotation','analysis.dcf':'reference_spec',
            'analysis_contract.json':'analysis_contract','source_specification.json':'source_specification',
            'staging_provenance.json':'staging_provenance','source_review.md':'source_review'}
+    metadata=[s for s in spec['sources'] if s['role']=='metadata']
+    for i,source in enumerate(metadata):
+        p=paths[source['path']];name='original_metadata'+('' if i==0 else '_'+str(i))+'.txt'
+        if p.suffix=='.gz':
+            with gzip.open(p,'rb') as inp,(output/name).open('xb') as out:shutil.copyfileobj(inp,out)
+        else:shutil.copyfile(p,output/name)
+        roles[name]='original_metadata'+('' if i==0 else '_'+str(i))
     packet={k:spec[k] for k in ('study_id','domain','role','condition_a','condition_b')}
     packet.update({'schema_version':1,'data_kind':spec.get('data_kind','observed_study'),'review':{'status':'pending'},
                    'n_samples':len(sample_ids),'n_raw_features':len(counts),'n_pairs':design['n_pairs'],

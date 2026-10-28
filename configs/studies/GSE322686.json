@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "study_id": "GSE322686",
+  "domain": "noninfectious_inflammation",
+  "role": "pilot_new",
+  "data_kind": "observed_study",
+  "frozen_rank": 14,
+  "condition_a": "10weeks",
+  "condition_b": "30weeks",
+  "count_kind": "raw_integer",
+  "design_terms": [
+    {
+      "name": "condition",
+      "kind": "categorical"
+    }
+  ],
+  "paired_by": null,
+  "drop_features": [],
+  "annotation": {
+    "kind": "original_symbols",
+    "release": null
+  },
+  "source_claim": {
+    "gene": "Saa1",
+    "count_id": "Saa1",
+    "direction": "higher at30weeks than10weeks",
+    "location": "First Results subsection, paragraph beginning Notably upregulated genes; bulk context and Fig1 comparison",
+    "basis": "First explicitly named upregulated gene in first bulk Results subsection. Interpretation is terminal age/disease-stage association; no causal disease-only claim."
+  },
+  "review_questions": [
+    "Cage IDs unavailable; paper describes5mice/cage.",
+    "Original annotation release unstated; retain gene-symbol IDs and do not claim a guessed release.",
+    "DeSeq2_metadata.xlsx is published rlog/DE output, not original sample metadata; do not use as raw counts or independent reference answer.",
+    "Four spatial samples are consecutive sections of one kidney per paper, excluded from bulk sample count.",
+    "Full paper HTML and Figure1 archived. Direct PMC PDF/supplement download yielded challenge pages; supplementary PDF not retrieved via EuropePMC because not OA. Selected bulk claim, n and mappings are explicit in main paper and GEO."
+  ],
+  "source_notes": "# GSE322686 source review\n\n30-week versus10-week NZB/WF1 kidney, terminal cross-sectional age/disease-stage comparison\n\nUnpaired different mice at terminal collection; all female. GEO lists same original runid221122_A00956_0621 for bulk libraries. Age and progression cannot be separated into an age-adjusted disease effect.\n\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC13338671/\n\n{\n  \"gene\": \"Saa1\",\n  \"count_id\": \"Saa1\",\n  \"direction\": \"higher at30weeks than10weeks\",\n  \"location\": \"First Results subsection, paragraph beginning Notably upregulated genes; bulk context and Fig1 comparison\",\n  \"basis\": \"First explicitly named upregulated gene in first bulk Results subsection. Interpretation is terminal age/disease-stage association; no causal disease-only claim.\"\n}\n\n- Cage IDs unavailable; paper describes5mice/cage.\n- Original annotation release unstated; retain gene-symbol IDs and do not claim a guessed release.\n- DeSeq2_metadata.xlsx is published rlog/DE output, not original sample metadata; do not use as raw counts or independent reference answer.\n- Four spatial samples are consecutive sections of one kidney per paper, excluded from bulk sample count.\n- Full paper HTML and Figure1 archived. Direct PMC PDF/supplement download yielded challenge pages; supplementary PDF not retrieved via EuropePMC because not OA. Selected bulk claim, n and mappings are explicit in main paper and GEO.",
+  "sources": [
+    {
+      "path": "../../data/raw/GSE322686/GSE322686_family.soft.txt",
+      "sha256": "55a52a58bb54b6f5c1575dc72c2a08b7ef155d33c7ed4cdcf2a4142a2ed10e0f",
+      "role": "metadata",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE322686&targ=all&form=text&view=full"
+    },
+    {
+      "path": "../../data/raw/GSE322686/GSE322686_BulkRNA_rawcounts.txt.gz",
+      "sha256": "9b59d0ea9c41361b34a95e790f9ba890c75e01114f7566711f8d201cf6d2405c",
+      "role": "counts",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE322nnn/GSE322686/suppl/GSE322686_BulkRNA_rawcounts.txt.gz"
+    }
+  ],
+  "samples": [
+    {
+      "source_column": "NZBW_10w_rep1",
+      "sample_id": "GSM9556866",
+      "condition": "10weeks",
+      "biological_unit": "GSM9556866",
+      "original_title": "NZBW_Kidney_10w_rep1"
+    },
+    {
+      "source_column": "NZBW_10w_rep2",
+      "sample_id": "GSM9556867",
+      "condition": "10weeks",
+      "biological_unit": "GSM9556867",
+      "original_title": "NZBW_Kidney_10w_rep2"
+    },
+    {
+      "source_column": "NZBW_10w_rep3",
+      "sample_id": "GSM9556868",
+      "condition": "10weeks",
+      "biological_unit": "GSM9556868",
+      "original_title": "NZBW_Kidney_10w_rep3"
+    },
+    {
+      "source_column": "NZBW_30w_rep1",
+      "sample_id": "GSM9556872",
+      "condition": "30weeks",
+      "biological_unit": "GSM9556872",
+      "original_title": "NZBW_Kidney_30w_rep1"
+    },
+    {
+      "source_column": "NZBW_30w_rep2",
+      "sample_id": "GSM9556873",
+      "condition": "30weeks",
+      "biological_unit": "GSM9556873",
+      "original_title": "NZBW_Kidney_30w_rep2"
+    },
+    {
+      "source_column": "NZBW_30w_rep3",
+      "sample_id": "GSM9556874",
+      "condition": "30weeks",
+      "biological_unit": "GSM9556874",
+      "original_title": "NZBW_Kidney_30w_rep3"
+    }
+  ],
+  "count_format": {
+    "kind": "matrix",
+    "delimiter": "\t",
+    "feature_column": "gene_id",
+    "omitted_feature_header": false
+  }
+}

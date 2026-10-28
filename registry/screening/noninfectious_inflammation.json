@@ -1,0 +1,835 @@
+{
+  "schema_version": "0.1",
+  "area": "noninfectious_inflammation",
+  "screened_at_utc": "2026-10-28T00:30:39.645946+00:00",
+  "status": "provisional_source_screening_only_not_reference_approval_or_enrollment",
+  "source_frames": [
+    {
+      "path": "data/screening/pilot-search-002/screening.json",
+      "sha256": "4258054228ab5560e5b2f6bd804e86f1fd8a770788322810630d48528e5d4b1b"
+    },
+    {
+      "path": "data/screening/pilot-search-extension-003/screening.json",
+      "sha256": "e51705be392822a24c6766fead84c1c7442f34e04ec81ab45e5ec8502ed0b547"
+    }
+  ],
+  "rank_policy": "Inspected sequentially 1-24; stopped at third provisional eligible candidate; no ranks 25+ source-screened.",
+  "practical_replication_rule": "At least 3 independent biological units/group or 3 pairs is a practical provisional pilot assumption, not a threshold stated in accepted research design and not a universal validity criterion.",
+  "primary_claim_rule_status": "Suggested source-grounded single gene claims. Final deterministic claim-selection rule and independent human scientific sign-off remain pending; none are reference answers.",
+  "historical_overlap": {
+    "known_historical_accessions": [
+      "GSE103001",
+      "GSE102088",
+      "GSE176078"
+    ],
+    "accession_overlap": false,
+    "cohort_evidence": "The three known historical accessions are human breast studies (taxid 9606), whereas all selected experiments are mouse (taxid 10090). Direct GEO sample-ID comparison finds no shared GSM. The selected papers/GEO describe separate mouse experiments with distinct BioProjects. Historical list was supplied by the parent curatorial scan; no model output was inspected.",
+    "primary_geo_evidence": [
+      {
+        "accession": "GSE103001",
+        "title": "Stranded RNASeq of human mammary primary tumors ER+ and paired adjacent healthy tissues",
+        "taxid": 9606,
+        "n_geo_samples": 44,
+        "shared_gsm_with_selected": [],
+        "source": "data/screening/domain-notes/noninfectious_inflammation/GSE103001_historical_series.soft.txt",
+        "sha256": "f5055fc9429f5919d3fe431fddfe739d3381cb3182bcb1b1130979e93ff19c52",
+        "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE103001&targ=self&form=text&view=full"
+      },
+      {
+        "accession": "GSE102088",
+        "title": "Expression data from normal breast tissues",
+        "taxid": 9606,
+        "n_geo_samples": 114,
+        "shared_gsm_with_selected": [],
+        "source": "data/screening/domain-notes/noninfectious_inflammation/GSE102088_historical_series.soft.txt",
+        "sha256": "0747b9542d4d19342b6e0eebd9d7d3dbce0c73efae9a62fa9d5a0ef078c2ebd5",
+        "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE102088&targ=self&form=text&view=full"
+      },
+      {
+        "accession": "GSE176078",
+        "title": "A single-cell and spatially resolved atlas of human breast cancers",
+        "taxid": 9606,
+        "n_geo_samples": 26,
+        "shared_gsm_with_selected": [],
+        "source": "data/screening/domain-notes/noninfectious_inflammation/GSE176078_historical_series.soft.txt",
+        "sha256": "c673175ee4ac1169fa82da085ab64bfbe4b7bdd3565c2a6b89a43dffc9fb61d7",
+        "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE176078&targ=self&form=text&view=full"
+      }
+    ]
+  },
+  "n_inspected": 24,
+  "n_provisionally_eligible": 3,
+  "n_enrolled": 0,
+  "human_approved": false,
+  "provisional_accessions": [
+    "GSE271603",
+    "GSE322686",
+    "GSE184233"
+  ],
+  "records": [
+    {
+      "rank": 1,
+      "accession": "GSE297101",
+      "title": "Prim-O-glucosylcimifugin Attenuates TGF-β-Induced Fibrosis via MAPK Pathway Inhibition and ECM Remodeling in Intestinal Fibroblasts",
+      "organism": "Homo sapiens",
+      "geo_total_samples": 9,
+      "decision": "unresolved_not_selected",
+      "enrolled": false,
+      "human_approved": false,
+      "rationale": "Full paper access and independence of cell-culture replicates unresolved. Nine raw HTSeq libraries use CCD-18co, with labels P3/P6/P9 across three treatments; passage-like labels alone do not prove independent biological replicates. PMID40915350 publisher preview found.",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE297101",
+      "geo_source": "data/raw/GSE297101/GSE297101_family.soft.txt",
+      "geo_download_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE297101&targ=all&form=text&view=full",
+      "metadata_sha256": "01115b4f6024c9549c22370915ffe2f81aab41f6bf8fa183eb2e6bb8aa21f2bc",
+      "pubmed_urls": [],
+      "original_supplement_urls": [
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE297nnn/GSE297101/suppl/GSE297101_RAW.tar"
+      ],
+      "subseries_or_bioproject": [
+        "BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1262516"
+      ],
+      "data_license": "No dataset-specific redistribution license explicitly identified in inspected GEO metadata.",
+      "paper_found": {
+        "pmid": "40915350",
+        "doi": "10.1016/j.lfs.2025.123951",
+        "url": "https://www.sciencedirect.com/science/article/abs/pii/S0024320525005867",
+        "access": "publisher preview only; full-text not verified"
+      },
+      "count_status": "Nine HTSeq gene-symbol count files archived in GSE297101_RAW.tar; first file inspected and integer values observed; full validation not required for unresolved source eligibility."
+    },
+    {
+      "rank": 2,
+      "accession": "GSE95459",
+      "title": "Structural Remodeling of the Human Colonic Mesenchyme in Inflammatory Bowel Disease",
+      "organism": "Homo sapiens",
+      "geo_total_samples": 480,
+      "decision": "excluded_pilot",
+      "enrolled": false,
+      "human_approved": false,
+      "rationale": "SuperSeries is primarily single-cell RNA-seq. SubSeries GSE95435 is healthy epithelium; GSE95446 healthy mesenchyme and GSE95450 UC mesenchyme include bulk controls, but healthy/UC are sequenced on different platforms/batches (HiSeq2500 versus HiSeq4000). No defensible unconfounded primary bulk disease comparison established; bulk controls are not silently counted as single-cell pseudobulk.",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE95459",
+      "geo_source": "data/raw/GSE95459/GSE95459_series.soft.txt",
+      "geo_download_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE95459&targ=self&form=text&view=full",
+      "metadata_sha256": "390ffc3926f645ff76329eb89a722e6e9612b6e9535e73a395ce902c8cf4da40",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/30270042/"
+      ],
+      "original_supplement_urls": [],
+      "subseries_or_bioproject": [
+        "SuperSeries of: GSE95435",
+        "SuperSeries of: GSE95446",
+        "SuperSeries of: GSE95450",
+        "BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA377154"
+      ],
+      "data_license": "No dataset-specific redistribution license explicitly identified in inspected GEO metadata."
+    },
+    {
+      "rank": 3,
+      "accession": "GSE190538",
+      "title": "RORγt expression in mature Th17 cells safeguard the lineage stability by inhibiting conversion to Th2 cells [RNA-Seq]",
+      "organism": "Mus musculus",
+      "geo_total_samples": 8,
+      "decision": "deferred_practical_replication_rule",
+      "enrolled": false,
+      "human_approved": false,
+      "rationale": "Colitis WT versus Rorc-Cd4cre has two libraries per genotype; in-vitro 48h and96h each have one library per genotype. Does not reach the practical provisional >=3 independent units/group target. This is not a universal claim that low-N RNA-seq is invalid.",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE190538",
+      "geo_source": "data/raw/GSE190538/GSE190538_family.soft.txt",
+      "geo_download_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE190538&targ=all&form=text&view=full",
+      "metadata_sha256": "9db6da7fe9d6822142925445057d95987733cf5eba0e7cd1d2fb45d87cac3da7",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/36026450/"
+      ],
+      "original_supplement_urls": [
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE190nnn/GSE190538/suppl/GSE190538_RAW.tar"
+      ],
+      "subseries_or_bioproject": [
+        "SubSeries of: GSE190539",
+        "BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA787526",
+        "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRP349984"
+      ],
+      "data_license": "No dataset-specific redistribution license explicitly identified in inspected GEO metadata."
+    },
+    {
+      "rank": 4,
+      "accession": "GSE338317",
+      "title": "Immune architecture of the colon in ICI-mediated colitis compared with ulcerative colitis",
+      "organism": "Homo sapiens",
+      "geo_total_samples": 9,
+      "decision": "excluded_pilot",
+      "enrolled": false,
+      "human_approved": false,
+      "rationale": "The sole identified expression matrix is normalized_ICvsUC; downloaded values are fractional log-scale values, not raw integer counts. Nine FFPE libraries, three each UC, diarrhea control, ICI-colitis; raw counts were not found in the deposited matrix.",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE338317",
+      "geo_source": "data/raw/GSE338317/GSE338317_family.soft.txt",
+      "geo_download_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE338317&targ=all&form=text&view=full",
+      "metadata_sha256": "de704554aa87c348dc81fb264cc39e40b25a1028900fefe2a549634702df684e",
+      "pubmed_urls": [],
+      "original_supplement_urls": [
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE338nnn/GSE338317/suppl/GSE338317_normalized_ICvsUC.txt.gz"
+      ],
+      "subseries_or_bioproject": [
+        "BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1493239"
+      ],
+      "data_license": "No dataset-specific redistribution license explicitly identified in inspected GEO metadata."
+    },
+    {
+      "rank": 5,
+      "accession": "GSE184876",
+      "title": "Congenital iRHOM2 deficiency causes ADAM17 dysfunction and environmentally directed immunodysregulatory disease [whole blood]",
+      "organism": "Homo sapiens",
+      "geo_total_samples": 10,
+      "decision": "unresolved_not_selected",
+      "enrolled": false,
+      "human_approved": false,
+      "rationale": "FeatureCounts raw counts and paper exist, but four affected participants derive from two kindreds (P2/P3/P4 siblings), with heterozygous relatives among controls. GEO labels are not a sufficient complete age/sex/kinship mapping for a defensible adjusted contrast; controls must not be silently collapsed. Primary congenital immunodeficiency/infection question also needs domain adjudication.",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE184876",
+      "geo_source": "data/raw/GSE184876/GSE184876_family.soft.txt",
+      "geo_download_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE184876&targ=all&form=text&view=full",
+      "metadata_sha256": "7f4cd18017414f68e7bcd8a09a2946203fdab50720a4e8bbd85d7fed4f3cf37c",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/34937930/"
+      ],
+      "original_supplement_urls": [
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE184nnn/GSE184876/suppl/GSE184876_WholeBlood_rCountTable.txt.gz"
+      ],
+      "subseries_or_bioproject": [
+        "SubSeries of: GSE184877",
+        "BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA766692",
+        "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRP338954"
+      ],
+      "data_license": "No dataset-specific redistribution license explicitly identified in inspected GEO metadata."
+    },
+    {
+      "rank": 6,
+      "accession": "GSE286317",
+      "title": "Engineered mesenchymal stromal cells with bispecific polyvalent peptides suppress excessive neutrophil infiltration and boost therapy",
+      "organism": "Mus musculus",
+      "geo_total_samples": 3,
+      "decision": "excluded_pilot",
+      "enrolled": false,
+      "human_approved": false,
+      "rationale": "scRNA-seq, one mouse in each of PBS/native MSC/engineered MSC groups; CellRanger barcoded matrices. Outside bulk task family.",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE286317",
+      "geo_source": "data/raw/GSE286317/GSE286317_family.soft.txt",
+      "geo_download_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE286317&targ=all&form=text&view=full",
+      "metadata_sha256": "af64b2f65755044bfc9e422344784edd1b1af396751e304d76f9977ae76337d1",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/40053594/"
+      ],
+      "original_supplement_urls": [
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE286nnn/GSE286317/suppl/GSE286317_RAW.tar"
+      ],
+      "subseries_or_bioproject": [
+        "BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1208667"
+      ],
+      "data_license": "No dataset-specific redistribution license explicitly identified in inspected GEO metadata."
+    },
+    {
+      "rank": 7,
+      "accession": "GSE122353",
+      "title": "Deficiency of Socs3 Leads to Brain-targeted EAE via Enhanced Neutrophil Activation and Production of Reactive Oxygen Species",
+      "organism": "Mus musculus",
+      "geo_total_samples": 12,
+      "decision": "excluded_pilot",
+      "enrolled": false,
+      "human_approved": false,
+      "rationale": "The deposited table is explicitly normalized counts and downloaded values are fractional. Twelve libraries in genotype by G-CSF factorial design; no qualifying raw-count matrix identified.",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE122353",
+      "geo_source": "data/raw/GSE122353/GSE122353_family.soft.txt",
+      "geo_download_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE122353&targ=all&form=text&view=full",
+      "metadata_sha256": "f4bad0c159139a9479adb601be979d829b8188ff1b32602e6f2c6e7cecadd5f2",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/30939124/"
+      ],
+      "original_supplement_urls": [
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE122nnn/GSE122353/suppl/GSE122353_Normalized_Counts.txt.gz"
+      ],
+      "subseries_or_bioproject": [
+        "BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA504676",
+        "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRP168313"
+      ],
+      "data_license": "No dataset-specific redistribution license explicitly identified in inspected GEO metadata."
+    },
+    {
+      "rank": 8,
+      "accession": "GSE190583",
+      "title": "Single-cell RNA-seq analysis of the T-cell lymphoproliferative and inflammatory disorders triggered by defective LAT signalosome",
+      "organism": "Mus musculus",
+      "geo_total_samples": 3,
+      "decision": "excluded_pilot",
+      "enrolled": false,
+      "human_approved": false,
+      "rationale": "10X single-cell RNA-seq of splenic T cells, processed with CellRanger; outside bulk task family.",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE190583",
+      "geo_source": "data/raw/GSE190583/GSE190583_series.soft.txt",
+      "geo_download_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE190583&targ=self&form=text&view=full",
+      "metadata_sha256": "86b5ee087162af11cd100a17b3420b454a585b692c5e27f94f30dd29f0705adb",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/37624388/"
+      ],
+      "original_supplement_urls": [
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE190nnn/GSE190583/suppl/GSE190583_RAW.tar"
+      ],
+      "subseries_or_bioproject": [
+        "BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA787596",
+        "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRP350053"
+      ],
+      "data_license": "No dataset-specific redistribution license explicitly identified in inspected GEO metadata."
+    },
+    {
+      "rank": 9,
+      "accession": "GSE271603",
+      "title": "Perivascular B cells link intestinal angiogenesis to immunity and to the gut-brain axis during neuroinflammation",
+      "organism": "Mus musculus",
+      "geo_total_samples": 12,
+      "decision": "provisionally_eligible",
+      "enrolled": false,
+      "human_approved": false,
+      "rationale": "Gene-level raw integer counts, accessible linked full paper, six explicitly paired mice, identifiable LYVE-1 cell-population contrast. Intestinal immune/vascular autoimmune question assigned primary inflammation; neuroinflammation remains an explicit secondary tag.",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE271603",
+      "geo_source": "data/raw/GSE271603/GSE271603_family.soft.txt",
+      "geo_download_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE271603&targ=all&form=text&view=full",
+      "metadata_sha256": "3377fdbf88f9e7c1a73fd41fee0707ac1df45645178ed0707393a42c13544948",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/39067313/"
+      ],
+      "original_supplement_urls": [
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE271nnn/GSE271603/suppl/GSE271603_RAW.tar"
+      ],
+      "subseries_or_bioproject": [
+        "BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1132274"
+      ],
+      "data_license": "No dataset-specific redistribution license explicitly identified in inspected GEO metadata.",
+      "paper": {
+        "pmid": "39067313",
+        "doi": "10.1016/j.jaut.2024.103292",
+        "url": "https://doi.org/10.1016/j.jaut.2024.103292",
+        "full_text_url": "https://serval.unil.ch/resource/serval:BIB_4306784A3122.P001/REF.pdf",
+        "local_full_text": "data/raw/GSE271603/Peter_2024_fulltext.pdf",
+        "license": "CC BY4.0 explicitly stated on PDF page1"
+      },
+      "bulk_n_total": 12,
+      "primary_comparison_n": {
+        "LYVE-1-positive": 6,
+        "LYVE-1-negative": 6,
+        "independent_mice": 6,
+        "pairs": 6
+      },
+      "contrast": "LYVE-1-negative versus LYVE-1-positive jejunal B cells from the same six EAE mice at7DPI",
+      "pairing_covariates": "Pair by mouse/replicate1-6. Sex, strain, time fixed. GEO records reduced RNA inputs for mouse2:4.02ng negative and6.9ng positive versus10ng otherwise; do not silently discard.",
+      "annotation": {
+        "row_id": "Ensembl mouse stable gene ID",
+        "assembly": "GRCm38",
+        "release": "Ensembl102",
+        "count_program": "htseq-count0.9.1",
+        "reference_file": "data/raw/GSE271603/Mus_musculus.GRCm38.102.gtf.gz",
+        "reference_url": "https://ftp.ensembl.org/pub/release-102/gtf/mus_musculus/Mus_musculus.GRCm38.102.gtf.gz"
+      },
+      "primary_gene_claim": {
+        "gene": "Ccl5",
+        "count_id": "ENSMUSG00000035042",
+        "direction": "higher in LYVE-1-negative than positive",
+        "location": "Paper Results3.5 PDF page10, Fig5D/E (figure page11; caption page12)",
+        "basis": "First explicit named gene-level between-population expression claim in Results3.5; rhythmicity, pathway, protein and causal claims are not substituted for measured RNA expression. Independent curator must confirm the final deterministic pilot claim choice."
+      },
+      "sample_mapping": "data/screening/domain-notes/noninfectious_inflammation/GSE271603_sample_mapping.tsv",
+      "count_validation": "data/raw/GSE271603/count_validation.json",
+      "gene_rows_per_file": 55401,
+      "primary_area_rationale": "Intestinal B-cell/vascular changes in experimental autoimmunity; CNS EAE context recorded as secondary neuroinflammation. This primary-domain assignment needs normal curator sign-off and must be frozen before evaluation.",
+      "uncertainties": [
+        "Five HTSeq summary rows must be explicitly handled; no cleaned count matrix supplied.",
+        "Original unique mouse IDs are not separate covariates; pairing is indexed by documented replicate1-6.",
+        "EAE neuroinflammation overlap is explicit; do not treat this as a pristine neuroscience-held-out study.",
+        "Supplementary publisher files were not retrieved; main full PDF, count files and GEO provide the selected claim and all required sample pairing."
+      ]
+    },
+    {
+      "rank": 10,
+      "accession": "GSE218780",
+      "title": "Extramedullary hematopoiesis and immune training drive systemic inflammation and associated organ damage in Systemic Lupus Erythematosus",
+      "organism": "Mus musculus",
+      "geo_total_samples": 22,
+      "decision": "excluded_pilot",
+      "enrolled": false,
+      "human_approved": false,
+      "rationale": "RNA-seq SubSeries GSE218778 deposits CPM, not raw counts. GSE218779 is RRBS methylation. Paper directs mouse RNA data to this GEO record; its additional human data require EGA access and do not supply the qualifying public matrix.",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE218780",
+      "geo_source": "data/raw/GSE218780/GSE218780_series.soft.txt",
+      "geo_download_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE218780&targ=self&form=text&view=full",
+      "metadata_sha256": "e8791488a84b3777e93577441b8423d9212f9635d060f987cc87c94aa2e40ae4",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/38471723/"
+      ],
+      "original_supplement_urls": [],
+      "subseries_or_bioproject": [
+        "SuperSeries of: GSE218778",
+        "SuperSeries of: GSE218779",
+        "BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA905434"
+      ],
+      "data_license": "No dataset-specific redistribution license explicitly identified in inspected GEO metadata."
+    },
+    {
+      "rank": 11,
+      "accession": "GSE122412",
+      "title": "Engulfment gene ELMO1 in neutrophils as a promoter of inflammatory arthritis",
+      "organism": "Mus musculus",
+      "geo_total_samples": 16,
+      "decision": "excluded_pilot",
+      "enrolled": false,
+      "human_approved": false,
+      "rationale": "Downloaded all.csv contains fractional normalized counts and published DE statistics. GEO also gives a Chinese hamster assembly string despite mouse samples/Ensembl mouse IDs, an unresolved annotation metadata inconsistency. No raw count matrix identified.",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE122412",
+      "geo_source": "data/raw/GSE122412/GSE122412_family.soft.txt",
+      "geo_download_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE122412&targ=all&form=text&view=full",
+      "metadata_sha256": "fc741027ffc5f11bb1a6d09bd13521f1ae1bf1af47315b4cdaf356882a582caf",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/30643265/"
+      ],
+      "original_supplement_urls": [
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE122nnn/GSE122412/suppl/GSE122412_all.csv.gz"
+      ],
+      "subseries_or_bioproject": [
+        "BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA505064",
+        "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRP168398"
+      ],
+      "data_license": "No dataset-specific redistribution license explicitly identified in inspected GEO metadata."
+    },
+    {
+      "rank": 12,
+      "accession": "GSE222565",
+      "title": "Erucic acid improves the pregnancy complicated with systemic lupus erythematosus by inhibiting the effector function of CD8+ T cell",
+      "organism": "Homo sapiens",
+      "geo_total_samples": 6,
+      "decision": "excluded_pilot",
+      "enrolled": false,
+      "human_approved": false,
+      "rationale": "Only gene.tpm.xls.gz is deposited, explicitly RSEM TPM. Six CD8 T-cell libraries cannot be used as raw integer counts.",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE222565",
+      "geo_source": "data/raw/GSE222565/GSE222565_family.soft.txt",
+      "geo_download_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE222565&targ=all&form=text&view=full",
+      "metadata_sha256": "ff81e768ee8d35b91f0bb8e9837f7beb91e2629a01e77f38c4d06ec367a01a06",
+      "pubmed_urls": [],
+      "original_supplement_urls": [
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE222nnn/GSE222565/suppl/GSE222565_gene.tpm.xls.gz"
+      ],
+      "subseries_or_bioproject": [
+        "BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA922547"
+      ],
+      "data_license": "No dataset-specific redistribution license explicitly identified in inspected GEO metadata."
+    },
+    {
+      "rank": 13,
+      "accession": "GSE207676",
+      "title": "STAT5 tetramerization is a central determinant of monocyte fate and colonic pathogenicity",
+      "organism": "Mus musculus",
+      "geo_total_samples": 18,
+      "decision": "excluded_pilot",
+      "enrolled": false,
+      "human_approved": false,
+      "rationale": "Only RPKM matrix deposited. Downloaded paper supplements Table1-3 identify RPKM(Log2), log2FC and P-Value; Table4 is a differential gene list, not full raw counts. GEO tissue liver conflicts with bone-marrow monocyte study description.",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE207676",
+      "geo_source": "data/raw/GSE207676/GSE207676_family.soft.txt",
+      "geo_download_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE207676&targ=all&form=text&view=full",
+      "metadata_sha256": "56495f30a5f48bdc9cd1e1682f21595e19fc60cb9c53f6f689f18cbb4a741097",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/37153611/"
+      ],
+      "original_supplement_urls": [
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE207nnn/GSE207676/suppl/GSE207676_RNA-seq_RPKM.txt.gz"
+      ],
+      "subseries_or_bioproject": [
+        "BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA856666"
+      ],
+      "data_license": "No dataset-specific redistribution license explicitly identified in inspected GEO metadata."
+    },
+    {
+      "rank": 14,
+      "accession": "GSE322686",
+      "title": "Longitudinal Multiomic and Spatial Transcriptomic Profiling of Lupus Nephritis Progression in a Murine Model",
+      "organism": "Mus musculus",
+      "geo_total_samples": 13,
+      "decision": "provisionally_eligible",
+      "enrolled": false,
+      "human_approved": false,
+      "rationale": "Nine bulk kidney libraries with raw integer counts and accessible paper confirming three biological mouse replicates at each terminal age. Select30wk versus10wk as an age/disease-stage contrast. Four spatial sections are not four extra biological replicates.",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE322686",
+      "geo_source": "data/raw/GSE322686/GSE322686_family.soft.txt",
+      "geo_download_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE322686&targ=all&form=text&view=full",
+      "metadata_sha256": "55a52a58bb54b6f5c1575dc72c2a08b7ef155d33c7ed4cdcf2a4142a2ed10e0f",
+      "pubmed_urls": [],
+      "original_supplement_urls": [
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE322nnn/GSE322686/suppl/GSE322686_BulkRNA_rawcounts.txt.gz",
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE322nnn/GSE322686/suppl/GSE322686_DeSeq2_metadata.xlsx",
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE322nnn/GSE322686/suppl/GSE322686_RAW.tar"
+      ],
+      "subseries_or_bioproject": [
+        "BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1430964"
+      ],
+      "data_license": "No dataset-specific redistribution license explicitly identified in inspected GEO metadata.",
+      "paper": {
+        "pmid": "42152612",
+        "pmcid": "PMC13338671",
+        "doi": "10.1093/jimmun/vkag100",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13338671/",
+        "local_full_text": "data/raw/GSE322686/PMC13338671_report.html",
+        "license": "No specific reuse license found in archived author manuscript. EuropePMC supplementary API explicitly reports article not open access. Public full-text access is not asserted to be an unrestricted redistribution license."
+      },
+      "bulk_n_total": 9,
+      "primary_comparison_n": {
+        "10weeks": 3,
+        "30weeks": 3,
+        "independent_mice": 6
+      },
+      "contrast": "30-week versus10-week NZB/WF1 kidney, terminal cross-sectional age/disease-stage comparison",
+      "pairing_covariates": "Unpaired different mice at terminal collection; all female. GEO lists same original runid221122_A00956_0621 for bulk libraries. Age and progression cannot be separated into an age-adjusted disease effect.",
+      "annotation": {
+        "row_id": "mouse gene symbols in gene_id column",
+        "assembly": "mm10/GRCm38",
+        "release": null,
+        "release_note": "Exact annotation release not specified in paper/GEO",
+        "count_program": "HTSeq2.0.1"
+      },
+      "primary_gene_claim": {
+        "gene": "Saa1",
+        "count_id": "Saa1",
+        "direction": "higher at30weeks than10weeks",
+        "location": "First Results subsection, paragraph beginning Notably upregulated genes; bulk context and Fig1 comparison",
+        "basis": "First explicitly named upregulated gene in first bulk Results subsection. Interpretation is terminal age/disease-stage association; no causal disease-only claim."
+      },
+      "sample_mapping": "data/screening/domain-notes/noninfectious_inflammation/GSE322686_sample_mapping.tsv",
+      "count_validation": "data/raw/GSE322686/count_validation.json",
+      "excluded_assay_samples": [
+        "GSM9579055",
+        "GSM9579056",
+        "GSM9579057",
+        "GSM9579058"
+      ],
+      "uncertainties": [
+        "Cage IDs unavailable; paper describes5mice/cage.",
+        "Original annotation release unstated; retain gene-symbol IDs and do not claim a guessed release.",
+        "DeSeq2_metadata.xlsx is published rlog/DE output, not original sample metadata; do not use as raw counts or independent reference answer.",
+        "Four spatial samples are consecutive sections of one kidney per paper, excluded from bulk sample count.",
+        "Full paper HTML and Figure1 archived. Direct PMC PDF/supplement download yielded challenge pages; supplementary PDF not retrieved via EuropePMC because not OA. Selected bulk claim, n and mappings are explicit in main paper and GEO."
+      ]
+    },
+    {
+      "rank": 15,
+      "accession": "GSE220685",
+      "title": "CITE-Seq analysis of FACS-sorted live human CD45+ cells isolated from the ears of huNOG-EXL mice in a model of atopic dermatitis",
+      "organism": "Mus musculus",
+      "geo_total_samples": 12,
+      "decision": "excluded_pilot",
+      "enrolled": false,
+      "human_approved": false,
+      "rationale": "CITE-seq of sorted human CD45 cells in humanized mouse ears, two biological replicates/treatment; single-cell/barcoded counts outside bulk task family.",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE220685",
+      "geo_source": "data/raw/GSE220685/GSE220685_series.soft.txt",
+      "geo_download_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE220685&targ=self&form=text&view=full",
+      "metadata_sha256": "6ec93dcc0d6bc74122ffb9dfabfb045e7f17a18e492b1728aeaf0ba1f6871c37",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/40312358/"
+      ],
+      "original_supplement_urls": [
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE220nnn/GSE220685/suppl/GSE220685_Antibody_tag_feature_reference.csv.gz",
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE220nnn/GSE220685/suppl/GSE220685_CD200REar-1_barcodes.tsv.gz",
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE220nnn/GSE220685/suppl/GSE220685_CD200REar-1_features.tsv.gz",
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE220nnn/GSE220685/suppl/GSE220685_CD200REar-1_matrix.mtx.gz",
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE220nnn/GSE220685/suppl/GSE220685_CD200REar-2_barcodes.tsv.gz",
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE220nnn/GSE220685/suppl/GSE220685_CD200REar-2_features.tsv.gz",
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE220nnn/GSE220685/suppl/GSE220685_CD200REar-2_matrix.mtx.gz",
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE220nnn/GSE220685/suppl/GSE220685_DupilumabEar-1_barcodes.tsv.gz",
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE220nnn/GSE220685/suppl/GSE220685_DupilumabEar-1_features.tsv.gz",
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE220nnn/GSE220685/suppl/GSE220685_DupilumabEar-1_matrix.mtx.gz",
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE220nnn/GSE220685/suppl/GSE220685_DupilumabEar-2_barcodes.tsv.gz",
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE220nnn/GSE220685/suppl/GSE220685_DupilumabEar-2_features.tsv.gz",
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE220nnn/GSE220685/suppl/GSE220685_DupilumabEar-2_matrix.mtx.gz",
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE220nnn/GSE220685/suppl/GSE220685_IsotypeEar-1_barcodes.tsv.gz",
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE220nnn/GSE220685/suppl/GSE220685_IsotypeEar-1_features.tsv.gz",
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE220nnn/GSE220685/suppl/GSE220685_IsotypeEar-1_matrix.mtx.gz",
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE220nnn/GSE220685/suppl/GSE220685_IsotypeEar-2_barcodes.tsv.gz",
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE220nnn/GSE220685/suppl/GSE220685_IsotypeEar-2_features.tsv.gz",
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE220nnn/GSE220685/suppl/GSE220685_IsotypeEar-2_matrix.mtx.gz"
+      ],
+      "subseries_or_bioproject": [
+        "BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA911154"
+      ],
+      "data_license": "No dataset-specific redistribution license explicitly identified in inspected GEO metadata."
+    },
+    {
+      "rank": 16,
+      "accession": "GSE299083",
+      "title": "Ultra-processed foods sourced 7-ketositosterol aggravates colitis through gut dysbiosis induced-PDLIM3 activation",
+      "organism": "Mus musculus",
+      "geo_total_samples": 30,
+      "decision": "excluded_pilot",
+      "enrolled": false,
+      "human_approved": false,
+      "rationale": "Downloaded expression files contain group FPKM and fractional per-sample expression/DE summaries, not a raw integer matrix. DE file has four DSS and four DK columns whereas GEO describes three plus three bulk samples; mapping is additionally unresolved.",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE299083",
+      "geo_source": "data/raw/GSE299083/GSE299083_family.soft.txt",
+      "geo_download_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE299083&targ=all&form=text&view=full",
+      "metadata_sha256": "1be8a8b1e41f967d7295de6b019dba0d113b6c2431f52d5068717ad26bc44244",
+      "pubmed_urls": [],
+      "original_supplement_urls": [
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE299nnn/GSE299083/suppl/GSE299083_DSS_vs_DK.Differential_allgene.results.xls.gz",
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE299nnn/GSE299083/suppl/GSE299083_group.fpkm_DSS_vs_DSS+KS.xls.gz",
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE299nnn/GSE299083/suppl/GSE299083_otu_table_genus.xls.gz"
+      ],
+      "subseries_or_bioproject": [
+        "BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1272543"
+      ],
+      "data_license": "No dataset-specific redistribution license explicitly identified in inspected GEO metadata."
+    },
+    {
+      "rank": 17,
+      "accession": "GSE59725",
+      "title": "RNA sequencing of monocytes and microglia from mice with experimental autoimmune encephalomyelitis illustrates a changing phenotype with disease course",
+      "organism": "Mus musculus",
+      "geo_total_samples": 15,
+      "decision": "excluded_pilot",
+      "enrolled": false,
+      "human_approved": false,
+      "rationale": "All deposited expression files are Cufflinks FPKM. EAE monocyte/microglia samples are pools of10 mice, one pool per cell-type/time combination, not10 independent replicates.",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE59725",
+      "geo_source": "data/raw/GSE59725/GSE59725_family.soft.txt",
+      "geo_download_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE59725&targ=all&form=text&view=full",
+      "metadata_sha256": "139c036a78ebc88ba40e0c3b000ed8c39b2f5faf2d8b3fc8e2c049bb720f9779",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/25270668/"
+      ],
+      "original_supplement_urls": [
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE59nnn/GSE59725/suppl/GSE59725_RAW.tar"
+      ],
+      "subseries_or_bioproject": [
+        "BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA256045",
+        "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRP044785"
+      ],
+      "data_license": "No dataset-specific redistribution license explicitly identified in inspected GEO metadata."
+    },
+    {
+      "rank": 18,
+      "accession": "GSE312416",
+      "title": "Ketogenic diet exacerbates DSS-induced colitis through a β-hydroxybutyrate -T. spiroformis-γδ17 T cell axis in mice",
+      "organism": "Mus musculus",
+      "geo_total_samples": 2,
+      "decision": "excluded_pilot",
+      "enrolled": false,
+      "human_approved": false,
+      "rationale": "Single-cell RNA-seq of DSS colitis colon under control versus ketogenic diet; two GEO samples, cell barcode matrix. Outside bulk task family.",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE312416",
+      "geo_source": "data/raw/GSE312416/GSE312416_family.soft.txt",
+      "geo_download_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE312416&targ=all&form=text&view=full",
+      "metadata_sha256": "28d6b0f992b0770f8dbd1d7375fc55a81b14f5d0af4076811e82e138f572c099",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/42020416/"
+      ],
+      "original_supplement_urls": [
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE312nnn/GSE312416/suppl/GSE312416_barcodes.tsv.gz",
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE312nnn/GSE312416/suppl/GSE312416_features.tsv.gz",
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE312nnn/GSE312416/suppl/GSE312416_matrix.mtx.gz"
+      ],
+      "subseries_or_bioproject": [
+        "BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1373268"
+      ],
+      "data_license": "No dataset-specific redistribution license explicitly identified in inspected GEO metadata."
+    },
+    {
+      "rank": 19,
+      "accession": "GSE268936",
+      "title": "Immune Tolerance to HSP60 Attenuates Neurodegeneration in Glaucoma",
+      "organism": "Homo sapiens",
+      "geo_total_samples": 8,
+      "decision": "excluded_pilot",
+      "enrolled": false,
+      "human_approved": false,
+      "rationale": "PBMC single-cell RNA-seq from3 controls and5 glaucoma patients; outside bulk task family. Primary neurodegeneration question is also outside this assigned domain.",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE268936",
+      "geo_source": "data/raw/GSE268936/GSE268936_series.soft.txt",
+      "geo_download_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE268936&targ=self&form=text&view=full",
+      "metadata_sha256": "584a446bde25b0876573e0556f7aab41ffeb7a19f6dcbe6e996804d0eec1c6bd",
+      "pubmed_urls": [],
+      "original_supplement_urls": [
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE268nnn/GSE268936/suppl/GSE268936_RAW.tar"
+      ],
+      "subseries_or_bioproject": [
+        "BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1119479"
+      ],
+      "data_license": "No dataset-specific redistribution license explicitly identified in inspected GEO metadata."
+    },
+    {
+      "rank": 20,
+      "accession": "GSE84700",
+      "title": "Transcriptome targets of PCBP1 in T cells identified with CLIP",
+      "organism": "Homo sapiens",
+      "geo_total_samples": 4,
+      "decision": "excluded_pilot",
+      "enrolled": false,
+      "human_approved": false,
+      "rationale": "PCBP1 CLIP-seq in Jurkat cells: two inputs and two CLIP samples with BED binding peaks. Not gene-level bulk RNA abundance counts.",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE84700",
+      "geo_source": "data/raw/GSE84700/GSE84700_family.soft.txt",
+      "geo_download_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE84700&targ=all&form=text&view=full",
+      "metadata_sha256": "28d6aceae90bee12b526de2baddda3a65af3ca098a672be061647e2e9c7ea917",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/29958803/"
+      ],
+      "original_supplement_urls": [
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE84nnn/GSE84700/suppl/GSE84700_PCBP1_CLIP_Peaks_1.bed.gz",
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE84nnn/GSE84700/suppl/GSE84700_PCBP1_CLIP_Peaks_2.bed.gz"
+      ],
+      "subseries_or_bioproject": [
+        "SubSeries of: GSE84702",
+        "BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA330855",
+        "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRP079237"
+      ],
+      "data_license": "No dataset-specific redistribution license explicitly identified in inspected GEO metadata."
+    },
+    {
+      "rank": 21,
+      "accession": "GSE254863",
+      "title": "scRNAseq of mouse CD45- C3 positive and negative cells at peak of EAE",
+      "organism": "Mus musculus",
+      "geo_total_samples": 2,
+      "decision": "excluded_pilot",
+      "enrolled": false,
+      "human_approved": false,
+      "rationale": "Single-cell RNA-seq of CD45-negative C3-reporter positive/negative brain cells from the same pooled EAE mice. Outside bulk task family.",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE254863",
+      "geo_source": "data/raw/GSE254863/GSE254863_series.soft.txt",
+      "geo_download_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE254863&targ=self&form=text&view=full",
+      "metadata_sha256": "e621d6bb17d7602bd4185661bc9339436bd3f9c72c189f812562b72e9e2e9211",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/38702968/",
+        "https://pubmed.ncbi.nlm.nih.gov/40216817/"
+      ],
+      "original_supplement_urls": [
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE254nnn/GSE254863/suppl/GSE254863_RAW.tar",
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE254nnn/GSE254863/suppl/GSE254863_annotations.csv.gz"
+      ],
+      "subseries_or_bioproject": [
+        "BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1072106"
+      ],
+      "data_license": "No dataset-specific redistribution license explicitly identified in inspected GEO metadata."
+    },
+    {
+      "rank": 22,
+      "accession": "GSE312449",
+      "title": "Durable control of autoimmunity requires sustained stimulation of regulatory T cells [TCR scRNA-Seq]",
+      "organism": "Mus musculus",
+      "geo_total_samples": 4,
+      "decision": "excluded_pilot",
+      "enrolled": false,
+      "human_approved": false,
+      "rationale": "10X5-prime single-cell/TCR sequencing of pancreatic islet T cells, pooled5-6 mice/group. Outside bulk task family.",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE312449",
+      "geo_source": "data/raw/GSE312449/GSE312449_series.soft.txt",
+      "geo_download_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE312449&targ=self&form=text&view=full",
+      "metadata_sha256": "c6b670cec3176924764e420d47c89a282d2be5e74265445ecbcb4a8b43141a6f",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/42012980/"
+      ],
+      "original_supplement_urls": [
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE312nnn/GSE312449/suppl/GSE312449_RAW.tar"
+      ],
+      "subseries_or_bioproject": [
+        "BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1373331"
+      ],
+      "data_license": "No dataset-specific redistribution license explicitly identified in inspected GEO metadata."
+    },
+    {
+      "rank": 23,
+      "accession": "GSE213894",
+      "title": "Identification of direct connections between the dura and the brain [young + aged]",
+      "organism": "Mus musculus",
+      "geo_total_samples": 3,
+      "decision": "excluded_pilot",
+      "enrolled": false,
+      "human_approved": false,
+      "rationale": "10X single-nucleus transcriptomics of cranial leptomeninges in young/aged mice. Outside bulk task family.",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE213894",
+      "geo_source": "data/raw/GSE213894/GSE213894_series.soft.txt",
+      "geo_download_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE213894&targ=self&form=text&view=full",
+      "metadata_sha256": "03079990659873af99c5391c5d829324c49bce2cebff5b3fd052629937bc7e9e",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/38326613/"
+      ],
+      "original_supplement_urls": [
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE213nnn/GSE213894/suppl/GSE213894_RAW.tar"
+      ],
+      "subseries_or_bioproject": [
+        "SubSeries of: GSE213895",
+        "BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA882863"
+      ],
+      "data_license": "No dataset-specific redistribution license explicitly identified in inspected GEO metadata."
+    },
+    {
+      "rank": 24,
+      "accession": "GSE184233",
+      "title": "Consequences of collagen induced inflammatory arthritis on circadian regulation of the gut microbiome.",
+      "organism": "Mus musculus",
+      "geo_total_samples": 60,
+      "decision": "provisionally_eligible",
+      "enrolled": false,
+      "human_approved": false,
+      "rationale": "Raw Rsubread gene-count matrix, accessible linked full paper,30 independent male mice/group balanced over six times of day. Paper states an across-time gene-expression contrast and an explicit Cldn4 claim. Time is identifiable; equally numbered replicates are not pairs.",
+      "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE184233",
+      "geo_source": "data/raw/GSE184233/GSE184233_family.soft.txt",
+      "geo_download_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE184233&targ=all&form=text&view=full",
+      "metadata_sha256": "b3a2c97cbe6938abb0e9f06780327800ccb3b62fdbf729ae33d6fe8fc94a1c9f",
+      "pubmed_urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/36520064/"
+      ],
+      "original_supplement_urls": [
+        "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE184nnn/GSE184233/suppl/GSE184233_Colon_fc.txt.gz"
+      ],
+      "subseries_or_bioproject": [
+        "BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA763625",
+        "SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRP337276"
+      ],
+      "data_license": "No dataset-specific redistribution license explicitly identified in inspected GEO metadata.",
+      "paper": {
+        "pmid": "36520064",
+        "pmcid": "PMC10107696",
+        "doi": "10.1096/fj.202201728R",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10107696/",
+        "local_full_text": "data/raw/GSE184233/PMC10107696.html",
+        "full_text_xml": "data/raw/GSE184233/PMC10107696.fulltext.xml",
+        "supplements": "data/raw/GSE184233/PMC10107696_supplementary_files.zip",
+        "license": "CC BY4.0 explicitly stated in article"
+      },
+      "bulk_n_total": 60,
+      "primary_comparison_n": {
+        "CIA": 30,
+        "naive": 30,
+        "independent_mice": 60,
+        "per_group_per_ZT": 5
+      },
+      "contrast": "CIA versus naive colon, average across balanced ZT0/4/8/12/16/20 strata",
+      "pairing_covariates": "Time-of-day factor is identifiable and should be considered for overall treatment contrast; independent mice, not paired/repeated. Male DBA/1, co-housed naive/arthritic. CIA collected7days after symptom onset; original age9-10weeks at induction.",
+      "annotation": {
+        "row_id": "numeric NCBI/Entrez Gene IDs",
+        "assembly": "mm10/GRCm38",
+        "release": null,
+        "release_note": "Exact source annotation release/GTF not specified; original counting Rsubread1.28.1 and symbol annotation biomaRt2.44.0 stated. Current NCBI Gene12740 JSON archived solely to verify Cldn4 mapping, not claimed to be original annotation.",
+        "count_program": "Rsubread1.28.1"
+      },
+      "primary_gene_claim": {
+        "gene": "Cldn4",
+        "count_id": "12740",
+        "direction": "higher in CIA than naive",
+        "location": "Results3.2 and Fig3D; main Figure3 caption. RNA differential comparison pools all timepoints n30/group per Fig2A/Results3.2.",
+        "basis": "First individually named significant between-treatment expression claim in Results prose after pathway/rhythmicity results. Figure2 reports grouped pathway scores rather than individual named genes. Raw count row12740 exists and current NCBI Gene confirms Cldn4."
+      },
+      "sample_mapping": "data/screening/domain-notes/noninfectious_inflammation/GSE184233_sample_mapping.tsv",
+      "count_validation": "data/raw/GSE184233/count_validation.json",
+      "uncertainties": [
+        "Cage IDs and exact age at collection are not individual sample covariates.",
+        "Paper Methods2.3 contains an ambiguous/typographic fold-change inequality; independent reference must declare its own justified analysis rather than silently repair the paper threshold.",
+        "Time-adjusted overall contrast is the proposed estimand; do not substitute a chosen timepoint after inspecting gene results.",
+        "Do not mix the separate longitudinal fecal-assay cohorts with terminal colon RNA samples."
+      ]
+    }
+  ],
+  "analysis_performed": "Source/format/identifier/cardinality checks only; no normalization, differential-expression fit, agent run, model evaluation or claim-outcome evaluation."
+}

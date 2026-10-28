@@ -40,7 +40,7 @@ def study_interval(points, seed=20261027, repetitions=2000):
     return [values[int(.025 * repetitions)], values[min(repetitions-1, int(.975 * repetitions))]]
 
 
-def summarize(schedule, scores):
+def summarize(schedule, scores, contrasts=None):
     configurations = {}
     for row in schedule:
         display = row.get('configuration_display', {'id': row['config_id'], 'label': row['config_id'],
@@ -86,7 +86,7 @@ def summarize(schedule, scores):
             'mean_task_rate':domain_mean(points) if complete else None,
             'ci':study_interval(points) if complete and key[0]=='new_studies' else None, 'study_points':points})
     pairs=[]
-    for module,(challenge,control) in PRIMARY_CONTRASTS.items():
+    for module,(challenge,control) in (PRIMARY_CONTRASTS if contrasts is None else contrasts).items():
         cells=defaultdict(dict)
         for row in schedule:
             if row['condition_id'] in (challenge,control):

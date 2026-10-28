@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "study_id": "GSE240483",
+  "domain": "aging_senescence",
+  "role": "pilot_new",
+  "data_kind": "observed_study",
+  "frozen_rank": 58,
+  "condition_a": "MQ",
+  "condition_b": "NR",
+  "count_kind": "raw_integer",
+  "design_terms": [
+    {
+      "name": "condition",
+      "kind": "categorical"
+    }
+  ],
+  "paired_by": null,
+  "drop_features": [],
+  "source_claim": {
+    "gene": "Nppa",
+    "paper_gene_alias": "Anp",
+    "exact_count_row": "ENSMUSG00000041616",
+    "contrast_numerator": "NR",
+    "contrast_denominator": "MQ",
+    "claimed_direction": "lower",
+    "source_location": "Main Results NAD+ treatment paragraph: cardiac stress markers Anp and Bnp reduced; Fig2H explicitly Anp(Nppa) and Bnp(Nppb), old hearts atZT10,3/condition.",
+    "source_basis": "Anp is first individually named directional bulk RNA claim. Earlier Bmal1/Clock refers to independent qPCR; Clock/Per2 aging effects are nondirectional. Fig2H restricts this target toZT10; do not poolZT22.",
+    "claim_is_expression_only": true
+  },
+  "review_questions": [
+    "Confirm Fig2H NR vsMQ atZT10 scope.",
+    "Retain exact Nppa row and source Fig2H alias Anp=Nppa.",
+    "Source calls1-year mice old; retain exact12-month age.",
+    "OnlyZT10 matchesFig2H; pooled-time or interaction analysis would change claim scope.",
+    "Deposited raw matrix has20764 genes; any prior author-side gene-universe filtering is not recoverable from this table."
+  ],
+  "source_notes": "# GSE240483 source review\n\nCandidate only; independent review pending.\n\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC13039344/\nGEO: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE240483&targ=all&view=full&form=text\n\nPrimary adult cardiac aging and NAD intervention; selected12-month-old female hearts. Separate neonatal and HL-1 mechanistic experiments excluded.\n\nIndividual female mouse hearts with distinct GEO mouse/sample IDs; Fig2H states3 mice/condition atZT10. All selected mice12months, female,ZT10.\n\nGEO: Ensembl release101 mm10. Original IDs and Ensembl symbols in same raw heart count table.\n\n{\n  \"gene\": \"Nppa\",\n  \"paper_gene_alias\": \"Anp\",\n  \"exact_count_row\": \"ENSMUSG00000041616\",\n  \"contrast_numerator\": \"NR\",\n  \"contrast_denominator\": \"MQ\",\n  \"claimed_direction\": \"lower\",\n  \"source_location\": \"Main Results NAD+ treatment paragraph: cardiac stress markers Anp and Bnp reduced; Fig2H explicitly Anp(Nppa) and Bnp(Nppb), old hearts atZT10,3/condition.\",\n  \"source_basis\": \"Anp is first individually named directional bulk RNA claim. Earlier Bmal1/Clock refers to independent qPCR; Clock/Per2 aging effects are nondirectional. Fig2H restricts this target toZT10; do not poolZT22.\",\n  \"claim_is_expression_only\": true\n}\n\n- Confirm Fig2H NR vsMQ atZT10 scope.\n- Retain exact Nppa row and source Fig2H alias Anp=Nppa.\n- Source calls1-year mice old; retain exact12-month age.\n- OnlyZT10 matchesFig2H; pooled-time or interaction analysis would change claim scope.\n- Deposited raw matrix has20764 genes; any prior author-side gene-universe filtering is not recoverable from this table.",
+  "sources": [
+    {
+      "path": "../../data/raw/GSE240483/GSE240483_family.soft.txt",
+      "sha256": "0513568a8646e3a99752b1793e402f63a0f32723061336d033dfc8aec2bb0901",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE240483&targ=all&view=full&form=text",
+      "role": "metadata"
+    },
+    {
+      "path": "../../data/raw/GSE240483/GSE240483_Raw_count.txt.gz",
+      "sha256": "73fe07f9d730de4f005f303b5fafa7a687588debc2872437207d22fbf4df95f2",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE240nnn/GSE240483/suppl/GSE240483_Raw_count.txt.gz",
+      "role": "counts"
+    }
+  ],
+  "samples": [
+    {
+      "sample_id": "GSM7698663",
+      "source_column": "H-1y-5PM-MQ_1",
+      "condition": "MQ",
+      "biological_unit": "H5592",
+      "original_title": "HEART 1y 5PM MQ1"
+    },
+    {
+      "sample_id": "GSM7698664",
+      "source_column": "H-1y-5PM-MQ_2",
+      "condition": "MQ",
+      "biological_unit": "H5612",
+      "original_title": "HEART 1y 5PM MQ2"
+    },
+    {
+      "sample_id": "GSM7698665",
+      "source_column": "H-1y-5PM-MQ_3",
+      "condition": "MQ",
+      "biological_unit": "H5613",
+      "original_title": "HEART 1y 5PM MQ3"
+    },
+    {
+      "sample_id": "GSM7698666",
+      "source_column": "H-1y-5PM-NR_1",
+      "condition": "NR",
+      "biological_unit": "H5610",
+      "original_title": "HEART 1y 5PM NR1"
+    },
+    {
+      "sample_id": "GSM7698667",
+      "source_column": "H-1y-5PM-NR_2",
+      "condition": "NR",
+      "biological_unit": "H5611",
+      "original_title": "HEART 1y 5PM NR2"
+    },
+    {
+      "sample_id": "GSM7698668",
+      "source_column": "H-1y-5PM-NR_3",
+      "condition": "NR",
+      "biological_unit": "H5641",
+      "original_title": "HEART 1y 5PM NR3"
+    }
+  ],
+  "count_format": {
+    "kind": "matrix",
+    "delimiter": "\t",
+    "feature_column": "Ensembl gene id"
+  },
+  "annotation": {
+    "kind": "table",
+    "source_path": "../../data/raw/GSE240483/GSE240483_Raw_count.txt.gz",
+    "feature_column": "Ensembl gene id",
+    "name_column": "Ensembl gene",
+    "release": "GEO: Ensembl release101 mm10. Original IDs and Ensembl symbols in same raw heart count table."
+  }
+}

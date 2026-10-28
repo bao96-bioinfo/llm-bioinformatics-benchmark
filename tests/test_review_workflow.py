@@ -19,6 +19,19 @@ def review(person='ref1'):
 
 
 class ReviewWorkflowTests(unittest.TestCase):
+    def test_failing_assessment_cannot_have_only_passing_checks(self):
+        task={'study_id':'fixture','task_id':'assessment-001','kind':'assessment','artifact_hash':'a'*64}
+        record={**review(),'task_id':task['task_id'],'kind':'assessment','decision':'fail','blinding_broken':False,
+                'checks':{'prose_supported':True,'scientific_reasoning_valid':True}}
+        with self.assertRaises(ValueError):validate_review(record,task,roster())
+
+    def test_role_exposure_is_checked_before_creating_an_assignment(self):
+        from ai4de.review_workflow import authorize_assignment
+        task={'study_id':'fixture','kind':'supervision','assigned_reviewers':['expert']}
+        authorize_assignment(task,roster(),[])
+        with self.assertRaises(ValueError):authorize_assignment({**task,'assigned_reviewers':['ref1']},roster(),[])
+        with self.assertRaises(ValueError):authorize_assignment(task,roster(),[{'study_id':'fixture','person_id':'expert','kind':'reference'}])
+
     def test_prior_reference_exposure_disqualifies_supervisor_even_after_role_reassignment(self):
         from ai4de.review_workflow import validate_exposures
         for role,person,exposure in [('supervision','expert','reference'),('conventional','baseline','model_output')]:

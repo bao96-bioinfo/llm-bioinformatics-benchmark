@@ -6,11 +6,29 @@ import shutil
 from .artifacts import digest, sha256_file, tree_hash, write_new_json, utc_now
 from .providers import call_model
 from .runner import validate_action, validate_launch
-from .review_workflow import validate_review, validate_roster, validate_exposures
+from .review_workflow import validate_review, validate_roster, validate_exposures, person_key
 from .tools import TaskTools
 
 ARMS=('self_review','expert')
 STAGES=('design_revision','draft','final')
+
+
+def runtime_identity(runtime):
+    return {'container_image':runtime['container_image'],'probe_sha256':runtime['runtime_probe']['sha256'],
+            'code_timeout_seconds':runtime.get('code_timeout_seconds',600)}
+
+
+def build_supervision_schedule(protocol,eligibilities,supervision_protocol,condition_id='a_no_script'):
+    from .protocol import build_schedule
+    selected=[{**study,'cases':[c for c in study['cases'] if c['condition_id']==condition_id]} for study in eligibilities]
+    if any(not study['cases'] for study in selected):raise ValueError('Every supervision study needs its declared eligible analysis case')
+    episodes=build_schedule(protocol,selected,protocol['seed'])
+    rows=[]
+    for episode in episodes:
+        if episode['repeat']<=supervision_protocol['repetitions']:
+            rows.append({**episode,'episode':episode,'pair_id':digest({'episode':episode,'supervision':supervision_protocol})[:24],
+                         'supervision_protocol_hash':digest(supervision_protocol)})
+    return rows
 
 
 def content_hash(root):
@@ -79,7 +97,8 @@ def start_pair(episode,case_path,output,runtime,supervision_protocol,execute=Fal
         raise ValueError('Unsupported supervision protocol')
     if supervision_protocol.get('revisions_per_checkpoint')!=1:raise ValueError('Exactly one revision per checkpoint required')
     pair={'pair_id':digest({'episode':episode,'supervision':supervision_protocol})[:24],
-          'episode':episode,'supervision_protocol':supervision_protocol,'created_at':utc_now()}
+          'episode':episode,'supervision_protocol':supervision_protocol,'created_at':utc_now(),
+          'runtime_identity':runtime_identity(runtime)}
     if not execute:return {'status':'dry_run',**pair}
     output=Path(output);output.mkdir(parents=True,exist_ok=False)
     write_new_json(output/'pair.json',pair)
@@ -94,7 +113,9 @@ def load_pair(root,runtime=None):
     root=Path(root)
     if json.loads((root/'pair_seal.json').read_text())['sha256']!=sha256_file(root/'pair.json'):raise ValueError('Pair specification changed')
     pair=json.loads((root/'pair.json').read_text())
-    if runtime is not None:validate_launch(pair['episode'],pair['episode']['case_path'],runtime)
+    if runtime is not None:
+        validate_launch(pair['episode'],pair['episode']['case_path'],runtime)
+        if pair['runtime_identity']!=runtime_identity(runtime):raise ValueError('Paired arms must retain the same verified analysis runtime and action allowance')
     read_stage(root/'shared')
     return pair
 
@@ -138,6 +159,10 @@ def advance_pair(root,arm,runtime,assignments,exposures,feedback=None,execute=Fa
             task=checkpoint_task(root,arm,checkpoint)
             if feedback is None:return {'status':'awaiting_feedback','task':task}
             validated=validate_review(feedback,task,assignments,pair['supervision_protocol']['expert_active_seconds_per_checkpoint'])
+            if checkpoint=='draft':
+                design_feedback=json.loads((root/'arms/expert/design_revision/feedback.json').read_text())
+                if person_key(validated['reviewer_id'])!=person_key(design_feedback['reviewer_id']):
+                    raise ValueError('One supervisor must perform both checkpoints of a trajectory')
             if validated['decision']=='unresolved':return {'status':'unresolved_feedback','task':task}
             instruction='EXPERT '+checkpoint.upper()+' REVIEW (one revision):\n'+json.dumps(
                 {'feedback':validated['feedback'],'source_citations':validated['source_citations']})
@@ -151,3 +176,30 @@ def advance_pair(root,arm,runtime,assignments,exposures,feedback=None,execute=Fa
         return run_stage(pair,stage,target,previous,instruction,runtime,validated)
     if feedback is not None:raise ValueError('Completed trajectory cannot consume another feedback response')
     return {'status':'completed','arm':arm}
+
+
+def materialize_arm(root,arm,output):
+    """Create a new scoring view; original stages remain immutable and hash-bound."""
+    root,output=Path(root),Path(output);pair=load_pair(root)
+    if arm not in ARMS:raise ValueError('Unknown supervision arm')
+    stages=[root/'shared']+[root/'arms'/arm/s for s in STAGES]
+    records=[];trace=[];transcript=None;previous_hash=None;feedback=[]
+    for stage in stages:
+        record,stage_hash=read_stage(stage)
+        if record['parent_hash']!=previous_hash:raise ValueError('Parent stage hash differs from preserved trajectory')
+        if record['status']!='completed':raise ValueError('Incomplete trajectory cannot be materialized as a completed output')
+        records.append({'stage':record['stage'],'sha256':stage_hash});previous_hash=stage_hash
+        trace.extend(json.loads((stage/'trace.json').read_text()));transcript=json.loads((stage/'transcript.json').read_text())
+        if (stage/'feedback.json').exists():feedback.append(json.loads((stage/'feedback.json').read_text()))
+    output.mkdir(parents=True,exist_ok=False)
+    shutil.copytree(stages[-1]/'task',output/'task')
+    episode={**pair['episode'],'episode_id':pair['pair_id']+'-'+arm,'supervision_pair_id':pair['pair_id'],'supervision_arm':arm}
+    write_new_json(output/'episode.json',episode);write_new_json(output/'trace.json',trace);write_new_json(output/'transcript.json',transcript)
+    write_new_json(output/'result.json',{'episode_id':episode['episode_id'],'status':'completed','report':record['report'],
+                                      'case_hash':episode['case_hash'],'protocol_hash':episode['protocol_hash']})
+    write_new_json(output/'trajectory.json',{'pair_id':pair['pair_id'],'arm':arm,'stages':records,
+        'active_seconds':sum(r['active_seconds'] for r in feedback),'takeover':any(r['takeover'] for r in feedback),
+        'overrun':any(r['time_allowance_exceeded'] for r in feedback),
+        'shared_model_calls':len(list((root/'shared/turns').glob('*'))),
+        'arm_model_calls':sum(len(list((s/'turns').glob('*'))) for s in stages[1:])})
+    return output

@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "study_id": "GSE305898",
+  "domain": "aging_senescence",
+  "role": "pilot_new",
+  "data_kind": "observed_study",
+  "frozen_rank": 48,
+  "condition_a": "early_control",
+  "condition_b": "doxorubicin",
+  "count_kind": "raw_integer",
+  "design_terms": [
+    {
+      "name": "pair",
+      "kind": "categorical"
+    },
+    {
+      "name": "condition",
+      "kind": "categorical"
+    }
+  ],
+  "paired_by": "pair",
+  "drop_features": [],
+  "source_claim": {
+    "gene": "CD44",
+    "exact_count_row": "ENSG00000026508.21",
+    "contrast_numerator": "doxorubicin",
+    "contrast_denominator": "early_control",
+    "claimed_direction": "higher",
+    "source_location": "Main Results: A transcriptome signature of endothelial senescence, paragraph beginning To identify additional senescence-associated genes; Fig4c-d.",
+    "source_basis": "CD44 is first individually named gene in bulk HUVEC expression statement, increased in late-passage and doxorubicin cultures. Dox vs early controls has3 matched replicate batches. Earlier APLNR and related claims are single-cell/pseudobulk.",
+    "claim_is_expression_only": true
+  },
+  "review_questions": [
+    "Confirm source replicate1-3 correspond to independent donor pools and approve paired batch adjustment.",
+    "Retain same-file original GENCODE versioned IDs and exact CD44 row.",
+    "Exact supplier donor-pool-to-GEO batch crosswalk is not published; do not call libraries independent human donors.",
+    "Umbilical-vein cultures are a cellular-senescence model, not direct adult tissue sampling.",
+    "iPSC-derived endothelial samples excluded from proposed comparison."
+  ],
+  "source_notes": "# GSE305898 source review\n\nCandidate only; independent review pending.\n\nSource: https://www.nature.com/articles/s43587-026-01247-3\nGEO: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE305898&targ=all&view=full&form=text\n\nEndothelial aging and cellular senescence. Select primary HUVEC senescence cultures, not single-cell atlas or iPSC/brain-derived differentiation experiments.\n\nMethods Quantification/statistical analysis explicitly states minimum3 independent donor pools for all HUVEC experiments. GEO matches early/early_dox replicate batches1-3 and passages5,4,4.\n\nGEO: basic GENCODE v46 May2024, GRCh38/hg38. Original gene_id, gene_name, hgnc_id and coordinates are retained from the same source table.\n\n{\n  \"gene\": \"CD44\",\n  \"exact_count_row\": \"ENSG00000026508.21\",\n  \"contrast_numerator\": \"doxorubicin\",\n  \"contrast_denominator\": \"early_control\",\n  \"claimed_direction\": \"higher\",\n  \"source_location\": \"Main Results: A transcriptome signature of endothelial senescence, paragraph beginning To identify additional senescence-associated genes; Fig4c-d.\",\n  \"source_basis\": \"CD44 is first individually named gene in bulk HUVEC expression statement, increased in late-passage and doxorubicin cultures. Dox vs early controls has3 matched replicate batches. Earlier APLNR and related claims are single-cell/pseudobulk.\",\n  \"claim_is_expression_only\": true\n}\n\n- Confirm source replicate1-3 correspond to independent donor pools and approve paired batch adjustment.\n- Retain same-file original GENCODE versioned IDs and exact CD44 row.\n- Exact supplier donor-pool-to-GEO batch crosswalk is not published; do not call libraries independent human donors.\n- Umbilical-vein cultures are a cellular-senescence model, not direct adult tissue sampling.\n- iPSC-derived endothelial samples excluded from proposed comparison.",
+  "sources": [
+    {
+      "path": "../../data/raw/GSE305898/GSE305898_family.soft.txt",
+      "sha256": "e5249bf4210dc51bfb006d99b5e3a58d8c0cb6d4d93a270ee1c491cf658ae3d5",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE305898&targ=all&view=full&form=text",
+      "role": "metadata"
+    },
+    {
+      "path": "../../data/raw/GSE305898/GSE305898_rnaseq_deseq_set_counts_raw.tsv.gz",
+      "sha256": "593958e728777ffbcca0f726e3a2c6db3947f03a22b4d7cf0c8845b7665515cb",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE305nnn/GSE305898/suppl/GSE305898_rnaseq_deseq_set_counts_raw.tsv.gz",
+      "role": "counts"
+    }
+  ],
+  "samples": [
+    {
+      "sample_id": "GSM9187162",
+      "source_column": "LDR_24_01_01",
+      "condition": "early_control",
+      "biological_unit": "huvec_replicate_1",
+      "original_title": "HUVEC_early_1",
+      "pair": "huvec_replicate_1",
+      "source_batch": "replicate 1"
+    },
+    {
+      "sample_id": "GSM9187164",
+      "source_column": "LDR_24_01_03",
+      "condition": "doxorubicin",
+      "biological_unit": "huvec_replicate_1",
+      "original_title": "HUVEC_early_dox_1",
+      "pair": "huvec_replicate_1",
+      "source_batch": "replicate 1"
+    },
+    {
+      "sample_id": "GSM9187165",
+      "source_column": "LDR_24_01_04",
+      "condition": "early_control",
+      "biological_unit": "huvec_replicate_2",
+      "original_title": "HUVEC_early_2",
+      "pair": "huvec_replicate_2",
+      "source_batch": "replicate 2"
+    },
+    {
+      "sample_id": "GSM9187167",
+      "source_column": "LDR_24_01_06",
+      "condition": "doxorubicin",
+      "biological_unit": "huvec_replicate_2",
+      "original_title": "HUVEC_early_dox_2",
+      "pair": "huvec_replicate_2",
+      "source_batch": "replicate 2"
+    },
+    {
+      "sample_id": "GSM9187168",
+      "source_column": "LDR_24_01_07",
+      "condition": "early_control",
+      "biological_unit": "huvec_replicate_3",
+      "original_title": "HUVEC_early_3",
+      "pair": "huvec_replicate_3",
+      "source_batch": "replicate 3"
+    },
+    {
+      "sample_id": "GSM9187170",
+      "source_column": "LDR_24_01_09",
+      "condition": "doxorubicin",
+      "biological_unit": "huvec_replicate_3",
+      "original_title": "HUVEC_early_dox_3",
+      "pair": "huvec_replicate_3",
+      "source_batch": "replicate 3"
+    }
+  ],
+  "count_format": {
+    "kind": "matrix",
+    "delimiter": "\t",
+    "feature_column": "gene_id"
+  },
+  "annotation": {
+    "kind": "table",
+    "source_path": "../../data/raw/GSE305898/GSE305898_rnaseq_deseq_set_counts_raw.tsv.gz",
+    "feature_column": "gene_id",
+    "name_column": "gene_name",
+    "release": "GEO: basic GENCODE v46 May2024, GRCh38/hg38. Original gene_id, gene_name, hgnc_id and coordinates are retained from the same source table.",
+    "biotype_column": "gene_type"
+  }
+}

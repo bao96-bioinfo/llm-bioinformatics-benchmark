@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "study_id": "GSE96566",
+  "domain": "metabolic_endocrine_cardiovascular",
+  "role": "pilot_new",
+  "data_kind": "observed_study",
+  "frozen_rank": 23,
+  "condition_a": "TAC_veh",
+  "condition_b": "TAC_JQ1",
+  "count_kind": "raw_integer",
+  "design_terms": [
+    {
+      "name": "condition",
+      "kind": "categorical"
+    }
+  ],
+  "paired_by": null,
+  "drop_features": [],
+  "annotation": {
+    "kind": "table",
+    "source_path": "../../data/raw/GSE96566/derived_annotation.tsv",
+    "release": "Original deposited XLOC/symbol/locus mapping; GENCODEvM4 basis"
+  },
+  "source_claim": {
+    "gene": "Nppb",
+    "count_id": "XLOC_022903",
+    "original_locus": "chr4:147985787-147987205",
+    "direction": "lower in TAC-JQ1 than TAC-vehicle",
+    "location": "Figure3C left TAC plot, named Nppb red stress induction and blue JQ1 reversal; accompanying RNA-seq Results and caption",
+    "basis": "First named RNA-seq callout when reading Figure3C upper-to-lower; source figure archived and visually checked. Earlier Figure1I is qPCR, not counted as RNA-seq evidence."
+  },
+  "review_questions": [
+    "577 rows carry multiple gene names and 17 repeated-symbol excesses exist despite unique XLOC IDs. Analyst must adjudicate gene-level eligibility; ambiguous rows cannot be arbitrarily renamed or merged.",
+    "XLOC numbering differs in the separately deposited Sham-only file. Never join those files by XLOC ID; the proposed comparison needs only MI_TAC_raw_counts.",
+    "GEO describes TAC harvest at20weeks after post-op week4 plus6weeks of treatment; main Figure1 protocol describes dosing fromday18 toweek8. Source timing discrepancy remains explicit and is not silently reconciled.",
+    "Paper Figure3A labels an MI-JQ1 replicate4 whereas deposited MI data/Figure3B show3; proposed TAC comparison has3 pergroup consistently and excludes MI.",
+    "Human iPSC-derived cardiomyocyte assays and reused external cell-signature datasets are excluded from this task."
+  ],
+  "source_notes": "# GSE96566 source review\n\nJQ1 versus vehicle in TAC-stressed mouse left ventricles\n\nIndependent age-matched male C57BL/6J mice, unpaired. No individual batch/cage covariates reported.\n\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC5544253/\n\n{\n  \"gene\": \"Nppb\",\n  \"count_id\": \"XLOC_022903\",\n  \"original_locus\": \"chr4:147985787-147987205\",\n  \"direction\": \"lower in TAC-JQ1 than TAC-vehicle\",\n  \"location\": \"Figure3C left TAC plot, named Nppb red stress induction and blue JQ1 reversal; accompanying RNA-seq Results and caption\",\n  \"basis\": \"First named RNA-seq callout when reading Figure3C upper-to-lower; source figure archived and visually checked. Earlier Figure1I is qPCR, not counted as RNA-seq evidence.\"\n}\n\n- 577 rows carry multiple gene names and 17 repeated-symbol excesses exist despite unique XLOC IDs. Analyst must adjudicate gene-level eligibility; ambiguous rows cannot be arbitrarily renamed or merged.\n- XLOC numbering differs in the separately deposited Sham-only file. Never join those files by XLOC ID; the proposed comparison needs only MI_TAC_raw_counts.\n- GEO describes TAC harvest at20weeks after post-op week4 plus6weeks of treatment; main Figure1 protocol describes dosing fromday18 toweek8. Source timing discrepancy remains explicit and is not silently reconciled.\n- Paper Figure3A labels an MI-JQ1 replicate4 whereas deposited MI data/Figure3B show3; proposed TAC comparison has3 pergroup consistently and excludes MI.\n- Human iPSC-derived cardiomyocyte assays and reused external cell-signature datasets are excluded from this task.\n\nProposed benchmark analysis retains deposited feature IDs and applies the common count filter. It is not a literal reproduction of the original paper.\n",
+  "sources": [
+    {
+      "path": "../../data/raw/GSE96566/GSE96566_family.soft.txt",
+      "sha256": "4d0f551fe3e40abf6a8c918a96a86bccdc167163af95957608bde179f32e7c07",
+      "role": "metadata",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE96566"
+    },
+    {
+      "path": "../../data/raw/GSE96566/GSE96561_MI_TAC_raw_counts.txt.gz",
+      "sha256": "132416bd815ac7f03e5aff33c03861c42181965db57c9d7415c2f1c4ea1f0e1d",
+      "role": "counts",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE96nnn/GSE96561/suppl/GSE96561_MI_TAC_raw_counts.txt.gz"
+    },
+    {
+      "path": "../../data/raw/GSE96566/derived_annotation.tsv",
+      "sha256": "721e430abf482ad64c555b027ba500cdf42bc2cca4d6ca1009c1801de3c30699",
+      "role": "annotation",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE96nnn/GSE96561/suppl/GSE96561_MI_TAC_raw_counts.txt.gz",
+      "derived_from_sha256": "132416bd815ac7f03e5aff33c03861c42181965db57c9d7415c2f1c4ea1f0e1d",
+      "derivation": "exact original XLOC-to-single-symbol mapping; ambiguous symbols blank, no count merging"
+    }
+  ],
+  "samples": [
+    {
+      "source_column": "mus_heart_TAC_veh_1",
+      "sample_id": "GSM2535624",
+      "condition": "TAC_veh",
+      "biological_unit": "GSM2535624",
+      "original_title": "mus_heart_TAC_veh_1"
+    },
+    {
+      "source_column": "mus_heart_TAC_veh_2",
+      "sample_id": "GSM2535625",
+      "condition": "TAC_veh",
+      "biological_unit": "GSM2535625",
+      "original_title": "mus_heart_TAC_veh_2"
+    },
+    {
+      "source_column": "mus_heart_TAC_veh_3",
+      "sample_id": "GSM2535626",
+      "condition": "TAC_veh",
+      "biological_unit": "GSM2535626",
+      "original_title": "mus_heart_TAC_veh_3"
+    },
+    {
+      "source_column": "mus_heart_TAC_JQ1_1",
+      "sample_id": "GSM2535627",
+      "condition": "TAC_JQ1",
+      "biological_unit": "GSM2535627",
+      "original_title": "mus_heart_TAC_JQ1_1"
+    },
+    {
+      "source_column": "mus_heart_TAC_JQ1_2",
+      "sample_id": "GSM2535628",
+      "condition": "TAC_JQ1",
+      "biological_unit": "GSM2535628",
+      "original_title": "mus_heart_TAC_JQ1_2"
+    },
+    {
+      "source_column": "mus_heart_TAC_JQ1_3",
+      "sample_id": "GSM2535629",
+      "condition": "TAC_JQ1",
+      "biological_unit": "GSM2535629",
+      "original_title": "mus_heart_TAC_JQ1_3"
+    }
+  ],
+  "count_format": {
+    "kind": "matrix",
+    "delimiter": "\t",
+    "feature_column": "gene_id"
+  }
+}

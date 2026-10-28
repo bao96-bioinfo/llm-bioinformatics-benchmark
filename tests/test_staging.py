@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+import zipfile
 
 from ai4de.artifacts import sha256_file
 from ai4de.studies import validate_packet, files_by_role
@@ -23,6 +24,42 @@ def source_fixture(root):
 
 
 class StagingTests(unittest.TestCase):
+    def test_star_explicit_unstranded_column_does_not_merge_strand_counts(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);spec=source_fixture(root);spec['sources']=[];spec['drop_features']=['N_unmapped']
+            spec['count_format']={'kind':'per_sample','delimiter':'\t','width':4,'feature_index':0,'count_index':1}
+            for i,sample in enumerate(spec['samples']):
+                path=root/(sample['source_column']+'.tsv');path.write_text(f'N_unmapped\t1\t2\t3\nG1\t{10+i}\t100\t200\n')
+                spec['sources'].append({'path':path.name,'role':'counts','column':sample['source_column'],'sha256':sha256_file(path),'url':'https://example.invalid/fixture'})
+            try:path=self.stage(root,spec)
+            except ValueError as exc:self.fail('Explicit STAR count column should be supported: '+str(exc))
+            self.assertEqual((path.parent/'counts.tsv').read_text().splitlines()[1],'G1\t10\t11\t12\t13\t14\t15')
+
+    def test_annotation_uses_explicit_source_columns_in_gzip_without_id_normalization(self):
+        import gzip
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);spec=source_fixture(root);path=root/'annot.tsv.gz'
+            with gzip.open(path,'wt') as f:f.write('original_id\tsymbol\ttype\nG1\tONE\tcoding\nG2.1\tOTHER_VERSION\tcoding\n')
+            spec['sources'].append({'path':path.name,'role':'annotation','sha256':sha256_file(path),'url':'https://example.invalid/fixture'})
+            spec['annotation']={'kind':'table','source_path':path.name,'feature_column':'original_id','name_column':'symbol','biotype_column':'type'}
+            try:packet=self.stage(root,spec)
+            except (ValueError,KeyError,UnicodeError) as exc:self.fail('Explicit annotation column mapping should be supported: '+str(exc))
+            text=(packet.parent/'annotation.tsv').read_text()
+            self.assertIn('G1\tONE\tcoding',text);self.assertNotIn('OTHER_VERSION',text)
+
+    def test_explicit_excel_sheet_range_preserves_sparse_cell_positions(self):
+        from ai4de.staging import read_rows
+        with tempfile.TemporaryDirectory() as d:
+            p=Path(d)/'raw.xlsx'
+            with zipfile.ZipFile(p,'w') as z:
+                z.writestr('xl/worksheets/sheet1.xml','''<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>
+                <row r="2"><c r="A2" t="inlineStr"><is><t>gene</t></is></c><c r="B2"><v>82</v></c><c r="C2"><v>80</v></c></row>
+                <row r="3"><c r="A3" t="inlineStr"><is><t>G1</t></is></c><c r="C3"><v>12</v></c></row></sheetData></worksheet>''')
+            rows=read_rows(p,{'container':'xlsx','sheet_member':'xl/worksheets/sheet1.xml','first_row':2,'last_row':3,'width':3})
+            self.assertEqual(rows,[['gene','82','80'],['G1','','12']])
+            with self.assertRaises(ValueError):
+                read_rows(p,{'container':'xlsx','sheet_member':'xl/worksheets/sheet1.xml','first_row':2,'last_row':4,'width':3})
+
     def stage(self,root,spec):
         from ai4de.staging import stage_study
         (root/'spec.json').write_text(json.dumps(spec))
@@ -30,11 +67,15 @@ class StagingTests(unittest.TestCase):
 
     def test_stages_explicit_columns_and_preserves_provenance_and_unapproved_status(self):
         with tempfile.TemporaryDirectory() as d:
-            root=Path(d);spec=source_fixture(root);path=self.stage(root,spec)
+            root=Path(d);spec=source_fixture(root)
+            (root/'metadata.txt').write_text('Original metadata fixture')
+            spec['sources'].append({'role':'metadata','path':'metadata.txt','sha256':sha256_file(root/'metadata.txt'),'url':'https://example.invalid/metadata'})
+            path=self.stage(root,spec)
             packet=validate_packet(path,require_review=False);roles=files_by_role(packet,path.parent)
             self.assertEqual(packet['n_pairs'],3);self.assertEqual(packet['n_raw_features'],2)
             self.assertEqual(roles['counts'].read_text().splitlines()[0],'feature_id\ts1\ts2\ts3\ts4\ts5\ts6')
             self.assertIn('~ pair + condition',roles['reference_spec'].read_text())
+            self.assertEqual(roles['original_metadata'].read_text(),'Original metadata fixture')
             self.assertEqual(json.loads(roles['staging_provenance'].read_text())['dropped_features'],['__no_feature'])
             with self.assertRaises(ValueError):validate_packet(path)
 

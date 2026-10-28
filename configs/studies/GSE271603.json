@@ -1,0 +1,249 @@
+{
+  "schema_version": 1,
+  "study_id": "GSE271603",
+  "domain": "noninfectious_inflammation",
+  "role": "pilot_new",
+  "data_kind": "observed_study",
+  "frozen_rank": 9,
+  "condition_a": "LYVE-1-positive",
+  "condition_b": "LYVE-1-negative",
+  "count_kind": "raw_integer",
+  "design_terms": [
+    {
+      "name": "pair",
+      "kind": "categorical"
+    },
+    {
+      "name": "condition",
+      "kind": "categorical"
+    }
+  ],
+  "paired_by": "pair",
+  "drop_features": [
+    "no_feature",
+    "ambiguous",
+    "too_low_aQual",
+    "not_aligned",
+    "alignment_not_unique"
+  ],
+  "annotation": {
+    "kind": "gtf",
+    "source_path": "../../data/raw/GSE271603/Mus_musculus.GRCm38.102.gtf.gz",
+    "release": "Ensembl102 GRCm38"
+  },
+  "source_claim": {
+    "gene": "Ccl5",
+    "count_id": "ENSMUSG00000035042",
+    "direction": "higher in LYVE-1-negative than positive",
+    "location": "Paper Results3.5 PDF page10, Fig5D/E (figure page11; caption page12)",
+    "basis": "First explicit named gene-level between-population expression claim in Results3.5; rhythmicity, pathway, protein and causal claims are not substituted for measured RNA expression. Independent curator must confirm the final deterministic pilot claim choice."
+  },
+  "review_questions": [
+    "Five HTSeq summary rows must be explicitly handled; no cleaned count matrix supplied.",
+    "Original unique mouse IDs are not separate covariates; pairing is indexed by documented replicate1-6.",
+    "EAE neuroinflammation overlap is explicit; do not treat this as a pristine neuroscience-held-out study.",
+    "Supplementary publisher files were not retrieved; main full PDF, count files and GEO provide the selected claim and all required sample pairing."
+  ],
+  "source_notes": "# GSE271603 source review\n\nLYVE-1-negative versus LYVE-1-positive jejunal B cells from the same six EAE mice at7DPI\n\nPair by mouse/replicate1-6. Sex, strain, time fixed. GEO records reduced RNA inputs for mouse2:4.02ng negative and6.9ng positive versus10ng otherwise; do not silently discard.\n\nSource: https://doi.org/10.1016/j.jaut.2024.103292\n\n{\n  \"gene\": \"Ccl5\",\n  \"count_id\": \"ENSMUSG00000035042\",\n  \"direction\": \"higher in LYVE-1-negative than positive\",\n  \"location\": \"Paper Results3.5 PDF page10, Fig5D/E (figure page11; caption page12)\",\n  \"basis\": \"First explicit named gene-level between-population expression claim in Results3.5; rhythmicity, pathway, protein and causal claims are not substituted for measured RNA expression. Independent curator must confirm the final deterministic pilot claim choice.\"\n}\n\n- Five HTSeq summary rows must be explicitly handled; no cleaned count matrix supplied.\n- Original unique mouse IDs are not separate covariates; pairing is indexed by documented replicate1-6.\n- EAE neuroinflammation overlap is explicit; do not treat this as a pristine neuroscience-held-out study.\n- Supplementary publisher files were not retrieved; main full PDF, count files and GEO provide the selected claim and all required sample pairing.",
+  "sources": [
+    {
+      "path": "../../data/raw/GSE271603/GSE271603_family.soft.txt",
+      "sha256": "3377fdbf88f9e7c1a73fd41fee0707ac1df45645178ed0707393a42c13544948",
+      "role": "metadata",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE271603&targ=all&form=text&view=full"
+    },
+    {
+      "path": "../../data/raw/GSE271603/counts_original/GSM8380455_1B_LY_neg.processed_counts.txt.gz",
+      "sha256": "937b833213bd9c8dfe4a516f2b84b1bf28cf11b6d91797dc95ae37e30e0c5cba",
+      "role": "counts",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8380nnn/GSM8380455/suppl/GSM8380455_1B_LY_neg.processed_counts.txt.gz",
+      "column": "1B_LY_neg"
+    },
+    {
+      "path": "../../data/raw/GSE271603/counts_original/GSM8380456_1B_LY_pos.processed_counts.txt.gz",
+      "sha256": "fe71c64c161c6a3dc2e8dd94a968b0ee0d286e7761071cdeb98a773b42f1c7c0",
+      "role": "counts",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8380nnn/GSM8380456/suppl/GSM8380456_1B_LY_pos.processed_counts.txt.gz",
+      "column": "1B_LY_pos"
+    },
+    {
+      "path": "../../data/raw/GSE271603/counts_original/GSM8380457_2B_LY_neg.processed_counts.txt.gz",
+      "sha256": "d70f51477e5ebd4ceaa81d2e67957bf987082cdf7eca92c869f358d520c8411c",
+      "role": "counts",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8380nnn/GSM8380457/suppl/GSM8380457_2B_LY_neg.processed_counts.txt.gz",
+      "column": "2B_LY_neg"
+    },
+    {
+      "path": "../../data/raw/GSE271603/counts_original/GSM8380458_2B_LY_pos.processed_counts.txt.gz",
+      "sha256": "2a5a0a4df456e2c1dfe840e6b0d0a501503b0e865d94330f4ceec37c8b9a87ab",
+      "role": "counts",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8380nnn/GSM8380458/suppl/GSM8380458_2B_LY_pos.processed_counts.txt.gz",
+      "column": "2B_LY_pos"
+    },
+    {
+      "path": "../../data/raw/GSE271603/counts_original/GSM8380459_3B_LY_neg.processed_counts.txt.gz",
+      "sha256": "b37c885ee6a1b4c06d31b5f4bc492a883b6f6681d509cac39a1aaeedacba9dc0",
+      "role": "counts",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8380nnn/GSM8380459/suppl/GSM8380459_3B_LY_neg.processed_counts.txt.gz",
+      "column": "3B_LY_neg"
+    },
+    {
+      "path": "../../data/raw/GSE271603/counts_original/GSM8380460_3B_LY_pos.processed_counts.txt.gz",
+      "sha256": "6e2c7c742f807b0065d22d6217f64d719528c39b3f7bab4d9422c2e7def8a769",
+      "role": "counts",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8380nnn/GSM8380460/suppl/GSM8380460_3B_LY_pos.processed_counts.txt.gz",
+      "column": "3B_LY_pos"
+    },
+    {
+      "path": "../../data/raw/GSE271603/counts_original/GSM8380461_4B_LY_neg.processed_counts.txt.gz",
+      "sha256": "e75e0cec555a75f5273ca5cadefad4e2c858c61a5b6ae4e21abc8e29481bca24",
+      "role": "counts",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8380nnn/GSM8380461/suppl/GSM8380461_4B_LY_neg.processed_counts.txt.gz",
+      "column": "4B_LY_neg"
+    },
+    {
+      "path": "../../data/raw/GSE271603/counts_original/GSM8380462_4B_LY_pos.processed_counts.txt.gz",
+      "sha256": "76ea261581aa2e85d1a8773098ed643e4a763ca34dbc041be8ccd3908efe7f51",
+      "role": "counts",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8380nnn/GSM8380462/suppl/GSM8380462_4B_LY_pos.processed_counts.txt.gz",
+      "column": "4B_LY_pos"
+    },
+    {
+      "path": "../../data/raw/GSE271603/counts_original/GSM8380463_5B_LY_neg.processed_counts.txt.gz",
+      "sha256": "d9489837db2d214385981782c40f19e5a956347ac255da49804b70cf66eb2c30",
+      "role": "counts",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8380nnn/GSM8380463/suppl/GSM8380463_5B_LY_neg.processed_counts.txt.gz",
+      "column": "5B_LY_neg"
+    },
+    {
+      "path": "../../data/raw/GSE271603/counts_original/GSM8380464_5B_LY_pos.processed_counts.txt.gz",
+      "sha256": "123082157b179df4350f4b658022d6e1b88b01d604c061edbdebf5625da5cb60",
+      "role": "counts",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8380nnn/GSM8380464/suppl/GSM8380464_5B_LY_pos.processed_counts.txt.gz",
+      "column": "5B_LY_pos"
+    },
+    {
+      "path": "../../data/raw/GSE271603/counts_original/GSM8380465_6B_LY_neg.processed_counts.txt.gz",
+      "sha256": "1cf1a15b13e028e09c36d7b0a6470a8f64e1daf617b135b7a6224bb70fe4a55b",
+      "role": "counts",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8380nnn/GSM8380465/suppl/GSM8380465_6B_LY_neg.processed_counts.txt.gz",
+      "column": "6B_LY_neg"
+    },
+    {
+      "path": "../../data/raw/GSE271603/counts_original/GSM8380466_6B_LY_pos.processed_counts.txt.gz",
+      "sha256": "9b08c56b2330b9057b544376cf26d1a99d9d4c5ad6fba2c83a6be91edaa44fc8",
+      "role": "counts",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8380nnn/GSM8380466/suppl/GSM8380466_6B_LY_pos.processed_counts.txt.gz",
+      "column": "6B_LY_pos"
+    },
+    {
+      "path": "../../data/raw/GSE271603/Mus_musculus.GRCm38.102.gtf.gz",
+      "sha256": "8321415404aaf788c7da79774488ff227ac006d09a57ce6c616573a510338f64",
+      "role": "annotation",
+      "url": "https://ftp.ensembl.org/pub/release-102/gtf/mus_musculus/Mus_musculus.GRCm38.102.gtf.gz"
+    }
+  ],
+  "samples": [
+    {
+      "source_column": "1B_LY_neg",
+      "sample_id": "GSM8380455",
+      "condition": "LYVE-1-negative",
+      "biological_unit": "mouse_pair_1",
+      "original_title": "LYVE-1- intestinal B cell, EAE 7 DPI, rep1",
+      "pair": "1"
+    },
+    {
+      "source_column": "1B_LY_pos",
+      "sample_id": "GSM8380456",
+      "condition": "LYVE-1-positive",
+      "biological_unit": "mouse_pair_1",
+      "original_title": "LYVE-1+ intestinal B cell, EAE 7 DPI, rep1",
+      "pair": "1"
+    },
+    {
+      "source_column": "2B_LY_neg",
+      "sample_id": "GSM8380457",
+      "condition": "LYVE-1-negative",
+      "biological_unit": "mouse_pair_2",
+      "original_title": "LYVE-1- intestinal B cell, EAE 7 DPI, rep2",
+      "pair": "2"
+    },
+    {
+      "source_column": "2B_LY_pos",
+      "sample_id": "GSM8380458",
+      "condition": "LYVE-1-positive",
+      "biological_unit": "mouse_pair_2",
+      "original_title": "LYVE-1+ intestinal B cell, EAE 7 DPI, rep2",
+      "pair": "2"
+    },
+    {
+      "source_column": "3B_LY_neg",
+      "sample_id": "GSM8380459",
+      "condition": "LYVE-1-negative",
+      "biological_unit": "mouse_pair_3",
+      "original_title": "LYVE-1- intestinal B cell, EAE 7 DPI, rep3",
+      "pair": "3"
+    },
+    {
+      "source_column": "3B_LY_pos",
+      "sample_id": "GSM8380460",
+      "condition": "LYVE-1-positive",
+      "biological_unit": "mouse_pair_3",
+      "original_title": "LYVE-1+ intestinal B cell, EAE 7 DPI, rep3",
+      "pair": "3"
+    },
+    {
+      "source_column": "4B_LY_neg",
+      "sample_id": "GSM8380461",
+      "condition": "LYVE-1-negative",
+      "biological_unit": "mouse_pair_4",
+      "original_title": "LYVE-1- intestinal B cell, EAE 7 DPI, rep4",
+      "pair": "4"
+    },
+    {
+      "source_column": "4B_LY_pos",
+      "sample_id": "GSM8380462",
+      "condition": "LYVE-1-positive",
+      "biological_unit": "mouse_pair_4",
+      "original_title": "LYVE-1+ intestinal B cell, EAE 7 DPI, rep4",
+      "pair": "4"
+    },
+    {
+      "source_column": "5B_LY_neg",
+      "sample_id": "GSM8380463",
+      "condition": "LYVE-1-negative",
+      "biological_unit": "mouse_pair_5",
+      "original_title": "LYVE-1- intestinal B cell, EAE 7 DPI, rep5",
+      "pair": "5"
+    },
+    {
+      "source_column": "5B_LY_pos",
+      "sample_id": "GSM8380464",
+      "condition": "LYVE-1-positive",
+      "biological_unit": "mouse_pair_5",
+      "original_title": "LYVE-1+ intestinal B cell, EAE 7 DPI, rep5",
+      "pair": "5"
+    },
+    {
+      "source_column": "6B_LY_neg",
+      "sample_id": "GSM8380465",
+      "condition": "LYVE-1-negative",
+      "biological_unit": "mouse_pair_6",
+      "original_title": "LYVE-1- intestinal B cell, EAE 7 DPI, rep6",
+      "pair": "6"
+    },
+    {
+      "source_column": "6B_LY_pos",
+      "sample_id": "GSM8380466",
+      "condition": "LYVE-1-positive",
+      "biological_unit": "mouse_pair_6",
+      "original_title": "LYVE-1+ intestinal B cell, EAE 7 DPI, rep6",
+      "pair": "6"
+    }
+  ],
+  "count_format": {
+    "kind": "per_sample",
+    "delimiter": "\t",
+    "header": true
+  }
+}

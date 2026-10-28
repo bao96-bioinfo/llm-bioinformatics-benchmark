@@ -1,0 +1,275 @@
+{
+  "schema_version": 1,
+  "study_id": "GSE239853",
+  "domain": "oncology",
+  "role": "pilot_new",
+  "data_kind": "observed_study",
+  "frozen_rank": 13,
+  "condition_a": "internodular",
+  "condition_b": "nodular",
+  "count_kind": "raw_integer",
+  "design_terms": [
+    {
+      "name": "pair",
+      "kind": "categorical"
+    },
+    {
+      "name": "condition",
+      "kind": "categorical"
+    }
+  ],
+  "paired_by": "pair",
+  "drop_features": [],
+  "annotation": {
+    "kind": "original_symbols",
+    "release": "GENCODE19"
+  },
+  "source_claim": {
+    "gene": "TRIM9",
+    "exact_count_row": "TRIM9",
+    "contrast_numerator": "nodular",
+    "contrast_denominator": "internodular",
+    "claimed_direction": "higher in nodular compartment",
+    "source_location": "Main Results paragraph beginning In order to correlate our findings with the bicompartmental histology of MBEN; Fig. 5d,e caption",
+    "source_basis": "TRIM9 is first named gene in the main Results statement explicitly describing the bulk microdissection contrast. TMEM108 is an alternative claim earlier in Fig. 5 panel order. Final deterministic ordering must be applied consistently across pilot before freezing.",
+    "claim_is_expression_only": true
+  },
+  "review_questions": [
+    "Methods says 26 MBEN patients, while GEO yields 13 patient IDs with two compartments each and Fig. 5 reports 13 biological samples; resolve this source discrepancy explicitly.",
+    "Count column 135720.INTER differs from GEO title 135720_INTER; proposed one-to-one correction is explicit below, not silently applied.",
+    "Main-text figure references for TRIM9/TMEM108 do not match caption panel lettering; use the named-gene text and caption together.",
+    "Finalize deterministic claim ordering (TRIM9 first in main text versus TMEM108 earlier figure panels) before independent analyst approval.",
+    "Supplementary Data 1 lists nine MB-labeled main-cohort cases with microdissection; GEO has 13 anonymous paired tissue IDs s1\u2013s13. No public crosswalk was located. Do not transfer age/sex from MB IDs to GEO s IDs by order. Pairing itself is explicit in GEO."
+  ],
+  "source_notes": "# GSE239853 source review\n\nCandidate design only. Read original GEO and linked paper.\n\n{\n  \"gene\": \"TRIM9\",\n  \"exact_count_row\": \"TRIM9\",\n  \"contrast_numerator\": \"nodular\",\n  \"contrast_denominator\": \"internodular\",\n  \"claimed_direction\": \"higher in nodular compartment\",\n  \"source_location\": \"Main Results paragraph beginning In order to correlate our findings with the bicompartmental histology of MBEN; Fig. 5d,e caption\",\n  \"source_basis\": \"TRIM9 is first named gene in the main Results statement explicitly describing the bulk microdissection contrast. TMEM108 is an alternative claim earlier in Fig. 5 panel order. Final deterministic ordering must be applied consistently across pilot before freezing.\",\n  \"claim_is_expression_only\": true\n}\n\n- Methods says 26 MBEN patients, while GEO yields 13 patient IDs with two compartments each and Fig. 5 reports 13 biological samples; resolve this source discrepancy explicitly.\n- Count column 135720.INTER differs from GEO title 135720_INTER; proposed one-to-one correction is explicit below, not silently applied.\n- Main-text figure references for TRIM9/TMEM108 do not match caption panel lettering; use the named-gene text and caption together.\n- Finalize deterministic claim ordering (TRIM9 first in main text versus TMEM108 earlier figure panels) before independent analyst approval.\n- Supplementary Data 1 lists nine MB-labeled main-cohort cases with microdissection; GEO has 13 anonymous paired tissue IDs s1\u2013s13. No public crosswalk was located. Do not transfer age/sex from MB IDs to GEO s IDs by order. Pairing itself is explicit in GEO.",
+  "sources": [
+    {
+      "path": "../../data/screening/domain-notes/oncology/GSE239853-full.txt",
+      "sha256": "8d2c57dd4b8b3c5d530d2a0f8be667763783771541772aece9f57c19369068dd",
+      "role": "metadata",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE239853&targ=all&form=text&view=full"
+    },
+    {
+      "path": "../../data/raw/GSE239853/GSE239853_MBEN_dissected_counts_full.gn.txt.gz",
+      "sha256": "a484841547e802c771beef84a69eafb03fdf9d9f73dccf5638b876b85c41ce62",
+      "role": "counts",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE239nnn/GSE239853/suppl/GSE239853_MBEN_dissected_counts_full.gn.txt.gz"
+    }
+  ],
+  "samples": [
+    {
+      "sample_id": "GSM7675619",
+      "source_column": "141806_NOD",
+      "condition": "nodular",
+      "biological_unit": "s1",
+      "original_title": "141806_NOD",
+      "pair": "s1"
+    },
+    {
+      "sample_id": "GSM7675620",
+      "source_column": "141810_NOD",
+      "condition": "nodular",
+      "biological_unit": "s2",
+      "original_title": "141810_NOD",
+      "pair": "s2"
+    },
+    {
+      "sample_id": "GSM7675621",
+      "source_column": "141796_NOD",
+      "condition": "nodular",
+      "biological_unit": "s3",
+      "original_title": "141796_NOD",
+      "pair": "s3"
+    },
+    {
+      "sample_id": "GSM7675622",
+      "source_column": "141808_NOD",
+      "condition": "nodular",
+      "biological_unit": "s4",
+      "original_title": "141808_NOD",
+      "pair": "s4"
+    },
+    {
+      "sample_id": "GSM7675623",
+      "source_column": "141812_NOD",
+      "condition": "nodular",
+      "biological_unit": "s5",
+      "original_title": "141812_NOD",
+      "pair": "s5"
+    },
+    {
+      "sample_id": "GSM7675624",
+      "source_column": "141814_NOD",
+      "condition": "nodular",
+      "biological_unit": "s6",
+      "original_title": "141814_NOD",
+      "pair": "s6"
+    },
+    {
+      "sample_id": "GSM7675625",
+      "source_column": "145484_NOD",
+      "condition": "nodular",
+      "biological_unit": "s7",
+      "original_title": "145484_NOD",
+      "pair": "s7"
+    },
+    {
+      "sample_id": "GSM7675626",
+      "source_column": "145482_NOD",
+      "condition": "nodular",
+      "biological_unit": "s8",
+      "original_title": "145482_NOD",
+      "pair": "s8"
+    },
+    {
+      "sample_id": "GSM7675627",
+      "source_column": "141794_NOD",
+      "condition": "nodular",
+      "biological_unit": "s9",
+      "original_title": "141794_NOD",
+      "pair": "s9"
+    },
+    {
+      "sample_id": "GSM7675628",
+      "source_column": "141804_NOD",
+      "condition": "nodular",
+      "biological_unit": "s10",
+      "original_title": "141804_NOD",
+      "pair": "s10"
+    },
+    {
+      "sample_id": "GSM7675629",
+      "source_column": "141800_NOD",
+      "condition": "nodular",
+      "biological_unit": "s11",
+      "original_title": "141800_NOD",
+      "pair": "s11"
+    },
+    {
+      "sample_id": "GSM7675630",
+      "source_column": "141792_NOD",
+      "condition": "nodular",
+      "biological_unit": "s12",
+      "original_title": "141792_NOD",
+      "pair": "s12"
+    },
+    {
+      "sample_id": "GSM7675631",
+      "source_column": "141798_NOD",
+      "condition": "nodular",
+      "biological_unit": "s13",
+      "original_title": "141798_NOD",
+      "pair": "s13"
+    },
+    {
+      "sample_id": "GSM7675632",
+      "source_column": "135718_INTER",
+      "condition": "internodular",
+      "biological_unit": "s1",
+      "original_title": "135718_INTER",
+      "pair": "s1"
+    },
+    {
+      "sample_id": "GSM7675633",
+      "source_column": "135726_INTER",
+      "condition": "internodular",
+      "biological_unit": "s2",
+      "original_title": "135726_INTER",
+      "pair": "s2"
+    },
+    {
+      "sample_id": "GSM7675634",
+      "source_column": "135720.INTER",
+      "condition": "internodular",
+      "biological_unit": "s3",
+      "original_title": "135720_INTER",
+      "pair": "s3"
+    },
+    {
+      "sample_id": "GSM7675635",
+      "source_column": "136706_INTER",
+      "condition": "internodular",
+      "biological_unit": "s4",
+      "original_title": "136706_INTER",
+      "pair": "s4"
+    },
+    {
+      "sample_id": "GSM7675636",
+      "source_column": "135714_INTER",
+      "condition": "internodular",
+      "biological_unit": "s5",
+      "original_title": "135714_INTER",
+      "pair": "s5"
+    },
+    {
+      "sample_id": "GSM7675637",
+      "source_column": "135708_INTER",
+      "condition": "internodular",
+      "biological_unit": "s6",
+      "original_title": "135708_INTER",
+      "pair": "s6"
+    },
+    {
+      "sample_id": "GSM7675638",
+      "source_column": "135728_INTER",
+      "condition": "internodular",
+      "biological_unit": "s7",
+      "original_title": "135728_INTER",
+      "pair": "s7"
+    },
+    {
+      "sample_id": "GSM7675639",
+      "source_column": "135710_INTER",
+      "condition": "internodular",
+      "biological_unit": "s8",
+      "original_title": "135710_INTER",
+      "pair": "s8"
+    },
+    {
+      "sample_id": "GSM7675640",
+      "source_column": "135712_INTER",
+      "condition": "internodular",
+      "biological_unit": "s9",
+      "original_title": "135712_INTER",
+      "pair": "s9"
+    },
+    {
+      "sample_id": "GSM7675641",
+      "source_column": "135716_INTER",
+      "condition": "internodular",
+      "biological_unit": "s10",
+      "original_title": "135716_INTER",
+      "pair": "s10"
+    },
+    {
+      "sample_id": "GSM7675642",
+      "source_column": "135724_INTER",
+      "condition": "internodular",
+      "biological_unit": "s11",
+      "original_title": "135724_INTER",
+      "pair": "s11"
+    },
+    {
+      "sample_id": "GSM7675643",
+      "source_column": "135704_INTER",
+      "condition": "internodular",
+      "biological_unit": "s12",
+      "original_title": "135704_INTER",
+      "pair": "s12"
+    },
+    {
+      "sample_id": "GSM7675644",
+      "source_column": "135722_INTER",
+      "condition": "internodular",
+      "biological_unit": "s13",
+      "original_title": "135722_INTER",
+      "pair": "s13"
+    }
+  ],
+  "count_format": {
+    "kind": "matrix",
+    "delimiter": "\t",
+    "feature_column": "feature_id",
+    "omitted_feature_header": true
+  }
+}

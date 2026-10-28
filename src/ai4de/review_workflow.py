@@ -34,6 +34,15 @@ def validate_exposures(assignments, exposures):
     return True
 
 
+def authorize_assignment(task,assignments,exposures):
+    counts=validate_roster(assignments,{r['study_id'] for r in assignments},require_complete=False)
+    validate_exposures(assignments,exposures)
+    people=[person_key(p) for p in task.get('assigned_reviewers',[])]
+    if not people or len(people)!=len(set(people)):raise ValueError('Assignment needs distinct named people')
+    if not set(people)<=counts.get(task['study_id'],{}).get(task['kind'],set()):raise ValueError('Task person is not assigned this study and role')
+    return True
+
+
 def validate_roster(assignments, study_ids, conventional_studies=(), require_complete=True):
     studies=set(study_ids);conventional=set(conventional_studies)
     if not conventional.issubset(studies):raise ValueError('Conventional subset contains an unknown study')
@@ -91,6 +100,8 @@ def validate_review(record, task, assignments, expert_seconds=900):
         raise ValueError('Each required check must explicitly be true, false or unresolved')
     if decision in ('approved','pass','completed') and any(checks[k] is not True for k in required):
         raise ValueError('A positive decision requires all required checks to pass')
+    if kind=='assessment' and decision=='fail' and not any(checks[k] is False for k in required):
+        raise ValueError('A failing assessment must identify a failed required check; otherwise record unresolved')
     if kind=='assessment' and type(record.get('blinding_broken')) is not bool:
         raise ValueError('Assessment must record whether blinding was broken')
     validated=dict(record)

@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "study_id": "GSE200616",
+  "domain": "oncology",
+  "role": "pilot_new",
+  "data_kind": "observed_study",
+  "frozen_rank": 27,
+  "condition_a": "KPC_shControl_CM",
+  "condition_b": "KPC_shBrca2_CM",
+  "count_kind": "raw_integer",
+  "design_terms": [
+    {
+      "name": "condition",
+      "kind": "categorical"
+    }
+  ],
+  "paired_by": null,
+  "drop_features": [],
+  "annotation": {
+    "kind": "original_symbols",
+    "release": null
+  },
+  "source_claim": {
+    "gene": "Clu",
+    "exact_count_row": "Clu",
+    "contrast_numerator": "KPC_shBrca2_CM",
+    "contrast_denominator": "KPC_shControl_CM",
+    "claimed_direction": "higher with shBrca2-conditioned medium",
+    "source_location": "Main Results section BRCA-deficient cancer cells induce a distinct transcriptional program in PSCs; Fig. 5a; referenced Supplementary Data 8",
+    "source_basis": "Clu is explicitly identified among genes preferentially upregulated in the relevant PSC contrast. Main paper human CAF/LCM comparisons are a different cohort and are not substituted for this mouse comparison.",
+    "claim_is_expression_only": true
+  },
+  "review_questions": [
+    "Matrix contains Meirav_DMEM_3.raw without a corresponding GEO sample; proposed six-sample comparison excludes all DMEM columns, but original nine-column file must be retained and discrepancy shown.",
+    "Exact GENCODE release is absent; record unknown rather than substituting a current release.",
+    "Check whether experimental batch structure is recorded in supplemental source data. Replicate suffixes alone do not establish pairing.",
+    "Methods wording about log-fold-change signs is ambiguous; reconstruct contrast orientation from sample treatments and the explicit gene-direction claim, not from prose sign conventions."
+  ],
+  "source_notes": "# GSE200616 source review\n\nCandidate design only. Read original GEO and linked paper.\n\n{\n  \"gene\": \"Clu\",\n  \"exact_count_row\": \"Clu\",\n  \"contrast_numerator\": \"KPC_shBrca2_CM\",\n  \"contrast_denominator\": \"KPC_shControl_CM\",\n  \"claimed_direction\": \"higher with shBrca2-conditioned medium\",\n  \"source_location\": \"Main Results section BRCA-deficient cancer cells induce a distinct transcriptional program in PSCs; Fig. 5a; referenced Supplementary Data 8\",\n  \"source_basis\": \"Clu is explicitly identified among genes preferentially upregulated in the relevant PSC contrast. Main paper human CAF/LCM comparisons are a different cohort and are not substituted for this mouse comparison.\",\n  \"claim_is_expression_only\": true\n}\n\n- Matrix contains Meirav_DMEM_3.raw without a corresponding GEO sample; proposed six-sample comparison excludes all DMEM columns, but original nine-column file must be retained and discrepancy shown.\n- Exact GENCODE release is absent; record unknown rather than substituting a current release.\n- Check whether experimental batch structure is recorded in supplemental source data. Replicate suffixes alone do not establish pairing.\n- Methods wording about log-fold-change signs is ambiguous; reconstruct contrast orientation from sample treatments and the explicit gene-direction claim, not from prose sign conventions.",
+  "sources": [
+    {
+      "path": "../../data/screening/domain-notes/oncology/GSE200616-full.txt",
+      "sha256": "ebecabeff3e757a507de7c8bbadc0702dc88153995595decda59770f4cd37ed4",
+      "role": "metadata",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE200616&targ=all&form=text&view=full"
+    },
+    {
+      "path": "../../data/raw/GSE200616/GSE200616_PSC_raw_counts.csv.gz",
+      "sha256": "9fbce36be8c9892f6dc9e46d4679804b9b7a172ecda46f3cd5f0c5485c63cf25",
+      "role": "counts",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE200nnn/GSE200616/suppl/GSE200616_PSC_raw_counts.csv.gz"
+    }
+  ],
+  "samples": [
+    {
+      "sample_id": "GSM6039058",
+      "source_column": "Meirav_BRCA_1.raw",
+      "condition": "KPC_shBrca2_CM",
+      "biological_unit": "GSM6039058",
+      "original_title": "Meirav_BRCA_1"
+    },
+    {
+      "sample_id": "GSM6039059",
+      "source_column": "Meirav_BRCA_2.raw",
+      "condition": "KPC_shBrca2_CM",
+      "biological_unit": "GSM6039059",
+      "original_title": "Meirav_BRCA_2"
+    },
+    {
+      "sample_id": "GSM6039060",
+      "source_column": "Meirav_BRCA_3.raw",
+      "condition": "KPC_shBrca2_CM",
+      "biological_unit": "GSM6039060",
+      "original_title": "Meirav_BRCA_3"
+    },
+    {
+      "sample_id": "GSM6039061",
+      "source_column": "Meirav_NT1.raw",
+      "condition": "KPC_shControl_CM",
+      "biological_unit": "GSM6039061",
+      "original_title": "Meirav_NT1"
+    },
+    {
+      "sample_id": "GSM6039062",
+      "source_column": "Meirav_NT2.raw",
+      "condition": "KPC_shControl_CM",
+      "biological_unit": "GSM6039062",
+      "original_title": "Meirav_NT2"
+    },
+    {
+      "sample_id": "GSM6039063",
+      "source_column": "Meirav_NT3.raw",
+      "condition": "KPC_shControl_CM",
+      "biological_unit": "GSM6039063",
+      "original_title": "Meirav_NT3"
+    }
+  ],
+  "count_format": {
+    "kind": "matrix",
+    "delimiter": ",",
+    "feature_column": "",
+    "omitted_feature_header": false
+  }
+}

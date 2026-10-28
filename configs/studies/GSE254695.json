@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "study_id": "GSE254695",
+  "domain": "metabolic_endocrine_cardiovascular",
+  "role": "pilot_new",
+  "data_kind": "observed_study",
+  "frozen_rank": 16,
+  "condition_a": "EtOH",
+  "condition_b": "EPA100",
+  "count_kind": "raw_integer",
+  "design_terms": [
+    {
+      "name": "donor",
+      "kind": "categorical"
+    },
+    {
+      "name": "batch",
+      "kind": "categorical"
+    },
+    {
+      "name": "condition",
+      "kind": "categorical"
+    }
+  ],
+  "paired_by": "donor",
+  "drop_features": [],
+  "annotation": {
+    "kind": "gtf",
+    "source_path": "../../data/raw/GSE254695/Homo_sapiens.GRCh38.105.gtf.gz",
+    "release": "Ensembl105 GRCh38"
+  },
+  "source_claim": {
+    "gene": "CPT1A",
+    "count_id": "ENSG00000110090",
+    "direction": "higher after EPA than vehicle",
+    "location": "Results: Transcriptomic analysis of EPA exposed nonactivated CD4+ T cells; RNA-seq paragraph naming CPT1A/SLC25A20/ACADVL/ACAA2, and subsequent EPA upregulated-gene paragraph",
+    "basis": "First individually named gene in the explicit RNA-seq shared-upregulated list. Figure1B is a separate qPCR result and is not substituted for RNA-seq evidence."
+  },
+  "review_questions": [
+    "Batch identification depends on one cross-batch donor; record sensitivity/estimability concerns explicitly.",
+    "Published RNA analysis restricted to protein-coding genes using Ensembl105 biotype; full deposited matrix includes other biotypes. Independent reference must explicitly decide and document feature filtering.",
+    "Blood-bank donors are anonymous; exact ages and individual sex mapping are not available.",
+    "Shared donors also contribute ATAC assays in the linked study; these are not extra independent RNA subjects."
+  ],
+  "source_notes": "# GSE254695 source review\n\n100 micromolar EPA versus ethanol vehicle in nonactivated CD4+ T cells after48hours\n\nEight donor pairs; sequencing batch1/2 identifiable but highly unbalanced. Six female/two male donors per paper, no individual sex mapping; donor term accounts for fixed donor attributes.\n\nSource: https://pmc.ncbi.nlm.nih.gov/articles/PMC12013851/\n\n{\n  \"gene\": \"CPT1A\",\n  \"count_id\": \"ENSG00000110090\",\n  \"direction\": \"higher after EPA than vehicle\",\n  \"location\": \"Results: Transcriptomic analysis of EPA exposed nonactivated CD4+ T cells; RNA-seq paragraph naming CPT1A/SLC25A20/ACADVL/ACAA2, and subsequent EPA upregulated-gene paragraph\",\n  \"basis\": \"First individually named gene in the explicit RNA-seq shared-upregulated list. Figure1B is a separate qPCR result and is not substituted for RNA-seq evidence.\"\n}\n\n- Batch identification depends on one cross-batch donor; record sensitivity/estimability concerns explicitly.\n- Published RNA analysis restricted to protein-coding genes using Ensembl105 biotype; full deposited matrix includes other biotypes. Independent reference must explicitly decide and document feature filtering.\n- Blood-bank donors are anonymous; exact ages and individual sex mapping are not available.\n- Shared donors also contribute ATAC assays in the linked study; these are not extra independent RNA subjects.\n\nProposed benchmark analysis retains deposited feature IDs and applies the common count filter. It is not a literal reproduction of the original paper.\n",
+  "sources": [
+    {
+      "path": "../../data/raw/GSE254695/GSE254695_family.soft.gz",
+      "sha256": "632871dd842568087e53af8019d4d2fa5e74660184bfda06e3f8b5044c251d29",
+      "role": "metadata",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE254695"
+    },
+    {
+      "path": "../../data/raw/GSE254695/GSE254695_all_samples.fragments_per_gene.txt.gz",
+      "sha256": "7d7bdd61adaa78366956b35cc51a148654626522ded01adfff4f6b5918e2e008",
+      "role": "counts",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE254nnn/GSE254695/suppl/GSE254695_all_samples.fragments_per_gene.txt.gz"
+    },
+    {
+      "path": "../../data/raw/GSE254695/Homo_sapiens.GRCh38.105.gtf.gz",
+      "sha256": "a216357b01a2fe31e78c26b1c10e68a8bed84fb5dd1a7f7daa800e1aca5a701e",
+      "role": "annotation",
+      "url": "https://ftp.ensembl.org/pub/release-105/gtf/homo_sapiens/Homo_sapiens.GRCh38.105.gtf.gz"
+    }
+  ],
+  "samples": [
+    {
+      "source_column": "D46_EtOH",
+      "sample_id": "GSM8048919",
+      "condition": "EtOH",
+      "biological_unit": "Donor 46",
+      "original_title": "D46_EtOH_RNA-seq",
+      "donor": "Donor 46",
+      "batch": "batch 1"
+    },
+    {
+      "source_column": "D46_EPA100",
+      "sample_id": "GSM8048922",
+      "condition": "EPA100",
+      "biological_unit": "Donor 46",
+      "original_title": "D46_EPA100_RNA-seq",
+      "donor": "Donor 46",
+      "batch": "batch 1"
+    },
+    {
+      "source_column": "D47_EtOH",
+      "sample_id": "GSM8048923",
+      "condition": "EtOH",
+      "biological_unit": "Donor 47",
+      "original_title": "D47_EtOH_RNA-seq",
+      "donor": "Donor 47",
+      "batch": "batch 1"
+    },
+    {
+      "source_column": "D47_EPA100",
+      "sample_id": "GSM8048926",
+      "condition": "EPA100",
+      "biological_unit": "Donor 47",
+      "original_title": "D47_EPA100_RNA-seq",
+      "donor": "Donor 47",
+      "batch": "batch 1"
+    },
+    {
+      "source_column": "D48_EtOH",
+      "sample_id": "GSM8048927",
+      "condition": "EtOH",
+      "biological_unit": "Donor 48",
+      "original_title": "D48_EtOH_RNA-seq",
+      "donor": "Donor 48",
+      "batch": "batch 1"
+    },
+    {
+      "source_column": "D48_EPA100",
+      "sample_id": "GSM8048930",
+      "condition": "EPA100",
+      "biological_unit": "Donor 48",
+      "original_title": "D48_EPA100_RNA-seq",
+      "donor": "Donor 48",
+      "batch": "batch 1"
+    },
+    {
+      "source_column": "D49_EtOH",
+      "sample_id": "GSM8048931",
+      "condition": "EtOH",
+      "biological_unit": "Donor 49",
+      "original_title": "D49_EtOH_RNA-seq",
+      "donor": "Donor 49",
+      "batch": "batch 1"
+    },
+    {
+      "source_column": "D49_EPA100",
+      "sample_id": "GSM8048934",
+      "condition": "EPA100",
+      "biological_unit": "Donor 49",
+      "original_title": "D49_EPA100_RNA-seq",
+      "donor": "Donor 49",
+      "batch": "batch 1"
+    },
+    {
+      "source_column": "D50_EtOH",
+      "sample_id": "GSM8048935",
+      "condition": "EtOH",
+      "biological_unit": "Donor 50",
+      "original_title": "D50_EtOH_RNA-seq",
+      "donor": "Donor 50",
+      "batch": "batch 1"
+    },
+    {
+      "source_column": "D50_EPA100",
+      "sample_id": "GSM8048938",
+      "condition": "EPA100",
+      "biological_unit": "Donor 50",
+      "original_title": "D50_EPA100_RNA-seq",
+      "donor": "Donor 50",
+      "batch": "batch 1"
+    },
+    {
+      "source_column": "D51_EtOH",
+      "sample_id": "GSM8048939",
+      "condition": "EtOH",
+      "biological_unit": "Donor 51",
+      "original_title": "D51_EtOH_RNA-seq",
+      "donor": "Donor 51",
+      "batch": "batch 1"
+    },
+    {
+      "source_column": "D51_EPA100",
+      "sample_id": "GSM8048942",
+      "condition": "EPA100",
+      "biological_unit": "Donor 51",
+      "original_title": "D51_EPA100_RNA-seq",
+      "donor": "Donor 51",
+      "batch": "batch 1"
+    },
+    {
+      "source_column": "D52_EtOH",
+      "sample_id": "GSM8048943",
+      "condition": "EtOH",
+      "biological_unit": "Donor 52",
+      "original_title": "D52_EtOH_RNA-seq",
+      "donor": "Donor 52",
+      "batch": "batch 1"
+    },
+    {
+      "source_column": "D52_EPA100",
+      "sample_id": "GSM8048946",
+      "condition": "EPA100",
+      "biological_unit": "Donor 52",
+      "original_title": "D52_EPA100_RNA-seq",
+      "donor": "Donor 52",
+      "batch": "batch 2"
+    },
+    {
+      "source_column": "D53_EtOH",
+      "sample_id": "GSM8048947",
+      "condition": "EtOH",
+      "biological_unit": "Donor 53",
+      "original_title": "D53_EtOH_RNA-seq",
+      "donor": "Donor 53",
+      "batch": "batch 2"
+    },
+    {
+      "source_column": "D53_EPA100",
+      "sample_id": "GSM8048950",
+      "condition": "EPA100",
+      "biological_unit": "Donor 53",
+      "original_title": "D53_EPA100_RNA-seq",
+      "donor": "Donor 53",
+      "batch": "batch 2"
+    }
+  ],
+  "count_format": {
+    "kind": "matrix",
+    "delimiter": "\t",
+    "feature_column": "feature"
+  }
+}

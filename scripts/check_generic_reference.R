@@ -5,10 +5,10 @@ if (length(args) != 5L || file.exists(args[5])) stop("Expected counts, samples, 
 suppressPackageStartupMessages(library(DESeq2))
 spec <- read.dcf(args[3])
 dds <- readRDS(file.path(args[4], "dds.rds"))
-counts <- read.delim(args[1], check.names = FALSE)
+counts <- read.delim(args[1], check.names = FALSE, colClasses = c(feature_id = "character"))
 samples <- read.delim(args[2], check.names = FALSE)
-result <- read.delim(file.path(args[4], "results.tsv"), check.names = FALSE)
-filter <- read.delim(file.path(args[4], "filter.tsv"), check.names = FALSE)
+result <- read.delim(file.path(args[4], "results.tsv"), check.names = FALSE, colClasses = c(feature_id = "character"))
+filter <- read.delim(file.path(args[4], "filter.tsv"), check.names = FALSE, colClasses = c(feature_id = "character"))
 keep <- rowSums(as.matrix(counts[, samples$sample_id, drop = FALSE]) >= 10L) >= min(table(samples$condition))
 stopifnot(identical(colnames(dds), samples$sample_id), identical(filter$feature_id, counts$feature_id),
           identical(filter$retained, unname(keep)), identical(rownames(dds), counts$feature_id[keep]),
