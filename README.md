@@ -1,6 +1,10 @@
 # AI4DE
 
-Scientific reliability of agentic AI across differential-expression analysis tasks. The central questions are whether agents preserve scientific meaning, recover missing evidence, recognize nonidentifiable claims, and improve under bounded expert supervision. Biological breadth is the evaluation setting; a disease-specific discovery is not the paper's objective.
+**Agentic AI capability in differential-expression analysis, demonstrated through reanalysis of published studies.** The primary research question is whether agents can perform high-quality, reproducible analyses across varied settings, and how their performance changes with analytical guidance and model effort. Published-study reanalyses provide the empirical evidence for this AI claim.
+
+The manuscript and main figures should lead with agent performance: analytical decisions, executed code, reproducible results, faithful conclusions and reliability across studies. Instruction comparisons, controlled challenges and verification interventions explain that performance and its limits. Biological findings provide context for the demonstrations; disease-specific discovery is not the central contribution. These priorities were confirmed by the user on 28 October 2026 and are recorded in [standing project requirements](AGENTS.md).
+
+This framing update does not itself change the execution gates or create results. The implementation and analyst materials below still describe the previously prepared human-review workflow; its role is being reconsidered in the current design discussion.
 
 ## Start here
 

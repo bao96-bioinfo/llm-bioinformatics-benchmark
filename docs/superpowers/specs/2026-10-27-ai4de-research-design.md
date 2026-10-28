@@ -2,6 +2,8 @@
 
 Date: 27 October 2026
 
+28 October framing clarification: the user explicitly prioritizes demonstrating agentic AI's ability to perform high-quality DE analysis, using reanalysis of published studies as the empirical demonstrations. See [standing project requirements](../../../AGENTS.md). The human-supervision design below records the earlier plan; external-analyst requirements are under reconsideration and are not the central scientific claim. This clarification does not by itself change implemented review gates.
+
 Status: accepted as the basis for implementation planning on 27 October 2026, following the user's instruction to proceed to the next step. Pilot calibration and the operational protocol freeze remain required before main evaluation.
 
 Planning-clarity check: a separate AI reviewer reported no important unanswered planning questions on 27 October 2026. Scientific references and outcomes still require the human review described below.
