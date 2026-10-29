@@ -65,3 +65,26 @@ The 12 new studies each retain the previously curated publication target and sou
 Publication directions and reporting-threshold decisions are displayed separately from computational-reference agreement. A discrepancy is not automatically a publication error. These examples substantiate bounded agent capabilities; they do not constitute a biological discovery paper or an independent systematic replication audit.
 
 The older B–F challenges, supplementary transformations, omitted-pairing checks and human-supervision experiment are supporting extensions. Human results or time savings must not be claimed without collecting actual human data. Optional external review could support broader judgments about methodological acceptability and prose, but it is not required to launch this primary batch.
+
+## Finish interrupted jobs without replacing observed model failures
+
+On 29 October the user requested recovery of unfinished jobs and all 780 scheduled responses. The [recovery policy](../superpowers/specs/2026-10-29-capability-completion-design.md) adds an operational supervisor outside the frozen scientific implementation:
+
+```sh
+.venv/bin/python scripts/complete_capability_evaluation.py --execute
+```
+
+Omit `--execute` for a read-only status check. The supervisor waits for an already running batch and its workers, then handles remaining work sequentially. Keep Docker and the authenticated CLIs available. Start only one completion supervisor; it holds an exclusive lock. Do not start another legacy launcher while the supervisor owns execution.
+
+Original attempts remain in `runs/capability/primary-001`. Infrastructure/transport interruptions and folders without a terminal result receive fresh attempts under `runs/capability/recovery-001/attempts/<episode_id>/<recovery_index>/`. Each attempt links to hashes of all preceding attempts. Every fresh attempt uses the same original prompt, model configuration, runtime and scoring; it receives neither earlier transcripts nor hidden scores.
+
+Selection takes the **first terminal model outcome**, including `format_failure` and `turn_limit`; these observed failures are not retried until success. Completion therefore means a response outcome for every scheduled job, not 780 successful analyses. Operational limits are ten recovery attempts per job and twenty consecutive failed access checks, with delayed retry. Exhaustion or invalid evidence produces `needs_attention`, never a false completion receipt.
+
+The mutable heartbeat is `runs/capability/recovery-001/status.json`; the append-only event log is `events.jsonl`. At completion, `results/capability/complete-001/` contains:
+
+- `selection.json`: one selected outcome for every scheduled episode, with prior attempt paths.
+- `original/`: frozen scores, summary and figures using first attempts, including original interruptions.
+- `recovered/`: separately labelled scores, summary and figures after infrastructure recovery.
+- `completion.json`: verified terminal-outcome counts and recovery provenance.
+
+Interrupted exports stay in a separate temporary directory and can be regenerated without repeating model calls. Recovery runtime is the selected attempt's elapsed time; this does not include earlier failed attempts or waiting time. The lineage and event log preserve those additional operational costs. The recovery-aware analysis is supplementary to the preserved first-attempt analysis, not an undisclosed replacement of it. The separate scoring audit remains necessary before manuscript interpretation.
