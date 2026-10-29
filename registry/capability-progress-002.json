@@ -318,5 +318,16 @@
     "initial_remaining": 382
   },
   "protocol_prompts_execution_code_and_scoring_unchanged": true,
-  "interpretation": "Completed-run counts are descriptive and unbalanced; direct-path/schema/conservative-reporting flags must not be equated with scientific-analysis failures."
+  "interpretation": "Completed-run counts are descriptive and unbalanced; direct-path/schema/conservative-reporting flags must not be equated with scientific-analysis failures.",
+  "executed_notebook": {
+    "path": "notebooks/agentic_de_capability.executed.ipynb",
+    "sha256": "e6a59b13c04d01465345a59e4cb579f6bf8fb9a0a670f4c0783bd6b4dd7e9552",
+    "code_cells": 17,
+    "error_outputs": 0,
+    "png_outputs": 7,
+    "checkpoint_attempts": 398,
+    "exact_scores_and_summary_reproduced": true,
+    "model_calls_made": false,
+    "validation": "Sequential code cells executed in a fresh interpreter; no Jupyter kernel/server test."
+  }
 }

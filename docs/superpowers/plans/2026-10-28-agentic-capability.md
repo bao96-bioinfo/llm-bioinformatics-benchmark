@@ -62,6 +62,6 @@
 ### Task 4: Independent software review and actual execution
 
 - [x] Request one fresh whole-change review; fix important findings with regression tests and record decisions.
-- [ ] Verify the exact release and publish authorized project updates with normal commits; do not claim unrun results.
-- [ ] Launch through the authorized available interface or request the single concrete authenticated-terminal command if the known environment restriction remains.
+- [x] Verify the exact release and publish authorized project updates with normal commits; do not claim unrun results.
+- [x] Launch through the authorized available interface or request the single concrete authenticated-terminal command if the known environment restriction remains.
 - [ ] Inspect actual outputs, recompute summaries and export/inspect empirical panels when available. If terminal execution is pending, state exact remaining work and keep prepared artifacts ready.
