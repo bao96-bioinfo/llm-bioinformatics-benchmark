@@ -88,3 +88,7 @@ The mutable heartbeat is `runs/capability/recovery-001/status.json`; the append-
 - `completion.json`: verified terminal-outcome counts and recovery provenance.
 
 Interrupted exports stay in a separate temporary directory and can be regenerated without repeating model calls. Recovery runtime is the selected attempt's elapsed time; this does not include earlier failed attempts or waiting time. The lineage and event log preserve those additional operational costs. The recovery-aware analysis is supplementary to the preserved first-attempt analysis, not an undisclosed replacement of it. The separate scoring audit remains necessary before manuscript interpretation.
+
+## Scheduled progress reports
+
+The user requested progress updates every 30 minutes on 29 October. `scripts/schedule_capability_reports.py` runs a separate local timer and uses the installed `codex queue` command to request reports in the existing conversation. It makes no scientific model calls and changes no evaluation artifacts. Its thread ID and next due time are recorded locally in `build/capability-reporting.json`, outside Git. The timer stops after queuing the final report when the completion receipt verifies 780 terminal outcomes. Queue delivery receipts are retained in `build/capability-reporting-deliveries.jsonl`; the initial delivery path was verified with a successful queued setup-check message. Only one timer can hold the reporting lock.
