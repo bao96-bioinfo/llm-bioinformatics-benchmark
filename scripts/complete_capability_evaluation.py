@@ -11,6 +11,7 @@ import fcntl
 import json
 import os
 from pathlib import Path
+import subprocess
 import sys
 import time
 import uuid
@@ -65,7 +66,8 @@ def inspect_job(episode, primary, recovery):
     if original.exists():
         attempts.append(attempt_record(original, episode, 0))
     parent = Path(recovery)/'attempts'/episode['episode_id']
-    for index, directory in enumerate(sorted(parent.iterdir()) if parent.exists() else [], 1):
+    directories = sorted(p for p in parent.iterdir() if not p.name.startswith('.reservation-')) if parent.exists() else []
+    for index, directory in enumerate(directories, 1):
         if directory.name != f'{index:04d}' or not directory.is_dir() or directory.is_symlink():
             raise ValueError('Non-contiguous or invalid recovery attempt directory')
         receipt = json.loads((directory/'attempt.json').read_text())
@@ -92,12 +94,16 @@ def reserve_recovery(job, recovery, maximum):
     if index > maximum:
         raise RuntimeError('Infrastructure recovery ceiling reached; job remains unresolved')
     directory = Path(recovery)/'attempts'/job['episode_id']/f'{index:04d}'
-    write_new_json(directory/'attempt.json', {
+    staging = directory.parent/f'.reservation-{uuid.uuid4().hex}'
+    write_new_json(staging/'attempt.json', {
         'episode_id': job['episode_id'], 'recovery_index': index,
         'created_at': utc_now(), 'selection_rule': SELECTION_RULE,
         'previous_attempts': [{'path': a['path'], 'status': a['status'],
                                'tree_sha256': tree_hash(a['path'])} for a in job['attempts']],
     })
+    if directory.exists():
+        raise FileExistsError('Recovery attempt already exists; no overwrite allowed')
+    staging.rename(directory)
     return directory
 
 
@@ -128,11 +134,58 @@ def active_writers(roots, exclude=()):
             launcher = '--execute' in args and any(Path(a).name in
                 ('run_capability_evaluation.py', 'complete_capability_evaluation.py') for a in args)
             cwd = Path(process.cwd()).resolve()
-            if launcher or any(cwd.is_relative_to(root) for root in roots):
+            mounted = []
+            if args and Path(args[0]).name == 'docker':
+                for arg in args:
+                    for field in arg.split(','):
+                        if field.startswith(('source=', 'src=')):
+                            mounted.append(Path(field.split('=',1)[1]).resolve())
+            if launcher or any(p.is_relative_to(root) for p in [cwd,*mounted] for root in roots):
                 found.append({'pid': process.pid, 'create_time': process.info['create_time']})
         except (psutil.NoSuchProcess, psutil.AccessDenied):
             continue
     return found
+
+
+def active_containers(roots):
+    """A daemon-owned container may survive after its host client disappears."""
+    roots = [Path(p).resolve() for p in roots]
+    for _ in range(2):  # A --rm container can disappear between list and inspect.
+        listed = subprocess.run(['docker','ps','--no-trunc','--format','{{.ID}}'],
+                                capture_output=True,text=True,timeout=20)
+        if listed.returncode:
+            raise RuntimeError('Cannot verify Docker is free of surviving analysis containers')
+        ids = listed.stdout.split()
+        if not ids:
+            return []
+        inspected = subprocess.run(['docker','container','inspect','--format','{{json .Mounts}}',*ids],
+                                   capture_output=True,text=True,timeout=20)
+        if inspected.returncode:
+            continue
+        lines = inspected.stdout.splitlines()
+        if len(lines) != len(ids):
+            raise ValueError('Incomplete Docker mount inventory')
+        found = []
+        for container, line in zip(ids,lines):
+            mounts = json.loads(line)
+            if any(Path(m['Source']).resolve().is_relative_to(root)
+                   for m in mounts if m.get('Type')=='bind' and m.get('Source') for root in roots):
+                found.append({'container_id':container})
+        return found
+    raise RuntimeError('Docker container inventory changed during takeover; retry required')
+
+
+def validate_original_binding(args, expected=None):
+    current = {'batch':str(args.batch),
+               'manifest_sha256':sha256_file(args.batch/'manifest.json'),
+               'runtime_sha256':sha256_file(args.runtime)}
+    try:
+        original = json.loads((args.primary/'batch.json').read_text())
+    except (OSError,ValueError) as exc:
+        raise ValueError('Missing or invalid original batch binding') from exc
+    if current != original or (expected is not None and current != expected):
+        raise ValueError('Original batch/runtime binding changed; no recovery launch allowed')
+    return current
 
 
 def selected_manifest(jobs):
@@ -166,7 +219,7 @@ def supervisor_lock(primary, recovery):
     with exclusive_lock(Path(primary)/'.completion.lock'):
         try:
             yield
-        except (OSError, ValueError, RuntimeError, KeyError) as exc:
+        except Exception as exc:
             write_status(recovery, 'needs_attention', error=type(exc).__name__, message=str(exc))
             raise
 
@@ -212,6 +265,7 @@ def export_results(release, primary, recovery, output, jobs):
 
 def complete(args):
     release = load_release(args.batch)
+    original_binding = validate_original_binding(args)
     runtime = load_verified_runtime(args.runtime)
     if not args.execute:
         if active_writers([args.primary, args.recovery]):
@@ -227,6 +281,7 @@ def complete(args):
                'selection_rule':SELECTION_RULE, 'max_recoveries':args.max_recoveries,
                'max_preflight_failures':args.max_preflight_failures,
                'retry_seconds':args.retry_seconds,
+               'original_binding':original_binding,
                'supervisor_sha256':sha256_file(Path(__file__))}
     with supervisor_lock(args.primary, args.recovery):
         policy = args.recovery/'policy.json'
@@ -241,6 +296,17 @@ def complete(args):
         preflight_failures = 0
         while True:
             writers = active_writers([args.primary,args.recovery])
+            if not writers:
+                try:
+                    writers = active_containers([args.primary,args.recovery])
+                except (RuntimeError,subprocess.TimeoutExpired) as exc:
+                    preflight_failures += 1
+                    write_status(args.recovery,'waiting_for_container_inventory',message=str(exc))
+                    log_event(args.recovery,'container_inventory_unavailable',message=str(exc))
+                    if preflight_failures >= args.max_preflight_failures:
+                        raise RuntimeError('Container inventory failure ceiling reached') from exc
+                    time.sleep(args.retry_seconds)
+                    continue
             if writers:
                 write_status(args.recovery, 'waiting_for_existing_writer', processes=writers)
                 log_event(args.recovery, 'waiting_for_existing_writer', processes=writers)
@@ -248,6 +314,7 @@ def complete(args):
                 access = None
                 continue
             # Reload hashes before each launch; never run changed frozen code/data.
+            validate_original_binding(args,original_binding)
             release = load_release(args.batch)
             jobs = [inspect_job(row,args.primary,args.recovery) for row in release['schedule']]
             remaining = [job for job in jobs if job['selected'] is None]
@@ -268,16 +335,17 @@ def complete(args):
                     time.sleep(min(600,args.retry_seconds*2**min(preflight_failures-1,4)))
                     continue
                 preflight_failures = 0
+            validate_original_binding(args,original_binding)
             runtime = load_verified_runtime(args.runtime)
             runtime.update(protocol=release['protocol'],preflight=access)
             job = remaining[0]
             row = next(row for row in release['schedule'] if row['episode_id']==job['episode_id'])
             validate_launch(row,row['case_path'],runtime)
-            if active_writers([args.primary,args.recovery]):
+            if active_writers([args.primary,args.recovery]) or active_containers([args.primary,args.recovery]):
                 continue
             destination = args.primary if not job['attempts'] else reserve_recovery(job,args.recovery,args.max_recoveries)
             log_event(args.recovery,'episode_start',episode_id=row['episode_id'],order=row['order'],
-                      output=str(destination),recovery=bool(job['attempts']))
+                      output=str(destination),is_recovery=bool(job['attempts']))
             result = run_episode(row,row['case_path'],destination,runtime)
             # Validate preserved originals/earlier recoveries immediately after execution.
             inspect_job(row,args.primary,args.recovery)
@@ -310,7 +378,7 @@ def main(argv=None):
         result = complete(args)
         print(json.dumps(result,indent=2),flush=True)
         return 0
-    except (OSError,ValueError,RuntimeError,KeyError) as exc:
+    except Exception as exc:
         print(json.dumps({'error':type(exc).__name__,'message':str(exc)}),file=sys.stderr,flush=True)
         return 2
 

@@ -6,6 +6,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -34,6 +35,39 @@ def write_run(path, status, episode=None):
     if status is not None:
         (path/'result.json').write_text(json.dumps({k:episode[k] for k in
             ('episode_id','case_hash','protocol_hash')} | {'status':status}))
+
+
+@contextlib.contextmanager
+def execution_fixture(mod, root, preflight_hook=None):
+    primary=root/'primary';recovery=root/'recovery';batch=root/'batch'
+    primary.mkdir();batch.mkdir()
+    (batch/'manifest.json').write_text('{}')
+    runtime=root/'runtime.json';runtime.write_text('{}')
+    (primary/'batch.json').write_text(json.dumps({'batch':str(batch),
+        'manifest_sha256':mod.sha256_file(batch/'manifest.json'),
+        'runtime_sha256':mod.sha256_file(runtime)}))
+    episodes=[row() | {'episode_id':name,'order':i} for i,name in enumerate(('held','failure','missing'),1)]
+    write_run(primary/'held','transport_failure',episodes[0])
+    write_run(primary/'failure','format_failure',episodes[1])
+    args=SimpleNamespace(batch=batch,runtime=runtime,primary=primary,recovery=recovery,
+        output=root/'output',execute=True,max_recoveries=2,max_preflight_failures=2,retry_seconds=1)
+    def run(episode,case,destination,config):
+        status='format_failure' if episode['episode_id']=='held' else 'completed'
+        write_run(destination/episode['episode_id'],status,episode)
+        return {'status':status}
+    def access(*a,**kw):
+        if preflight_hook:preflight_hook(args)
+        return {'records':[{'status':'ready'}]}
+    with contextlib.ExitStack() as stack:
+        for name,value in [('load_release',{'schedule':episodes,'protocol':{}}),
+                           ('load_verified_runtime',{}),('validate_launch',{}),('active_writers',[])]:
+            stack.enter_context(patch.object(mod,name,return_value=value))
+        if hasattr(mod,'active_containers'):
+            stack.enter_context(patch.object(mod,'active_containers',return_value=[]))
+        stack.enter_context(patch.object(mod,'preflight',side_effect=access))
+        stack.enter_context(patch.object(mod,'run_episode',side_effect=run))
+        stack.enter_context(patch.object(mod,'export_results',side_effect=lambda r,p,c,o,j:{'selected':mod.selected_manifest(j)}))
+        yield args
 
 
 class CompletionTests(unittest.TestCase):
@@ -154,6 +188,10 @@ class CompletionTests(unittest.TestCase):
             root=Path(tmp);primary=root/'primary';recovery=root/'recovery'
             batch=root/'batch';batch.mkdir();(batch/'manifest.json').write_text('{}')
             runtime=root/'runtime.json';runtime.write_text('{}')
+            primary.mkdir()
+            (primary/'batch.json').write_text(json.dumps({'batch':str(batch),
+                'manifest_sha256':mod.sha256_file(batch/'manifest.json'),
+                'runtime_sha256':mod.sha256_file(runtime)}))
             recovery.mkdir();status=recovery/'status.json'
             status.write_text('{"status":"running"}')
             args=['--batch',str(batch),'--runtime',str(runtime),'--primary',str(primary),
@@ -188,6 +226,65 @@ class CompletionTests(unittest.TestCase):
             self.assertEqual(result['summaries']['recovered']['n_missing'],0)
             self.assertEqual(json.loads((output/'completion.json').read_text())['status'],'complete_terminal_outcomes')
             self.assertTrue(all((primary/e['episode_id']/'result.json').exists() for e in schedule))
+
+    def test_supervisor_runs_missing_and_recovery_jobs_and_preserves_terminal_failures(self):
+        mod=module()
+        with tempfile.TemporaryDirectory() as tmp,execution_fixture(mod,Path(tmp)) as args:
+            result=mod.complete(args)
+            self.assertEqual([(r['episode_id'],r['status'],r['recovery_index']) for r in result['selected']],
+                [('held','format_failure',1),('failure','format_failure',0),('missing','completed',0)])
+            self.assertEqual(json.loads((args.primary/'held/result.json').read_text())['status'],'transport_failure')
+            self.assertFalse((args.recovery/'attempts/failure').exists())
+
+    def test_runtime_different_from_original_batch_is_rejected_before_access(self):
+        mod=module()
+        with tempfile.TemporaryDirectory() as tmp,execution_fixture(mod,Path(tmp)) as args:
+            args.runtime.write_text('{"code_timeout_seconds":999}')
+            with self.assertRaisesRegex(ValueError,'binding|changed'):
+                mod.complete(args)
+            self.assertFalse(args.recovery.exists())
+
+    def test_runtime_change_during_preflight_is_rejected_before_launch(self):
+        mod=module()
+        def change(args):args.runtime.write_text('{"code_timeout_seconds":999}')
+        with tempfile.TemporaryDirectory() as tmp,execution_fixture(mod,Path(tmp),change) as args:
+            with self.assertRaisesRegex(ValueError,'binding|changed'):
+                mod.complete(args)
+            self.assertFalse((args.recovery/'attempts').exists())
+
+    def test_orphan_docker_client_with_repo_cwd_is_detected_by_mount(self):
+        mod=module()
+        process=SimpleNamespace(pid=987654,info={'cmdline':['docker','run','--mount',
+            'type=bind,source=/project/runs/held/task/work,target=/work'],
+            'create_time':100,'status':'running'},cwd=lambda:'/project')
+        with patch.object(mod.psutil,'process_iter',return_value=[process]):
+            self.assertEqual([p['pid'] for p in mod.active_writers([Path('/project/runs')])],[987654])
+
+    def test_surviving_container_without_host_client_is_detected_by_mount(self):
+        mod=module()
+        self.assertTrue(hasattr(mod,'active_containers'),'Missing surviving-container check')
+        def docker(command,**kwargs):
+            if command[:2]==['docker','ps']:
+                return subprocess.CompletedProcess(command,0,'container1\n','')
+            if command[:3]==['docker','container','inspect']:
+                mounts=[{'Type':'bind','Source':'/project/runs/held/task/work','Destination':'/work'}]
+                return subprocess.CompletedProcess(command,0,json.dumps(mounts)+'\n','')
+            raise AssertionError('Unexpected Docker operation')
+        with patch.object(mod.subprocess,'run',side_effect=docker):
+            self.assertEqual(mod.active_containers([Path('/project/runs')]),[{'container_id':'container1'}])
+
+    def test_interrupted_reservation_staging_is_preserved_without_blocking_restart(self):
+        mod=module()
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);primary=root/'primary';recovery=root/'recovery'
+            write_run(primary/'example',None)
+            staging=recovery/'attempts/example/.reservation-interrupted'
+            staging.mkdir(parents=True);(staging/'attempt.json').write_text('{')
+            job=mod.inspect_job(row(),primary,recovery)
+            attempt=mod.reserve_recovery(job,recovery,10)
+            self.assertEqual(attempt.name,'0001')
+            self.assertEqual((staging/'attempt.json').read_text(),'{')
+            self.assertEqual(json.loads((attempt/'attempt.json').read_text())['recovery_index'],1)
 
 
 if __name__=='__main__':unittest.main()

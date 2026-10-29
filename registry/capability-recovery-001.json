@@ -1,0 +1,47 @@
+{
+  "recorded_at": "2026-10-29T21:49:42.054563+00:00",
+  "user_authorization": "Relaunch unfinished jobs and obtain all780 responses, 29October2026",
+  "policy": "docs/superpowers/specs/2026-10-29-capability-completion-design.md",
+  "initial_known_recovery_candidates": [
+    {
+      "episode_id": "446bd26675588d478e08116e",
+      "order": 32,
+      "study_id": "GSE103001",
+      "condition_id": "specific",
+      "config_id": "sol-low",
+      "original_path": "runs/capability/primary-001/446bd26675588d478e08116e",
+      "tree_sha256_before_recovery": "312959443d26556f21c40ce9f08f9238046ebaf40d5df62ad1e715ea81187188",
+      "original_status": "transport_failure"
+    },
+    {
+      "episode_id": "d7e7ecedbb70d5d3798af5e0",
+      "order": 398,
+      "study_id": "GSE271603",
+      "condition_id": "specific",
+      "config_id": "sol-low",
+      "original_path": "runs/capability/primary-001/d7e7ecedbb70d5d3798af5e0",
+      "tree_sha256_before_recovery": "eb1b70536a83110dee940c67eb6ff2faa10ebb89da55feefe260b1d4a28cd489",
+      "original_status": "transport_failure"
+    },
+    {
+      "episode_id": "4b2a0773ab3891a332e17f34",
+      "order": 533,
+      "study_id": "GSE240483",
+      "condition_id": "specific",
+      "config_id": "opus-xhigh",
+      "original_path": "runs/capability/primary-001/4b2a0773ab3891a332e17f34",
+      "tree_sha256_before_recovery": "604f970efe0a2903499f768152464c4af86821bba67a34322087fb71c21e1ef6",
+      "original_status": "interrupted"
+    }
+  ],
+  "selection": "first terminal model outcome; no retries of format_failure or turn_limit",
+  "original_scientific_code_unchanged": true,
+  "launch_status": "review_fixed_and_tested; ready_for_detached_supervisor",
+  "verification": {
+    "unit_tests_passed": 151,
+    "new_completion_tests": 17,
+    "frozen_release_unchanged": true,
+    "dry_run_detects_existing_worker": true,
+    "review": "docs/research/capability-completion-review.md"
+  }
+}
