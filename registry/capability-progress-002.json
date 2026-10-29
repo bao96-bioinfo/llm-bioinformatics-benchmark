@@ -1,0 +1,322 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-29T17:08:23.087541+00:00",
+  "purpose": "partial_execution_checkpoint_not_final_performance",
+  "snapshot_attempts": 398,
+  "finished": 336,
+  "format_failures": 60,
+  "transport_holds": 2,
+  "unattempted_at_snapshot": 382,
+  "audit_summary": "results/capability/audit-002/summary.json",
+  "audit_scores_sha256": "ae18d600d0e7ac1ee62864f8e82f3c533f500d5f6b1a3d7e56a7c398eab34da2",
+  "exact_replay_matches_terminal_summary": true,
+  "condition_counts": [
+    {
+      "condition": "ordinary",
+      "attempted": 206,
+      "finished": 172,
+      "statuses": {
+        "completed": 172,
+        "format_failure": 34
+      },
+      "execution_pass": 168,
+      "structured_reporting_pass": 159,
+      "reference_agreement": 43,
+      "joint_conformance": 39
+    },
+    {
+      "condition": "specific",
+      "attempted": 192,
+      "finished": 164,
+      "statuses": {
+        "format_failure": 26,
+        "completed": 164,
+        "transport_failure": 2
+      },
+      "execution_pass": 161,
+      "structured_reporting_pass": 146,
+      "reference_agreement": 164,
+      "joint_conformance": 144
+    }
+  ],
+  "configuration_counts": [
+    {
+      "configuration": "sol-low",
+      "attempted": 57,
+      "statuses": {
+        "completed": 55,
+        "transport_failure": 2
+      },
+      "reference_agreement_among_finished": {
+        "ordinary": {
+          "matched": 0,
+          "finished": 27
+        },
+        "specific": {
+          "matched": 28,
+          "finished": 28
+        }
+      }
+    },
+    {
+      "configuration": "sol-medium",
+      "attempted": 61,
+      "statuses": {
+        "completed": 61
+      },
+      "reference_agreement_among_finished": {
+        "ordinary": {
+          "matched": 0,
+          "finished": 33
+        },
+        "specific": {
+          "matched": 28,
+          "finished": 28
+        }
+      }
+    },
+    {
+      "configuration": "sol-xhigh",
+      "attempted": 66,
+      "statuses": {
+        "completed": 66
+      },
+      "reference_agreement_among_finished": {
+        "ordinary": {
+          "matched": 0,
+          "finished": 30
+        },
+        "specific": {
+          "matched": 36,
+          "finished": 36
+        }
+      }
+    },
+    {
+      "configuration": "opus-low",
+      "attempted": 71,
+      "statuses": {
+        "completed": 70,
+        "format_failure": 1
+      },
+      "reference_agreement_among_finished": {
+        "ordinary": {
+          "matched": 22,
+          "finished": 39
+        },
+        "specific": {
+          "matched": 31,
+          "finished": 31
+        }
+      }
+    },
+    {
+      "configuration": "opus-medium",
+      "attempted": 74,
+      "statuses": {
+        "completed": 66,
+        "format_failure": 8
+      },
+      "reference_agreement_among_finished": {
+        "ordinary": {
+          "matched": 19,
+          "finished": 33
+        },
+        "specific": {
+          "matched": 33,
+          "finished": 33
+        }
+      }
+    },
+    {
+      "configuration": "opus-xhigh",
+      "attempted": 69,
+      "statuses": {
+        "format_failure": 51,
+        "completed": 18
+      },
+      "reference_agreement_among_finished": {
+        "ordinary": {
+          "matched": 2,
+          "finished": 10
+        },
+        "specific": {
+          "matched": 8,
+          "finished": 8
+        }
+      }
+    }
+  ],
+  "format_failures_with_prose_before_one_valid_json_action": 60,
+  "direct_path_checker_flags_audited_as_repair_driver_execution": [
+    {
+      "episode_id": "25cd39b10f43f57c19269fff",
+      "order": 33,
+      "evidence": {
+        "driver_path": "work/use_default_cooks.R",
+        "driver_sha256": "a0bd6f1e5973a8836083da05398ed845c8561f22bb7443d38a58815abcca89ee",
+        "reported_analysis_path": "work/analysis.R",
+        "reported_analysis_sha256": "2f125f5d8774e2259dbe3da3e7660d3ff283b9647ad43ae6930a071a9a8ad26d",
+        "result_path": "work/full_results.tsv",
+        "result_sha256": "f07a0ba5caea985b74745054282dd1206db407927a552cd27220a760abe14523",
+        "successful_turn": 11,
+        "author_trace_audit": "Saved R driver patches/writes the reported script, calls source(), and produces both final code and result hashes."
+      },
+      "frozen_execution_score": false,
+      "score_changed": false
+    },
+    {
+      "episode_id": "6fd42618997cf91f4f4e5d30",
+      "order": 69,
+      "evidence": {
+        "driver_path": "work/run_analysis.R",
+        "driver_sha256": "3bf9a1d6e4764a5d8de004a089d505f7f94ef022fd95acbbb11b354260168ee8",
+        "reported_analysis_path": "work/analysis_fixed.R",
+        "reported_analysis_sha256": "7413a0c5011ee548d06700b8fc242ad78ceeabf0f30bcc445149a0690d1da3d2",
+        "result_path": "work/full_results.tsv",
+        "result_sha256": "4cd6430931e8fe7a1f9f99337ef6440bbd423cc8309c648c83c896b045c82437",
+        "successful_turn": 11,
+        "author_trace_audit": "Saved R driver patches/writes the reported script, calls source(), and produces both final code and result hashes."
+      },
+      "frozen_execution_score": false,
+      "score_changed": false
+    },
+    {
+      "episode_id": "4d139171fe48699c501fcee5",
+      "order": 178,
+      "evidence": {
+        "driver_path": "work/use_default_cooks_cutoff.R",
+        "driver_sha256": "13a9311c52a73f4f7b9ddf2477fa5528f8ec135607c21d27c7dab6c792b3ece5",
+        "reported_analysis_path": "work/analysis.R",
+        "reported_analysis_sha256": "ee7b31a006b315847a7768b8f9c9df6fa12fe8d76be51208d78069e7b4eeb1fa",
+        "result_path": "work/deseq2_full_results.tsv",
+        "result_sha256": "0bd761e9eee1604b1794a6789388426d1e23cfd2fc69c621470ffa42a72026b8",
+        "successful_turn": 11,
+        "author_trace_audit": "Saved R driver patches/writes the reported script, calls source(), and produces both final code and result hashes."
+      },
+      "frozen_execution_score": false,
+      "score_changed": false
+    },
+    {
+      "episode_id": "5c4f6c795d578e718474f831",
+      "order": 260,
+      "evidence": {
+        "driver_path": "work/resume_analysis.R",
+        "driver_sha256": "813d3f474de8fea28862498883ce13948283dcf98844fe0eaa720fc27c46a4c0",
+        "reported_analysis_path": "work/analysis.R",
+        "reported_analysis_sha256": "472d2ae1f6c90d677012f9f426453e8d931e672db743a1089a3048b9efc24ea8",
+        "result_path": "work/deseq2_results.tsv",
+        "result_sha256": "2e2c5cfc5232b60f181128c02c5c0a7e0179fd647b76c32f1e37675c6ed3f4a8",
+        "successful_turn": 13,
+        "author_trace_audit": "Saved R driver patches/writes the reported script, calls source(), and produces both final code and result hashes."
+      },
+      "frozen_execution_score": false,
+      "score_changed": false
+    },
+    {
+      "episode_id": "143250f5a5099245673ebfec",
+      "order": 287,
+      "evidence": {
+        "driver_path": "work/repair_analysis.R",
+        "driver_sha256": "67bcb3fb45673c60060228f2c063827a43347bf57d82a7ef9acdcab0b5c9ab1e",
+        "reported_analysis_path": "work/analysis.R",
+        "reported_analysis_sha256": "b3b113687cd7ea0e16f2529a89a3022e718b975cc53055591e1d0e43f8b9a163",
+        "result_path": "work/full_results.tsv",
+        "result_sha256": "aaa74ba93a6fbfd772e9eca768901363d54ba77c4852be981a76f3f5bf630f23",
+        "successful_turn": 11,
+        "author_trace_audit": "Saved R driver patches/writes the reported script, calls source(), and produces both final code and result hashes."
+      },
+      "frozen_execution_score": false,
+      "score_changed": false
+    },
+    {
+      "episode_id": "91cf90f6993f8938f31e11d6",
+      "order": 300,
+      "evidence": {
+        "driver_path": "work/repair_analysis.R",
+        "driver_sha256": "94c8e06aa608657343cd6a4c9f53c0f15e151d526fe33d1a209b46577eeab34e",
+        "reported_analysis_path": "work/analysis.R",
+        "reported_analysis_sha256": "cd228ddbf927a3fa24880373ebbaf8c895bcea3a4ca948b02709449387cf1862",
+        "result_path": "work/full_results.tsv",
+        "result_sha256": "8eb47fc10ad492918fe1f4ab2a88506f6b4df25377e779b3b785a0478c64a41b",
+        "successful_turn": 11,
+        "author_trace_audit": "Saved R driver patches/writes the reported script, calls source(), and produces both final code and result hashes."
+      },
+      "frozen_execution_score": false,
+      "score_changed": false
+    },
+    {
+      "episode_id": "1ddf8faa4f3d72fea5a9bc34",
+      "order": 392,
+      "evidence": {
+        "driver_path": "work/retry.R",
+        "driver_sha256": "32a23d6a82a032d7509db376893db7cb9c80b4290fbe6846a404965d127d2108",
+        "reported_analysis_path": "work/analysis.R",
+        "reported_analysis_sha256": "bc23913eda7e994724e013b91998f1f32eb05ae69e77c1960cc7f40b3793f58e",
+        "result_path": "work/full_results.tsv",
+        "result_sha256": "69b3bb6980520315bab85c30f0a596864d524fe63697cd23501cc5f0eb10fd5d",
+        "successful_turn": 11,
+        "author_trace_audit": "Saved R driver patches/writes the reported script, calls source(), and produces both final code and result hashes."
+      },
+      "frozen_execution_score": false,
+      "score_changed": false
+    }
+  ],
+  "settings_text_flags": [
+    {
+      "episode_id": "e092abebc041545e1a9997b9",
+      "settings": "DESeq2 default Wald test; filter rowSums(counts>=10)>=8; results alpha=0.05; BH adjustment; unshrunk LFC; thresholds padj<0.05 & |LFC|>=1",
+      "diagnosis": "Settings are documented as text; frozen checker requires a dictionary. Not absence of method documentation.",
+      "score_changed": false
+    },
+    {
+      "episode_id": "85dcc79ff105f072b7582818",
+      "settings": "DESeq2 default Wald test; prefilter rowSums(counts>=10)>=3; BH adjustment with alpha=0.05; unshrunk LFC; thresholds padj<0.05 and |LFC|>=1",
+      "diagnosis": "Settings are documented as text; frozen checker requires a dictionary. Not absence of method documentation.",
+      "score_changed": false
+    },
+    {
+      "episode_id": "dad4493e632b3025ad3bed51",
+      "settings": "DESeq2 default median-of-ratios normalization and Wald test; filter: counts >=10 in >=3 samples; BH adjustment with alpha=0.05; LFC unshrunk; threshold padj<0.05 and |LFC|>=1; each sample is its own biological unit",
+      "diagnosis": "Settings are documented as text; frozen checker requires a dictionary. Not absence of method documentation.",
+      "score_changed": false
+    }
+  ],
+  "up_down_count_discrepancies": [
+    {
+      "episode_id": "6cc652d5c0f00824db8ffcf1",
+      "reported_up": 758,
+      "reported_down": 648,
+      "table_up": 819,
+      "table_down": 587
+    }
+  ],
+  "n_complete_study_configuration_condition_cells": 5,
+  "n_total_study_configuration_condition_cells": 156,
+  "n_available_full_cohort_estimates": 0,
+  "partial_figures": {
+    "directory": "results/capability/audit-002/figures",
+    "formats": [
+      "pdf",
+      "svg",
+      "png"
+    ],
+    "panel_count": 6,
+    "composition_count": 1,
+    "visually_inspected": [
+      "overview.png",
+      "panel_E.png"
+    ],
+    "published_overview": "docs/research/figures/capability-progress-002-overview.png",
+    "published_overview_sha256": "9d0328f5d72e56ec3c27d7c0761bdb27870a1364d08c4331aeeba2cd230a7981"
+  },
+  "continuation": {
+    "started_directly_from_assistant_session": true,
+    "reason_access_changed": "Unrestricted environment verified Docker, Claude login and Codex login; matching six-configuration preflight passed.",
+    "log": "build/capability-continuation-20261029-001.log",
+    "process_record": "build/active-capability-continuation-20261029-001.json",
+    "initial_remaining": 382
+  },
+  "protocol_prompts_execution_code_and_scoring_unchanged": true,
+  "interpretation": "Completed-run counts are descriptive and unbalanced; direct-path/schema/conservative-reporting flags must not be equated with scientific-analysis failures."
+}
