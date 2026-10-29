@@ -36,12 +36,35 @@
   ],
   "selection": "first terminal model outcome; no retries of format_failure or turn_limit",
   "original_scientific_code_unchanged": true,
-  "launch_status": "review_fixed_and_tested; ready_for_detached_supervisor",
+  "launch_status": "active; waiting for healthy original runner before sequential recovery",
   "verification": {
     "unit_tests_passed": 151,
     "new_completion_tests": 17,
     "frozen_release_unchanged": true,
     "dry_run_detects_existing_worker": true,
     "review": "docs/research/capability-completion-review.md"
+  },
+  "supervisor": {
+    "pid": 37975,
+    "create_time": 1793311036.845623,
+    "launched_at": "2026-10-29T21:57:16Z",
+    "log": "build/capability-supervisor-20261029T215716Z.log",
+    "heartbeat": "runs/capability/recovery-001/status.json",
+    "completion_receipt": "results/capability/complete-001/completion.json",
+    "last_verified_heartbeat": {
+      "updated_at": "2026-10-29T21:58:18.171368+00:00",
+      "status": "waiting_for_existing_writer",
+      "processes": [
+        {
+          "pid": 23201,
+          "create_time": 1793307697.501963
+        },
+        {
+          "pid": 38383,
+          "create_time": 1793311079.491488
+        }
+      ]
+    },
+    "idle_sleep_inhibitor_pid": 37976
   }
 }

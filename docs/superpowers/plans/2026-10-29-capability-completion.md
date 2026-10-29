@@ -27,5 +27,5 @@ No frozen source, prompts, settings, schedule or scorer edits. No retries of ter
 - [x] Write behavioral tests for first-terminal selection, terminal-failure preservation, interruption selection, corrupt-record rejection, retry ceiling, prior-attempt mutation, process exclusion and lock contention. Run and observe failure before implementation.
 - [x] Implement the standalone supervisor and dry-run CLI; observe tests pass. Run the complete existing unittest suite and frozen-release validation.
 - [x] Obtain one fresh read-only review and resolve important findings before live launch.
-- [ ] Commit/publish the operational amendment; launch detached under the user's existing authorization, adopt PID23201 only with matching creation time, and verify live progress/heartbeat.
+- [x] Commit/publish the operational amendment; launch detached under the user's existing authorization, adopt PID23201 only with matching creation time, and verify live progress/heartbeat.
 - [ ] Inspect completion receipt and recompute all 780 selected outcomes; keep this task unfinished while execution remains active.
