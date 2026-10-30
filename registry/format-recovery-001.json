@@ -1,0 +1,53 @@
+{
+  "recorded_at": "2026-10-30T06:34:38.223454+00:00",
+  "status": "launched_not_completed",
+  "authorisation": "User requested retrying failure cases with format/process clarification only, no additional task information, budget five rounds. Prior 30-minute reporting request continues.",
+  "baseline_selection_sha256": "394496dbe1c35cfefdd6e72f3c03bec086d4a2f7ac8050f81512eb0f1d33ca9d",
+  "baseline_completion_sha256": "5e2f5293be9abfb2a6aa040d8347cf7dc099b3c2d451c938d7f6a50d5443728d",
+  "baseline_counts": {
+    "scheduled": 780,
+    "completed": 666,
+    "format_failure": 114
+  },
+  "max_rounds_per_failed_case": 5,
+  "budget_interpretation": "Saved-state continuation, retaining 32 accepted action slots across finalized chain; interrupted rounds also consume allowance.",
+  "policy_sha256": "361ca49950d1bde4890903fceaa7add09e9964fab88a96e96dcc78450ec87923",
+  "extension_commit": "a289de2811ba663356fd89941387c8209bbfff29",
+  "launch": {
+    "started_at": "2026-10-30T06:33:25.882599+00:00",
+    "worker_pid": 41546,
+    "reporter_pid": 41548,
+    "caffeinate_pid": 41547,
+    "command": [
+      "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/.venv/bin/python",
+      "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/scripts/recover_capability_formats.py",
+      "--execute"
+    ],
+    "reporter_command": [
+      "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/.venv/bin/python",
+      "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/scripts/schedule_capability_reports.py",
+      "--phase",
+      "format-recovery",
+      "--thread",
+      "01a17ed3-a82d-78f2-997a-782fed262329",
+      "--execute"
+    ],
+    "commit": "a289de2811ba663356fd89941387c8209bbfff29"
+  },
+  "checks": {
+    "full_suite_tests_passed": 171,
+    "notebook_code_cells_replayed": 11,
+    "preflight": [
+      "opus-low ready",
+      "opus-medium ready",
+      "opus-xhigh ready"
+    ]
+  },
+  "paths": {
+    "attempts": "runs/capability/format-recovery-001/attempts",
+    "status": "runs/capability/format-recovery-001/status.json",
+    "results": "results/capability/format-recovery-001",
+    "notebook": "notebooks/agentic_de_format_recovery.ipynb"
+  },
+  "claims_limit": "Format-assisted secondary outcomes remain distinct from strict baseline. Procedure completion is not a guarantee of 780 successful or scientifically correct analyses."
+}
