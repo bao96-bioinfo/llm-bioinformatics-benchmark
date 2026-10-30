@@ -53,4 +53,4 @@
 - [x] Build a notebook with strict vs assisted labels, original prompts, correction messages, outputs, scores and individual panels; keep model calls disabled.
 - [x] Verify frozen release and original 780-row selection, full suite and dry run; perform fresh whole-change review and one tested fix pass for material findings.
 - [x] Launch exactly one recovery supervisor, verify first saved continuation, continue existing 30-minute reporting with the new phase.
-- [ ] On completion verify 780 unique outcomes and budget/lineage, summarize actual successes/failures, execute the results notebook and inspect figures. Do not claim all analyses completed if the budget leaves failures.
+- [x] On completion verify 780 unique outcomes and budget/lineage, summarize actual successes/failures, execute the results notebook and inspect figures. Do not claim all analyses completed if the budget leaves failures.

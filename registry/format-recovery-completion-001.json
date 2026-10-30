@@ -1,0 +1,78 @@
+{
+  "verified_at": "2026-10-30T10:07:45.420918+00:00",
+  "status": "verified_complete_format_assisted_collection",
+  "receipt": {
+    "status": "finished_format_recovery",
+    "created_at": "2026-10-30T09:47:42.288102+00:00",
+    "amendment_id": "format-only-continuation-v1",
+    "selection_rule": "Original completed outcomes unchanged; first completed format-assisted continuation, otherwise last round; at most five rounds; never select by score.",
+    "policy_sha256": "361ca49950d1bde4890903fceaa7add09e9964fab88a96e96dcc78450ec87923",
+    "all_analyses_completed": true,
+    "n_scheduled": 780,
+    "n_completed": 780,
+    "n_format_failure": 0,
+    "n_turn_limit": 0,
+    "n_unresolved": 0,
+    "n_terminal_outcomes": 780,
+    "n_remaining": 0,
+    "n_recovered": 114,
+    "n_budget_exhausted": 0,
+    "n_action_budget_exhausted": 0,
+    "n_rounds": 120,
+    "rounds_per_case": {
+      "0": 666,
+      "1": 108,
+      "2": 6
+    },
+    "statuses": {
+      "completed": 780
+    }
+  },
+  "completion_sha256": "ddeaec2c830d033a0c47ba95f05749bf9936fdfec4d090af610a005379cf05d7",
+  "selection_sha256": "3db882dabb4a6a32496e2ae92d4213a91c2800dc8fa24d33cb98508a1fde71f6",
+  "verification": {
+    "unique_scheduled_and_selected_ids": 780,
+    "all_selected_statuses_completed": true,
+    "original_completed_paths_preserved": 666,
+    "strict_scores_exactly_equal_preserved_baseline": true,
+    "all_attempt_lineages_and_initial_source_hashes_verified": true,
+    "policy_and_extension_code_hashes_verified": true,
+    "maximum_rounds_used": 2,
+    "worker_and_reporter_exited": true
+  },
+  "exports": {
+    "strict": {
+      "scores_sha256": "1270355d6ed7abbaac95fa2e4d99459f2d8bf760fe2f20efda9f396207fbaa50",
+      "summary_sha256": "2a771f88a43247a6cbaac1c7e352f365938c263488182dc396996bf57807c395",
+      "figure_files": {
+        "png": 14,
+        "svg": 14,
+        "pdf": 14
+      }
+    },
+    "assisted": {
+      "scores_sha256": "cbb602e46781ed692103f287dae60735209e4851fd5e1f8251a7c409ebbd8060",
+      "summary_sha256": "348a402a17f6b5e3fab56cbcfd42d4a277e37e52807507a25bbc5afe3fc64995",
+      "figure_files": {
+        "png": 14,
+        "svg": 14,
+        "pdf": 14
+      }
+    }
+  },
+  "notebook": {
+    "path": "notebooks/agentic_de_format_recovery.executed.ipynb",
+    "sha256": "4432ac30316afa222a547444b8cea45c874ef4cb1fdf66e829daff2f0c352d0a",
+    "executed_code_cells": 11,
+    "error_outputs": 0,
+    "displayed_png_panels": 6,
+    "pngs_match_immutable_export": true,
+    "validation": "Fresh interpreter sequential-cell replay; no Jupyter server/kernel startup test; no model calls."
+  },
+  "limitations": [
+    "Completion denotes a final agent report, not scientific correctness.",
+    "Full endpoint/methodological audit remains pending; strict checker flags are not automatically scientific errors.",
+    "Timing uses the selected continuation segment rather than cumulative original-plus-recovery time.",
+    "Timing-panel labels are crowded; diagnostic exports remain preserved pending publication-figure refinement."
+  ]
+}
