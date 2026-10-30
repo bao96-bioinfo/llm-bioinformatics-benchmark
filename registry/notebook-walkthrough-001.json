@@ -1,0 +1,94 @@
+{
+  "verified_at": "2026-10-30T17:31:56.661143+00:00",
+  "status": "verified_presentation_revision",
+  "base_commit": "5013e250ae175a82c821a0e70e5027670e0ac50c",
+  "scope": "Explain the saved experiment and all six panel criteria; no scientific rerun or rescoring.",
+  "historical_completion_record": "registry/format-recovery-completion-001.json",
+  "archived_original_notebook": {
+    "path": "notebooks/archive/agentic_de_format_recovery.executed.v1.ipynb",
+    "sha256": "4432ac30316afa222a547444b8cea45c874ef4cb1fdf66e829daff2f0c352d0a",
+    "matches_historical_completion_record": true
+  },
+  "files": {
+    "docs/research/evaluation-walkthrough.md": "0a6f9fb8ead0f015155dc1645021587c55ed463447b1767199a3065f7838c1c2",
+    "scripts/build_format_recovery_notebook.py": "f5539bbf914ea743a81833f4632ca7e29a1570409a1b53528e4c1d8d9d99c3d7",
+    "notebooks/agentic_de_format_recovery.ipynb": "80d08b8ecd7dce555ce1c6758b6114ca357df0d2463903b60556c6150ca1c552",
+    "notebooks/agentic_de_format_recovery.executed.ipynb": "f88b9af7698d586be7022e7f7638880e202c3115d15c8feab3e5166155bfe8c8"
+  },
+  "replay_checks": [
+    {
+      "view": "assisted",
+      "cohort": "new_studies",
+      "notebook": "notebooks/agentic_de_format_recovery.executed.ipynb",
+      "sha256": "f88b9af7698d586be7022e7f7638880e202c3115d15c8feab3e5166155bfe8c8",
+      "executed_code_cells": 18,
+      "error_outputs": 0,
+      "png_panels": 6,
+      "all_six_pngs_equal_original_export": true
+    },
+    {
+      "view": "strict",
+      "cohort": "new_studies",
+      "notebook": "build/notebook-walkthrough-001/control-checks/strict-new_studies.executed.ipynb",
+      "sha256": "b6df17f16fb69b20e58fab6044efeac05c47bf6a0eb0a93e944f48fb8a9c7210",
+      "executed_code_cells": 18,
+      "error_outputs": 0,
+      "png_panels": 6,
+      "all_six_pngs_equal_original_export": true
+    },
+    {
+      "view": "assisted",
+      "cohort": "worked_example",
+      "notebook": "build/notebook-walkthrough-001/control-checks/assisted-worked_example.executed.ipynb",
+      "sha256": "3c890812e50dc6eef4533e1e2ff9ef30619c8196141a39b8a8611ce7d8dda0ed",
+      "executed_code_cells": 18,
+      "error_outputs": 0,
+      "png_panels": 6,
+      "all_six_pngs_equal_original_export": true
+    },
+    {
+      "view": "strict",
+      "cohort": "worked_example",
+      "notebook": "build/notebook-walkthrough-001/control-checks/strict-worked_example.executed.ipynb",
+      "sha256": "2f572821780925261f9e8923f07f42c0abbee2e75d2ec6d301ea7b4bfd7bb632",
+      "executed_code_cells": 18,
+      "error_outputs": 0,
+      "png_panels": 6,
+      "all_six_pngs_equal_original_export": true
+    }
+  ],
+  "scientific_preservation": {
+    "release_file_inventory_and_hashes_verified": true,
+    "frozen_software_and_prompts_verified": true,
+    "recovery_policy_and_extension_hashes_verified": true,
+    "selection_and_completion_hashes_unchanged": true,
+    "strict_and_assisted_score_and_summary_hashes_unchanged": true,
+    "model_calls": 0,
+    "analysis_container_runs": 0,
+    "rescoring": false
+  },
+  "presentation_checks": {
+    "users_kernel_and_language_metadata_preserved": true,
+    "local_source_links_resolve": true,
+    "supporting_code_collapsed_controls_visible": true,
+    "code_cells_compare_display_fractions_with_saved_estimates": true,
+    "visual_check": "Inspected rendered introductory prose/table accessibility and opening layout in Chrome using a local nbconvert preview. Existing figure images are unchanged; full interactive Jupyter GUI behavior was not tested."
+  },
+  "review": {
+    "reviewer": "/root/notebook_walkthrough_review",
+    "critical": 0,
+    "important": 0,
+    "minor": 1,
+    "resolution": "Clarified that reporting rejects extra feature claims and uses the stated numeric/missing-value rules. Reviewer independently checked all 192 aggregate pass fractions and all 1560 selected-record declared artifact paths.",
+    "scope_exclusions": [
+      "Independent biological validity or human-expert superiority",
+      "Changing existing scoring limitations or preserved figure design",
+      "Jupyter GUI behavior"
+    ]
+  },
+  "limitations": [
+    "Sequential fresh-interpreter cell replay, not Jupyter server/kernel startup testing.",
+    "Existing scientific-checker and selected-segment timing limitations are unchanged and explained in the walkthrough.",
+    "Large input/run/result artifacts remain local and excluded from Git; committed executed notebook includes readable outputs."
+  ]
+}
