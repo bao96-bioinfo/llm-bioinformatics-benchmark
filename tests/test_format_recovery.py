@@ -62,6 +62,24 @@ def model_responses(responses, prompts):
 
 
 class FormatRecoveryTests(unittest.TestCase):
+    def test_infrastructure_failure_on_last_action_is_not_eligible_for_empty_rounds(self):
+        mod=module()
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);episode,base,runtime=fixture(root,accepted=31);rec=root/'recovery'
+            (Path(base['path'])/'task/work/analysis.R').write_text('print(1)')
+            job=mod.inspect_chain(episode,base,rec);dest=mod.reserve_round(job,rec,'policy')
+            with patch.object(mod,'validate_launch'),patch.object(mod,'call_model',side_effect=model_responses([
+                '{"action":"run_code","path":"work/analysis.R"}'],[])), \
+                 patch.object(mod.TaskTools,'_run',return_value={'infrastructure_error':'code_launch_error','returncode':None}):
+                result=mod.continue_episode(episode,Path(job['source']),dest,runtime,{})
+            self.assertEqual(result['status'],'infrastructure_failure')
+            job=mod.inspect_chain(episode,base,rec)
+            self.assertFalse(job['eligible'])
+            self.assertTrue(job['action_budget_exhausted'])
+            self.assertEqual(job['selected']['status'],'infrastructure_failure')
+            with self.assertRaises(ValueError):mod.reserve_round(job,rec,'policy')
+            self.assertFalse((rec/'attempts/e1/0002').exists())
+
     def test_resume_preserves_history_and_executes_only_resubmitted_action(self):
         mod=module()
         with tempfile.TemporaryDirectory() as tmp:
@@ -219,6 +237,42 @@ def supervisor_fixture(mod, root, repeated_failure=False):
 
 
 class FormatSupervisorTests(unittest.TestCase):
+    def test_preflight_source_mutation_is_rejected_and_binding_persists(self):
+        mod=supervisor()
+        for target in ('transcript','workspace'):
+            with self.subTest(target=target),tempfile.TemporaryDirectory() as tmp,supervisor_fixture(mod,Path(tmp)) as (args,release,prompts):
+                def mutate(*a,**kw):
+                    if target=='transcript':
+                        path=args.primary/'e1/transcript.json';messages=json.loads(path.read_text())
+                        messages.append({'role':'user','content':'EXTRA SCIENTIFIC GUIDANCE'})
+                        save(path,messages)
+                    else:(args.primary/'e1/task/work/earlier.txt').write_text('EXTRA SCIENTIFIC GUIDANCE')
+                    return {'records':[{'status':'ready'}]}
+                with patch.object(mod,'preflight',side_effect=mutate):
+                    with self.assertRaisesRegex(ValueError,'changed'):
+                        mod.recover(args)
+                self.assertEqual(prompts,[]);self.assertFalse((args.recovery/'attempts').exists())
+                # Restart must not adopt the modified source as a new baseline.
+                with self.assertRaisesRegex(ValueError,'changed'):
+                    mod.recover(args)
+                self.assertEqual(prompts,[])
+
+    def test_frozen_software_drift_after_preflight_prevents_first_model_call(self):
+        mod=supervisor()
+        with tempfile.TemporaryDirectory() as tmp,supervisor_fixture(mod,Path(tmp)) as (args,release,prompts):
+            drift=False
+            def verify(*a,**kw):
+                if drift:raise ValueError('Frozen software changed')
+                return release
+            def mutate(*a,**kw):
+                nonlocal drift
+                drift=True
+                return {'records':[{'status':'ready'}]}
+            with patch.object(mod,'load_release',side_effect=verify),patch.object(mod,'preflight',side_effect=mutate):
+                with self.assertRaisesRegex(ValueError,'software changed'):
+                    mod.recover(args)
+            self.assertEqual(prompts,[]);self.assertFalse((args.recovery/'attempts').exists())
+
     def test_supervisor_uses_five_rounds_then_stops_without_touching_completed_case(self):
         mod=supervisor()
         with tempfile.TemporaryDirectory() as tmp,supervisor_fixture(mod,Path(tmp),True) as (args,release,prompts):

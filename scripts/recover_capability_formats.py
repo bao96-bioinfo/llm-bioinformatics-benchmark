@@ -11,7 +11,7 @@ import uuid
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'src'))
-from ai4de.artifacts import sha256_file, utc_now, write_new_json
+from ai4de.artifacts import sha256_file, tree_hash, utc_now, write_new_json
 from ai4de.capability_release import load_release
 from ai4de.capability_scoring import score_capability_episode
 from ai4de.capability_analysis import summarize_capability
@@ -52,6 +52,7 @@ def progress_counts(jobs):
             'n_remaining':sum(j['eligible'] for j in jobs),
             'n_recovered':sum(j['rounds_used']>0 and j['selected']['status']=='completed' for j in jobs),
             'n_budget_exhausted':sum(j['rounds_used']==MAX_ROUNDS and j['selected']['status']!='completed' for j in jobs),
+            'n_action_budget_exhausted':sum(j.get('action_budget_exhausted',False) for j in jobs),
             'n_rounds':sum(j['rounds_used'] for j in jobs),
             'rounds_per_case':dict(Counter(str(j['rounds_used']) for j in jobs)),
             'statuses':dict(counts)}
@@ -63,6 +64,8 @@ def binding(args):
             'original_binding':validate_original_binding(args),
             'baseline_selection':str(args.baseline),
             'baseline_selection_sha256':sha256_file(args.baseline),
+            'initial_source_trees':{r['episode_id']:tree_hash(r['path'])
+                                    for r in read_json(args.baseline)['episodes'] if r['status']=='format_failure'},
             'output':str(args.output), 'retry_seconds':args.retry_seconds,
             'software':{name:sha256_file(ROOT/'scripts'/name) for name in
                         ('format_recovery.py','recover_capability_formats.py','complete_capability_evaluation.py')}}
@@ -71,6 +74,7 @@ def binding(args):
 def verify_binding(args, expected):
     if binding(args)!=expected:
         raise ValueError('Recovery policy, runtime, baseline or implementation changed')
+    return load_release(args.batch)  # Includes frozen scientific source hashes, also after preflight.
 
 
 def export_results(release, baseline, recovery, output, jobs):
@@ -88,6 +92,7 @@ def export_results(release, baseline, recovery, output, jobs):
     selected = {j['episode_id']:j for j in jobs}
     selection = [{'episode_id':j['episode_id'],'order':j['order'],**j['selected'],
                   'rounds_used':j['rounds_used'],'format_assisted':j['rounds_used']>0,
+                  'action_budget_exhausted':j.get('action_budget_exhausted',False),
                   'attempts':j['attempts']} for j in jobs]
     write_new_json(staging/'selection.json',{'selection_rule':SELECTION_RULE,'episodes':selection})
     for label in ('strict','assisted'):
@@ -115,10 +120,12 @@ def recover(args):
     release = load_release(args.batch)
     baseline = load_baseline(release,args.baseline)
     expected = binding(args)
+    for eid,source_hash in expected['initial_source_trees'].items():
+        baseline[eid] = {**baseline[eid],'tree_sha256':source_hash}
     policy_path = args.recovery/'policy.json'
     if not args.execute:
         policy_hash = sha256_file(policy_path) if policy_path.exists() else None
-        jobs = [inspect_chain(e,baseline[e['episode_id']],args.recovery,policy_hash) for e in release['schedule']]
+        jobs = [inspect_chain(e,baseline[e['episode_id']],args.recovery,policy_hash,release['protocol']['max_turns']) for e in release['schedule']]
         return {'mode':'dry_run_no_model_calls',**progress_counts(jobs)}
     args.recovery.mkdir(parents=True,exist_ok=True)
     with exclusive_lock(args.primary/'.completion.lock'):
@@ -130,7 +137,7 @@ def recover(args):
                 write_new_json(policy_path,expected)
             policy_hash = sha256_file(policy_path)
             if (args.output/'completion.json').exists():
-                jobs = [inspect_chain(e,baseline[e['episode_id']],args.recovery,policy_hash) for e in release['schedule']]
+                jobs = [inspect_chain(e,baseline[e['episode_id']],args.recovery,policy_hash,release['protocol']['max_turns']) for e in release['schedule']]
                 counts = progress_counts(jobs)
                 receipt = read_json(args.output/'completion.json')
                 if (counts['n_remaining'] or receipt.get('status')!='finished_format_recovery'
@@ -152,9 +159,8 @@ def recover(args):
                     time.sleep(args.retry_seconds)
                     access = None
                     continue
-                verify_binding(args,expected)
-                release = load_release(args.batch)
-                jobs = [inspect_chain(e,baseline[e['episode_id']],args.recovery,policy_hash) for e in release['schedule']]
+                release = verify_binding(args,expected)
+                jobs = [inspect_chain(e,baseline[e['episode_id']],args.recovery,policy_hash,release['protocol']['max_turns']) for e in release['schedule']]
                 counts = progress_counts(jobs)
                 pending = sorted((j for j in jobs if j['eligible']),key=lambda j:(j['rounds_used'],j['order']))
                 write_status(args.recovery,'running',**counts)
@@ -186,7 +192,7 @@ def recover(args):
                 validate_launch(episode,episode['case_path'],runtime)
                 if active_writers(roots) or active_containers(roots):
                     continue
-                job = inspect_chain(episode,baseline[episode['episode_id']],args.recovery,policy_hash)
+                job = inspect_chain(episode,baseline[episode['episode_id']],args.recovery,policy_hash,release['protocol']['max_turns'])
                 destination = reserve_round(job,args.recovery,policy_hash)
                 write_status(args.recovery,'running_episode',episode_id=episode['episode_id'],
                              configuration=episode['configuration']['id'],current_round=job['rounds_used']+1,**counts)
@@ -194,7 +200,7 @@ def recover(args):
                           round=job['rounds_used']+1,source=job['source'],destination=str(destination))
                 result = continue_episode(episode,Path(job['source']),destination,runtime,
                                           {'id':AMENDMENT_ID,'policy_sha256':policy_hash})
-                inspect_chain(episode,baseline[episode['episode_id']],args.recovery,policy_hash)
+                inspect_chain(episode,baseline[episode['episode_id']],args.recovery,policy_hash,release['protocol']['max_turns'])
                 log_event(args.recovery,'round_end',episode_id=episode['episode_id'],
                           round=job['rounds_used']+1,status=result['status'])
                 if result['status'] in EXECUTION_HOLDS:

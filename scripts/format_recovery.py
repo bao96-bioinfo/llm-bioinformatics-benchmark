@@ -31,13 +31,15 @@ def read_json(path):
     return json.loads(Path(path).read_text())
 
 
-def inspect_chain(episode, baseline, recovery, policy_hash=None):
+def inspect_chain(episode, baseline, recovery, policy_hash=None, max_actions=32):
     """Validate append-only lineage and choose the last finalized resume state."""
     original = attempt_record(baseline['path'], episode, 0)
     if original['status'] != baseline['status']:
         raise ValueError('Baseline result status changed')
     if baseline.get('result_sha256') and original['result_sha256'] != baseline['result_sha256']:
         raise ValueError('Baseline result hash changed')
+    if baseline.get('tree_sha256') and tree_hash(original['path']) != baseline['tree_sha256']:
+        raise ValueError('Initial source transcript or workspace changed')
     if original['status'] not in ('completed', 'format_failure', 'turn_limit'):
         raise ValueError('Baseline must have a terminal outcome for every case')
     attempts = [original]
@@ -66,11 +68,14 @@ def inspect_chain(episode, baseline, recovery, policy_hash=None):
             source = current['path']
     used = len(attempts)-1
     selected = attempts[-1]
+    action_budget_exhausted = False
+    if original['status']=='format_failure' and selected['status']!='completed':
+        action_budget_exhausted = len(read_json(Path(source)/'trace.json')) >= max_actions
     eligible = (original['status']=='format_failure' and used < MAX_ROUNDS
-                and selected['status'] not in ('completed', 'turn_limit'))
+                and selected['status'] not in ('completed', 'turn_limit') and not action_budget_exhausted)
     return {'episode_id':episode['episode_id'], 'order':episode['order'],
             'attempts':attempts, 'source':source, 'selected':selected,
-            'rounds_used':used, 'eligible':eligible}
+            'rounds_used':used, 'eligible':eligible,'action_budget_exhausted':action_budget_exhausted}
 
 
 def reserve_round(job, recovery, policy_hash):

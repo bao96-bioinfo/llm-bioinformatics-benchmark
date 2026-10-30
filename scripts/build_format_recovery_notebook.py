@@ -42,7 +42,10 @@ baseline=load_baseline(release,ROOT/'results/capability/complete-001/selection.j
 RECOVERY=ROOT/'runs/capability/format-recovery-001'
 RESULTS=ROOT/'results/capability/format-recovery-001'
 policy_hash=sha256_file(RECOVERY/'policy.json') if (RECOVERY/'policy.json').exists() else None
-jobs=[inspect_chain(e,baseline[e['episode_id']],RECOVERY,policy_hash) for e in schedule]
+if policy_hash:
+    for eid,source_hash in read(RECOVERY/'policy.json')['initial_source_trees'].items():
+        baseline[eid]={**baseline[eid],'tree_sha256':source_hash}
+jobs=[inspect_chain(e,baseline[e['episode_id']],RECOVERY,policy_hash,release['protocol']['max_turns']) for e in schedule]
 counts=progress_counts(jobs)
 assert len(schedule)==len(jobs)==len({j['episode_id'] for j in jobs})==780
 print(json.dumps(counts,indent=2))
