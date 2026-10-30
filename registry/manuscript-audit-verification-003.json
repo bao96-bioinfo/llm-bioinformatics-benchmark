@@ -1,0 +1,79 @@
+{
+  "verified_at": "2026-10-30T18:41:55.685595+00:00",
+  "status": "verified",
+  "base_commit": "f1cecc633a016ce50c2491c3a1db4e1c5aefa3c5",
+  "n_identities": 780,
+  "n_studies": 13,
+  "new_model_calls": 0,
+  "full_unit_tests": {
+    "passed": 188,
+    "new": 17,
+    "command": "PYTHONPATH=.:src:tests .venv/bin/python -m unittest discover -s tests"
+  },
+  "frozen_release_validated": true,
+  "source_hash_checks": 192,
+  "source_and_prompt_diff_empty": true,
+  "user_notebook_preserved_sha256": "b9fc04a2fb83bfb64210802ac92c51f494c8ddae7aca60299d93d32e9092e6bd",
+  "notebook": {
+    "code_cells": 11,
+    "executed": 11,
+    "error_outputs": 0,
+    "figure_outputs": 8
+  },
+  "figures": {
+    "panels": 8,
+    "formats": [
+      "png",
+      "svg",
+      "pdf"
+    ],
+    "visually_inspected": true
+  },
+  "fresh_review": "docs/research/manuscript-audit-review.md",
+  "publication_directory": "results/capability/audit-003/publication-002",
+  "file_hashes": {
+    "registry/full-results-audit-003.json": "5f4748e1e3a5c77271b7d6e9009f8fbb34f514dd05ab566ac27bd5bcb29665fb",
+    "docs/research/full-results-audit-003.md": "e14e9f3c0868bec2cf5b02f1961cb2ba17ba4310359e967ef7b38d1ed5f2f148",
+    "notebooks/agentic_de_audit.ipynb": "f318a0f42e119e6abeb54494209588ede402fdc64fc05542b09f4228a93db27c",
+    "notebooks/agentic_de_audit.executed.ipynb": "31f7f6df885cd924ce745c359a779fcd713b07bb7b422e6f4c5b0c33a3fec619",
+    "analysis/capability_audit.py": "9f4afb6db9c27e4ca6802d3a843a1e843cdb26dabda245852cb1cd8901027c71",
+    "analysis/manuscript_comparison.py": "5ce55400ad15482ecc9457a2606499f17431c038727b998e61b8c9a9b954c0c7",
+    "analysis/__init__.py": "c445ea8092325eeeb895ce5ad8a7087ea63039ac972a4a978bb4fe6a0cbb1c07",
+    "analysis/staging_sensitivity.R": "00744c75218110a4ad0a2c34fefb6fc958c29ce78448f3abfa42f9a0441cd289",
+    "scripts/audit_capability_results.py": "5ef63ae4bd0fccc5c52264baa1bb029bacbfb5fdbb3c67ee37ad0b12dee46c29",
+    "scripts/audit_staging_sensitivity.py": "edab52a063b1ab7dcc4b8e0ccc13656b2f7e912d4d2fc618aefbec230a697c56",
+    "scripts/compare_manuscripts.py": "ac9d189f19984ab85c335481134a00d747c01afd0d4abe8abaff8ba370a7598b",
+    "scripts/summarize_manuscript_audit.py": "e0233b69e0bf8603b54ba78b0069b806a564c1fc9631c0c1793174820f6dab14",
+    "scripts/build_audit_notebook.py": "45d9b15ba6cb5293b5120dd93e05280c310d64bf0733bc30e0dfe8c8b69bdc30",
+    "figures/capability/audit-003/A_recorded_execution.pdf": "06f330fb979c8bb9bf0ad40779d9ac525e715d8584f96619a0cc881d1d55ae9d",
+    "figures/capability/audit-003/A_recorded_execution.png": "143c13975602aa1d028a58bd26e47cfa2b986c53d7e8dca08f964f22a4f93ff1",
+    "figures/capability/audit-003/A_recorded_execution.svg": "c3743d606367a7690160b3a1240fc5a41e54d1d602186e68595f4cc1769b1d2d",
+    "figures/capability/audit-003/B_workflow_agreement.pdf": "ffc1499e0cff03937be375f6f9046d19cffde61577ee18f3e3448d0fe86eccd0",
+    "figures/capability/audit-003/B_workflow_agreement.png": "ff95833eb270901f825d2b58407075c33033b07201dc2ab4cb5562be98fd19ed",
+    "figures/capability/audit-003/B_workflow_agreement.svg": "93eff288e650f187d960e378c02cbe4d8e52aaf47fd6255f5f9379bc1b6529b3",
+    "figures/capability/audit-003/C_reporting_discrepancies.pdf": "2e09ebe19db7fa46104eaef5e920cd778077aa7217c02ff336a2ed3039cc14df",
+    "figures/capability/audit-003/C_reporting_discrepancies.png": "c72336281133db8dd00d8064e6b8dfa514d62c6ec16f9f4c7b88d4f56bb112e3",
+    "figures/capability/audit-003/C_reporting_discrepancies.svg": "0fade9d7d94640f117ceee67bf80565cb645c33318e90c3fefa768e56dcc5a6d",
+    "figures/capability/audit-003/D_publication_coverage.pdf": "6e9001b4e11ecc56c97912909fedba867168ea9f2dab53a643c66bf3e4b7fae4",
+    "figures/capability/audit-003/D_publication_coverage.png": "f8385d1916ea3994df8ea35dd39111ff9a7fabf60acdee06df55d5ca3089679b",
+    "figures/capability/audit-003/D_publication_coverage.svg": "042246919c77709bd4a086d58ef76c49b40c59b060a90dcdd1148551b89c1745",
+    "figures/capability/audit-003/E_published_direction.pdf": "08afc7f8bb121a1672af0bf2e5faeca32cd6471ad3d168a6a010815f62b91e71",
+    "figures/capability/audit-003/E_published_direction.png": "18a0febba5a92491b8bc0676d3776b3b44006ed32e1779b018845ea132aff57e",
+    "figures/capability/audit-003/E_published_direction.svg": "726adc9bfd055987b14703f3ced3fd2fd24437391dd791819a59eb5223ae0993",
+    "figures/capability/audit-003/F_effects_and_q_values.pdf": "e7221aa7b93b8dd4bdf1fea374c71b22109f0de64f6eccee1359e6c0331519d3",
+    "figures/capability/audit-003/F_effects_and_q_values.png": "affe66bae1368266d655f3292a4db66f41f5079c762a9897ce12a3cbb5a1b583",
+    "figures/capability/audit-003/F_effects_and_q_values.svg": "3bc7214504ebf55ccf51342aca8e9deeae5adf34fd036a3683512b6f1dcea189",
+    "figures/capability/audit-003/G_input_sensitivity.pdf": "99f99b469f57e6362db7dafb6389b23acc963ccc30f7c9c47a6580a6676b6630",
+    "figures/capability/audit-003/G_input_sensitivity.png": "edc903303ee3c8257ef68899488db2ce943e180a721dcb138ad2e1635d9a43c0",
+    "figures/capability/audit-003/G_input_sensitivity.svg": "b7a6e80fd72a558831597aecd9a85b8d21051a5c3223d38a7f25775b96d7d299",
+    "figures/capability/audit-003/H_cumulative_runtime.pdf": "2c0b3ddf9976f2938daa73b269839d28f0d31e7e269e79751189df6340b57c12",
+    "figures/capability/audit-003/H_cumulative_runtime.png": "58aa1b1d0997f830a3a89fd470ef20f08a477a33ac2ebfc8abeb7f178668da20",
+    "figures/capability/audit-003/H_cumulative_runtime.svg": "c20526402b5c05e33a7fe96485d797868e9a5bd2e707be5e1e076c68add9b15b"
+  },
+  "portable_replay": {
+    "status": "passed",
+    "isolated_snapshot_only": true,
+    "byte_identical_png_panels": 8,
+    "record": "build/audit-portable-001/verification.json"
+  }
+}

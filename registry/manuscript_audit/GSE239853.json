@@ -1,0 +1,331 @@
+{
+  "schema_version": 1,
+  "study_id": "GSE239853",
+  "audit_date": "2026-10-30",
+  "audit_scope": "post-run source/method/code/table investigation; no new model runs or original-author code execution",
+  "paper": {
+    "title": "Compartments in medulloblastoma with extensive nodularity are connected through differentiation along the granular precursor lineage",
+    "doi": "10.1038/s41467-023-44117-x",
+    "url": "https://doi.org/10.1038/s41467-023-44117-x",
+    "pmcid": "PMC10774372"
+  },
+  "comparison": {
+    "numerator": "nodular",
+    "denominator": "internodular",
+    "samples": {
+      "staged_n": 26,
+      "staged_group_sizes": {
+        "nodular": 13,
+        "internodular": 13
+      },
+      "staged_sample_ids": [
+        "GSM7675619",
+        "GSM7675620",
+        "GSM7675621",
+        "GSM7675622",
+        "GSM7675623",
+        "GSM7675624",
+        "GSM7675625",
+        "GSM7675626",
+        "GSM7675627",
+        "GSM7675628",
+        "GSM7675629",
+        "GSM7675630",
+        "GSM7675631",
+        "GSM7675632",
+        "GSM7675633",
+        "GSM7675634",
+        "GSM7675635",
+        "GSM7675636",
+        "GSM7675637",
+        "GSM7675638",
+        "GSM7675639",
+        "GSM7675640",
+        "GSM7675641",
+        "GSM7675642",
+        "GSM7675643",
+        "GSM7675644"
+      ],
+      "staged_sample_manifest": "data/capability/release-001/cases/GSE239853/specific/input/samples.tsv",
+      "staged_sample_manifest_sha256": "4fc545a49af34eb60da84a3ea5ba74d8ea7d5cbc6c5a4b0b9a98af0019324c82",
+      "original_deposited_libraries": 26,
+      "original_distinct_GEO_tissue_ids": 13,
+      "pairing": "GEO tissue id s1-s13 each occurs once per compartment",
+      "raw_column_title_reconciliation": "135720.INTER count/source-data column corresponds to GEO 135720_INTER; explicit one-to-one title correction",
+      "clinical_crosswalk": "No verified public mapping from GEO s1-s13 to named MB cohort IDs established; no clinical variables transferred by order"
+    },
+    "compatibility": "Same deposited 13 paired nodular/internodular compartments (26 libraries). Original limma analysis accounts for patient; benchmark is paired DESeq2. Paper Methods wording of 26 patients conflicts with Fig5 n=13 and GEO tissue IDs s1-s13."
+  },
+  "original_method": {
+    "method": "limma",
+    "version": null,
+    "design": "Tumor/patient sample used for batch effect correction; exact linear-model formula and whether adjustment preceded fitting not supplied",
+    "filter": "Expression variance inspection, fingerprint verification; no explicit low-expression threshold. Top500 highly variable genes refers to clustering, not established DEG testing family.",
+    "threshold": "Methods says minimum |log2FC| 0.5 and adjusted p 0.05; SuppData6 heading specifies adjusted p<0.05 only. Actual table has 399/467 effects below 0.5.",
+    "annotation": "hg19, GENCODE v19 (GEO); STAR alignment and Subread/featureCounts gene counts",
+    "normalization": "Fig5 describes batch-effect-adjusted RPKM; exact transformation/voom/weighting not supplied. Source Fig5 expression contains negative values, so do not assume untransformed RPKM.",
+    "test": "limma comparison; precise fitting/moderation parameters unknown",
+    "p_adjustment": "Adjusted P.Value; exact adjustment function not explicit in methods/table. Values retained as published.",
+    "lfc_shrinkage": "Unknown/not specified for limma",
+    "related_environment": "Cited code repository sessionInfo lists limma_3.50.3, but repository is single-nucleus/spatial analysis and does not establish the version used for this bulk contrast",
+    "source_locations": [
+      "Methods Microdissection analysis (Par40)",
+      "Results Par15 and Fig5a-e caption",
+      "Supplementary Data6 heading/header and all467 rows",
+      "Source Data Fig 5a,b,c,d,e",
+      "GEO sample tissue ids and data processing"
+    ]
+  },
+  "code": {
+    "status": "original_study_code_retrieved_but_bulk_DEG_script_not_found",
+    "url": "https://github.com/kokonech/MBEN_snData_analysis",
+    "ref": "faa271947ae6ee236c2491000e19de638578e48f",
+    "local_paths": [
+      "data/manuscript_audit/GSE239853/code/MBEN_snData_analysis-faa27194.zip",
+      "data/manuscript_audit/GSE239853/code/tree.json",
+      "data/manuscript_audit/GSE239853/code/README.md",
+      "data/manuscript_audit/GSE239853/code/archive/MBEN_snData_analysis-faa271947ae6ee236c2491000e19de638578e48f"
+    ],
+    "relevance": "Paper-linked original repository explicitly covers single-nucleus 10X/SmartSeq and spatial data. Complete tree/archive inspected; no bulk microdissection limma DEG script located. DESeq/limma/microdissect search of source scripts found no bulk fit; limma only appears in environment information.",
+    "archive_sha256": "9229d7bcd38e353671730e18768afe934f6237eb46091867b8b05434944c8299",
+    "immutable_url": "https://github.com/kokonech/MBEN_snData_analysis/tree/faa271947ae6ee236c2491000e19de638578e48f"
+  },
+  "result_tables": [
+    {
+      "table_id": "suppdata6_microdissection",
+      "local_path": "data/manuscript_audit/GSE239853/supplements/41467_2023_44117_MOESM9_ESM.xlsx",
+      "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-023-44117-x/MediaObjects/41467_2023_44117_MOESM9_ESM.xlsx",
+      "format": "xlsx",
+      "sheet": "Suppl. Data 6 Microdissection",
+      "header_row": 3,
+      "row_count": 467,
+      "selected_only": true,
+      "selection_scope": "Published adjusted-p<0.05 list; not full tested family.399 rows have |logFC|<0.5.",
+      "coverage": "466 exact symbols match staged count IDs;353 overlap benchmark tested family; one source identifier is Excel date serial36951",
+      "id_column": "Gene",
+      "effect_column": "logFC",
+      "p_column": "P.Value",
+      "q_column": "adj.P.Val",
+      "columns": [
+        "Gene",
+        "logFC",
+        "AveExpr",
+        "P.Value",
+        "adj.P.Val"
+      ],
+      "direction": "Positive means nodular/internodular; source Fig5 TRIM9 mean difference +0.5397411848641358 and TMEM108 -0.3966163127919393 equal published effects",
+      "effect_multiplier": 1,
+      "comparison_compatibility": "matched_pairwise_contrast_different_method_and_expression_scale_descriptive_only",
+      "include_in_numeric_comparison": true,
+      "analysis_ready_path": "data/manuscript_audit/GSE239853/published_deg_analysis_ready.tsv",
+      "raw_extraction_path": "data/manuscript_audit/GSE239853/published_deg_original.tsv",
+      "mapping_notes": "Exact gene symbols only. Cell A73 is numeric36951 with Excel builtin date numFmtId17, decoding to2001-03-01. MARCH1 is a plausible source symbol and exists in staged counts, but mapping is not independently proven; retain literal36951 as unmatched rather than silently repairing.",
+      "normalization": "Original limma effect from source normalized/batch-adjusted expression; no refit attempted",
+      "available_code": "Cited study repository lacks a located bulk microdissection fit script",
+      "statistics": {
+        "n_rows": 467,
+        "unique_ids": 467,
+        "finite_effects": 467,
+        "finite_q": 467,
+        "matched_to_staged_counts": 466,
+        "matched_to_reference": 353,
+        "absent_from_staged_counts": [
+          "36951"
+        ]
+      }
+    },
+    {
+      "table_id": "source_data_fig5",
+      "local_path": "data/manuscript_audit/GSE239853/supplements/41467_2023_44117_MOESM15_ESM.xlsx",
+      "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-023-44117-x/MediaObjects/41467_2023_44117_MOESM15_ESM.xlsx",
+      "format": "xlsx",
+      "sheet": "Fig 5a,b,c,d,e",
+      "row_count": 30,
+      "selected_only": true,
+      "coverage": "30 selected genes across26 compartment columns; expression source data, not full DEG output",
+      "id_column": "Gene",
+      "effect_column": null,
+      "p_column": null,
+      "q_column": null,
+      "direction": "13 NOD columns then13 INTER columns; explicit effect orientation crosscheck",
+      "comparison_compatibility": "expression_data_supporting_orientation_not_separate_DEG_family",
+      "analysis_ready_path": null,
+      "raw_extraction_path": "data/manuscript_audit/GSE239853/fig5_expression_source.tsv",
+      "mapping_notes": "Preserve 135720.INTER header as in original source",
+      "normalization": "Batch-effect-adjusted expression called RPKM in caption; exact transform unknown"
+    }
+  ],
+  "claims": [
+    {
+      "gene": "TRIM9",
+      "feature_id": "TRIM9",
+      "direction": "up",
+      "source_location": "Main Results paragraph beginning In order to correlate our findings with the bicompartmental histology of MBEN; Fig. 5d,e caption",
+      "selection": "prespecified_frozen_case_paper_claim",
+      "selection_basis": "TRIM9 is first named gene in the main Results statement explicitly describing the bulk microdissection contrast. TMEM108 is an alternative claim earlier in Fig. 5 panel order. Final deterministic ordering must be applied consistently across pilot before freezing.",
+      "assay": "bulk RNA expression",
+      "contrast": "nodular / internodular",
+      "source_url": "https://doi.org/10.1038/s41467-023-44117-x"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10774372/fullTextXML",
+      "local_path": "data/manuscript_audit/GSE239853/paper.xml",
+      "sha256": "57ed1f52d18739522a921005548f97980988ae761c6edaedf36f99333bdbb5b0",
+      "access_date": "2026-10-30",
+      "what_it_establishes": "Primary article full text, methods, figures and supplement links",
+      "status": "retrieved_and_inspected"
+    },
+    {
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE239853&targ=all&form=text&view=full",
+      "local_path": "data/manuscript_audit/GSE239853/geo-family.txt",
+      "sha256": "a6dd8d5c3c0ae5e171670782a3cde6751916bedbb97e08b0bcb4a59a8b00c9ac",
+      "access_date": "2026-10-30",
+      "what_it_establishes": "Independent retrieval of GEO family metadata and sample identities",
+      "status": "retrieved_and_inspected"
+    },
+    {
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-023-44117-x/MediaObjects/41467_2023_44117_MOESM9_ESM.xlsx",
+      "local_path": "data/manuscript_audit/GSE239853/supplements/41467_2023_44117_MOESM9_ESM.xlsx",
+      "sha256": "f483fe03aa4eb469c6c3979e6d71db2e11b618b03badc54bad5db0b2f4a3460f",
+      "access_date": "2026-10-30",
+      "what_it_establishes": "467 selected limma DEG rows, effect/p/q and literal Excel-corrupted ID",
+      "status": "retrieved_and_inspected"
+    },
+    {
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-023-44117-x/MediaObjects/41467_2023_44117_MOESM15_ESM.xlsx",
+      "local_path": "data/manuscript_audit/GSE239853/supplements/41467_2023_44117_MOESM15_ESM.xlsx",
+      "sha256": "25a212f3be780841ab798dcd6ad36cd04040fc17c8f543763b1a5675c68bdb5f",
+      "access_date": "2026-10-30",
+      "what_it_establishes": "Source Fig5 sample expressions; confirms both26 columns and effect orientation",
+      "status": "retrieved_and_inspected"
+    },
+    {
+      "url": "https://codeload.github.com/kokonech/MBEN_snData_analysis/zip/faa271947ae6ee236c2491000e19de638578e48f",
+      "local_path": "data/manuscript_audit/GSE239853/code/MBEN_snData_analysis-faa27194.zip",
+      "sha256": "9229d7bcd38e353671730e18768afe934f6237eb46091867b8b05434944c8299",
+      "access_date": "2026-10-30",
+      "what_it_establishes": "Complete immutable cited code snapshot; partial study code scope",
+      "status": "retrieved_and_inspected"
+    },
+    {
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11452592/fullTextXML",
+      "local_path": "data/manuscript_audit/GSE239853/correction.xml",
+      "sha256": "0c93575639db064318746b2a2501ddc8109ff08caa8fe2faea0a6dc848e23916",
+      "access_date": "2026-10-30",
+      "what_it_establishes": "2024 author correction changes funding acknowledgement only, not sample/DEG methods",
+      "status": "retrieved_and_inspected"
+    },
+    {
+      "url": null,
+      "local_path": "data/capability/release-001/cases/GSE239853/specific/case.json",
+      "sha256": "e4745356b84fc67bec827efb57a633c3143a4644ab3b6fa45cb20b48dcd71431",
+      "access_date": "2026-10-30",
+      "what_it_establishes": "Frozen prespecified claim and distinct benchmark contract; not independent evidence about original paper"
+    }
+  ],
+  "search_log": [
+    {
+      "date": "2026-10-30",
+      "scope": "Primary paper methods, availability sections, supplementary materials, and GEO family records",
+      "result": "Inspected primary sources independently; prior source_review.md used only as lead."
+    },
+    {
+      "date": "2026-10-30",
+      "scope": "Public web searches for exact accession plus code/github and paper-title/author keywords; GitHub connector code/repository search",
+      "result": "Study-specific conclusions and returned candidates listed below; search is scoped, not proof of universal absence."
+    },
+    {
+      "date": "2026-10-30",
+      "scope": "Paper Code Availability link; GitHub repository metadata, main commit/tree/README; full immutable codeload archive; text search limma/DESeq/microdissect/nodular/bulk",
+      "result": "Original single-nucleus/spatial code retrieved at faa271947ae6ee236c2491000e19de638578e48f; no bulk microdissection DEG script in inspected snapshot. limma3.50.3 in sessionInfo is environment evidence only."
+    },
+    {
+      "date": "2026-10-30",
+      "scope": "Public source article, author correction, SupplementaryData6, sourceDataFig5, GEO",
+      "result": "Current original primary XML and2024 correction inspected; correction concerns acknowledgement only. Selected DEG and source-expression tables independently downloaded from publisher."
+    }
+  ],
+  "discrepancies": [
+    {
+      "id": "sample_count_wording",
+      "category": "source_internal_inconsistency",
+      "finding": "Methods Par40 says26 MBEN patients. GEO has13 paired tissue IDs/26 libraries; Fig5 caption states13 biological samples and sourceData has13 NOD+13 INTER columns. Treat13 paired units as supported cohort; do not claim26 independent patients.",
+      "evidence": "Methods Par40; Fig5 caption; GEO tissue IDs; sourceDataFig5",
+      "status": "source_inconsistency_not_attributed_scientific_error"
+    },
+    {
+      "id": "threshold_inconsistent",
+      "category": "source_internal_inconsistency",
+      "finding": "Methods minimum log2FC0.5 conflicts with published table:399/467 rows have |logFC|<0.5. Table heading specifies only adjusted p<0.05. This could be a methods/list-scope wording difference; no evidence that fitted effects/p values are incorrect.",
+      "evidence": "Methods Par40; SuppData6 all467 rows including TMEM108(-.396616,q=.0225208)",
+      "status": "source_inconsistency_not_attributed_scientific_error"
+    },
+    {
+      "id": "excel_date_identifier",
+      "category": "published_identifier_corruption_candidate",
+      "finding": "Gene cell A73 is numeric36951 formatted as a date. It decodes to March2001 and plausibly originated as MARCH1, but no mapping is silently applied.",
+      "evidence": "SuppData6 OOXML xl/worksheets/sheet1.xml A73; xl/styles.xml style4,numFmtId17",
+      "status": "established_date_cell_unresolved_original_symbol"
+    },
+    {
+      "id": "figure_panel_crossreferences",
+      "category": "source_internal_inconsistency",
+      "finding": "Results text refers TRIM9 to Fig5b and TMEM108 to Fig5c, while caption names TMEM108 b/c and TRIM9 d/e. Use gene-named captions/sourceData.",
+      "evidence": "Results Par15 vs Fig5 caption",
+      "status": "source_inconsistency_not_attributed_scientific_error"
+    },
+    {
+      "id": "reference_significance_difference",
+      "category": "methodological_version_threshold_difference",
+      "finding": "TRIM9 and TMEM108 have matching effect directions but q<.05 in original limma and q>.05 in paired benchmark DESeq2. Both also have |LFC|<1, below benchmark reporting threshold. These are not by themselves agent or original-analysis errors.",
+      "evidence": "SuppData6 and reference-example-crosscheck.json",
+      "status": "established_protocol_difference"
+    }
+  ],
+  "limitations": [
+    "Source dossiers do not adjudicate individual agent outputs; root audit compares all saved selections separately.",
+    "The benchmark DESeq2 1.50.2 reference is a distinct declared workflow, not original-paper truth.",
+    "All source-table expansion beyond frozen TRIM9 claim is posthoc.",
+    "Selected467-row list cannot estimate whole-transcriptome specificity or recover missing q values outside list.",
+    "Bulk normalization, exact formula, limma version and multiple-testing options cannot be exactly reconstructed from available code.",
+    "Original source metadata and date-coerced identifier limit one-row and clinical-cohort reconciliation; no author contact made."
+  ],
+  "reference_contract": {
+    "engine": "DESeq2",
+    "version": "1.50.2",
+    "bioconductor": "3.22",
+    "R_series": "4.5",
+    "condition_a": "internodular",
+    "condition_b": "nodular",
+    "positive_effect_means": "nodular",
+    "design": "~ pair + condition",
+    "covariates": [
+      {
+        "name": "pair",
+        "kind": "categorical"
+      },
+      {
+        "name": "condition",
+        "kind": "categorical"
+      }
+    ],
+    "paired_by": "pair",
+    "filter": "count >= 10 in at least the smaller comparison group sample count",
+    "test": "two-sided Wald",
+    "alpha": 0.05,
+    "min_abs_log2_fold_change": 1.0,
+    "fit_type": "parametric",
+    "size_factor_type": "ratio",
+    "beta_prior": false,
+    "min_replicates_for_replace": 7,
+    "independent_filtering": true,
+    "cooks_cutoff": true,
+    "p_adjust_method": "BH",
+    "lfc_shrinkage": false
+  },
+  "crosscheck_path": "data/manuscript_audit/GSE239853/reference-example-crosscheck.json",
+  "notes_path": "docs/research/manuscript-audit/GSE239853.md",
+  "file_manifest_path": "data/manuscript_audit/GSE239853/file-manifest.json"
+}

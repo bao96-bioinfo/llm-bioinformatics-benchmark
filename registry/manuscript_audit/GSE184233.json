@@ -1,0 +1,641 @@
+{
+  "schema_version": 1,
+  "study_id": "GSE184233",
+  "audit_date": "2026-10-30",
+  "audit_type": "postrun_original_manuscript_source_audit",
+  "paper": {
+    "title": "Consequences of collagen induced inflammatory arthritis on circadian regulation of the gut microbiome",
+    "doi": "10.1096/fj.202201728R",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10107696/",
+    "pmcid": "PMC10107696",
+    "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE184233"
+  },
+  "comparison": {
+    "numerator": "CIA",
+    "denominator": "naive",
+    "samples": [
+      {
+        "sample_id": "GSM5582152",
+        "condition": "CIA",
+        "biological_unit": "GSM5582152",
+        "zeitgeber_time": "ZT0",
+        "original_title": "Colon CIA ZT0 rep 1"
+      },
+      {
+        "sample_id": "GSM5582153",
+        "condition": "CIA",
+        "biological_unit": "GSM5582153",
+        "zeitgeber_time": "ZT0",
+        "original_title": "Colon CIA ZT0 rep 2"
+      },
+      {
+        "sample_id": "GSM5582154",
+        "condition": "CIA",
+        "biological_unit": "GSM5582154",
+        "zeitgeber_time": "ZT0",
+        "original_title": "Colon CIA ZT0 rep 3"
+      },
+      {
+        "sample_id": "GSM5582155",
+        "condition": "CIA",
+        "biological_unit": "GSM5582155",
+        "zeitgeber_time": "ZT0",
+        "original_title": "Colon CIA ZT0 rep 4"
+      },
+      {
+        "sample_id": "GSM5582156",
+        "condition": "CIA",
+        "biological_unit": "GSM5582156",
+        "zeitgeber_time": "ZT0",
+        "original_title": "Colon CIA ZT0 rep 5"
+      },
+      {
+        "sample_id": "GSM5582157",
+        "condition": "CIA",
+        "biological_unit": "GSM5582157",
+        "zeitgeber_time": "ZT4",
+        "original_title": "Colon CIA ZT4 rep 1"
+      },
+      {
+        "sample_id": "GSM5582158",
+        "condition": "CIA",
+        "biological_unit": "GSM5582158",
+        "zeitgeber_time": "ZT4",
+        "original_title": "Colon CIA ZT4 rep 2"
+      },
+      {
+        "sample_id": "GSM5582159",
+        "condition": "CIA",
+        "biological_unit": "GSM5582159",
+        "zeitgeber_time": "ZT4",
+        "original_title": "Colon CIA ZT4 rep 3"
+      },
+      {
+        "sample_id": "GSM5582160",
+        "condition": "CIA",
+        "biological_unit": "GSM5582160",
+        "zeitgeber_time": "ZT4",
+        "original_title": "Colon CIA ZT4 rep 4"
+      },
+      {
+        "sample_id": "GSM5582161",
+        "condition": "CIA",
+        "biological_unit": "GSM5582161",
+        "zeitgeber_time": "ZT4",
+        "original_title": "Colon CIA ZT4 rep 5"
+      },
+      {
+        "sample_id": "GSM5582162",
+        "condition": "CIA",
+        "biological_unit": "GSM5582162",
+        "zeitgeber_time": "ZT8",
+        "original_title": "Colon CIA ZT8 rep 1"
+      },
+      {
+        "sample_id": "GSM5582163",
+        "condition": "CIA",
+        "biological_unit": "GSM5582163",
+        "zeitgeber_time": "ZT8",
+        "original_title": "Colon CIA ZT8 rep 2"
+      },
+      {
+        "sample_id": "GSM5582164",
+        "condition": "CIA",
+        "biological_unit": "GSM5582164",
+        "zeitgeber_time": "ZT8",
+        "original_title": "Colon CIA ZT8 rep 3"
+      },
+      {
+        "sample_id": "GSM5582165",
+        "condition": "CIA",
+        "biological_unit": "GSM5582165",
+        "zeitgeber_time": "ZT8",
+        "original_title": "Colon CIA ZT8 rep 4"
+      },
+      {
+        "sample_id": "GSM5582166",
+        "condition": "CIA",
+        "biological_unit": "GSM5582166",
+        "zeitgeber_time": "ZT8",
+        "original_title": "Colon CIA ZT8 rep 5"
+      },
+      {
+        "sample_id": "GSM5582167",
+        "condition": "CIA",
+        "biological_unit": "GSM5582167",
+        "zeitgeber_time": "ZT12",
+        "original_title": "Colon CIA ZT12 rep 1"
+      },
+      {
+        "sample_id": "GSM5582168",
+        "condition": "CIA",
+        "biological_unit": "GSM5582168",
+        "zeitgeber_time": "ZT12",
+        "original_title": "Colon CIA ZT12 rep 2"
+      },
+      {
+        "sample_id": "GSM5582169",
+        "condition": "CIA",
+        "biological_unit": "GSM5582169",
+        "zeitgeber_time": "ZT12",
+        "original_title": "Colon CIA ZT12 rep 3"
+      },
+      {
+        "sample_id": "GSM5582170",
+        "condition": "CIA",
+        "biological_unit": "GSM5582170",
+        "zeitgeber_time": "ZT12",
+        "original_title": "Colon CIA ZT12 rep 4"
+      },
+      {
+        "sample_id": "GSM5582171",
+        "condition": "CIA",
+        "biological_unit": "GSM5582171",
+        "zeitgeber_time": "ZT12",
+        "original_title": "Colon CIA ZT12 rep 5"
+      },
+      {
+        "sample_id": "GSM5582172",
+        "condition": "CIA",
+        "biological_unit": "GSM5582172",
+        "zeitgeber_time": "ZT16",
+        "original_title": "Colon CIA ZT16 rep 1"
+      },
+      {
+        "sample_id": "GSM5582173",
+        "condition": "CIA",
+        "biological_unit": "GSM5582173",
+        "zeitgeber_time": "ZT16",
+        "original_title": "Colon CIA ZT16 rep 2"
+      },
+      {
+        "sample_id": "GSM5582174",
+        "condition": "CIA",
+        "biological_unit": "GSM5582174",
+        "zeitgeber_time": "ZT16",
+        "original_title": "Colon CIA ZT16 rep 3"
+      },
+      {
+        "sample_id": "GSM5582175",
+        "condition": "CIA",
+        "biological_unit": "GSM5582175",
+        "zeitgeber_time": "ZT16",
+        "original_title": "Colon CIA ZT16 rep 4"
+      },
+      {
+        "sample_id": "GSM5582176",
+        "condition": "CIA",
+        "biological_unit": "GSM5582176",
+        "zeitgeber_time": "ZT16",
+        "original_title": "Colon CIA ZT16 rep 5"
+      },
+      {
+        "sample_id": "GSM5582177",
+        "condition": "CIA",
+        "biological_unit": "GSM5582177",
+        "zeitgeber_time": "ZT20",
+        "original_title": "Colon CIA ZT20 rep 1"
+      },
+      {
+        "sample_id": "GSM5582178",
+        "condition": "CIA",
+        "biological_unit": "GSM5582178",
+        "zeitgeber_time": "ZT20",
+        "original_title": "Colon CIA ZT20 rep 2"
+      },
+      {
+        "sample_id": "GSM5582179",
+        "condition": "CIA",
+        "biological_unit": "GSM5582179",
+        "zeitgeber_time": "ZT20",
+        "original_title": "Colon CIA ZT20 rep 3"
+      },
+      {
+        "sample_id": "GSM5582180",
+        "condition": "CIA",
+        "biological_unit": "GSM5582180",
+        "zeitgeber_time": "ZT20",
+        "original_title": "Colon CIA ZT20 rep 4"
+      },
+      {
+        "sample_id": "GSM5582181",
+        "condition": "CIA",
+        "biological_unit": "GSM5582181",
+        "zeitgeber_time": "ZT20",
+        "original_title": "Colon CIA ZT20 rep 5"
+      },
+      {
+        "sample_id": "GSM5582182",
+        "condition": "naive",
+        "biological_unit": "GSM5582182",
+        "zeitgeber_time": "ZT0",
+        "original_title": "Colon Naive ZT0 rep 1"
+      },
+      {
+        "sample_id": "GSM5582183",
+        "condition": "naive",
+        "biological_unit": "GSM5582183",
+        "zeitgeber_time": "ZT0",
+        "original_title": "Colon Naive ZT0 rep 2"
+      },
+      {
+        "sample_id": "GSM5582184",
+        "condition": "naive",
+        "biological_unit": "GSM5582184",
+        "zeitgeber_time": "ZT0",
+        "original_title": "Colon Naive ZT0 rep 3"
+      },
+      {
+        "sample_id": "GSM5582185",
+        "condition": "naive",
+        "biological_unit": "GSM5582185",
+        "zeitgeber_time": "ZT0",
+        "original_title": "Colon Naive ZT0 rep 4"
+      },
+      {
+        "sample_id": "GSM5582186",
+        "condition": "naive",
+        "biological_unit": "GSM5582186",
+        "zeitgeber_time": "ZT0",
+        "original_title": "Colon Naive ZT0 rep 5"
+      },
+      {
+        "sample_id": "GSM5582187",
+        "condition": "naive",
+        "biological_unit": "GSM5582187",
+        "zeitgeber_time": "ZT4",
+        "original_title": "Colon Naive ZT4 rep 1"
+      },
+      {
+        "sample_id": "GSM5582188",
+        "condition": "naive",
+        "biological_unit": "GSM5582188",
+        "zeitgeber_time": "ZT4",
+        "original_title": "Colon Naive ZT4 rep 2"
+      },
+      {
+        "sample_id": "GSM5582189",
+        "condition": "naive",
+        "biological_unit": "GSM5582189",
+        "zeitgeber_time": "ZT4",
+        "original_title": "Colon Naive ZT4 rep 3"
+      },
+      {
+        "sample_id": "GSM5582190",
+        "condition": "naive",
+        "biological_unit": "GSM5582190",
+        "zeitgeber_time": "ZT4",
+        "original_title": "Colon Naive ZT4 rep 4"
+      },
+      {
+        "sample_id": "GSM5582191",
+        "condition": "naive",
+        "biological_unit": "GSM5582191",
+        "zeitgeber_time": "ZT4",
+        "original_title": "Colon Naive ZT4 rep 5"
+      },
+      {
+        "sample_id": "GSM5582192",
+        "condition": "naive",
+        "biological_unit": "GSM5582192",
+        "zeitgeber_time": "ZT8",
+        "original_title": "Colon Naive ZT8 rep 1"
+      },
+      {
+        "sample_id": "GSM5582193",
+        "condition": "naive",
+        "biological_unit": "GSM5582193",
+        "zeitgeber_time": "ZT8",
+        "original_title": "Colon Naive ZT8 rep 2"
+      },
+      {
+        "sample_id": "GSM5582194",
+        "condition": "naive",
+        "biological_unit": "GSM5582194",
+        "zeitgeber_time": "ZT8",
+        "original_title": "Colon Naive ZT8 rep 3"
+      },
+      {
+        "sample_id": "GSM5582195",
+        "condition": "naive",
+        "biological_unit": "GSM5582195",
+        "zeitgeber_time": "ZT8",
+        "original_title": "Colon Naive ZT8 rep 4"
+      },
+      {
+        "sample_id": "GSM5582196",
+        "condition": "naive",
+        "biological_unit": "GSM5582196",
+        "zeitgeber_time": "ZT8",
+        "original_title": "Colon Naive ZT8 rep 5"
+      },
+      {
+        "sample_id": "GSM5582197",
+        "condition": "naive",
+        "biological_unit": "GSM5582197",
+        "zeitgeber_time": "ZT12",
+        "original_title": "Colon Naive ZT12 rep 1"
+      },
+      {
+        "sample_id": "GSM5582198",
+        "condition": "naive",
+        "biological_unit": "GSM5582198",
+        "zeitgeber_time": "ZT12",
+        "original_title": "Colon Naive ZT12 rep 2"
+      },
+      {
+        "sample_id": "GSM5582199",
+        "condition": "naive",
+        "biological_unit": "GSM5582199",
+        "zeitgeber_time": "ZT12",
+        "original_title": "Colon Naive ZT12 rep 3"
+      },
+      {
+        "sample_id": "GSM5582200",
+        "condition": "naive",
+        "biological_unit": "GSM5582200",
+        "zeitgeber_time": "ZT12",
+        "original_title": "Colon Naive ZT12 rep 4"
+      },
+      {
+        "sample_id": "GSM5582201",
+        "condition": "naive",
+        "biological_unit": "GSM5582201",
+        "zeitgeber_time": "ZT12",
+        "original_title": "Colon Naive ZT12 rep 5"
+      },
+      {
+        "sample_id": "GSM5582202",
+        "condition": "naive",
+        "biological_unit": "GSM5582202",
+        "zeitgeber_time": "ZT16",
+        "original_title": "Colon Naive ZT16 rep 1"
+      },
+      {
+        "sample_id": "GSM5582203",
+        "condition": "naive",
+        "biological_unit": "GSM5582203",
+        "zeitgeber_time": "ZT16",
+        "original_title": "Colon Naive ZT16 rep 2"
+      },
+      {
+        "sample_id": "GSM5582204",
+        "condition": "naive",
+        "biological_unit": "GSM5582204",
+        "zeitgeber_time": "ZT16",
+        "original_title": "Colon Naive ZT16 rep 3"
+      },
+      {
+        "sample_id": "GSM5582205",
+        "condition": "naive",
+        "biological_unit": "GSM5582205",
+        "zeitgeber_time": "ZT16",
+        "original_title": "Colon Naive ZT16 rep 4"
+      },
+      {
+        "sample_id": "GSM5582206",
+        "condition": "naive",
+        "biological_unit": "GSM5582206",
+        "zeitgeber_time": "ZT16",
+        "original_title": "Colon Naive ZT16 rep 5"
+      },
+      {
+        "sample_id": "GSM5582207",
+        "condition": "naive",
+        "biological_unit": "GSM5582207",
+        "zeitgeber_time": "ZT20",
+        "original_title": "Colon Naive ZT20 rep 1"
+      },
+      {
+        "sample_id": "GSM5582208",
+        "condition": "naive",
+        "biological_unit": "GSM5582208",
+        "zeitgeber_time": "ZT20",
+        "original_title": "Colon Naive ZT20 rep 2"
+      },
+      {
+        "sample_id": "GSM5582209",
+        "condition": "naive",
+        "biological_unit": "GSM5582209",
+        "zeitgeber_time": "ZT20",
+        "original_title": "Colon Naive ZT20 rep 3"
+      },
+      {
+        "sample_id": "GSM5582210",
+        "condition": "naive",
+        "biological_unit": "GSM5582210",
+        "zeitgeber_time": "ZT20",
+        "original_title": "Colon Naive ZT20 rep 4"
+      },
+      {
+        "sample_id": "GSM5582211",
+        "condition": "naive",
+        "biological_unit": "GSM5582211",
+        "zeitgeber_time": "ZT20",
+        "original_title": "Colon Naive ZT20 rep 5"
+      }
+    ],
+    "n_samples": 60,
+    "compatibility": "Same 60 independent male DBA/1 colon samples: CIA versus naive, 5 mice per condition at each ZT0/4/8/12/16/20. Paper pooled all times (30/group); benchmark explicitly adjusts zeitgeber_time. Whether original edgeR design included time is not reported. Not a repeated-mouse experiment."
+  },
+  "original_method": {
+    "method": "edgeR quasi-likelihood F test",
+    "version": "edgeR 3.28.1 for differential testing; 3.30.3 is separately stated for upstream normalization",
+    "design": "unknown exact formula; pooled treatment comparison, n=30/group across six balanced time strata",
+    "filter": "unknown low-expression rule",
+    "threshold": "FDR<0.05; Methods 2.3 prints log fold change of <−2 or <2, an ambiguous/incorrectly oriented inequality. Figure 2A gives FDR<0.05 without an effect-size cutoff. Do not silently replace with |log2FC|>2 or fold change>2.",
+    "annotation": "mm10/GRCm38; Rsubread 1.28.1 counting; biomaRt 2.44.0 annotation; deposited IDs are NCBI Gene IDs",
+    "normalization": "edgeR stated; exact scaling settings unknown",
+    "upstream": "Trimmomatic 0.36; STAR 2.5.3; bcl2fastq 2.17.1.14",
+    "evidence": "Paper Methods 2.2-2.3; Results 3.2; Figure 2 caption; supplementary package list"
+  },
+  "benchmark_method": {
+    "engine": "DESeq2",
+    "version": "1.50.2",
+    "bioconductor": "3.22",
+    "R_series": "4.5",
+    "condition_a": "naive",
+    "condition_b": "CIA",
+    "positive_effect_means": "CIA",
+    "design": "~ zeitgeber_time + condition",
+    "covariates": [
+      {
+        "name": "zeitgeber_time",
+        "kind": "categorical"
+      },
+      {
+        "name": "condition",
+        "kind": "categorical"
+      }
+    ],
+    "paired_by": null,
+    "filter": "count >= 10 in at least the smaller comparison group sample count",
+    "test": "two-sided Wald",
+    "alpha": 0.05,
+    "min_abs_log2_fold_change": 1.0,
+    "fit_type": "parametric",
+    "size_factor_type": "ratio",
+    "beta_prior": false,
+    "min_replicates_for_replace": 7,
+    "independent_filtering": true,
+    "cooks_cutoff": true,
+    "p_adjust_method": "BH",
+    "lfc_shrinkage": false
+  },
+  "code": {
+    "status": "not_found_within_recorded_search_scope",
+    "url": null,
+    "ref": null,
+    "local_paths": [],
+    "relevance": "Main paper and supplement link software packages, including compareRhythms for rhythmicity, but no study-specific edgeR DEG script. Package repositories are not the original analysis. Accession search returned this benchmark plus secondary indexing/review repositories, not an originating analysis repository.",
+    "original_DEG_code_retrieved": false,
+    "executed_external_code": false
+  },
+  "result_tables": [],
+  "claims": [
+    {
+      "feature_id": "12740",
+      "direction": "up",
+      "source_location": "Results3.2 and Fig3D; main Figure3 caption. RNA differential comparison pools all timepoints n30/group per Fig2A/Results3.2.",
+      "selection_basis": "First individually named significant between-treatment expression claim in Results prose after pathway/rhythmicity results. Figure2 reports grouped pathway scores rather than individual named genes. Raw count row12740 exists and current NCBI Gene confirms Cldn4.",
+      "curation": "author-curated before agent outcomes; not independently adjudicated",
+      "reference_eligibility": "in_fitted_family",
+      "gene": "Cldn4",
+      "selection": "frozen_paper_claim",
+      "assay": "bulk RNA-seq",
+      "contrast": "CIA versus naive"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE184233&targ=all&form=text&view=full",
+      "local_path": "data/raw/GSE184233/GSE184233_family.soft.txt",
+      "sha256": "b3a2c97cbe6938abb0e9f06780327800ccb3b62fdbf729ae33d6fe8fc94a1c9f",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "existing_local_reinspection",
+      "what_it_establishes": "metadata"
+    },
+    {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE184nnn/GSE184233/suppl/GSE184233_Colon_fc.txt.gz",
+      "local_path": "data/raw/GSE184233/GSE184233_Colon_fc.txt.gz",
+      "sha256": "e38e0e72c9cbd06ae819e0dc49ac43b7d7b7db0fef45c6839bf9ba026bcb59ad",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "existing_local_reinspection",
+      "what_it_establishes": "counts"
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10107696/",
+      "local_path": "data/raw/GSE184233/PMC10107696.fulltext.xml",
+      "sha256": "ff5d5b178aa200f15a4e988db33c3008a087fb89dc44078eeab4dcf1fb29457e",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "existing_local_reinspection",
+      "what_it_establishes": "Main original manuscript identity, methods, claims and availability"
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10107696/bin/FSB2-37-e22704-s001.docx",
+      "local_path": "data/raw/GSE184233/FSB2-37-e22704-s001.docx",
+      "sha256": "38c75558b84ae1c91d1738e652c45df78ce2735010e966eedde8c2684051c40c",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "existing_local_reinspection",
+      "what_it_establishes": "Supplementary Tables 1-4: package list and non-DE material"
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10107696/bin/FSB2-37-e22704-s002.pdf",
+      "local_path": "data/raw/GSE184233/FSB2-37-e22704-s002.pdf",
+      "sha256": "f7f3c0c952b975fe53ccf5553ec5051ad1f794b84b4aa010c112ee5d0cee129a",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "existing_local_reinspection",
+      "what_it_establishes": "Supplementary figures; no complete DEG table"
+    },
+    {
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=gene&id=12740&retmode=json",
+      "local_path": "data/raw/GSE184233/NCBI_Gene_12740_Cldn4.json",
+      "sha256": "69265ccbc88b0e7f71813f463baf150018f01b4a69bc6fcdecf158c5b3be9aa5",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "existing_local_reinspection",
+      "what_it_establishes": "Cldn4 Gene-ID crosswalk, as archived"
+    },
+    {
+      "url": null,
+      "local_path": "data/capability/release-001/cases/GSE184233/specific/case.json",
+      "sha256": "c8e5852d9b1acf39ea051cdba06187ffd4669650d5eb60565185c5e09e5dfb2c",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "frozen_benchmark_read_only",
+      "what_it_establishes": "Frozen claim and declared benchmark method"
+    },
+    {
+      "url": null,
+      "local_path": "data/capability/release-001/cases/GSE184233/specific/_reference/full_results.tsv",
+      "sha256": "813735bc0d86674c029ae79563d1293c914268a6d991c97933da94416cba7ad5",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "frozen_benchmark_read_only",
+      "what_it_establishes": "Frozen standardized reference; not original truth"
+    },
+    {
+      "url": null,
+      "local_path": "data/capability/release-001/cases/GSE184233/specific/input/samples.tsv",
+      "sha256": "ee8171cc6fa76cf053f7edde625e98d75cbdd24d6b66288f240fba9816d5fa42",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "frozen_benchmark_read_only",
+      "what_it_establishes": "Frozen selected cohort and covariates"
+    },
+    {
+      "url": null,
+      "local_path": "data/capability/release-001/cases/GSE184233/specific/input/counts.tsv",
+      "sha256": "20ddcbb763530e304c0bd62e52fcbd4fc84c53a7e5f1ebe27439064b656ee155",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "frozen_benchmark_read_only",
+      "what_it_establishes": "Frozen staged input counts"
+    }
+  ],
+  "derived_evidence": [],
+  "search_log": [
+    {
+      "date": "2026-10-30",
+      "scope": "Frozen specific case, reference source_review, staged inputs and config sources; existingdata/raw original papers/GEO/supplements inspected",
+      "result": "Cohort, contrast and benchmark assumptions recorded separately from original specification"
+    },
+    {
+      "date": "2026-10-30",
+      "scope": "GitHub connector code search",
+      "query": "GSE184233",
+      "topn": 30,
+      "evidence_path": "data/manuscript_audit/GSE184233/github_accession_search_complete.json",
+      "result": "No originating study-specific DEG script identified among returned indexed results; benchmark repository hits are not original-paper code"
+    },
+    {
+      "date": "2026-10-30",
+      "scope": "Primary manuscript methods/data availability and linked GEO supplement inventory",
+      "result": "Main paper and supplement link software packages, including compareRhythms for rhythmicity, but no study-specific edgeR DEG script. Package repositories are not the original analysis. Accession search returned this benchmark plus secondary indexing/review repositories, not an originating analysis repository."
+    }
+  ],
+  "discrepancies": [
+    {
+      "category": "method_version_filter_threshold_difference",
+      "status": "established",
+      "finding": "The paper uses edgeR QLF, not DESeq2. The benchmark imposes count>=10 in at least 30 samples and |log2FC|>=1; the original low-count rule and exact design are unspecified.",
+      "evidence": "Paper Methods 2.2-2.3; frozen case reference contract"
+    },
+    {
+      "category": "possible_original_specification_inconsistency",
+      "status": "ambiguous_text_only",
+      "finding": "The printed <−2 or <2 effect-size inequality is internally redundant and does not specify a conventional two-sided cutoff. Figure 2 caption states only FDR<0.05. This establishes a specification ambiguity, not a demonstrated error in the executed original analysis.",
+      "evidence": "Paper Methods 2.3 and Figure 2A caption"
+    },
+    {
+      "category": "threshold_only_claim_difference",
+      "status": "established",
+      "finding": "Cldn4 has benchmark log2FC 0.761341743852895 and adjusted P 1.9184026522043e-09, agreeing with the published upward direction but failing the benchmark |log2FC|>=1 reporting cutoff.",
+      "evidence": "Frozen case paper_claim and full_results.tsv; Results 3.2/Figure 3D"
+    }
+  ],
+  "limitations": [
+    "No exact original design, low-count rule, session information, or DEG output was located.",
+    "Supplemental DOCX contains package references, flow-cytometry antibodies and metabolite rhythmicity tables; these are not gene-level differential-expression result tables. The supplementary PDF contains figures.",
+    "Asterisks in Figure 3D/E refer to rhythmicity; between-treatment Cldn4 upregulation is established by Results prose, not inferred from those asterisks.",
+    "Time-adjusted benchmark and possibly pooled original treatment effects can differ; a mismatch is not automatically agent or paper error."
+  ],
+  "summary": "The paper supports the frozen Cldn4 upward direction, but no numerical DEG table or study-specific DEG script was located. The published method is edgeR QLF, whereas the benchmark uses time-adjusted DESeq2 with its own count and effect thresholds. These are distinct computational specifications.",
+  "reference_comparison_summary_path": null,
+  "attribution_rule": "Published mismatch is not automatically an agent or original-paper error. Exact matched inputs/methods are needed to locate computational failure. Original scores and frozen artifacts are unchanged."
+}

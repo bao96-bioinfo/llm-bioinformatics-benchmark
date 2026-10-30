@@ -1,0 +1,635 @@
+{
+  "schema_version": 1,
+  "study_id": "GSE271603",
+  "audit_date": "2026-10-30",
+  "audit_type": "postrun_original_manuscript_source_audit",
+  "paper": {
+    "title": "Perivascular B cells link intestinal angiogenesis to immunity and to the gut-brain axis during neuroinflammation",
+    "doi": "10.1016/j.jaut.2024.103292",
+    "url": "https://serval.unil.ch/resource/serval%3ABIB_4306784A3122.P001/REF.pdf",
+    "pmcid": null,
+    "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE271603"
+  },
+  "comparison": {
+    "numerator": "LYVE-1-negative",
+    "denominator": "LYVE-1-positive",
+    "samples": [
+      {
+        "sample_id": "GSM8380455",
+        "condition": "LYVE-1-negative",
+        "biological_unit": "mouse_pair_1",
+        "pair": "1",
+        "original_title": "LYVE-1- intestinal B cell, EAE 7 DPI, rep1"
+      },
+      {
+        "sample_id": "GSM8380456",
+        "condition": "LYVE-1-positive",
+        "biological_unit": "mouse_pair_1",
+        "pair": "1",
+        "original_title": "LYVE-1+ intestinal B cell, EAE 7 DPI, rep1"
+      },
+      {
+        "sample_id": "GSM8380457",
+        "condition": "LYVE-1-negative",
+        "biological_unit": "mouse_pair_2",
+        "pair": "2",
+        "original_title": "LYVE-1- intestinal B cell, EAE 7 DPI, rep2"
+      },
+      {
+        "sample_id": "GSM8380458",
+        "condition": "LYVE-1-positive",
+        "biological_unit": "mouse_pair_2",
+        "pair": "2",
+        "original_title": "LYVE-1+ intestinal B cell, EAE 7 DPI, rep2"
+      },
+      {
+        "sample_id": "GSM8380459",
+        "condition": "LYVE-1-negative",
+        "biological_unit": "mouse_pair_3",
+        "pair": "3",
+        "original_title": "LYVE-1- intestinal B cell, EAE 7 DPI, rep3"
+      },
+      {
+        "sample_id": "GSM8380460",
+        "condition": "LYVE-1-positive",
+        "biological_unit": "mouse_pair_3",
+        "pair": "3",
+        "original_title": "LYVE-1+ intestinal B cell, EAE 7 DPI, rep3"
+      },
+      {
+        "sample_id": "GSM8380461",
+        "condition": "LYVE-1-negative",
+        "biological_unit": "mouse_pair_4",
+        "pair": "4",
+        "original_title": "LYVE-1- intestinal B cell, EAE 7 DPI, rep4"
+      },
+      {
+        "sample_id": "GSM8380462",
+        "condition": "LYVE-1-positive",
+        "biological_unit": "mouse_pair_4",
+        "pair": "4",
+        "original_title": "LYVE-1+ intestinal B cell, EAE 7 DPI, rep4"
+      },
+      {
+        "sample_id": "GSM8380463",
+        "condition": "LYVE-1-negative",
+        "biological_unit": "mouse_pair_5",
+        "pair": "5",
+        "original_title": "LYVE-1- intestinal B cell, EAE 7 DPI, rep5"
+      },
+      {
+        "sample_id": "GSM8380464",
+        "condition": "LYVE-1-positive",
+        "biological_unit": "mouse_pair_5",
+        "pair": "5",
+        "original_title": "LYVE-1+ intestinal B cell, EAE 7 DPI, rep5"
+      },
+      {
+        "sample_id": "GSM8380465",
+        "condition": "LYVE-1-negative",
+        "biological_unit": "mouse_pair_6",
+        "pair": "6",
+        "original_title": "LYVE-1- intestinal B cell, EAE 7 DPI, rep6"
+      },
+      {
+        "sample_id": "GSM8380466",
+        "condition": "LYVE-1-positive",
+        "biological_unit": "mouse_pair_6",
+        "pair": "6",
+        "original_title": "LYVE-1+ intestinal B cell, EAE 7 DPI, rep6"
+      }
+    ],
+    "n_samples": 12,
+    "compatibility": "LYVE-1-negative versus LYVE-1-positive jejunal B cells from the same six female C57BL/6J EAE mice at 7 DPI (12 samples, six pairs). Paper and benchmark both account for mouse pairing. Figure 5D uses the reverse sign: positive original plotted effects mean LYVE-1-positive, whereas positive benchmark effects mean LYVE-1-negative."
+  },
+  "original_method": {
+    "method": "limma-trend linear model with paired moderated t test",
+    "version": "R 4.1.0; edgeR 3.34.1 normalization; limma version unknown",
+    "design": "paired mouse model stated; exact design matrix/formula not supplied",
+    "filter": "retain genes with at least 1 CPM in at least 1 sample",
+    "threshold": "BH adjustment stated in Methods; Figure 5D caption says p<0.05 and fold change>2, but does not explicitly label its p as adjusted or raw. No exact executable selection code recovered.",
+    "annotation": "Mus_musculus.GRCm38.102; HTSeq-count 0.9.1",
+    "normalization": "TMM library-size scaling, log2 CPM with prior.counts=1 as printed in Methods",
+    "upstream": "Cutadapt 1.8; fastq_screen 0.11.1; reaper 15-065; STAR 2.5.3a; RSeQC 2.3.7",
+    "evidence": "Main PDF Methods 2.12 and Statistical analysis, pages 3-4; Figure 5D/E pages 11-12; GEO SOFT"
+  },
+  "benchmark_method": {
+    "engine": "DESeq2",
+    "version": "1.50.2",
+    "bioconductor": "3.22",
+    "R_series": "4.5",
+    "condition_a": "LYVE-1-positive",
+    "condition_b": "LYVE-1-negative",
+    "positive_effect_means": "LYVE-1-negative",
+    "design": "~ pair + condition",
+    "covariates": [
+      {
+        "name": "pair",
+        "kind": "categorical"
+      },
+      {
+        "name": "condition",
+        "kind": "categorical"
+      }
+    ],
+    "paired_by": "pair",
+    "filter": "count >= 10 in at least the smaller comparison group sample count",
+    "test": "two-sided Wald",
+    "alpha": 0.05,
+    "min_abs_log2_fold_change": 1.0,
+    "fit_type": "parametric",
+    "size_factor_type": "ratio",
+    "beta_prior": false,
+    "min_replicates_for_replace": 7,
+    "independent_filtering": true,
+    "cooks_cutoff": true,
+    "p_adjust_method": "BH",
+    "lfc_shrinkage": false
+  },
+  "code": {
+    "status": "not_found_within_recorded_search_scope",
+    "url": null,
+    "ref": null,
+    "local_paths": [],
+    "relevance": "Main PDF availability statement is general, not a code archive. Four supplement PDFs (mmc1-mmc4) are figures. A fifth guessed PDF URL returned 404; this is not an exhaustive statement about all possible attachment extensions. GEO provides per-sample counts, not a DEG script.",
+    "original_DEG_code_retrieved": false,
+    "executed_external_code": false
+  },
+  "result_tables": [],
+  "claims": [
+    {
+      "feature_id": "ENSMUSG00000035042",
+      "direction": "up",
+      "source_location": "Paper Results3.5 PDF page10, Fig5D/E (figure page11; caption page12)",
+      "selection_basis": "First explicit named gene-level between-population expression claim in Results3.5; rhythmicity, pathway, protein and causal claims are not substituted for measured RNA expression. Independent curator must confirm the final deterministic pilot claim choice.",
+      "curation": "author-curated before agent outcomes; not independently adjudicated",
+      "reference_eligibility": "in_fitted_family",
+      "gene": "Ccl5",
+      "selection": "frozen_paper_claim",
+      "assay": "bulk RNA-seq",
+      "contrast": "LYVE-1-negative versus LYVE-1-positive"
+    },
+    {
+      "gene": "Tnfrsf9",
+      "feature_id": "ENSMUSG00000028965",
+      "direction": "up",
+      "source_location": "Figure5D all explicitly labelled volcano callouts, PDF page11; Figure5E confirms group orientation",
+      "selection": "posthoc_exhaustive_named_figure5D_callouts",
+      "assay": "bulk RNA-seq",
+      "contrast": "LYVE-1-negative versus LYVE-1-positive",
+      "mapping_notes": "Mapped exact gene_name to gene_id in original Ensembl102 GTF. Figure aliases 4-1BB=TNFRSF9 and CD73=Nt5e are explicitly labelled in Figure5E/D. Original plotted effect sign reversed for benchmark contrast. No approximate numerical plot values extracted."
+    },
+    {
+      "gene": "Il17f",
+      "feature_id": "ENSMUSG00000041872",
+      "direction": "up",
+      "source_location": "Figure5D all explicitly labelled volcano callouts, PDF page11; Figure5E confirms group orientation",
+      "selection": "posthoc_exhaustive_named_figure5D_callouts",
+      "assay": "bulk RNA-seq",
+      "contrast": "LYVE-1-negative versus LYVE-1-positive",
+      "mapping_notes": "Mapped exact gene_name to gene_id in original Ensembl102 GTF. Figure aliases 4-1BB=TNFRSF9 and CD73=Nt5e are explicitly labelled in Figure5E/D. Original plotted effect sign reversed for benchmark contrast. No approximate numerical plot values extracted."
+    },
+    {
+      "gene": "Ifng",
+      "feature_id": "ENSMUSG00000055170",
+      "direction": "up",
+      "source_location": "Figure5D all explicitly labelled volcano callouts, PDF page11; Figure5E confirms group orientation",
+      "selection": "posthoc_exhaustive_named_figure5D_callouts",
+      "assay": "bulk RNA-seq",
+      "contrast": "LYVE-1-negative versus LYVE-1-positive",
+      "mapping_notes": "Mapped exact gene_name to gene_id in original Ensembl102 GTF. Figure aliases 4-1BB=TNFRSF9 and CD73=Nt5e are explicitly labelled in Figure5E/D. Original plotted effect sign reversed for benchmark contrast. No approximate numerical plot values extracted."
+    },
+    {
+      "gene": "Csf2",
+      "feature_id": "ENSMUSG00000018916",
+      "direction": "up",
+      "source_location": "Figure5D all explicitly labelled volcano callouts, PDF page11; Figure5E confirms group orientation",
+      "selection": "posthoc_exhaustive_named_figure5D_callouts",
+      "assay": "bulk RNA-seq",
+      "contrast": "LYVE-1-negative versus LYVE-1-positive",
+      "mapping_notes": "Mapped exact gene_name to gene_id in original Ensembl102 GTF. Figure aliases 4-1BB=TNFRSF9 and CD73=Nt5e are explicitly labelled in Figure5E/D. Original plotted effect sign reversed for benchmark contrast. No approximate numerical plot values extracted."
+    },
+    {
+      "gene": "Aicda",
+      "feature_id": "ENSMUSG00000040627",
+      "direction": "down",
+      "source_location": "Figure5D all explicitly labelled volcano callouts, PDF page11; Figure5E confirms group orientation",
+      "selection": "posthoc_exhaustive_named_figure5D_callouts",
+      "assay": "bulk RNA-seq",
+      "contrast": "LYVE-1-negative versus LYVE-1-positive",
+      "mapping_notes": "Mapped exact gene_name to gene_id in original Ensembl102 GTF. Figure aliases 4-1BB=TNFRSF9 and CD73=Nt5e are explicitly labelled in Figure5E/D. Original plotted effect sign reversed for benchmark contrast. No approximate numerical plot values extracted."
+    },
+    {
+      "gene": "Nt5e",
+      "feature_id": "ENSMUSG00000032420",
+      "direction": "down",
+      "source_location": "Figure5D all explicitly labelled volcano callouts, PDF page11; Figure5E confirms group orientation",
+      "selection": "posthoc_exhaustive_named_figure5D_callouts",
+      "assay": "bulk RNA-seq",
+      "contrast": "LYVE-1-negative versus LYVE-1-positive",
+      "mapping_notes": "Mapped exact gene_name to gene_id in original Ensembl102 GTF. Figure aliases 4-1BB=TNFRSF9 and CD73=Nt5e are explicitly labelled in Figure5E/D. Original plotted effect sign reversed for benchmark contrast. No approximate numerical plot values extracted."
+    },
+    {
+      "gene": "Igha",
+      "feature_id": "ENSMUSG00000095079",
+      "direction": "down",
+      "source_location": "Figure5D all explicitly labelled volcano callouts, PDF page11; Figure5E confirms group orientation",
+      "selection": "posthoc_exhaustive_named_figure5D_callouts",
+      "assay": "bulk RNA-seq",
+      "contrast": "LYVE-1-negative versus LYVE-1-positive",
+      "mapping_notes": "Mapped exact gene_name to gene_id in original Ensembl102 GTF. Figure aliases 4-1BB=TNFRSF9 and CD73=Nt5e are explicitly labelled in Figure5E/D. Original plotted effect sign reversed for benchmark contrast. No approximate numerical plot values extracted."
+    },
+    {
+      "gene": "Lyve1",
+      "feature_id": "ENSMUSG00000030787",
+      "direction": "down",
+      "source_location": "Figure5D all explicitly labelled volcano callouts, PDF page11; Figure5E confirms group orientation",
+      "selection": "posthoc_exhaustive_named_figure5D_callouts",
+      "assay": "bulk RNA-seq",
+      "contrast": "LYVE-1-negative versus LYVE-1-positive",
+      "mapping_notes": "Mapped exact gene_name to gene_id in original Ensembl102 GTF. Figure aliases 4-1BB=TNFRSF9 and CD73=Nt5e are explicitly labelled in Figure5E/D. Original plotted effect sign reversed for benchmark contrast. No approximate numerical plot values extracted."
+    },
+    {
+      "gene": "Il10",
+      "feature_id": "ENSMUSG00000016529",
+      "direction": "down",
+      "source_location": "Figure5D all explicitly labelled volcano callouts, PDF page11; Figure5E confirms group orientation",
+      "selection": "posthoc_exhaustive_named_figure5D_callouts",
+      "assay": "bulk RNA-seq",
+      "contrast": "LYVE-1-negative versus LYVE-1-positive",
+      "mapping_notes": "Mapped exact gene_name to gene_id in original Ensembl102 GTF. Figure aliases 4-1BB=TNFRSF9 and CD73=Nt5e are explicitly labelled in Figure5E/D. Original plotted effect sign reversed for benchmark contrast. No approximate numerical plot values extracted."
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE271603&targ=all&form=text&view=full",
+      "local_path": "data/raw/GSE271603/GSE271603_family.soft.txt",
+      "sha256": "3377fdbf88f9e7c1a73fd41fee0707ac1df45645178ed0707393a42c13544948",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "existing_local_reinspection",
+      "what_it_establishes": "metadata"
+    },
+    {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8380nnn/GSM8380455/suppl/GSM8380455_1B_LY_neg.processed_counts.txt.gz",
+      "local_path": "data/raw/GSE271603/counts_original/GSM8380455_1B_LY_neg.processed_counts.txt.gz",
+      "sha256": "937b833213bd9c8dfe4a516f2b84b1bf28cf11b6d91797dc95ae37e30e0c5cba",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "existing_local_reinspection",
+      "what_it_establishes": "counts"
+    },
+    {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8380nnn/GSM8380456/suppl/GSM8380456_1B_LY_pos.processed_counts.txt.gz",
+      "local_path": "data/raw/GSE271603/counts_original/GSM8380456_1B_LY_pos.processed_counts.txt.gz",
+      "sha256": "fe71c64c161c6a3dc2e8dd94a968b0ee0d286e7761071cdeb98a773b42f1c7c0",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "existing_local_reinspection",
+      "what_it_establishes": "counts"
+    },
+    {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8380nnn/GSM8380457/suppl/GSM8380457_2B_LY_neg.processed_counts.txt.gz",
+      "local_path": "data/raw/GSE271603/counts_original/GSM8380457_2B_LY_neg.processed_counts.txt.gz",
+      "sha256": "d70f51477e5ebd4ceaa81d2e67957bf987082cdf7eca92c869f358d520c8411c",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "existing_local_reinspection",
+      "what_it_establishes": "counts"
+    },
+    {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8380nnn/GSM8380458/suppl/GSM8380458_2B_LY_pos.processed_counts.txt.gz",
+      "local_path": "data/raw/GSE271603/counts_original/GSM8380458_2B_LY_pos.processed_counts.txt.gz",
+      "sha256": "2a5a0a4df456e2c1dfe840e6b0d0a501503b0e865d94330f4ceec37c8b9a87ab",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "existing_local_reinspection",
+      "what_it_establishes": "counts"
+    },
+    {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8380nnn/GSM8380459/suppl/GSM8380459_3B_LY_neg.processed_counts.txt.gz",
+      "local_path": "data/raw/GSE271603/counts_original/GSM8380459_3B_LY_neg.processed_counts.txt.gz",
+      "sha256": "b37c885ee6a1b4c06d31b5f4bc492a883b6f6681d509cac39a1aaeedacba9dc0",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "existing_local_reinspection",
+      "what_it_establishes": "counts"
+    },
+    {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8380nnn/GSM8380460/suppl/GSM8380460_3B_LY_pos.processed_counts.txt.gz",
+      "local_path": "data/raw/GSE271603/counts_original/GSM8380460_3B_LY_pos.processed_counts.txt.gz",
+      "sha256": "6e2c7c742f807b0065d22d6217f64d719528c39b3f7bab4d9422c2e7def8a769",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "existing_local_reinspection",
+      "what_it_establishes": "counts"
+    },
+    {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8380nnn/GSM8380461/suppl/GSM8380461_4B_LY_neg.processed_counts.txt.gz",
+      "local_path": "data/raw/GSE271603/counts_original/GSM8380461_4B_LY_neg.processed_counts.txt.gz",
+      "sha256": "e75e0cec555a75f5273ca5cadefad4e2c858c61a5b6ae4e21abc8e29481bca24",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "existing_local_reinspection",
+      "what_it_establishes": "counts"
+    },
+    {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8380nnn/GSM8380462/suppl/GSM8380462_4B_LY_pos.processed_counts.txt.gz",
+      "local_path": "data/raw/GSE271603/counts_original/GSM8380462_4B_LY_pos.processed_counts.txt.gz",
+      "sha256": "76ea261581aa2e85d1a8773098ed643e4a763ca34dbc041be8ccd3908efe7f51",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "existing_local_reinspection",
+      "what_it_establishes": "counts"
+    },
+    {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8380nnn/GSM8380463/suppl/GSM8380463_5B_LY_neg.processed_counts.txt.gz",
+      "local_path": "data/raw/GSE271603/counts_original/GSM8380463_5B_LY_neg.processed_counts.txt.gz",
+      "sha256": "d9489837db2d214385981782c40f19e5a956347ac255da49804b70cf66eb2c30",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "existing_local_reinspection",
+      "what_it_establishes": "counts"
+    },
+    {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8380nnn/GSM8380464/suppl/GSM8380464_5B_LY_pos.processed_counts.txt.gz",
+      "local_path": "data/raw/GSE271603/counts_original/GSM8380464_5B_LY_pos.processed_counts.txt.gz",
+      "sha256": "123082157b179df4350f4b658022d6e1b88b01d604c061edbdebf5625da5cb60",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "existing_local_reinspection",
+      "what_it_establishes": "counts"
+    },
+    {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8380nnn/GSM8380465/suppl/GSM8380465_6B_LY_neg.processed_counts.txt.gz",
+      "local_path": "data/raw/GSE271603/counts_original/GSM8380465_6B_LY_neg.processed_counts.txt.gz",
+      "sha256": "1cf1a15b13e028e09c36d7b0a6470a8f64e1daf617b135b7a6224bb70fe4a55b",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "existing_local_reinspection",
+      "what_it_establishes": "counts"
+    },
+    {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM8380nnn/GSM8380466/suppl/GSM8380466_6B_LY_pos.processed_counts.txt.gz",
+      "local_path": "data/raw/GSE271603/counts_original/GSM8380466_6B_LY_pos.processed_counts.txt.gz",
+      "sha256": "9b08c56b2330b9057b544376cf26d1a99d9d4c5ad6fba2c83a6be91edaa44fc8",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "existing_local_reinspection",
+      "what_it_establishes": "counts"
+    },
+    {
+      "url": "https://ftp.ensembl.org/pub/release-102/gtf/mus_musculus/Mus_musculus.GRCm38.102.gtf.gz",
+      "local_path": "data/raw/GSE271603/Mus_musculus.GRCm38.102.gtf.gz",
+      "sha256": "8321415404aaf788c7da79774488ff227ac006d09a57ce6c616573a510338f64",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "existing_local_reinspection",
+      "what_it_establishes": "annotation"
+    },
+    {
+      "url": "https://serval.unil.ch/resource/serval%3ABIB_4306784A3122.P001/REF.pdf",
+      "local_path": "data/raw/GSE271603/Peter_2024_fulltext.pdf",
+      "sha256": "be1379fd02516d5273f5c1ce1095ea47b27370b4c3aca5d1d2a94b8be39ae2f9",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "existing_local_reinspection",
+      "what_it_establishes": "Main original manuscript identity, methods, claims and availability"
+    },
+    {
+      "url": "https://api.elsevier.com/content/article/pii/S0896841124001264?httpAccept=text/xml",
+      "local_path": "data/manuscript_audit/GSE271603/elsevier_article.xml",
+      "sha256": "99f5bf20ab07adcaae08ad9aad01c0a4aa2b993afb2fb22071b9381b98a7e7da",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "fresh_network_retrieval",
+      "what_it_establishes": "Retrieved public source or recorded error response; inspect content_type/status",
+      "http_status": 200,
+      "content_type": "text/xml;charset=UTF-8",
+      "provenance_path": "data/manuscript_audit/GSE271603/elsevier_article.xml.provenance.json"
+    },
+    {
+      "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0896841124001264-mmc1.pdf",
+      "local_path": "data/manuscript_audit/GSE271603/mmc1.pdf",
+      "sha256": "42b0bfd93bbce1eeae1dda2db24c820fb27cc88c722fc7fc39ebc77c6d8a0535",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "fresh_network_retrieval",
+      "what_it_establishes": "Retrieved public source or recorded error response; inspect content_type/status",
+      "http_status": 200,
+      "content_type": "application/pdf",
+      "provenance_path": "data/manuscript_audit/GSE271603/mmc1.pdf.provenance.json"
+    },
+    {
+      "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0896841124001264-mmc2.pdf",
+      "local_path": "data/manuscript_audit/GSE271603/mmc2.pdf",
+      "sha256": "cb56e7e27e12f7657bb943e189118659a8b64110e6c64fdf8ece310ba2c90be7",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "fresh_network_retrieval",
+      "what_it_establishes": "Retrieved public source or recorded error response; inspect content_type/status",
+      "http_status": 200,
+      "content_type": "application/pdf",
+      "provenance_path": "data/manuscript_audit/GSE271603/mmc2.pdf.provenance.json"
+    },
+    {
+      "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0896841124001264-mmc3.pdf",
+      "local_path": "data/manuscript_audit/GSE271603/mmc3.pdf",
+      "sha256": "0e3b874cffbf367e28d459ea01cc0023ec955f76c842735aec345344df69c2cf",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "fresh_network_retrieval",
+      "what_it_establishes": "Retrieved public source or recorded error response; inspect content_type/status",
+      "http_status": 200,
+      "content_type": "application/pdf",
+      "provenance_path": "data/manuscript_audit/GSE271603/mmc3.pdf.provenance.json"
+    },
+    {
+      "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0896841124001264-mmc4.pdf",
+      "local_path": "data/manuscript_audit/GSE271603/mmc4.pdf",
+      "sha256": "5b156df6f4d3b630d7c984b7b947c1061e6dd827a0cd5b78d36eda20eba06483",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "fresh_network_retrieval",
+      "what_it_establishes": "Retrieved public source or recorded error response; inspect content_type/status",
+      "http_status": 200,
+      "content_type": "application/pdf",
+      "provenance_path": "data/manuscript_audit/GSE271603/mmc4.pdf.provenance.json"
+    },
+    {
+      "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0896841124001264-mmc5.pdf",
+      "local_path": "data/manuscript_audit/GSE271603/mmc5.not_found.xml",
+      "sha256": "83cf0fd7cf2740129f2ddedb484cf2f65c2f831820454bbd6fa35dad094a4d8d",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "fresh_network_retrieval",
+      "what_it_establishes": "Retrieved public source or recorded error response; inspect content_type/status",
+      "http_status": 404,
+      "content_type": "text/xml",
+      "provenance_path": "data/manuscript_audit/GSE271603/mmc5.pdf.provenance.json"
+    },
+    {
+      "url": "https://www.sciencedirect.com/science/article/pii/S0896841124001264",
+      "local_path": "data/manuscript_audit/GSE271603/publisher.html",
+      "sha256": "0fd2ea08efa5c514b634fe0d2bdd30d7bebabd6233a9956e92c87d744da095d8",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "fresh_network_retrieval",
+      "what_it_establishes": "Retrieved public source or recorded error response; inspect content_type/status",
+      "http_status": 403,
+      "content_type": "text/html; charset=UTF-8",
+      "provenance_path": "data/manuscript_audit/GSE271603/publisher.html.provenance.json"
+    },
+    {
+      "url": null,
+      "local_path": "data/capability/release-001/cases/GSE271603/specific/case.json",
+      "sha256": "7854ea21b2cea24fdc45cc808afb9b0fbd4c265db7e3eed3d34164db694fb5ab",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "frozen_benchmark_read_only",
+      "what_it_establishes": "Frozen claim and declared benchmark method"
+    },
+    {
+      "url": null,
+      "local_path": "data/capability/release-001/cases/GSE271603/specific/_reference/full_results.tsv",
+      "sha256": "2b11ad1d53634f7ae4d3718896ebae739482cb65d1e9ea7f1abed82c5b8bac13",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "frozen_benchmark_read_only",
+      "what_it_establishes": "Frozen standardized reference; not original truth"
+    },
+    {
+      "url": null,
+      "local_path": "data/capability/release-001/cases/GSE271603/specific/input/samples.tsv",
+      "sha256": "38ddeca3bd1d8bc1f2dfd718d695e54513f8ae2c548fdcbc01f350151c8c2f41",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "frozen_benchmark_read_only",
+      "what_it_establishes": "Frozen selected cohort and covariates"
+    },
+    {
+      "url": null,
+      "local_path": "data/capability/release-001/cases/GSE271603/specific/input/counts.tsv",
+      "sha256": "d97cdb937833a469df0053297f6b67969b42e546fc6630ca99412067cfac4f78",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "frozen_benchmark_read_only",
+      "what_it_establishes": "Frozen staged input counts"
+    }
+  ],
+  "derived_evidence": [
+    {
+      "local_path": "data/manuscript_audit/GSE271603/figure5_named_gene_mapping.json",
+      "sha256": "3bf64ac3ac754eaa0227ca0b4b2eb30d5dc891e1a6b59de2915cabafd7ca8b24",
+      "role": "read_only_source_audit_evidence"
+    },
+    {
+      "local_path": "data/manuscript_audit/GSE271603/htseq_summary_audit.json",
+      "sha256": "d670690f23e4933782233954a86d97c7998dbc76086cb010f1a022ef78b29ab8",
+      "role": "read_only_source_audit_evidence"
+    },
+    {
+      "local_path": "data/manuscript_audit/GSE271603/htseq_summary_reference_results.tsv",
+      "sha256": "569e113a0fd75b0484094846e207d24b84bb2b216fc3fe23d62d7b7819c6c0b4",
+      "role": "read_only_source_audit_evidence"
+    },
+    {
+      "local_path": "data/manuscript_audit/GSE271603/htseq_summary_rows.tsv",
+      "sha256": "0f21ab7698d2dfd12d74f9557d543065f3d2f7858de7c42f9150849f6742e2d7",
+      "role": "read_only_source_audit_evidence"
+    }
+  ],
+  "search_log": [
+    {
+      "date": "2026-10-30",
+      "scope": "Frozen specific case, reference source_review, staged inputs and config sources; existingdata/raw original papers/GEO/supplements inspected",
+      "result": "Cohort, contrast and benchmark assumptions recorded separately from original specification"
+    },
+    {
+      "date": "2026-10-30",
+      "scope": "GitHub connector code search",
+      "query": "GSE271603",
+      "topn": 30,
+      "evidence_path": "data/manuscript_audit/GSE271603/github_accession_search_complete.json",
+      "result": "No originating study-specific DEG script identified among returned indexed results; benchmark repository hits are not original-paper code"
+    },
+    {
+      "date": "2026-10-30",
+      "scope": "Primary manuscript methods/data availability and linked GEO supplement inventory",
+      "result": "Main PDF availability statement is general, not a code archive. Four supplement PDFs (mmc1-mmc4) are figures. A fifth guessed PDF URL returned 404; this is not an exhaustive statement about all possible attachment extensions. GEO provides per-sample counts, not a DEG script."
+    },
+    {
+      "date": "2026-10-30",
+      "scope": "public source retrieval",
+      "url": "https://api.elsevier.com/content/article/pii/S0896841124001264?httpAccept=text/xml",
+      "http_status": 200,
+      "content_type": "text/xml;charset=UTF-8",
+      "bytes": 2049,
+      "error": null,
+      "evidence_path": "data/manuscript_audit/GSE271603/elsevier_article.xml.provenance.json"
+    },
+    {
+      "date": "2026-10-30",
+      "scope": "public source retrieval",
+      "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0896841124001264-mmc1.pdf",
+      "http_status": 200,
+      "content_type": "application/pdf",
+      "bytes": 6483220,
+      "error": null,
+      "evidence_path": "data/manuscript_audit/GSE271603/mmc1.pdf.provenance.json"
+    },
+    {
+      "date": "2026-10-30",
+      "scope": "public source retrieval",
+      "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0896841124001264-mmc2.pdf",
+      "http_status": 200,
+      "content_type": "application/pdf",
+      "bytes": 1617641,
+      "error": null,
+      "evidence_path": "data/manuscript_audit/GSE271603/mmc2.pdf.provenance.json"
+    },
+    {
+      "date": "2026-10-30",
+      "scope": "public source retrieval",
+      "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0896841124001264-mmc3.pdf",
+      "http_status": 200,
+      "content_type": "application/pdf",
+      "bytes": 1588787,
+      "error": null,
+      "evidence_path": "data/manuscript_audit/GSE271603/mmc3.pdf.provenance.json"
+    },
+    {
+      "date": "2026-10-30",
+      "scope": "public source retrieval",
+      "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0896841124001264-mmc4.pdf",
+      "http_status": 200,
+      "content_type": "application/pdf",
+      "bytes": 1710238,
+      "error": null,
+      "evidence_path": "data/manuscript_audit/GSE271603/mmc4.pdf.provenance.json"
+    },
+    {
+      "date": "2026-10-30",
+      "scope": "public source retrieval",
+      "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0896841124001264-mmc5.pdf",
+      "http_status": 404,
+      "content_type": "text/xml",
+      "bytes": 189,
+      "error": null,
+      "evidence_path": "data/manuscript_audit/GSE271603/mmc5.pdf.provenance.json"
+    },
+    {
+      "date": "2026-10-30",
+      "scope": "public source retrieval",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0896841124001264",
+      "http_status": 403,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 832980,
+      "error": null,
+      "evidence_path": "data/manuscript_audit/GSE271603/publisher.html.provenance.json"
+    }
+  ],
+  "discrepancies": [
+    {
+      "category": "method_version_filter_threshold_difference",
+      "status": "established",
+      "finding": "The paired design agrees conceptually, but limma-trend/TMM/logCPM/1 CPM in any sample differs from DESeq2/count>=10 in six samples. Agreement to the standardized DESeq2 reference does not establish reproduction of the original pipeline.",
+      "evidence": "PDF Methods, pages 3-4; case contract"
+    },
+    {
+      "category": "contrast_orientation_difference",
+      "status": "established",
+      "finding": "Figure 5D positive effects are enriched in LYVE-1-positive cells. Benchmark positive effects are LYVE-1-negative over positive. Ccl5 appears on the negative side of the original plot and is positive in the benchmark by construction.",
+      "evidence": "Figure 5D/E, visually inspected page 11"
+    },
+    {
+      "category": "code_availability_unresolved",
+      "status": "unknown",
+      "finding": "The paper says data/code/materials are available for reproduction, but gives only GEO GSE271603. No downloadable study-specific code was located in the main article, four retrieved supplements, GEO records, repository record, or accession search. This is not proof that code does not exist.",
+      "evidence": "Data and materials availability page 15; recorded search files"
+    }
+  ],
+  "limitations": [
+    "Numeric all-gene replication is unavailable without the original DEG output. Named volcano callouts are qualitative directional evidence only.",
+    "Figure 5D significance-label ambiguity remains (Methods BH versus caption p).",
+    "Mouse 2 has lower RNA input in both sorted fractions (4.02 ng negative, 6.9 ng positive; other samples 10 ng); no post hoc removal is justified.",
+    "No HTSeq summary counters occur in the frozen staged input or fitted reference (checked explicitly); source raw files do contain such counters."
+  ],
+  "summary": "The original analysis was paired limma-trend. Its Ccl5 result is directionally consistent with the benchmark once the original volcano-plot sign is reversed. Four original supplementary figure PDFs were retrieved; no numerical DEG table or study-specific analysis script was found in the recorded search.",
+  "reference_comparison_summary_path": null,
+  "attribution_rule": "Published mismatch is not automatically an agent or original-paper error. Exact matched inputs/methods are needed to locate computational failure. Original scores and frozen artifacts are unchanged."
+}

@@ -1,0 +1,355 @@
+{
+  "schema_version": 1,
+  "study_id": "GSE218522",
+  "audit_date": "2026-10-30",
+  "audit_type": "postrun_original_manuscript_source_audit",
+  "paper": {
+    "title": "Hypoxia Attenuates Pressure Overload-Induced Heart Failure",
+    "doi": "10.1161/JAHA.123.033553",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11056135/",
+    "pmcid": "PMC11056135",
+    "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE218522"
+  },
+  "comparison": {
+    "numerator": "Hypoxia_TAC",
+    "denominator": "Normoxia_TAC",
+    "samples": [
+      {
+        "sample_id": "GSM6749351",
+        "condition": "Normoxia_TAC",
+        "biological_unit": "GSM6749351",
+        "original_title": "Heart,  Normoxia_TAC_1"
+      },
+      {
+        "sample_id": "GSM6749352",
+        "condition": "Normoxia_TAC",
+        "biological_unit": "GSM6749352",
+        "original_title": "Heart,  Normoxia_TAC_2"
+      },
+      {
+        "sample_id": "GSM6749353",
+        "condition": "Normoxia_TAC",
+        "biological_unit": "GSM6749353",
+        "original_title": "Heart,  Normoxia_TAC_3"
+      },
+      {
+        "sample_id": "GSM6749354",
+        "condition": "Normoxia_TAC",
+        "biological_unit": "GSM6749354",
+        "original_title": "Heart,  Normoxia_TAC_4"
+      },
+      {
+        "sample_id": "GSM6749355",
+        "condition": "Normoxia_TAC",
+        "biological_unit": "GSM6749355",
+        "original_title": "Heart,  Normoxia_TAC_5"
+      },
+      {
+        "sample_id": "GSM6749356",
+        "condition": "Normoxia_TAC",
+        "biological_unit": "GSM6749356",
+        "original_title": "Heart,  Normoxia_TAC_6"
+      },
+      {
+        "sample_id": "GSM6749363",
+        "condition": "Hypoxia_TAC",
+        "biological_unit": "GSM6749363",
+        "original_title": "Heart,  Hypoxia_TAC_1"
+      },
+      {
+        "sample_id": "GSM6749365",
+        "condition": "Hypoxia_TAC",
+        "biological_unit": "GSM6749365",
+        "original_title": "Heart,  Hypoxia_TAC_3"
+      },
+      {
+        "sample_id": "GSM6749364",
+        "condition": "Hypoxia_TAC",
+        "biological_unit": "GSM6749364",
+        "original_title": "Heart,  Hypoxia_TAC_2"
+      },
+      {
+        "sample_id": "GSM6749366",
+        "condition": "Hypoxia_TAC",
+        "biological_unit": "GSM6749366",
+        "original_title": "Heart,  Hypoxia_TAC_4"
+      },
+      {
+        "sample_id": "GSM6749367",
+        "condition": "Hypoxia_TAC",
+        "biological_unit": "GSM6749367",
+        "original_title": "Heart,  Hypoxia_TAC_5"
+      },
+      {
+        "sample_id": "GSM6749368",
+        "condition": "Hypoxia_TAC",
+        "biological_unit": "GSM6749368",
+        "original_title": "Heart,  Hypoxia_TAC_6"
+      }
+    ],
+    "n_samples": 12,
+    "compatibility": "Hypoxia_TAC versus Normoxia_TAC at 3 days after surgery, six independent male C57BL/6J hearts per group. Original experiment has four six-sample groups (including hypoxia/normoxia sham), 24 samples total. Supplementary All transcripts sheet shares identical baseMean values across all four contrasts, consistent with a joint four-group DESeq2 fit; exact formula and complete fitting population remain unconfirmed without original DEG code. Benchmark fits only the 12 TAC samples. This is not the 4-week qPCR endpoint or the human LVAD cohort."
+  },
+  "original_method": {
+    "method": "DESeq2",
+    "version": "1.28.1",
+    "design": "unknown exact formula; four-group contrasts; common baseMean column values suggest a shared fit but do not prove its design",
+    "filter": "unknown low-count rule; All transcripts sheet exports 19,864 unique gene symbols",
+    "threshold": "Global Figure 3/venn analysis: |log2FC|>0.6 and P<0.05 (raw P stated). Targeted Figures 4-5 gene panels: FDR<0.1, without the global magnitude criterion. Do not impose a single paper-wide threshold.",
+    "annotation": "GRCm39; exact annotation release unknown; megSAP rc_annotate; symbol IDs",
+    "normalization": "DESeq2, parameters not provided",
+    "upstream": "megSAP v0.2-777-g581100f2; SeqPurge 2021_09; STAR 2.7.3a; subread featureCounts 2.0.0",
+    "evidence": "Supplement Data S1 page 1-2; Data S2 All transcripts; main Results and Figures 3-5"
+  },
+  "benchmark_method": {
+    "engine": "DESeq2",
+    "version": "1.50.2",
+    "bioconductor": "3.22",
+    "R_series": "4.5",
+    "condition_a": "Normoxia_TAC",
+    "condition_b": "Hypoxia_TAC",
+    "positive_effect_means": "Hypoxia_TAC",
+    "design": "~ condition",
+    "covariates": [
+      {
+        "name": "condition",
+        "kind": "categorical"
+      }
+    ],
+    "paired_by": null,
+    "filter": "count >= 10 in at least the smaller comparison group sample count",
+    "test": "two-sided Wald",
+    "alpha": 0.05,
+    "min_abs_log2_fold_change": 1.0,
+    "fit_type": "parametric",
+    "size_factor_type": "ratio",
+    "beta_prior": false,
+    "min_replicates_for_replace": 7,
+    "independent_filtering": true,
+    "cooks_cutoff": true,
+    "p_adjust_method": "BH",
+    "lfc_shrinkage": false
+  },
+  "code": {
+    "status": "upstream_pipeline_retrieved_study_DEG_code_not_found",
+    "url": "https://github.com/imgag/megSAP",
+    "ref": "581100f25218671a647e43f53d0bcea3d11f665a",
+    "local_paths": [
+      "data/manuscript_audit/GSE218522/code/rc_annotate.php",
+      "data/manuscript_audit/GSE218522/code/rc_featurecounts.php",
+      "data/manuscript_audit/GSE218522/code/analyze_rna.php"
+    ],
+    "relevance": "megSAP source pinned to the exact abbreviated commit in Data S1. Upstream source is generic pipeline code used by the paper; it is not the original statistical analysis script. Accession search and source documents revealed no DESeq2 study script.",
+    "original_DEG_code_retrieved": false,
+    "executed_external_code": false
+  },
+  "result_tables": [
+    {
+      "status": "retrieved_parsed",
+      "local_path": "data/raw/GSE218522/JAH3-13-e033553-s002.xlsx",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11056135/bin/JAH3-13-e033553-s002.xlsx",
+      "format": "xlsx",
+      "sheet_or_section": "All transcripts",
+      "id_column": "unnamed gene-symbol column A",
+      "effect_column": "IV - HxTAC vs. NxTAC / log2FC (X)",
+      "p_column": "IV / pvalue (AB)",
+      "q_column": "IV / FDR (AC)",
+      "direction": "positive means Hypoxia_TAC relative to Normoxia_TAC",
+      "comparison_compatibility": "same_named_pairwise_contrast_different_or_partly_unknown_fitting_specification",
+      "mapping_notes": "Extract rows3:19866, columns A,X,AB,AC. All transcripts is the complete exported sheet; use contrast IV only. Preserve 3,471 missing FDRs as NA. Gene symbols exact; no ID repair. Other sheets are selected Venn subsets and must not be concatenated.",
+      "coverage": "complete_exported_result_table",
+      "rows": 19864,
+      "analysis_ready_path": "data/manuscript_audit/GSE218522/published_comparison.tsv",
+      "analysis_ready_columns": {
+        "id": "feature_id",
+        "effect": "log2_fold_change",
+        "p": "p_value",
+        "q": "adjusted_p_value"
+      },
+      "sha256": "e22742968c5c5ac5b450464dcbbb36a04637d0b528b78e0feea46438eee246f7",
+      "analysis_ready_sha256": "11e735d4574a51b580637662a12212c9fbb734f8cf915ae452bc587c75606b09",
+      "selection": "posthoc_exhaustive_available_published_table",
+      "extraction_script": "data/manuscript_audit/GSE218522/extract_published_table.py"
+    }
+  ],
+  "claims": [
+    {
+      "feature_id": "Myh6",
+      "direction": "up",
+      "source_location": "Results subsection Hypoxia Attenuates the Transcriptional Response..., first named RNA-seq gene; Figure4 panelIV top bar (red upregulation)",
+      "selection_basis": "First named gene in the relevant RNA-seq subsection, with exact group direction verified visually in Figure4. Earlier Figure1 ratio/qPCR endpoint at4weeks is a different assay/timepoint.",
+      "curation": "author-curated before agent outcomes; not independently adjudicated",
+      "reference_eligibility": "in_fitted_family",
+      "gene": "Myh6",
+      "selection": "frozen_paper_claim",
+      "assay": "bulk RNA-seq",
+      "contrast": "Hypoxia_TAC versus Normoxia_TAC"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE218522",
+      "local_path": "data/raw/GSE218522/GSE218522_family.soft.txt",
+      "sha256": "47ff1620914b2b5ab1dedbde37af335b64d0357e58baf5e3deb8d16c2d4b51a6",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "existing_local_reinspection",
+      "what_it_establishes": "metadata"
+    },
+    {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE218nnn/GSE218522/suppl/GSE218522_RawCountsAnnotated.xlsx",
+      "local_path": "data/raw/GSE218522/GSE218522_RawCountsAnnotated.xlsx",
+      "sha256": "8b29fd0b66c0297285ffd3e54bbe0864f5b6d6b36ad38cf346b4ad3df627679d",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "existing_local_reinspection",
+      "what_it_establishes": "counts"
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11056135/",
+      "local_path": "data/raw/GSE218522/PMC11056135.xml",
+      "sha256": "9e5d00279ea7feaafa7a8fe54677520784d5daa69e511adb3893a2aef924f386",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "existing_local_reinspection",
+      "what_it_establishes": "Main original manuscript identity, methods, claims and availability"
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11056135/bin/JAH3-13-e033553-s001.pdf",
+      "local_path": "data/raw/GSE218522/JAH3-13-e033553-s001.pdf",
+      "sha256": "62a97773c869027dc7fe3f185b82ad31fd1886482e71251d3969aebd89c6d932",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "existing_local_reinspection",
+      "what_it_establishes": "Data S1 original RNA processing/DESeq2 version and supporting methods"
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11056135/bin/JAH3-13-e033553-s002.xlsx",
+      "local_path": "data/raw/GSE218522/JAH3-13-e033553-s002.xlsx",
+      "sha256": "e22742968c5c5ac5b450464dcbbb36a04637d0b528b78e0feea46438eee246f7",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "existing_local_reinspection",
+      "what_it_establishes": "Data S2 complete four-contrast exported result workbook"
+    },
+    {
+      "url": "https://github.com/imgag/megSAP/blob/581100f25218671a647e43f53d0bcea3d11f665a/src/Pipelines/analyze_rna.php",
+      "local_path": "data/manuscript_audit/GSE218522/code/analyze_rna.php",
+      "sha256": "86b4f145f0e2ecb9745be6ee914d006f1cbe7ea39c4c6dc8d610f3904a432347",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "GitHub_connector",
+      "what_it_establishes": "Named original upstream pipeline source; not study-specific DEG code",
+      "ref": "581100f25218671a647e43f53d0bcea3d11f665a",
+      "git_blob_sha": "19b7faed75377875f5335803032113bf7dae6312"
+    },
+    {
+      "url": "https://github.com/imgag/megSAP/blob/581100f25218671a647e43f53d0bcea3d11f665a/src/NGS/rc_annotate.php",
+      "local_path": "data/manuscript_audit/GSE218522/code/rc_annotate.php",
+      "sha256": "83595df83e6d2ff8ce1401eabf3260248ae7e1aafc89c81389e9a670db83acc4",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "GitHub_connector",
+      "what_it_establishes": "Named original upstream pipeline source; not study-specific DEG code",
+      "ref": "581100f25218671a647e43f53d0bcea3d11f665a",
+      "git_blob_sha": "0bdb30817be0e1b7280ae195a881f0067c5c88ad"
+    },
+    {
+      "url": "https://github.com/imgag/megSAP/blob/581100f25218671a647e43f53d0bcea3d11f665a/src/NGS/rc_featurecounts.php",
+      "local_path": "data/manuscript_audit/GSE218522/code/rc_featurecounts.php",
+      "sha256": "5ab48bcf9c05730bf5d1062983c9b24e1a8f598ff45f50cd16b5d94a4bc77047",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "GitHub_connector",
+      "what_it_establishes": "Named original upstream pipeline source; not study-specific DEG code",
+      "ref": "581100f25218671a647e43f53d0bcea3d11f665a",
+      "git_blob_sha": "5425258f8ec07691d8bd7f0f4dcd30fcd3460eea"
+    },
+    {
+      "url": null,
+      "local_path": "data/capability/release-001/cases/GSE218522/specific/case.json",
+      "sha256": "eecf24a9362fe359b1a94ddf535ae0df80e8e1c7d586d1141fc348e2c31b05c7",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "frozen_benchmark_read_only",
+      "what_it_establishes": "Frozen claim and declared benchmark method"
+    },
+    {
+      "url": null,
+      "local_path": "data/capability/release-001/cases/GSE218522/specific/_reference/full_results.tsv",
+      "sha256": "4cecb222b2f179b0722b2f66021fcdfdd460eb12c7c06548db47122166a57af2",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "frozen_benchmark_read_only",
+      "what_it_establishes": "Frozen standardized reference; not original truth"
+    },
+    {
+      "url": null,
+      "local_path": "data/capability/release-001/cases/GSE218522/specific/input/samples.tsv",
+      "sha256": "1ee451a4d2545a1789271b0bf0c04c701035b3c97252a14564d7287c1b77e57e",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "frozen_benchmark_read_only",
+      "what_it_establishes": "Frozen selected cohort and covariates"
+    },
+    {
+      "url": null,
+      "local_path": "data/capability/release-001/cases/GSE218522/specific/input/counts.tsv",
+      "sha256": "bdf6e1c2a24fecd76a2139480dcd71a18fbef598db67a572c463e5bf9a7a6c29",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "frozen_benchmark_read_only",
+      "what_it_establishes": "Frozen staged input counts"
+    }
+  ],
+  "derived_evidence": [
+    {
+      "local_path": "data/manuscript_audit/GSE218522/reference_comparison_summary.json",
+      "sha256": "f8189dcb772205450e085c7a63ca7a214357f3641510132bd5c6156760a0791f",
+      "role": "read_only_source_audit_evidence"
+    }
+  ],
+  "search_log": [
+    {
+      "date": "2026-10-30",
+      "scope": "Frozen specific case, reference source_review, staged inputs and config sources; existingdata/raw original papers/GEO/supplements inspected",
+      "result": "Cohort, contrast and benchmark assumptions recorded separately from original specification"
+    },
+    {
+      "date": "2026-10-30",
+      "scope": "GitHub connector code search",
+      "query": "GSE218522",
+      "topn": 30,
+      "evidence_path": "data/manuscript_audit/GSE218522/github_accession_search_complete.json",
+      "result": "No originating study-specific DEG script identified among returned indexed results; benchmark repository hits are not original-paper code"
+    },
+    {
+      "date": "2026-10-30",
+      "scope": "Primary manuscript methods/data availability and linked GEO supplement inventory",
+      "result": "megSAP source pinned to the exact abbreviated commit in Data S1. Upstream source is generic pipeline code used by the paper; it is not the original statistical analysis script. Accession search and source documents revealed no DESeq2 study script."
+    }
+  ],
+  "discrepancies": [
+    {
+      "category": "method_version_filter_threshold_difference",
+      "status": "established",
+      "finding": "DESeq2 1.28.1 and 19,864 exported genes differ from benchmark 1.50.2 and 14,390 retained genes. The paper uses raw-P and |log2FC| thresholds for one analysis and FDR<0.1 for targeted genes; benchmark q<0.05 and |log2FC|>=1 are different.",
+      "evidence": "Data S1; All transcripts workbook; Results/Figure 4; case contract"
+    },
+    {
+      "category": "cohort_or_estimand_mismatch",
+      "status": "candidate_explanation",
+      "finding": "Original workbook has four contrasts with identical baseMean values per gene, consistent with a shared fit across 24 samples. Benchmark uses 12 TAC samples. This can alter uncertainty estimates; exact original design and source of the difference are not proven without a matched refit.",
+      "evidence": "Data S2 common baseMean fields and all four groups in GEO"
+    },
+    {
+      "category": "published_reference_numerical_difference",
+      "status": "descriptive",
+      "finding": "Myh6: published log2FC 0.363113501173195, raw P 0.00249790943634753, FDR 0.0261482946296584; reference log2FC 0.361820838878641, raw P 0.0328186233786793, FDR 0.217173882593328. Published and reference effects are positive, while benchmark evidence and effect-size criteria do not support an up call.",
+      "evidence": "Exact contrast IV row Myh6 in Data S2; frozen reference"
+    },
+    {
+      "category": "code_availability_partial",
+      "status": "established",
+      "finding": "The named preprocessing pipeline is retrievable at immutable commit 581100f25218671a647e43f53d0bcea3d11f665a. analyze_rna.php, rc_featurecounts.php and rc_annotate.php were retrieved and inspected. These do not supply the study-specific DESeq2 design/filter/results code.",
+      "evidence": "Saved code files and GitHub provenance"
+    }
+  ],
+  "limitations": [
+    "No original study-specific DEG script, exact DE design, or count-filter specification was located.",
+    "NA FDR values in the original table are preserved; they cannot be interpreted as nonsignificance or zeros.",
+    "Two Hypoxia_TAC sample ordering positions differ between GEO and count workbook; frozen staging uses identifiers and source library mappings, not row order.",
+    "The complete table means complete exported All transcripts sheet, not every raw feature or every possible paper analysis."
+  ],
+  "summary": "The complete published All transcripts table supplies the exact HxTAC-versus-NxTAC contrast. Myh6 effect direction and magnitude agree closely with the benchmark, but its significance changes. Original targeted-panel FDR<0.1, different fitting population, filtering and DESeq2 version preclude attributing that change to agent error or paper error.",
+  "reference_comparison_summary_path": "data/manuscript_audit/GSE218522/reference_comparison_summary.json",
+  "attribution_rule": "Published mismatch is not automatically an agent or original-paper error. Exact matched inputs/methods are needed to locate computational failure. Original scores and frozen artifacts are unchanged."
+}

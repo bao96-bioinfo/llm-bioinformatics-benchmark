@@ -1,0 +1,387 @@
+{
+  "schema_version": 1,
+  "study_id": "GSE240483",
+  "audit_date": "2026-10-30",
+  "audit_status": "source_dossier_complete_with_explicit_limitations",
+  "audit_scope": "Post-run manuscript/source audit; no new agent evaluation, no original author code execution, no new differential-expression fit, no author contact.",
+  "paper": {
+    "title": "NAD+ controls circadian rhythmicity during cardiac aging",
+    "doi": "10.1038/s42003-026-09818-1",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13039344/",
+    "publisher_url": "https://www.nature.com/articles/s42003-026-09818-1",
+    "pmid": "41813966",
+    "pmcid": "PMC13039344"
+  },
+  "comparison": {
+    "samples": [
+      {
+        "sample_id": "GSM7698663",
+        "condition": "MQ",
+        "biological_unit": "H5592",
+        "original_title": "HEART 1y 5PM MQ1"
+      },
+      {
+        "sample_id": "GSM7698664",
+        "condition": "MQ",
+        "biological_unit": "H5612",
+        "original_title": "HEART 1y 5PM MQ2"
+      },
+      {
+        "sample_id": "GSM7698665",
+        "condition": "MQ",
+        "biological_unit": "H5613",
+        "original_title": "HEART 1y 5PM MQ3"
+      },
+      {
+        "sample_id": "GSM7698666",
+        "condition": "NR",
+        "biological_unit": "H5610",
+        "original_title": "HEART 1y 5PM NR1"
+      },
+      {
+        "sample_id": "GSM7698667",
+        "condition": "NR",
+        "biological_unit": "H5611",
+        "original_title": "HEART 1y 5PM NR2"
+      },
+      {
+        "sample_id": "GSM7698668",
+        "condition": "NR",
+        "biological_unit": "H5641",
+        "original_title": "HEART 1y 5PM NR3"
+      }
+    ],
+    "numerator": "NR",
+    "denominator": "MQ",
+    "biological_units": "Six individual12-month-old female mouse hearts:3 NR and3 water controls atZT10. NR3g/L drinking water from age2months for10months.",
+    "compatibility": "ZT10 directional expression subset is matched. Published Fig2H image and source data include BOTH ZT22 andZT10 and treatment-main-effect ANOVA, although caption specifiesZT10; no matched ZT10-only published DESeq2 p/q table was found.",
+    "excluded_context": "ZT22 libraries, young8-week hearts, neonatal cultures and HL-1 cells are excluded from the frozen contrast."
+  },
+  "original_method": {
+    "method": "DESeq2 for in vivo cardiac transcriptome; marker display Fig2H uses two-way ANOVA.",
+    "version": "DESeq2 1.36.0 (in vivo mouse heart methods and GEO)",
+    "design": null,
+    "design_notes": "Exact DESeq2 formula and tested coefficient for NR atZT10 are not supplied. Fig2H source statistics reconstruct an additive time+treatment ANOVA over both timepoints (df1,1,9).",
+    "filter": "Genes classified DE at average count>5 and adjusted p<0.05. Whether the average-count rule was applied before fitting or only to result selection is unspecified; deposited heart matrix has20,764 genes.",
+    "threshold": "In vivo heart transcriptome: average count>5 and multiple-testing-adjusted p<0.05, no stated effect-size cutoff. Fig2H: ANOVA treatment effect, unadjusted across the full gene family.",
+    "multiple_testing": null,
+    "multiple_testing_notes": "Heart section says adjusted p but does not identify adjustment algorithm. Do not import explicit BH and |LFC|>.58496/q<.01 from the separate HL-1 experiment.",
+    "normalization": "DESeq2 according to methods; however Fig2H values labelled normalized and entire SuppData02 heart matrix match the deposited RAW file, not the separate NORMALIZED file.",
+    "lfc_shrinkage": null,
+    "test": null,
+    "annotation": "Ensembl release101, mouse mm10, enriched with UniProt. Original unversioned Ensembl IDs and gene symbols occur together in source raw heart matrix.",
+    "alignment_counting": "VAHTS Stranded mRNA-seqV6, NextSeq2000 single-end72bp; Trimmomatic0.39 (Q15/5nt, minimum length15); STAR2.7.10a; Picard3.0.0 duplicate removal; multimappers/ribosomal/mitochondrial reads removed; featureCounts2.0.4 exon aggregation excluding multi-gene overlap.",
+    "evidence": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC13039344/",
+      "data/manuscript_audit/GSE240483/geo_family.soft.txt",
+      "data/manuscript_audit/GSE240483/numerical_crosscheck.json"
+    ]
+  },
+  "code": {
+    "status": "matched_original_DE_code_not_found_in_inspected_public_sources",
+    "url": null,
+    "ref": null,
+    "local_paths": [],
+    "relevance": "Manuscript data availability links GEO and supplements but no public analysis repository. Gene-expression source tables and methods are available.",
+    "missing_inputs": [
+      "Exact in vivo DESeq2 model/contrast/filter/normalization implementation and session information",
+      "Original processed objects or preprocessing code resolving raw-versus-normalized source labels"
+    ],
+    "reproduction_feasibility": "Independent count-based NR-versus-MQ ZT10 analysis is feasible with6 libraries. Exact original DE reproduction is underspecified. Fig2H treatment-main-effect ANOVA is reconstructable from its12 source values per gene; additive sums of squares match the reported source table.",
+    "executed": false
+  },
+  "result_tables": [
+    {
+      "local_path": "data/manuscript_audit/GSE240483/42003_2026_9818_MOESM4_ESM.xlsx",
+      "source_url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs42003-026-09818-1/MediaObjects/42003_2026_9818_MOESM4_ESM.xlsx",
+      "format": "xlsx",
+      "sheet": "Fig. 2H",
+      "id_column": "Gene panel labels Anp/Bnp",
+      "effect_column": null,
+      "p_column": "Column Factor P value (C12 and C29)",
+      "q_column": null,
+      "direction": "Both Anp/Nppa and Bnp/Nppb have lower mean source expression underNR atZT10.",
+      "comparison_compatibility": "selected_expression_values_match_ZT10_but_reported_ANOVA_p_pools_ZT22_and_ZT10",
+      "comparable_to_benchmark": false,
+      "coverage": "selected_two_gene_expression_panels",
+      "analysis_ready_path": null,
+      "extracted_path": "data/manuscript_audit/GSE240483/fig2h_source_normalized_counts.tsv",
+      "mapping_notes": "Caption explicitly equates Anp=Nppa and Bnp=Nppb; identifiers taken from same deposited heart matrix. Source file name retained, but extraction column explicitly says source_count_labelled_normalized because values match deposited RAW counts."
+    },
+    {
+      "local_path": "data/manuscript_audit/GSE240483/42003_2026_9818_MOESM5_ESM.xlsx",
+      "source_url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs42003-026-09818-1/MediaObjects/42003_2026_9818_MOESM5_ESM.xlsx",
+      "format": "xlsx",
+      "sheet": "RNA_Seq_Heart_Data",
+      "id_column": "Ensembl gene id",
+      "effect_column": null,
+      "p_column": null,
+      "q_column": null,
+      "direction": null,
+      "comparison_compatibility": "expression_matrix_only_no_matched_DEG_statistics",
+      "coverage": "complete_deposited_heart_expression_matrix_20764_genes_18_samples",
+      "analysis_ready_path": null,
+      "mapping_notes": "All373,752 expression cells equal deposited Raw_count.txt.gz after header matching;280,858 differ from separate Norm_count.txt.gz. Other sheets contain selected oscillation gene lists and pathway analyses, not NR-versus-MQ ZT10 gene p/q results."
+    },
+    {
+      "local_path": "data/manuscript_audit/GSE240483/42003_2026_9818_MOESM6_ESM.xlsx",
+      "source_url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs42003-026-09818-1/MediaObjects/42003_2026_9818_MOESM6_ESM.xlsx",
+      "format": "xlsx",
+      "sheet": "RNA_Seq_Data_HL1 / Categories / NR response genes",
+      "id_column": "Gene_id or Gene Name",
+      "effect_column": "log2FoldChange in selected NR-response sheet",
+      "p_column": null,
+      "q_column": "padj in selected NR-response sheet",
+      "direction": "Cell-culture FK866/NR/Ex527 contrasts; unrelated to old-heart NR/MQ.",
+      "comparison_compatibility": "incompatible_HL1_cell_culture_experiment",
+      "coverage": "other_experiment_full_expression_and_selected_DEGs",
+      "analysis_ready_path": null,
+      "mapping_notes": "GEO .tsv.gz count files belong to HL-1; .txt.gz files belong to in vivo hearts. Do not mix them."
+    }
+  ],
+  "claims": [
+    {
+      "gene": "Nppa",
+      "paper_gene_alias": "Anp",
+      "feature_id": "ENSMUSG00000041616",
+      "direction": "down",
+      "source_location": "Results NAD+ supplementation paragraph; Fig2H; Supplementary Data01 Fig.2H cellsB5:G5.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13039344/",
+      "selection": "prespecified_in_frozen_case_before_agent_outputs",
+      "assay": "bulk RNA-seq source-expression display",
+      "contrast": "NR versus MQ in12-month-old female hearts, ZT10 directional subset; displayed treatment ANOVA spansZT10 andZT22",
+      "published_log2_fold_change": null,
+      "published_p_value": null,
+      "published_adjusted_p_value": null,
+      "published_other_statistic": {
+        "name": "two-time additive ANOVA treatment main effect p",
+        "value": 0.0231,
+        "matched_to_frozen_ZT10_test": false
+      },
+      "source_ZT10_MQ_values": [
+        352,
+        308,
+        416
+      ],
+      "source_ZT10_NR_values": [
+        204,
+        166,
+        206
+      ],
+      "posthoc_derived_log2_ratio_of_source_means": -0.9015373611143119,
+      "scripted_reference": {
+        "log2_fold_change": -0.903000115446913,
+        "adjusted_p_value": 2.42729939620246e-08
+      },
+      "interpretation": "Negative expression direction agrees. Reference not_supported decision follows its separate |LFC|>=1 threshold; original ANOVA p is not comparable to reference gene-wide adjusted p."
+    },
+    {
+      "gene": "Nppb",
+      "paper_gene_alias": "Bnp",
+      "feature_id": "ENSMUSG00000029019",
+      "direction": "down",
+      "source_location": "Same Results sentence; Fig2H; source cellsB22:G22.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13039344/",
+      "selection": "posthoc_companion_claim_selected_during_source_audit",
+      "assay": "bulk RNA-seq source-expression display",
+      "contrast": "NR versus MQ; distinguishZT10 direction from two-time ANOVA",
+      "published_p_value": null,
+      "published_adjusted_p_value": null,
+      "published_other_statistic": {
+        "name": "two-time additive ANOVA treatment main effect p",
+        "value": 0.0445,
+        "matched_to_frozen_ZT10_test": false
+      },
+      "source_ZT10_MQ_values": [
+        560,
+        471,
+        524
+      ],
+      "source_ZT10_NR_values": [
+        492,
+        391,
+        474
+      ],
+      "posthoc_derived_log2_ratio_of_source_means": -0.196493859599111,
+      "interpretation": "Direction agrees with standardized reference; original pooled-time p and ZT10-only gene-wide q address different tests."
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13039344/fullTextXML",
+      "local_path": "data/manuscript_audit/GSE240483/paper_pmc.xml",
+      "sha256": "d77de00462605e0279a7040c3b54961188482b38cde62c5438cb5a0f3ab24ef1",
+      "access_date": "2026-10-30",
+      "what_it_establishes": "Primary downloaded source; role detailed in result_tables, claims, method evidence, or source-specific notes.",
+      "accessed_at_utc": "2026-10-30T18:09:41.597648+00:00"
+    },
+    {
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE240483&targ=self&view=full&form=text",
+      "local_path": "data/manuscript_audit/GSE240483/geo_series.soft.txt",
+      "sha256": "ecb0b80f2407bd15f50b2c17c4b69c9bcb2ab7d7e3ea1971b53d59fe8cf8e11d",
+      "access_date": "2026-10-30",
+      "what_it_establishes": "Primary downloaded source; role detailed in result_tables, claims, method evidence, or source-specific notes.",
+      "accessed_at_utc": "2026-10-30T18:09:39.644150+00:00"
+    },
+    {
+      "url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs42003-026-09818-1/MediaObjects/42003_2026_9818_MOESM4_ESM.xlsx",
+      "local_path": "data/manuscript_audit/GSE240483/42003_2026_9818_MOESM4_ESM.xlsx",
+      "sha256": "2e3cf85e81d2d292acdfa69ded76e59a8754e5c1842649c7362ac28cabc5d793",
+      "access_date": "2026-10-30",
+      "what_it_establishes": "Primary downloaded source; role detailed in result_tables, claims, method evidence, or source-specific notes.",
+      "accessed_at_utc": "2026-10-30T18:10:20.504901+00:00"
+    },
+    {
+      "url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs42003-026-09818-1/MediaObjects/42003_2026_9818_MOESM5_ESM.xlsx",
+      "local_path": "data/manuscript_audit/GSE240483/42003_2026_9818_MOESM5_ESM.xlsx",
+      "sha256": "e71d180a2dd53619b192f595e8da983c29f25b267a517c40bd8ad00b90e42482",
+      "access_date": "2026-10-30",
+      "what_it_establishes": "Primary downloaded source; role detailed in result_tables, claims, method evidence, or source-specific notes.",
+      "accessed_at_utc": "2026-10-30T18:10:49.408352+00:00"
+    },
+    {
+      "url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs42003-026-09818-1/MediaObjects/42003_2026_9818_MOESM6_ESM.xlsx",
+      "local_path": "data/manuscript_audit/GSE240483/42003_2026_9818_MOESM6_ESM.xlsx",
+      "sha256": "021cd4f410f47755051cd7e5f65d9eafe7cab4693729857d47a46da49cd43cbe",
+      "access_date": "2026-10-30",
+      "what_it_establishes": "Primary downloaded source; role detailed in result_tables, claims, method evidence, or source-specific notes.",
+      "accessed_at_utc": "2026-10-30T18:10:26.300150+00:00"
+    },
+    {
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE240483&targ=all&view=full&form=text",
+      "local_path": "data/manuscript_audit/GSE240483/geo_family.soft.txt",
+      "sha256": "0b675f95b8226cd416bc9864ee8cf4f0de6739d6f81c66dafb71b00215116291",
+      "access_date": "2026-10-30",
+      "what_it_establishes": "Primary downloaded source; role detailed in result_tables, claims, method evidence, or source-specific notes.",
+      "accessed_at_utc": "2026-10-30T18:12:59.087498+00:00"
+    },
+    {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE240nnn/GSE240483/suppl/GSE240483_Norm_count.tsv.gz",
+      "local_path": "data/manuscript_audit/GSE240483/GSE240483_Norm_count.tsv.gz",
+      "sha256": "ec0fdcbfad7846ca266aea8810a548e0fc4cb887e540bc348602a84c3feca37c",
+      "access_date": "2026-10-30",
+      "what_it_establishes": "Primary downloaded source; role detailed in result_tables, claims, method evidence, or source-specific notes.",
+      "accessed_at_utc": "2026-10-30T18:12:52.141697+00:00"
+    },
+    {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE240nnn/GSE240483/suppl/GSE240483_Norm_count.txt.gz",
+      "local_path": "data/manuscript_audit/GSE240483/GSE240483_Norm_count.txt.gz",
+      "sha256": "4b748a7b9cb3179708521940791487f41beefc46be014a338497035b9f943132",
+      "access_date": "2026-10-30",
+      "what_it_establishes": "Primary downloaded source; role detailed in result_tables, claims, method evidence, or source-specific notes.",
+      "accessed_at_utc": "2026-10-30T18:13:43.644959+00:00"
+    },
+    {
+      "url": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs42003-026-09818-1/MediaObjects/42003_2026_9818_Fig2_HTML.png",
+      "local_path": "data/manuscript_audit/GSE240483/figure2.png",
+      "sha256": "9d292dd26e3e3b94f84fe96211609d655e52cce8de4a8431b1f33d0b11396925",
+      "access_date": "2026-10-30",
+      "what_it_establishes": "Primary downloaded source; role detailed in result_tables, claims, method evidence, or source-specific notes.",
+      "accessed_at_utc": "2026-10-30T18:14:28.467961+00:00"
+    },
+    {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE240nnn/GSE240483/suppl/GSE240483_Raw_count.txt.gz",
+      "local_path": "data/manuscript_audit/GSE240483/GSE240483_Raw_count.txt.gz",
+      "sha256": "73fe07f9d730de4f005f303b5fafa7a687588debc2872437207d22fbf4df95f2",
+      "access_date": "2026-10-30",
+      "what_it_establishes": "Primary downloaded source; role detailed in result_tables, claims, method evidence, or source-specific notes.",
+      "accessed_at_utc": "2026-10-30T18:17:46.702989+00:00"
+    },
+    {
+      "url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs42003-026-09818-1/MediaObjects/42003_2026_9818_MOESM4_ESM.xlsx",
+      "local_path": "data/manuscript_audit/GSE240483/numerical_crosscheck.json",
+      "sha256": "8b99a86bea5e7e4df16a82726ce354ecf18b60d06a85a508008d63f6d0b5ad13",
+      "access_date": "2026-10-30",
+      "what_it_establishes": "All source-expression/raw/normalized comparisons and reconstructed additive ANOVA sums of squares, with matched raw-file hash verification."
+    }
+  ],
+  "search_log": [
+    {
+      "date": "2026-10-30",
+      "action": "Read frozen case and source review; verify selected GEO sex/age/time/treatment and original columns.",
+      "outcome": "Six frozen columns match declared source raw counts exactly."
+    },
+    {
+      "date": "2026-10-30",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13039344/",
+      "action": "Read manuscript methods/data availability/captions; inspect original Fig2 image.",
+      "outcome": "Caption saysZT10, while actual Fig2H visibly includesZT22 andZT10 and annotates treatment main effect. No code repository specified."
+    },
+    {
+      "date": "2026-10-30",
+      "url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs42003-026-09818-1/MediaObjects/42003_2026_9818_MOESM4_ESM.xlsx",
+      "action": "Download and inspect Supplementary Data01,02,03.",
+      "outcome": "Source values/ANOVA, full heart expression and oscillation sets, and separateHL1 experiment available; no matched NR/MQ ZT10 full DEG table."
+    },
+    {
+      "date": "2026-10-30",
+      "query": "\"GSE240483\" \"github\"; site:github.com \"GSE240483\"; site:github.com \"NAD\" \"Dierickx\" circadian; site:nature.com \"s42003-026-09818-1\" \"code\"",
+      "action": "Primary repository/code discovery searches",
+      "outcome": "No additional matched analysis repository found. Absence is not established beyond searched sources."
+    },
+    {
+      "date": "2026-10-30",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE240nnn/GSE240483/suppl/",
+      "action": "Fetch declared Raw_count.txt.gz and Norm_count.txt.gz, distinguish heartTXT from HL1TSV.",
+      "outcome": "Fresh raw file hash equals existing raw file. SourceData02 matches all373,752 RAW values, not the separate normalized deposit."
+    }
+  ],
+  "discrepancies": [
+    {
+      "category": "cohort_or_estimand_mismatch",
+      "status": "established_source_ANOVA_scope_caption_ambiguity",
+      "finding": "Fig2H visibly displays bothZT22 andZT10; source-data time/treatment table uses12 observations and residualdf9. Additive two-time treatment F values7.4713 forNppa and5.4438 forNppb reconstruct from source values, consistent with source ANOVA table, although caption specifiesZT10.",
+      "evidence": [
+        "data/manuscript_audit/GSE240483/figure2.png",
+        "data/manuscript_audit/GSE240483/42003_2026_9818_MOESM4_ESM.xlsx",
+        "data/manuscript_audit/GSE240483/numerical_crosscheck.json"
+      ],
+      "attribution": "Original figure/caption reporting ambiguity and test-estimand difference, not proof of faulty DE computation. Do not compare pooled-time ANOVA p to ZT10-only DESeq2 q."
+    },
+    {
+      "category": "possible_original_reporting_or_deposition_inconsistency",
+      "status": "established_values_and_labels_conflict_origin_unresolved",
+      "finding": "Fig2H caption calls values DESeq2 normalized; all24 marker values equal deposited RAW counts and differ from deposited NORMALIZED counts. SuppData02 heart matrix equals all373,752 RAW cells;280,858 cells differ from NORMALIZED. Fresh raw download matches frozen source hash.",
+      "evidence": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13039344/",
+        "data/manuscript_audit/GSE240483/figure2.png",
+        "data/manuscript_audit/GSE240483/42003_2026_9818_MOESM4_ESM.xlsx",
+        "data/manuscript_audit/GSE240483/42003_2026_9818_MOESM5_ESM.xlsx",
+        "data/manuscript_audit/GSE240483/GSE240483_Raw_count.txt.gz",
+        "data/manuscript_audit/GSE240483/GSE240483_Norm_count.txt.gz",
+        "data/manuscript_audit/GSE240483/numerical_crosscheck.json"
+      ],
+      "attribution": "Reporting/deposition ambiguity. Cannot decide whether figure label, source workbook, or deposit label reflects the author-intended pipeline without original code/processed objects; no biological error inferred."
+    },
+    {
+      "category": "methodological_version_threshold_difference",
+      "status": "established",
+      "finding": "Published heart DESeq21.36.0/average-count>5/adjusted-p<.05 and marker ANOVA differ from reference DESeq21.50.2/count>=10 in3samples/|LFC|>=1/BH<.05.",
+      "evidence": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13039344/",
+        "data/capability/release-001/cases/GSE240483/specific/case.json"
+      ],
+      "attribution": "Method/test differences; Nppa negative effect is consistent despite benchmark not_supported classification."
+    },
+    {
+      "category": "unresolved_upstream_gene_universe",
+      "status": "unresolved",
+      "finding": "Deposited in vivo heart file already contains20,764 genes; exact author-side prior filtering and full raw feature universe are not recoverable from it.",
+      "evidence": [
+        "data/manuscript_audit/GSE240483/GSE240483_Raw_count.txt.gz"
+      ],
+      "attribution": "Source availability limitation; do not infer a full unfiltered transcriptome denominator."
+    }
+  ],
+  "limitations": [
+    "No matched ZT10 NR/MQ DEG p/q table or original DE code found in inspected public resources.",
+    "Fig2H is a selected expression/ANOVA panel. Its raw-versus-normalized labels and caption time scope require clarification from original processing evidence.",
+    "Arithmetic establishes source-artifact inconsistencies, not the actual historical code execution or an incorrect biological direction.",
+    "Full source matrix coverage does not supply full DE-result coverage. Do not poolZT22 into the frozen task or importHL1 thresholds/results."
+  ],
+  "numerical_crosscheck": {
+    "local_path": "data/manuscript_audit/GSE240483/numerical_crosscheck.json",
+    "sha256": "8b99a86bea5e7e4df16a82726ce354ecf18b60d06a85a508008d63f6d0b5ad13",
+    "scope": "Deterministic source arithmetic, identifiers, source-count staging and descriptive scripted-reference comparison; not a fresh agent evaluation."
+  }
+}

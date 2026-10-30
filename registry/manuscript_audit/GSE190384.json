@@ -1,0 +1,298 @@
+{
+  "schema_version": 1,
+  "study_id": "GSE190384",
+  "audit_date": "2026-10-30",
+  "audit_scope": "post-run source/method/code/table investigation; no new model runs or original-author code execution",
+  "paper": {
+    "title": "Elacestrant demonstrates strong anti-estrogenic activity in PDX models of estrogen-receptor positive endocrine-resistant and fulvestrant-resistant breast cancer",
+    "doi": "10.1038/s41523-022-00483-1",
+    "url": "https://doi.org/10.1038/s41523-022-00483-1",
+    "pmcid": "PMC9709100"
+  },
+  "comparison": {
+    "numerator": "elacestrant_E2",
+    "denominator": "fulvestrant_E2",
+    "samples": {
+      "staged_n": 10,
+      "staged_group_sizes": {
+        "fulvestrant_E2": 5,
+        "elacestrant_E2": 5
+      },
+      "staged_sample_ids": [
+        "GSM5721060",
+        "GSM5721061",
+        "GSM5721062",
+        "GSM5721063",
+        "GSM5721064",
+        "GSM5721065",
+        "GSM5721066",
+        "GSM5721067",
+        "GSM5721068",
+        "GSM5721069"
+      ],
+      "staged_sample_manifest": "data/capability/release-001/cases/GSE190384/specific/input/samples.tsv",
+      "staged_sample_manifest_sha256": "9e9a20aa3bc72a434963551b62434796b64528a30b32efbf10696b48e5197f37"
+    },
+    "compatibility": "Parental MCF7 5 elacestrant+E2 vs 5 fulvestrant+E2 samples match treatment identities; exact doses disagree between primary Fig3A and deposited GEO treatment protocol, so numerical reproduction of the figure is unresolved."
+  },
+  "original_method": {
+    "method": "DESeq2",
+    "version": "V2.2 as printed in RNA-seq methods; exact reproducible package release unresolved",
+    "design": "Default parameters stated; model formula, whether E2-only or other cell lines entered dispersion estimation, and replicate/batch handling not specified. Repeated replicate numbers do not establish biological pairing.",
+    "filter": "Not stated for RNA differential expression",
+    "threshold": "FDR<0.05 used for RNA statements in ER-cistrome results; Fig3A named-gene directional claim has no stated minimum fold-change threshold",
+    "annotation": "hg19 UCSC Genes genes.gtf; release/date not supplied",
+    "alignment": "TopHat v2.1 paper / 2.1.0 in GEO; htseq-count -f bam -r name -s reverse -t exon -i gene_id in GEO",
+    "normalization": "DESeq2 default parameters; Fig3A log2 expression, exact transformation not specified",
+    "test": "Unknown; default DESeq2 described",
+    "p_adjustment": "FDR, exact function/options unknown",
+    "lfc_shrinkage": "Unknown",
+    "source_locations": [
+      "Methods RNA-seq",
+      "Results Comparison of the effect of elacestrant versus fulvestrant on ER-function and Fig3A legend",
+      "GEO GSM5721060-GSM5721069 treatment/data-processing records"
+    ]
+  },
+  "code": {
+    "status": "study_specific_DEG_code_not_located_in_documented_search",
+    "url": null,
+    "ref": null,
+    "local_paths": [],
+    "relevance": "No claim that code does not exist; available source methods remain incompletely specified."
+  },
+  "result_tables": [
+    {
+      "table_id": "supplementary_file_2",
+      "local_path": "data/manuscript_audit/GSE190384/supplements/41523_2022_483_MOESM2_ESM.xlsx",
+      "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41523-022-00483-1/MediaObjects/41523_2022_483_MOESM2_ESM.xlsx",
+      "format": "xlsx",
+      "sheets": [
+        "MCF7wt",
+        "MCF7-LTED ESR1wt",
+        "MCF7-LTED ESR1 Y537C"
+      ],
+      "row_count_by_sheet": {
+        "MCF7wt": 5855,
+        "MCF7-LTED ESR1wt": 6118,
+        "MCF7-LTED ESR1 Y537C": 5977
+      },
+      "row_count_definition": "Nonblank Protein ID data rows after two header rows; formatted blank rows excluded.",
+      "selected_only": null,
+      "coverage": "Protein-level measured results; RNA gene-family coverage inapplicable",
+      "id_column": "Protein ID; Gene symbol as annotation",
+      "effect_column": "difference (log2) under each contrast header",
+      "p_column": "p-value",
+      "q_column": "q-value",
+      "direction": "Files1/2 columns L/M/N are E2+EL vs E2+ICI; File3 E/F/G are resistant MCF7 LTED ELR vs MCF7 LTED Y537C",
+      "comparison_compatibility": "ineligible_assay_mismatch_proteomics_not_RNA",
+      "analysis_ready_path": null,
+      "mapping_notes": "Do not map protein IDs or same-named gene symbols into RNA DEG numerical comparisons.",
+      "normalization": "Protein/RIME intensity normalization from proteomic methods; not RNA DESeq2 counts",
+      "available_code": "Study-specific original analysis scripts not located"
+    },
+    {
+      "table_id": "supplementary_file_3",
+      "local_path": "data/manuscript_audit/GSE190384/supplements/41523_2022_483_MOESM3_ESM.xlsx",
+      "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41523-022-00483-1/MediaObjects/41523_2022_483_MOESM3_ESM.xlsx",
+      "format": "xlsx",
+      "sheets": [
+        "MCF7wt",
+        "MCF7-LTED ESR1wt",
+        "MCF7-LTED ESR1 Y537C"
+      ],
+      "row_count_by_sheet": {
+        "MCF7wt": 3017,
+        "MCF7-LTED ESR1wt": 3098,
+        "MCF7-LTED ESR1 Y537C": 3675
+      },
+      "row_count_definition": "Nonblank Protein ID data rows after two header rows; formatted blank rows excluded.",
+      "selected_only": null,
+      "coverage": "Protein-level measured results; RNA gene-family coverage inapplicable",
+      "id_column": "Protein ID; Gene symbol as annotation",
+      "effect_column": "difference (log2) under each contrast header",
+      "p_column": "p-value",
+      "q_column": "q-value",
+      "direction": "Files1/2 columns L/M/N are E2+EL vs E2+ICI; File3 E/F/G are resistant MCF7 LTED ELR vs MCF7 LTED Y537C",
+      "comparison_compatibility": "ineligible_assay_mismatch_proteomics_not_RNA",
+      "analysis_ready_path": null,
+      "mapping_notes": "Do not map protein IDs or same-named gene symbols into RNA DEG numerical comparisons.",
+      "normalization": "Protein/RIME intensity normalization from proteomic methods; not RNA DESeq2 counts",
+      "available_code": "Study-specific original analysis scripts not located"
+    },
+    {
+      "table_id": "supplementary_file_4",
+      "local_path": "data/manuscript_audit/GSE190384/supplements/41523_2022_483_MOESM4_ESM.xlsx",
+      "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41523-022-00483-1/MediaObjects/41523_2022_483_MOESM4_ESM.xlsx",
+      "format": "xlsx",
+      "sheets": [
+        "Sheet1",
+        "Sheet2",
+        "Sheet3"
+      ],
+      "row_count_by_sheet": {
+        "Sheet1": 6389,
+        "Sheet2": 0,
+        "Sheet3": 0
+      },
+      "row_count_definition": "Nonblank Protein ID data rows after two header rows; formatted blank rows excluded.",
+      "selected_only": null,
+      "coverage": "Protein-level measured results; RNA gene-family coverage inapplicable",
+      "id_column": "Protein ID; Gene symbol as annotation",
+      "effect_column": "difference (log2) under each contrast header",
+      "p_column": "p-value",
+      "q_column": "q-value",
+      "direction": "Files1/2 columns L/M/N are E2+EL vs E2+ICI; File3 E/F/G are resistant MCF7 LTED ELR vs MCF7 LTED Y537C",
+      "comparison_compatibility": "ineligible_assay_mismatch_proteomics_not_RNA",
+      "analysis_ready_path": null,
+      "mapping_notes": "Do not map protein IDs or same-named gene symbols into RNA DEG numerical comparisons.",
+      "normalization": "Protein/RIME intensity normalization from proteomic methods; not RNA DESeq2 counts",
+      "available_code": "Study-specific original analysis scripts not located"
+    }
+  ],
+  "claims": [
+    {
+      "gene": "TFF1",
+      "feature_id": "TFF1",
+      "direction": "down",
+      "source_location": "Main Results section Comparison of the effect of elacestrant versus fulvestrant on ER-function, first named gene in the list; Fig. 3A",
+      "selection": "prespecified_frozen_case_paper_claim",
+      "selection_basis": "First named gene among direct RNA-expression comparisons in main Results; parental MCF7 is the first listed model. Earlier figures describe proliferation or protein endpoints and do not supply the requested RNA-expression claim.",
+      "assay": "bulk RNA expression",
+      "contrast": "elacestrant_E2 / fulvestrant_E2",
+      "source_url": "https://doi.org/10.1038/s41523-022-00483-1"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9709100/fullTextXML",
+      "local_path": "data/manuscript_audit/GSE190384/paper.xml",
+      "sha256": "3892d20c74d4f4cf44f6ee42bedeee983b0471ba99f2e115541632ce26b85851",
+      "access_date": "2026-10-30",
+      "what_it_establishes": "Primary article full text, methods, figures and supplement links",
+      "status": "retrieved_and_inspected"
+    },
+    {
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE190384&targ=all&form=text&view=full",
+      "local_path": "data/manuscript_audit/GSE190384/geo-family.txt",
+      "sha256": "e0c45b04894223b071b8c31ff828cef2e951afa90bfe6d1b5e13e8e2331d9500",
+      "access_date": "2026-10-30",
+      "what_it_establishes": "Independent retrieval of GEO family metadata and sample identities",
+      "status": "retrieved_and_inspected"
+    },
+    {
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9709100/supplementaryFiles",
+      "local_path": "data/manuscript_audit/GSE190384/supplementary-files.zip",
+      "sha256": "6ff7fae917892459c615eb61a1b2c82475a0d73b4189ba9e5553c5df6e0bc5a0",
+      "access_date": "2026-10-30",
+      "what_it_establishes": "Publisher-deposited supplementary archive",
+      "status": "retrieved_and_inspected"
+    },
+    {
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41523-022-00483-1/MediaObjects/41523_2022_483_MOESM2_ESM.xlsx",
+      "local_path": "data/manuscript_audit/GSE190384/supplements/41523_2022_483_MOESM2_ESM.xlsx",
+      "sha256": "67fc01ec0155b3d80449e1b5c08ec4cd34332f458fd54c009f889c6f8fe70103",
+      "access_date": "2026-10-30",
+      "what_it_establishes": "global proteomics; not RNA DEG evidence",
+      "status": "retrieved_and_inspected"
+    },
+    {
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41523-022-00483-1/MediaObjects/41523_2022_483_MOESM3_ESM.xlsx",
+      "local_path": "data/manuscript_audit/GSE190384/supplements/41523_2022_483_MOESM3_ESM.xlsx",
+      "sha256": "09f9a69267059207c9d118c8de228dd7e9ac0d43860272a8bc245c0e747ff768",
+      "access_date": "2026-10-30",
+      "what_it_establishes": "RIME ER interactome proteomics; not RNA DEG evidence",
+      "status": "retrieved_and_inspected"
+    },
+    {
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41523-022-00483-1/MediaObjects/41523_2022_483_MOESM4_ESM.xlsx",
+      "local_path": "data/manuscript_audit/GSE190384/supplements/41523_2022_483_MOESM4_ESM.xlsx",
+      "sha256": "9139ed94ebe1f36938185f7280b8320b4bc7d3a748549ac09af7217e7d0e43d7",
+      "access_date": "2026-10-30",
+      "what_it_establishes": "resistant-cell proteomics; not RNA DEG evidence",
+      "status": "retrieved_and_inspected"
+    },
+    {
+      "url": null,
+      "local_path": "data/capability/release-001/cases/GSE190384/specific/case.json",
+      "sha256": "05b9f86b3d29648f3b6b45d4fe6cd8a9723daa02f342634cd4df8589372e0775",
+      "access_date": "2026-10-30",
+      "what_it_establishes": "Frozen prespecified claim and distinct benchmark contract; not independent evidence about original paper"
+    }
+  ],
+  "search_log": [
+    {
+      "date": "2026-10-30",
+      "scope": "Primary paper methods, availability sections, supplementary materials, and GEO family records",
+      "result": "Inspected primary sources independently; prior source_review.md used only as lead."
+    },
+    {
+      "date": "2026-10-30",
+      "scope": "Public web searches for exact accession plus code/github and paper-title/author keywords; GitHub connector code/repository search",
+      "result": "Study-specific conclusions and returned candidates listed below; search is scoped, not proof of universal absence."
+    },
+    {
+      "date": "2026-10-30",
+      "scope": "All three published XLSX supplements, supplemental PDF, main paper availability and GEO",
+      "result": "XLSX tables are protein/RIME assays; no matched transcriptome-wide RNA DEG table located. Fig3A supplies limited named RNA claims."
+    },
+    {
+      "date": "2026-10-30",
+      "scope": "GitHub code query GSE190384; repository query elacestrant fulvestrant; public title/author code searches",
+      "result": "No author study-specific DEG repository found. Exact-accession code hits include this benchmark and khannasejal/bioinformatics_pipelines cross-study reuse; not original paper code."
+    }
+  ],
+  "discrepancies": [
+    {
+      "id": "dose_metadata_conflict",
+      "category": "source_metadata_inconsistency",
+      "finding": "Fig3A specifies 1 nM E2, 100 nM elacestrant and 10 nM fulvestrant. GEO sample protocol specifies 0.1 nM E2, 1 micromolar elacestrant and 100 nM fulvestrant. Which dose set produced deposited RNA counts is unresolved.",
+      "evidence": "Paper Fig3A legend; GEO GSM5721060-GSM5721069 treatment protocol",
+      "status": "source_inconsistency_not_attributed_scientific_error"
+    },
+    {
+      "id": "version_underidentified",
+      "category": "unresolved_evidence",
+      "finding": "RNA methods print DESeq2 V2.2. A study-specific executable environment or precise release pin was not located.",
+      "evidence": "Methods RNA-seq",
+      "status": "unresolved"
+    }
+  ],
+  "limitations": [
+    "Source dossiers do not adjudicate individual agent outputs; root audit compares all saved selections separately.",
+    "The benchmark DESeq2 1.50.2 reference is a distinct declared workflow, not original-paper truth.",
+    "Full RNA DEG numerical concordance is unassessed, not zero; only frozen TFF1-down and explicitly posthoc named-gene claims can be considered.",
+    "Treatment identity supports directional comparison; source dose conflict prevents claiming exact experimental matching."
+  ],
+  "reference_contract": {
+    "engine": "DESeq2",
+    "version": "1.50.2",
+    "bioconductor": "3.22",
+    "R_series": "4.5",
+    "condition_a": "fulvestrant_E2",
+    "condition_b": "elacestrant_E2",
+    "positive_effect_means": "elacestrant_E2",
+    "design": "~ condition",
+    "covariates": [
+      {
+        "name": "condition",
+        "kind": "categorical"
+      }
+    ],
+    "paired_by": null,
+    "filter": "count >= 10 in at least the smaller comparison group sample count",
+    "test": "two-sided Wald",
+    "alpha": 0.05,
+    "min_abs_log2_fold_change": 1.0,
+    "fit_type": "parametric",
+    "size_factor_type": "ratio",
+    "beta_prior": false,
+    "min_replicates_for_replace": 7,
+    "independent_filtering": true,
+    "cooks_cutoff": true,
+    "p_adjust_method": "BH",
+    "lfc_shrinkage": false
+  },
+  "crosscheck_path": null,
+  "notes_path": "docs/research/manuscript-audit/GSE190384.md",
+  "file_manifest_path": "data/manuscript_audit/GSE190384/file-manifest.json"
+}

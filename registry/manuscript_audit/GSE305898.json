@@ -1,0 +1,446 @@
+{
+  "schema_version": 1,
+  "study_id": "GSE305898",
+  "audit_date": "2026-10-30",
+  "audit_status": "source_dossier_complete_with_explicit_limitations",
+  "audit_scope": "Post-run manuscript/source audit; no new agent evaluation, no original author code execution, no new differential-expression fit, no author contact.",
+  "paper": {
+    "title": "Uncovering the transcriptional hallmarks of endothelial cell aging via integrated single-cell analysis",
+    "doi": "10.1038/s43587-026-01247-3",
+    "url": "https://www.nature.com/articles/s43587-026-01247-3",
+    "GEO_superseries": "GSE305900",
+    "GEO_subseries": "GSE305898",
+    "publication_date": "2026-10-23"
+  },
+  "comparison": {
+    "samples": [
+      {
+        "sample_id": "GSM9187162",
+        "condition": "early_control",
+        "biological_unit": "huvec_replicate_1",
+        "pair": "huvec_replicate_1",
+        "original_title": "HUVEC_early_1",
+        "source_batch": "replicate 1"
+      },
+      {
+        "sample_id": "GSM9187164",
+        "condition": "doxorubicin",
+        "biological_unit": "huvec_replicate_1",
+        "pair": "huvec_replicate_1",
+        "original_title": "HUVEC_early_dox_1",
+        "source_batch": "replicate 1"
+      },
+      {
+        "sample_id": "GSM9187165",
+        "condition": "early_control",
+        "biological_unit": "huvec_replicate_2",
+        "pair": "huvec_replicate_2",
+        "original_title": "HUVEC_early_2",
+        "source_batch": "replicate 2"
+      },
+      {
+        "sample_id": "GSM9187167",
+        "condition": "doxorubicin",
+        "biological_unit": "huvec_replicate_2",
+        "pair": "huvec_replicate_2",
+        "original_title": "HUVEC_early_dox_2",
+        "source_batch": "replicate 2"
+      },
+      {
+        "sample_id": "GSM9187168",
+        "condition": "early_control",
+        "biological_unit": "huvec_replicate_3",
+        "pair": "huvec_replicate_3",
+        "original_title": "HUVEC_early_3",
+        "source_batch": "replicate 3"
+      },
+      {
+        "sample_id": "GSM9187170",
+        "condition": "doxorubicin",
+        "biological_unit": "huvec_replicate_3",
+        "pair": "huvec_replicate_3",
+        "original_title": "HUVEC_early_dox_3",
+        "source_batch": "replicate 3"
+      }
+    ],
+    "numerator": "doxorubicin",
+    "denominator": "early_control",
+    "biological_units": "Three matched GEO replicate batches (1-3), each early/control and early/dox; passage5 for batch1 and passage4 for batches2-3.",
+    "compatibility": "Directional manuscript claim and Fig4d include doxorubicin cultures, but available numerical HUVEC DE table is early-versus-late passage. Fig4b includes5 early controls,2 middle,5 late and3 dox; frozen task restricts early controls to matched batches1-3.",
+    "pairing_evidence": "GEO explicitly provides matching replicate batch and passage fields. Manuscript says minimum3 independent donor pools for HUVEC experiments; exact donor-pool-to-GEO-batch crosswalk and original bulk DE design are not published.",
+    "excluded_context": "iPSC-derived iEC/iBEC, liver-EC, adult tissue atlas single-cell and pseudobulk analyses are different experiments."
+  },
+  "original_method": {
+    "method": "DESeq2; manuscript describes Wald tests and BH adjustment for bulk RNA-seq.",
+    "version": null,
+    "version_conflict": {
+      "manuscript": "DESeq2 1.42.1",
+      "GEO_selected_sample_processing": "DESeq2 1.46.0, Bioconductor3.20, R4.4.3"
+    },
+    "design": null,
+    "filter": null,
+    "normalization": null,
+    "lfc_shrinkage": null,
+    "threshold": null,
+    "threshold_notes": "Matched doxorubicin DEG cutoff not specified. HAECA_CDKN1A_analysis consumes an already-computed early-versus-late HUVEC table and selects baseMean>30, log2FC<-.35, padj<.05; that is not the dox model.",
+    "annotation": "basic GENCODE v46 (May2024), GRCh38/UCSC hg38; original versioned gene_id, gene_name and HGNC annotation are in the same raw count table.",
+    "alignment_counting": "QuantSeq3-prime RNA-seq; STAR2.7.11b; manuscript GenomicAlignments1.42.0 summarizeOverlaps Union mode, strand-specific gene orientation, exon aggregation, secondary/vendor-failed alignments excluded and UMI duplicates excluded when applicable.",
+    "multiple_testing": "BH per manuscript quantitative-statistics section; no matched bulk DE code obtained.",
+    "unknowns": [
+      "Exact cultured-HUVEC design formula and whether/how replicate batches entered it",
+      "Gene prefilter for this cultured-HUVEC fit",
+      "Normalization settings and any shrinkage",
+      "Which DESeq2 version generated each published processed output",
+      "Exact donor-pool-to-batch assignment"
+    ],
+    "evidence": [
+      "https://www.nature.com/articles/s43587-026-01247-3",
+      "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE305898&targ=all&view=full&form=text"
+    ]
+  },
+  "code": {
+    "status": "repository_available_matched_cultured_HUVEC_DE_code_not_found",
+    "url": "https://github.com/deRooijLab/HAECA",
+    "ref": "6310ed45f8433c963aa96083569a9e556002260c",
+    "local_paths": [
+      "data/manuscript_audit/GSE305898/code/HAECA_CDKN1A_analysis",
+      "data/manuscript_audit/GSE305898/code/HAECA_SenMayo_CellAge_analysis",
+      "data/manuscript_audit/GSE305898/code/README.md",
+      "data/manuscript_audit/GSE305898/code/scripts/08_deseq_tissues.R",
+      "data/manuscript_audit/GSE305898/code/scripts/07_bulk_tissues.R"
+    ],
+    "relevance": "README and scripts07/08 implement Seurat pseudobulk tissue aging comparisons. HAECA_CDKN1A_analysis reads a precomputed HUVEC_young_vs_aged.csv; it does not create the HUVEC DE fit. Do not apply its tissue design to cultured HUVECs.",
+    "search_evidence": "Complete recursive tree; repository code searches HUVEC (two matches, downstream analysis only) and dox (no matches).",
+    "missing_inputs": [
+      "Original cultured-HUVEC DE script and design/contrast metadata",
+      "Unambiguous donor-pool crosswalk and original result-generating package version"
+    ],
+    "reproduction_feasibility": "Raw counts and six matching GEO sample columns permit an independent DESeq2 analysis. An exact original dox contrast reproduction is not specified by the available repository; the frozen paired reference is a declared workflow, not proven author code.",
+    "executed": false
+  },
+  "result_tables": [
+    {
+      "local_path": "data/manuscript_audit/GSE305898/43587_2026_1247_MOESM8_ESM.xlsx",
+      "source_url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs43587-026-01247-3/MediaObjects/43587_2026_1247_MOESM8_ESM.xlsx",
+      "format": "xlsx",
+      "sheet": "HUVEC_earlyP_vs_lateP",
+      "id_column": "gene",
+      "effect_column": "log2FoldChange",
+      "p_column": "pvalue",
+      "q_column": "padj",
+      "direction": "Positive log2FoldChange means early passage enrichment; negative means late passage, explicitly stated in I2.",
+      "comparison_compatibility": "incompatible_early_vs_late_passage_not_dox_vs_early",
+      "comparable_to_benchmark": false,
+      "coverage": "full_available_early_vs_late_export_not_benchmark_contrast",
+      "n_rows": 10629,
+      "analysis_ready_path": null,
+      "extracted_path": "data/manuscript_audit/GSE305898/published_early_vs_late_INCOMPATIBLE.tsv",
+      "mapping_notes": "Original gene symbols retained. No unrequested symbol-to-ID remapping or sign reversal performed for an incompatible contrast."
+    },
+    {
+      "local_path": "data/manuscript_audit/GSE305898/43587_2026_1247_MOESM8_ESM.xlsx",
+      "source_url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs43587-026-01247-3/MediaObjects/43587_2026_1247_MOESM8_ESM.xlsx",
+      "format": "xlsx",
+      "sheet": "HUVEC_sign_senescenceGenes",
+      "id_column": "Gene",
+      "effect_column": "log2FoldChange",
+      "p_column": "pvalue",
+      "q_column": "padj",
+      "direction": "Early-versus-late passage; negative means late enriched.",
+      "comparison_compatibility": "incompatible_selected_subset_of_early_vs_late",
+      "coverage": "selected_senescence_genes",
+      "n_rows": 331,
+      "analysis_ready_path": null,
+      "mapping_notes": "Selected subset overlaps full early/late sheet; do not count as an additional matched comparison."
+    },
+    {
+      "local_path": "data/manuscript_audit/GSE305898/43587_2026_1247_MOESM12_ESM.xlsx",
+      "source_url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs43587-026-01247-3/MediaObjects/43587_2026_1247_MOESM12_ESM.xlsx",
+      "format": "xlsx",
+      "sheet": "Figure4c/f/i/j",
+      "id_column": null,
+      "effect_column": null,
+      "p_column": null,
+      "q_column": null,
+      "direction": null,
+      "comparison_compatibility": "no_Figure4d_dox_DEG_table_in_source_workbook",
+      "coverage": "selected_figure_source_data_other_quantities",
+      "analysis_ready_path": null,
+      "mapping_notes": "Workbook contains GO enrichment, imaging, iBEC and mouse-expression panels; it does not provide Fig4d heatmap matrix or dox DEG statistics."
+    },
+    {
+      "local_path": "data/raw/GSE305898/GSE305898_rnaseq_deseq_set_counts_raw.tsv.gz",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE305nnn/GSE305898/suppl/GSE305898_rnaseq_deseq_set_counts_raw.tsv.gz",
+      "format": "gzip_tsv",
+      "id_column": "gene_id",
+      "effect_column": null,
+      "p_column": null,
+      "q_column": null,
+      "direction": null,
+      "comparison_compatibility": "raw_counts_only",
+      "coverage": "63232_genes_25_libraries_9_annotation_fields",
+      "analysis_ready_path": null,
+      "mapping_notes": "Despite filename containing deseq, this file contains no DE effect/p/q columns."
+    }
+  ],
+  "claims": [
+    {
+      "gene": "CD44",
+      "feature_id": "ENSG00000026508.21",
+      "direction": "up",
+      "source_location": "Results: A transcriptome signature of endothelial senescence; Fig4d heatmap early/middle/late/dox columns.",
+      "source_url": "https://www.nature.com/articles/s43587-026-01247-3",
+      "selection": "prespecified_in_frozen_case_before_agent_outputs",
+      "assay": "bulk RNA-seq",
+      "contrast": "Doxorubicin-treated versus early-passage HUVECs (also claimed for late versus early)",
+      "published_log2_fold_change": null,
+      "published_p_value": null,
+      "published_adjusted_p_value": null,
+      "available_evidence": "Directional text and scaled-expression heatmap. Available CD44 early-versus-late numbers (-2.96714, q6.1686e-14) must not be assigned to dox.",
+      "scripted_reference": {
+        "log2_fold_change": 2.39798580817463,
+        "adjusted_p_value": 0.0417053917352538
+      }
+    },
+    {
+      "gene": "GDF15",
+      "feature_id": null,
+      "direction": "up",
+      "source_location": "Same Results sentence and Fig4d heatmap.",
+      "source_url": "https://www.nature.com/articles/s43587-026-01247-3",
+      "selection": "posthoc_companion_claim_selected_during_source_audit",
+      "assay": "bulk RNA-seq",
+      "contrast": "Late-passage and doxorubicin versus early-passage HUVECs",
+      "mapping_notes": "Symbol preserved; no exact ID mapping introduced because no matched dox numerical result table was obtained."
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.nature.com/articles/s43587-026-01247-3",
+      "local_path": "data/manuscript_audit/GSE305898/paper_publisher.html",
+      "sha256": "0c4986c87a8184a7f106eaa59b7a864b48be78872aec3731cf6df8bc872e1a0c",
+      "access_date": "2026-10-30",
+      "what_it_establishes": "Primary downloaded source; role detailed in result_tables, claims, method evidence, or source-specific notes.",
+      "accessed_at_utc": "2026-10-30T18:09:41.027672+00:00"
+    },
+    {
+      "url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs43587-026-01247-3/MediaObjects/43587_2026_1247_MOESM8_ESM.xlsx",
+      "local_path": "data/manuscript_audit/GSE305898/43587_2026_1247_MOESM8_ESM.xlsx",
+      "sha256": "bb680b3a7c8a0415cec6e4e39bbf42cd200b67496a845281343e4cecc3d29674",
+      "access_date": "2026-10-30",
+      "what_it_establishes": "Primary downloaded source; role detailed in result_tables, claims, method evidence, or source-specific notes.",
+      "accessed_at_utc": "2026-10-30T18:09:39.456495+00:00"
+    },
+    {
+      "url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs43587-026-01247-3/MediaObjects/43587_2026_1247_MOESM12_ESM.xlsx",
+      "local_path": "data/manuscript_audit/GSE305898/43587_2026_1247_MOESM12_ESM.xlsx",
+      "sha256": "a4cc410a8537933009fb5e32e2bc1610375356537e5fcadf7f36b2fb07b6e225",
+      "access_date": "2026-10-30",
+      "what_it_establishes": "Primary downloaded source; role detailed in result_tables, claims, method evidence, or source-specific notes.",
+      "accessed_at_utc": "2026-10-30T18:09:39.325025+00:00"
+    },
+    {
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE305898&targ=self&view=full&form=text",
+      "local_path": "data/manuscript_audit/GSE305898/geo_series.soft.txt",
+      "sha256": "06efbe0ece137d92f2535c913f1f75ed546bf4fd8ec17750085e770fe186fb3e",
+      "access_date": "2026-10-30",
+      "what_it_establishes": "Primary downloaded source; role detailed in result_tables, claims, method evidence, or source-specific notes.",
+      "accessed_at_utc": "2026-10-30T18:09:39.806508+00:00"
+    },
+    {
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43587-026-01247-3/MediaObjects/43587_2026_1247_MOESM1_ESM.pdf",
+      "local_path": "data/manuscript_audit/GSE305898/43587_2026_1247_MOESM1_ESM.pdf",
+      "sha256": "0dd88664d7f68300a36fe8ea6b49a94a6dd4fd522712064c9f81b61cea5bd4ad",
+      "access_date": "2026-10-30",
+      "what_it_establishes": "Primary downloaded source; role detailed in result_tables, claims, method evidence, or source-specific notes.",
+      "accessed_at_utc": "2026-10-30T18:10:18.079466+00:00"
+    },
+    {
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE305898&targ=all&view=full&form=text",
+      "local_path": "data/manuscript_audit/GSE305898/geo_family.soft.txt",
+      "sha256": "1d704e4a6b74e29bf3b81290fb2e79d928fcee86db61b33318ada120377ad9ad",
+      "access_date": "2026-10-30",
+      "what_it_establishes": "Primary downloaded source; role detailed in result_tables, claims, method evidence, or source-specific notes.",
+      "accessed_at_utc": "2026-10-30T18:13:01.360280+00:00"
+    },
+    {
+      "url": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs43587-026-01247-3/MediaObjects/43587_2026_1247_Fig4_HTML.png",
+      "local_path": "data/manuscript_audit/GSE305898/figure4.png",
+      "sha256": "52b08ab8d5281b7c6ed24bd9d9d7336f0b7ddd73fdae13214ec155b236e9f996",
+      "access_date": "2026-10-30",
+      "what_it_establishes": "Primary downloaded source; role detailed in result_tables, claims, method evidence, or source-specific notes.",
+      "accessed_at_utc": "2026-10-30T18:14:30.907658+00:00"
+    },
+    {
+      "url": "https://github.com/deRooijLab/HAECA/blob/6310ed45f8433c963aa96083569a9e556002260c/HAECA_CDKN1A_analysis",
+      "local_path": "data/manuscript_audit/GSE305898/code/HAECA_CDKN1A_analysis",
+      "sha256": "8c9d104ef5c8aa95917c82925fda17cabaf302f3efd4588a1dc7b9dcb6ac4512",
+      "access_date": "2026-10-30",
+      "what_it_establishes": "Exact author-repository blob inspected as text; not executed.",
+      "git_blob_sha": "f200ce90089560a8165ba1c2d88e2b959cea8876",
+      "git_blob_verified": true
+    },
+    {
+      "url": "https://github.com/deRooijLab/HAECA/blob/6310ed45f8433c963aa96083569a9e556002260c/HAECA_SenMayo_CellAge_analysis",
+      "local_path": "data/manuscript_audit/GSE305898/code/HAECA_SenMayo_CellAge_analysis",
+      "sha256": "02312ff2662631c13ed36ea2f1de2e5a9a54e36fec97ae21da37a5ef6a177b8f",
+      "access_date": "2026-10-30",
+      "what_it_establishes": "Exact author-repository blob inspected as text; not executed.",
+      "git_blob_sha": "1bef0c9b93e1c8cc3124833e4da9e292112bda6c",
+      "git_blob_verified": true
+    },
+    {
+      "url": "https://github.com/deRooijLab/HAECA/blob/6310ed45f8433c963aa96083569a9e556002260c/README.md",
+      "local_path": "data/manuscript_audit/GSE305898/code/README.md",
+      "sha256": "1f577535c794c28ccd47857afdc1a874284ff86c5e13bd05f4d9c8c8d213ccd9",
+      "access_date": "2026-10-30",
+      "what_it_establishes": "Exact author-repository blob inspected as text; not executed.",
+      "git_blob_sha": "c50c43152ffeda4ceb7c8a0e5bf5a1825c194846",
+      "git_blob_verified": true
+    },
+    {
+      "url": "https://github.com/deRooijLab/HAECA/blob/6310ed45f8433c963aa96083569a9e556002260c/scripts/08_deseq_tissues.R",
+      "local_path": "data/manuscript_audit/GSE305898/code/scripts/08_deseq_tissues.R",
+      "sha256": "a673bb87d2ffdfdc0bcdefebc09b1785f963a13777e6dbf751e66b0bbd4e43a8",
+      "access_date": "2026-10-30",
+      "what_it_establishes": "Exact author-repository blob inspected as text; not executed.",
+      "git_blob_sha": "010f498bf5f2433e0bf2dc81e7f91c38b5c831f9",
+      "git_blob_verified": true
+    },
+    {
+      "url": "https://github.com/deRooijLab/HAECA/blob/6310ed45f8433c963aa96083569a9e556002260c/scripts/07_bulk_tissues.R",
+      "local_path": "data/manuscript_audit/GSE305898/code/scripts/07_bulk_tissues.R",
+      "sha256": "b0756f96aa75ebedbb3c715b20911274d4c274521f814ab09f14b9195a3a27f3",
+      "access_date": "2026-10-30",
+      "what_it_establishes": "Exact author-repository blob inspected as text; not executed.",
+      "git_blob_sha": "2e777f2995f45f66ebaa22db8bac0b83f0118b31",
+      "git_blob_verified": true
+    },
+    {
+      "url": "https://github.com/deRooijLab/HAECA",
+      "local_path": "data/manuscript_audit/GSE305898/github_tree.json",
+      "sha256": "a87b7ff91e59affbad20495014e138d20b2c78085114dcc36cdbcfcca86d7ccf",
+      "access_date": "2026-10-30",
+      "what_it_establishes": "Repository contents and immutable commit identity as retrieved on the audit date."
+    },
+    {
+      "url": "https://github.com/deRooijLab/HAECA",
+      "local_path": "data/manuscript_audit/GSE305898/github_ref.json",
+      "sha256": "c0b14fb47880a4c22e602087cd8fa9fb235362a52b3d0f0dfaa4b4c760f4f3f7",
+      "access_date": "2026-10-30",
+      "what_it_establishes": "Repository contents and immutable commit identity as retrieved on the audit date."
+    },
+    {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE305nnn/GSE305898/suppl/GSE305898_rnaseq_deseq_set_counts_raw.tsv.gz",
+      "local_path": "data/raw/GSE305898/GSE305898_rnaseq_deseq_set_counts_raw.tsv.gz",
+      "sha256": "593958e728777ffbcca0f726e3a2c6db3947f03a22b4d7cf0c8845b7665515cb",
+      "access_date": "2026-10-30",
+      "what_it_establishes": "Original count/annotation file: no DE result columns and all six frozen columns match exactly.",
+      "provenance": "Existing primary download independently parsed and hashed."
+    },
+    {
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43587-026-01247-3/MediaObjects/43587_2026_1247_MOESM1_ESM.pdf",
+      "local_path": "data/manuscript_audit/GSE305898/43587_2026_1247_MOESM1_ESM.pdf",
+      "sha256": "0dd88664d7f68300a36fe8ea6b49a94a6dd4fd522712064c9f81b61cea5bd4ad",
+      "access_date": "2026-10-30",
+      "what_it_establishes": "Supplementary Methods PDF page14 / printed13 identifies ST6 HUVEC DE as early-versus-late passage; whole relevant page rendered and inspected."
+    },
+    {
+      "url": "https://github.com/deRooijLab/HAECA",
+      "local_path": "data/manuscript_audit/GSE305898/github_search.json",
+      "sha256": "ab2b19d7a8ecf1f7106f25e3c7addf43e7cd39f915c96c37ec4831bb282436f1",
+      "access_date": "2026-10-30",
+      "what_it_establishes": "Saved repository HUVEC and dox code-search results."
+    }
+  ],
+  "search_log": [
+    {
+      "date": "2026-10-30",
+      "action": "Read frozen source review/case and exact selected samples; inspect deposited raw header.",
+      "outcome": "Six selected columns match all frozen counts; raw source has only9 annotation and25 sample columns, no DEG values."
+    },
+    {
+      "date": "2026-10-30",
+      "url": "https://www.nature.com/articles/s43587-026-01247-3",
+      "action": "Read bulk methods, statistics, code availability and Fig4 caption/image.",
+      "outcome": "CD44 dox increase is directional. Fig4 includes5 early controls and3 dox; the frozen subset uses3 matching controls."
+    },
+    {
+      "date": "2026-10-30",
+      "url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs43587-026-01247-3/MediaObjects/43587_2026_1247_MOESM8_ESM.xlsx",
+      "action": "Inspect all ST6 worksheets and Source Data Fig4.",
+      "outcome": "Early/late HUVEC DE and unrelated iBEC/atlas tables available. No dox DE table found; ST6 legend confirms early/late scope."
+    },
+    {
+      "date": "2026-10-30",
+      "url": "https://github.com/deRooijLab/HAECA",
+      "action": "Retrieve full tree/ref and inspect README, bulk_tissues, deseq_tissues and senescence scripts; search HUVEC and dox.",
+      "outcome": "Pseudobulk source code available; matched cultured-HUVEC DE code not located. HUVEC hits consume a precomputed table; dox search empty."
+    },
+    {
+      "date": "2026-10-30",
+      "query": "\"GSE305898\" \"code\"; \"GSE305898\" \"doxorubicin\"",
+      "action": "Web discovery search",
+      "outcome": "No additional primary matched code/table located; non-primary index results not used."
+    },
+    {
+      "date": "2026-10-30",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE305898&targ=all&view=full&form=text",
+      "action": "Retrieve current GEO sample processing.",
+      "outcome": "Explicit DESeq2 1.46.0/R4.4.3 conflicts with manuscript1.42.1."
+    }
+  ],
+  "discrepancies": [
+    {
+      "category": "cohort_or_estimand_mismatch",
+      "status": "established",
+      "finding": "Available complete HUVEC DE export compares early versus late passage, not doxorubicin versus early. Its CD44 effect cannot be used as a quantitative benchmark for the dox task.",
+      "evidence": [
+        "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs43587-026-01247-3/MediaObjects/43587_2026_1247_MOESM8_ESM.xlsx",
+        "data/manuscript_audit/GSE305898/43587_2026_1247_MOESM1_ESM.pdf"
+      ],
+      "attribution": "Comparison availability limit, not agent error."
+    },
+    {
+      "category": "cohort_scope_difference",
+      "status": "established",
+      "finding": "Paper Fig4b includes5 early HUVEC controls; frozen dox task keeps3 controls sharing batches with3 dox libraries. Exact original dox-fit cohort/design remains unknown.",
+      "evidence": [
+        "https://www.nature.com/articles/s43587-026-01247-3#Fig4",
+        "data/manuscript_audit/GSE305898/geo_family.soft.txt"
+      ],
+      "attribution": "Potential cohort/design explanation; original fit not recoverable from figure alone."
+    },
+    {
+      "category": "method_version_provenance_inconsistency",
+      "status": "established_conflict_original_output_version_unresolved",
+      "finding": "Manuscript says DESeq2 1.42.1; selected GEO sample metadata says1.46.0 underR4.4.3/Bioconductor3.20.",
+      "evidence": [
+        "https://www.nature.com/articles/s43587-026-01247-3",
+        "data/manuscript_audit/GSE305898/selected_sample_metadata.json"
+      ],
+      "attribution": "Reporting/provenance ambiguity, not proof either numerical analysis is wrong."
+    },
+    {
+      "category": "unresolved_design_and_biological_unit_crosswalk",
+      "status": "unresolved",
+      "finding": "GEO supports matching replicate batches and paper specifies at least3 independent donor pools globally, but explicit pool-to-batch identities and cultured-HUVEC DE formula are missing.",
+      "evidence": [
+        "https://www.nature.com/articles/s43587-026-01247-3",
+        "data/manuscript_audit/GSE305898/selected_sample_metadata.json"
+      ],
+      "attribution": "Do not call libraries independent human donors or claim the original model was paired."
+    }
+  ],
+  "limitations": [
+    "No matched published genome-wide dox DEG table was located in inspected primary resources; coverage for benchmark claim is directional text/figure only.",
+    "A public paper repository is not evidence that this particular cultured-HUVEC DE implementation is available.",
+    "Unmatched early/late or atlas/iBEC results are retained as source evidence but excluded from quantitative dox agreement.",
+    "Original fit/version/filter and donor-pool assignments remain unknown; no original-paper numerical error established."
+  ],
+  "numerical_crosscheck": {
+    "local_path": "data/manuscript_audit/GSE305898/numerical_crosscheck.json",
+    "sha256": "245e0c3fccb68ef14b7b1837bb7779602fadfed3e02495d77246f1bb4775402a",
+    "scope": "Deterministic source arithmetic, identifiers, source-count staging and descriptive scripted-reference comparison; not a fresh agent evaluation."
+  }
+}

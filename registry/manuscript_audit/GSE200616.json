@@ -1,0 +1,312 @@
+{
+  "schema_version": 1,
+  "study_id": "GSE200616",
+  "audit_date": "2026-10-30",
+  "audit_scope": "post-run source/method/code/table investigation; no new model runs or original-author code execution",
+  "paper": {
+    "title": "BRCA mutational status shapes the stromal microenvironment of pancreatic cancer linking clusterin expression in cancer associated fibroblasts with HSF1 signaling",
+    "doi": "10.1038/s41467-022-34081-3",
+    "url": "https://doi.org/10.1038/s41467-022-34081-3",
+    "pmcid": "PMC9622893"
+  },
+  "comparison": {
+    "numerator": "KPC_shBrca2_CM",
+    "denominator": "KPC_shControl_CM",
+    "samples": {
+      "staged_n": 6,
+      "staged_group_sizes": {
+        "KPC_shBrca2_CM": 3,
+        "KPC_shControl_CM": 3
+      },
+      "staged_sample_ids": [
+        "GSM6039058",
+        "GSM6039059",
+        "GSM6039060",
+        "GSM6039061",
+        "GSM6039062",
+        "GSM6039063"
+      ],
+      "staged_sample_manifest": "data/capability/release-001/cases/GSE200616/specific/input/samples.tsv",
+      "staged_sample_manifest_sha256": "3721d383e1d4c3f924aea51868f5b075538cd48caecbec93e5db2abafd52265a",
+      "original_target_n": 6,
+      "original_figure_total_n": 8,
+      "original_growth_medium_n": 2,
+      "raw_matrix_column_n": 9,
+      "unmatched_raw_matrix_column": "Meirav_DMEM_3.raw; excluded from staged contrast and not represented among GEO eight samples or published eight expression columns"
+    },
+    "compatibility": "Target shBrca2-conditioned-medium vs shControl-conditioned-medium groups are the same three+three PSC domes. Publication selects genes from any of three pairwise comparisons including two growth-medium domes; benchmark stages only target six samples. Pairwise model formula and whether dispersion was estimated jointly are unspecified."
+  },
+  "original_method": {
+    "method": "DESeq2",
+    "version": null,
+    "design": "Likelihood-ratio test for paired comparisons is stated; exact full/reduced design formulas unknown. This wording does not establish biological pairing of distinct culture domes. Three pairwise contrasts carry separate basemean columns in supplement.",
+    "filter": "GEO: >=5 UMI-corrected reads in at least one sample. Published downstream selection: basemean>5, adjusted p<0.1, absolute log2FC>0.5 within the same comparison; union over NT/DMEM, BRCA/DMEM, BRCA/NT yields 1320 genes.",
+    "threshold": "Target-gene-specific lists additionally require concordant thresholds against the other CM and growth medium. Benchmark q<0.05 and |LFC|>=1 is different.",
+    "annotation": "Mus musculus mm10, GENCODE genes; exact annotation release not supplied. 3-prime regions 1000 bases upstream to 100 downstream of annotated end.",
+    "alignment": "MARS-seq/UTAP; Cutadapt; STAR 2.4.2a; htseq-count union; UMI corrected reads",
+    "normalization": "DESeq2 pipeline; source expression columns described as log2 normalized read counts",
+    "test": "Likelihood-ratio test as stated for mouse bulk data",
+    "p_adjustment": "FDR stated for PSC contrasts, exact implementation unknown. Nearby general DE methods mention FDRtool local FDR for human BRCA-mut/WT and also shBrca2 thresholds; applicability of FDRtool to PSC table is unresolved. Do not assert source q is BH.",
+    "lfc_shrinkage": "Unknown",
+    "R_versions": "3.6.0 and 4.0.0 (general statistical methods); DESeq2 release not specified in reporting summary",
+    "source_locations": [
+      "Methods Clustering and differential expression analysis for bulk RNA-seq of CAFs, PSCs, and KPCs (Par64-65)",
+      "Methods Differential expression analysis (Par58)",
+      "GEO data-processing records",
+      "Fig5a caption; Supplementary Data8 Readme and sheets1/6/7; Reporting Summary sequencing sample-size field"
+    ]
+  },
+  "code": {
+    "status": "study_specific_DEG_code_not_located_in_documented_search",
+    "url": null,
+    "ref": null,
+    "local_paths": [],
+    "relevance": "No claim that code does not exist; available source methods remain incompletely specified."
+  },
+  "result_tables": [
+    {
+      "table_id": "suppdata8_sheet1",
+      "local_path": "data/manuscript_audit/GSE200616/supplements/41467_2022_34081_MOESM11_ESM.xlsx",
+      "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-022-34081-3/MediaObjects/41467_2022_34081_MOESM11_ESM.xlsx",
+      "format": "xlsx",
+      "sheet": "1 .DE analysis",
+      "header_row": 1,
+      "row_count": 1320,
+      "selected_only": true,
+      "selection_scope": "Union of genes significant under at least one of three pairwise comparisons with threshold and basemean requirements; not all genes and not only target-contrast significant genes",
+      "coverage": "1320 exact symbols all match staged raw counts; 1317 finite target effect/p/q; 924 overlap benchmark tested family",
+      "id_column": "Row.names",
+      "effect_column": "l2fc BRCA_NT",
+      "p_column": "pvalue BRCA_NT",
+      "q_column": "p.adjust BRCA_NT",
+      "columns": [
+        "Row.names",
+        "cluster",
+        "BRCA_CM_1",
+        "BRCA_CM_2",
+        "BRCA_CM_3",
+        "NT_CM_1",
+        "NT_CM_2",
+        "NT_CM_3",
+        "DMEM_1",
+        "DMEM_2",
+        "pvalue NT_DMEM",
+        "p.adjust NT_DMEM",
+        "basemean NT_DMEM",
+        "l2fc NT_DMEM",
+        "pvalue BRCA_DMEM",
+        "p.adjust BRCA_DMEM",
+        "basemean BRCA_DMEM",
+        "l2fc BRCA_DMEM",
+        "pvalue BRCA_NT",
+        "p.adjust BRCA_NT",
+        "basemean BRCA_NT",
+        "l2fc BRCA_NT"
+      ],
+      "direction": "Original BRCA_NT effect is shControl/shBrca2. NEGATE once for benchmark shBrca2/shControl.",
+      "effect_multiplier": -1,
+      "comparison_compatibility": "matched_target_groups_descriptive_comparison_method_and_selection_differ",
+      "include_in_numeric_comparison": true,
+      "analysis_ready_path": "data/manuscript_audit/GSE200616/published_deg_analysis_ready.tsv",
+      "raw_extraction_path": "data/manuscript_audit/GSE200616/published_deg_original.tsv",
+      "mapping_notes": "Exact mouse gene symbols; no alias/version transformations; NA effect/p/q remain missing. Sheet6 A1 PSC shBRCA and A9 Clu with negative effect explicitly verify orientation; BRCA expression columns exceed NT for Clu. Do not negate p or q.",
+      "normalization": "DESeq2 gene effect; exact fit options and adjustment unknown",
+      "available_code": "Original study-specific DEG scripts not located; unrelated personal reproduction explicitly excluded",
+      "statistics": {
+        "n_rows": 1320,
+        "unique_ids": 1320,
+        "finite_effects": 1317,
+        "finite_q": 1317,
+        "matched_to_staged_counts": 1320,
+        "matched_to_reference": 924,
+        "absent_from_staged_counts": []
+      }
+    },
+    {
+      "table_id": "suppdata8_sheet6",
+      "local_path": "data/manuscript_audit/GSE200616/supplements/41467_2022_34081_MOESM11_ESM.xlsx",
+      "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-022-34081-3/MediaObjects/41467_2022_34081_MOESM11_ESM.xlsx",
+      "format": "xlsx",
+      "sheet": "6. DE BRCA_CM vs NT_CM",
+      "row_count": 141,
+      "selected_only": true,
+      "coverage": "31 PSC-shBRCA genes plus 110 PSC-shControl genes, side-by-side; selected subset of sheet1, not extra tests",
+      "id_column": "Gene symbol (A and D)",
+      "effect_column": "l2fc BRCA_NT (B and E)",
+      "p_column": null,
+      "q_column": null,
+      "direction": "Negative under PSC shBRCA heading; positive under PSC shControl heading",
+      "comparison_compatibility": "redundant_subset_used_to_verify_orientation",
+      "analysis_ready_path": null,
+      "mapping_notes": "Use sheet1 for exhaustive comparison, not duplicated sheet6 rows",
+      "normalization": "same reported effect as sheet1"
+    },
+    {
+      "table_id": "suppdata8_sheet7",
+      "local_path": "data/manuscript_audit/GSE200616/supplements/41467_2022_34081_MOESM11_ESM.xlsx",
+      "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-022-34081-3/MediaObjects/41467_2022_34081_MOESM11_ESM.xlsx",
+      "format": "xlsx",
+      "sheet": "7. Top20 DE",
+      "row_count": 40,
+      "selected_only": true,
+      "coverage": "20 genes for each CM treatment, normalized expression only; already represented in sheet1",
+      "id_column": "Unlabelled first column",
+      "effect_column": null,
+      "p_column": null,
+      "q_column": null,
+      "direction": "BRCA_1..3/NT_1..3/DMEM_1..2 expression columns",
+      "comparison_compatibility": "redundant_selected_expression_subset",
+      "analysis_ready_path": null,
+      "mapping_notes": "Not a separate DEG testing family",
+      "normalization": "log2 normalized counts according to Readme"
+    }
+  ],
+  "claims": [
+    {
+      "gene": "Clu",
+      "feature_id": "Clu",
+      "direction": "up",
+      "source_location": "Main Results section BRCA-deficient cancer cells induce a distinct transcriptional program in PSCs; Fig. 5a; referenced Supplementary Data 8",
+      "selection": "prespecified_frozen_case_paper_claim",
+      "selection_basis": "Clu is explicitly identified among genes preferentially upregulated in the relevant PSC contrast. Main paper human CAF/LCM comparisons are a different cohort and are not substituted for this mouse comparison.",
+      "assay": "bulk RNA expression",
+      "contrast": "KPC_shBrca2_CM / KPC_shControl_CM",
+      "source_url": "https://doi.org/10.1038/s41467-022-34081-3"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9622893/fullTextXML",
+      "local_path": "data/manuscript_audit/GSE200616/paper.xml",
+      "sha256": "0802d6aa3382a0a7d0259a92f5103a32d13da76fe818b61b3cc2df80a58624b7",
+      "access_date": "2026-10-30",
+      "what_it_establishes": "Primary article full text, methods, figures and supplement links",
+      "status": "retrieved_and_inspected"
+    },
+    {
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE200616&targ=all&form=text&view=full",
+      "local_path": "data/manuscript_audit/GSE200616/geo-family.txt",
+      "sha256": "192bc27df28b9e6709af47d6276fc54fd1df1e044dff3df29c29baa5bb3a2ce6",
+      "access_date": "2026-10-30",
+      "what_it_establishes": "Independent retrieval of GEO family metadata and sample identities",
+      "status": "retrieved_and_inspected"
+    },
+    {
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-022-34081-3/MediaObjects/41467_2022_34081_MOESM11_ESM.xlsx",
+      "local_path": "data/manuscript_audit/GSE200616/supplements/41467_2022_34081_MOESM11_ESM.xlsx",
+      "sha256": "3cb5af0a0ef9b8dcd94132779387627f6cfd49637afdaee81b643873291a7b1c",
+      "access_date": "2026-10-30",
+      "what_it_establishes": "Full available PSC selected-gene table and explicit orientation in sheet6 PSC shBRCA/PSC shControl",
+      "status": "retrieved_and_inspected"
+    },
+    {
+      "url": null,
+      "local_path": "data/capability/release-001/cases/GSE200616/specific/case.json",
+      "sha256": "0b03d5b701bc0602a16abc7d37fe16c57b9abd7e715f1d38d3cbedcde2544ec0",
+      "access_date": "2026-10-30",
+      "what_it_establishes": "Frozen prespecified claim and distinct benchmark contract; not independent evidence about original paper"
+    },
+    {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE200nnn/GSE200616/suppl/GSE200616_PSC_raw_counts.csv.gz",
+      "local_path": "data/raw/GSE200616/GSE200616_PSC_raw_counts.csv.gz",
+      "sha256": "9fbce36be8c9892f6dc9e46d4679804b9b7a172ecda46f3cd5f0c5485c63cf25",
+      "access_date": "2026-10-30",
+      "status": "existing_primary_download_inspected",
+      "what_it_establishes": "Nine raw matrix columns including extra DMEM_3; target staged groups exclude all DMEM"
+    },
+    {
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-022-34081-3/MediaObjects/41467_2022_34081_MOESM17_ESM.pdf",
+      "local_path": "data/manuscript_audit/GSE200616/supplements/41467_2022_34081_MOESM17_ESM.pdf",
+      "sha256": "07ae0edef0fb58f30138dfb9e1cb7f50ca5807cc4c8b2332a97360dc40996198",
+      "access_date": "2026-10-30",
+      "status": "cached_primary_supplement_inspected",
+      "what_it_establishes": "XFA reporting-summary sample-size and software fields; no DESeq2 release number"
+    }
+  ],
+  "search_log": [
+    {
+      "date": "2026-10-30",
+      "scope": "Primary paper methods, availability sections, supplementary materials, and GEO family records",
+      "result": "Inspected primary sources independently; prior source_review.md used only as lead."
+    },
+    {
+      "date": "2026-10-30",
+      "scope": "Public web searches for exact accession plus code/github and paper-title/author keywords; GitHub connector code/repository search",
+      "result": "Study-specific conclusions and returned candidates listed below; search is scoped, not proof of universal absence."
+    },
+    {
+      "date": "2026-10-30",
+      "scope": "GitHub exact GSE200616 and repository query BRCA stromal HSF1",
+      "result": "No original linked DEG code located. dgodin19/Mouse-analysis retrieved at c13037c6691229ffcd96990cfd08f293a918a160; README explicitly describes personal reproduction after learning from Biostars Handbook and uses GRCm39/Hisat2, so not original analysis code. Repository created 2024-11-24, after 2022 paper.",
+      "candidate_url": "https://github.com/dgodin19/Mouse-analysis",
+      "local_evidence": "data/manuscript_audit/GSE200616/nonoriginal-code-search/README-excerpt.txt"
+    },
+    {
+      "date": "2026-10-30",
+      "scope": "Publisher CDN and EPMC supplements",
+      "result": "Matched SuppData8 independently retrieved via publisher. Other retained supplements extracted from previously downloaded public archive; no claim that this is independent code evidence. EPMC whole supplement download timed out."
+    }
+  ],
+  "discrepancies": [
+    {
+      "id": "brca_nt_sign_label",
+      "category": "contrast_orientation_reconciliation",
+      "finding": "Column name BRCA_NT does not state numerator. Sheet6 explicitly identifies negative effects as PSC shBRCA-up, and Clu expression and main claim confirm it. Reversed once in analysis-ready table.",
+      "evidence": "SuppData8 sheet6 A1/B3/A9/B9; sheet1 Clu BRCA/NT expression; main Fig5a",
+      "status": "resolved_orientation_not_original_analysis_error"
+    },
+    {
+      "id": "extra_dmem_column",
+      "category": "source_metadata_inconsistency",
+      "finding": "Raw matrix includes a third DMEM column but GEO and publication use two DMEM domes. Target six-sample benchmark contrast excludes all DMEM, so this does not contaminate its target groups.",
+      "evidence": "Raw GSE200616_PSC_raw_counts.csv.gz; GEO eight samples; SuppData8 expression columns; Fig5a caption",
+      "status": "established_metadata_difference_exclusion_reason_unknown"
+    },
+    {
+      "id": "different_testing_selection",
+      "category": "methodological_version_threshold_difference",
+      "finding": "Original LRT/FDR selection at q<0.1 and |LFC|>0.5 plus basemean>5 differs from benchmark Wald/BH q<0.05 |LFC|>=1. For Postn paper-oriented LFC 1.36325,q=.0366088; reference 1.38855,q=.135425. A changed significance call alone does not show error.",
+      "evidence": "Methods Par64-65; SuppData8; reference-example-crosscheck.json",
+      "status": "established_protocol_difference"
+    }
+  ],
+  "limitations": [
+    "Source dossiers do not adjudicate individual agent outputs; root audit compares all saved selections separately.",
+    "The benchmark DESeq2 1.50.2 reference is a distinct declared workflow, not original-paper truth.",
+    "Original formula, reduced LRT model, exact DESeq2 version and q calculation are unavailable; cannot reproduce matched software behavior from saved prose alone.",
+    "Three-pairwise-union publication selection makes sensitivity/precision estimates against whole transcriptome invalid without denominators.",
+    "All genes beyond frozen Clu claim are posthoc published-table expansion."
+  ],
+  "reference_contract": {
+    "engine": "DESeq2",
+    "version": "1.50.2",
+    "bioconductor": "3.22",
+    "R_series": "4.5",
+    "condition_a": "KPC_shControl_CM",
+    "condition_b": "KPC_shBrca2_CM",
+    "positive_effect_means": "KPC_shBrca2_CM",
+    "design": "~ condition",
+    "covariates": [
+      {
+        "name": "condition",
+        "kind": "categorical"
+      }
+    ],
+    "paired_by": null,
+    "filter": "count >= 10 in at least the smaller comparison group sample count",
+    "test": "two-sided Wald",
+    "alpha": 0.05,
+    "min_abs_log2_fold_change": 1.0,
+    "fit_type": "parametric",
+    "size_factor_type": "ratio",
+    "beta_prior": false,
+    "min_replicates_for_replace": 7,
+    "independent_filtering": true,
+    "cooks_cutoff": true,
+    "p_adjust_method": "BH",
+    "lfc_shrinkage": false
+  },
+  "crosscheck_path": "data/manuscript_audit/GSE200616/reference-example-crosscheck.json",
+  "notes_path": "docs/research/manuscript-audit/GSE200616.md",
+  "file_manifest_path": "data/manuscript_audit/GSE200616/file-manifest.json"
+}

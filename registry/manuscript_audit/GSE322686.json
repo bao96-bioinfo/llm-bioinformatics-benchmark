@@ -1,0 +1,313 @@
+{
+  "schema_version": 1,
+  "study_id": "GSE322686",
+  "audit_date": "2026-10-30",
+  "audit_type": "postrun_original_manuscript_source_audit",
+  "paper": {
+    "title": "Longitudinal Multiomic and Spatial Transcriptomic Profiling of Lupus Nephritis Progression in a Murine Model",
+    "doi": "10.1093/jimmun/vkag100",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13338671/",
+    "pmcid": "PMC13338671",
+    "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE322686"
+  },
+  "comparison": {
+    "numerator": "30weeks",
+    "denominator": "10weeks",
+    "samples": [
+      {
+        "sample_id": "GSM9556866",
+        "condition": "10weeks",
+        "biological_unit": "GSM9556866",
+        "original_title": "NZBW_Kidney_10w_rep1"
+      },
+      {
+        "sample_id": "GSM9556867",
+        "condition": "10weeks",
+        "biological_unit": "GSM9556867",
+        "original_title": "NZBW_Kidney_10w_rep2"
+      },
+      {
+        "sample_id": "GSM9556868",
+        "condition": "10weeks",
+        "biological_unit": "GSM9556868",
+        "original_title": "NZBW_Kidney_10w_rep3"
+      },
+      {
+        "sample_id": "GSM9556872",
+        "condition": "30weeks",
+        "biological_unit": "GSM9556872",
+        "original_title": "NZBW_Kidney_30w_rep1"
+      },
+      {
+        "sample_id": "GSM9556873",
+        "condition": "30weeks",
+        "biological_unit": "GSM9556873",
+        "original_title": "NZBW_Kidney_30w_rep2"
+      },
+      {
+        "sample_id": "GSM9556874",
+        "condition": "30weeks",
+        "biological_unit": "GSM9556874",
+        "original_title": "NZBW_Kidney_30w_rep3"
+      }
+    ],
+    "n_samples": 6,
+    "compatibility": "30-week versus 10-week female NZB/W F1 kidney, three terminally collected independent mice per group. GEO also includes three 20-week bulk samples and four spatial sections. The published workbook carries all nine bulk rlog columns and a 30-versus-10 result block. Whether all nine bulk samples were used in the DE fit is not explicitly documented; the workbook is consistent with it. Benchmark uses only the six endpoint samples. Age and disease progression are inseparable."
+  },
+  "original_method": {
+    "method": "DESeq2",
+    "version": "1.40.2",
+    "design": "unknown exact formula and whether the 20-week samples contribute to normalization/dispersion; three time groups present in workbook",
+    "filter": "unknown low-expression rule; published result workbook exports 17,342 distinct gene-symbol rows",
+    "threshold": "Results describes upregulated log2FC>1 with adjusted P<0.05; Figure 1 caption states adjusted P<0.05 for plotted up/down genes, without stating the magnitude criterion.",
+    "annotation": "mm10/GRCm38; exact annotation release unknown; gene-symbol IDs",
+    "normalization": "DESeq2; rlog matrix exported; parameters not supplied",
+    "upstream": "bcl2fastq 2.20.0; STAR 2.7.8a default parameters; HTSeq 2.0.1",
+    "evidence": "Paper bulk RNA sequencing methods, first Results subsection and Figure 1; GEO processing fields; GSE322686_DeSeq2_metadata.xlsx"
+  },
+  "benchmark_method": {
+    "engine": "DESeq2",
+    "version": "1.50.2",
+    "bioconductor": "3.22",
+    "R_series": "4.5",
+    "condition_a": "10weeks",
+    "condition_b": "30weeks",
+    "positive_effect_means": "30weeks",
+    "design": "~ condition",
+    "covariates": [
+      {
+        "name": "condition",
+        "kind": "categorical"
+      }
+    ],
+    "paired_by": null,
+    "filter": "count >= 10 in at least the smaller comparison group sample count",
+    "test": "two-sided Wald",
+    "alpha": 0.05,
+    "min_abs_log2_fold_change": 1.0,
+    "fit_type": "parametric",
+    "size_factor_type": "ratio",
+    "beta_prior": false,
+    "min_replicates_for_replace": 7,
+    "independent_filtering": true,
+    "cooks_cutoff": true,
+    "p_adjust_method": "BH",
+    "lfc_shrinkage": false
+  },
+  "code": {
+    "status": "not_found_within_recorded_search_scope",
+    "url": null,
+    "ref": null,
+    "local_paths": [],
+    "relevance": "Main data statement points to GEO. GEO provides raw counts, rlog/DE workbook, and spatial files. Main paper and indexed accession search reveal no original DEG script. The code-like title DeSeq2_metadata.xlsx is a result workbook, not executable code or sample metadata.",
+    "original_DEG_code_retrieved": false,
+    "executed_external_code": false
+  },
+  "result_tables": [
+    {
+      "status": "retrieved_parsed",
+      "local_path": "data/raw/GSE322686/GSE322686_DeSeq2_metadata.xlsx",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE322nnn/GSE322686/suppl/GSE322686_DeSeq2_metadata.xlsx",
+      "format": "xlsx",
+      "sheet_or_section": "Sheet1",
+      "id_column": "Genes (A, row2 header)",
+      "effect_column": "log2FoldChange (L)",
+      "p_column": "pvalue (O)",
+      "q_column": "padj (P)",
+      "direction": "positive means 30weeks relative to 10weeks",
+      "comparison_compatibility": "same_named_pairwise_contrast_different_or_partly_unknown_fitting_specification",
+      "mapping_notes": "Extract rows3:17344, columns A,L,O,P. No ID transformation: exact original gene symbols. B:J are rlog expression, not raw counts. Published table excludes HTSeq counters.",
+      "coverage": "complete_exported_result_table",
+      "rows": 17342,
+      "analysis_ready_path": "data/manuscript_audit/GSE322686/published_comparison.tsv",
+      "analysis_ready_columns": {
+        "id": "feature_id",
+        "effect": "log2_fold_change",
+        "p": "p_value",
+        "q": "adjusted_p_value"
+      },
+      "sha256": "e5eae42d1145a53924943fcecde10291dfe042707edcbae34af14f5c064e8427",
+      "analysis_ready_sha256": "42d2ccc2db4cc059795160ec00fb47a1f3d05095be2135dbc75dd7f538cc8f55",
+      "selection": "posthoc_exhaustive_available_published_table",
+      "extraction_script": "data/manuscript_audit/GSE322686/extract_published_table.py"
+    }
+  ],
+  "claims": [
+    {
+      "feature_id": "Saa1",
+      "direction": "up",
+      "source_location": "First Results subsection, paragraph beginning Notably upregulated genes; bulk context and Fig1 comparison",
+      "selection_basis": "First explicitly named upregulated gene in first bulk Results subsection. Interpretation is terminal age/disease-stage association; no causal disease-only claim.",
+      "curation": "author-curated before agent outcomes; not independently adjudicated",
+      "reference_eligibility": "in_fitted_family",
+      "gene": "Saa1",
+      "selection": "frozen_paper_claim",
+      "assay": "bulk RNA-seq",
+      "contrast": "30weeks versus 10weeks"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE322686&targ=all&form=text&view=full",
+      "local_path": "data/raw/GSE322686/GSE322686_family.soft.txt",
+      "sha256": "55a52a58bb54b6f5c1575dc72c2a08b7ef155d33c7ed4cdcf2a4142a2ed10e0f",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "existing_local_reinspection",
+      "what_it_establishes": "metadata"
+    },
+    {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE322nnn/GSE322686/suppl/GSE322686_BulkRNA_rawcounts.txt.gz",
+      "local_path": "data/raw/GSE322686/GSE322686_BulkRNA_rawcounts.txt.gz",
+      "sha256": "9b59d0ea9c41361b34a95e790f9ba890c75e01114f7566711f8d201cf6d2405c",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "existing_local_reinspection",
+      "what_it_establishes": "counts"
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13338671/",
+      "local_path": "data/raw/GSE322686/PMC13338671_report.html",
+      "sha256": "88ee207506473217653229cde1d40dee7508da272ec382afdae5e3eace53b3c1",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "existing_local_reinspection",
+      "what_it_establishes": "Main original manuscript identity, methods, claims and availability"
+    },
+    {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE322nnn/GSE322686/suppl/GSE322686_DeSeq2_metadata.xlsx",
+      "local_path": "data/raw/GSE322686/GSE322686_DeSeq2_metadata.xlsx",
+      "sha256": "e5eae42d1145a53924943fcecde10291dfe042707edcbae34af14f5c064e8427",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "existing_local_reinspection",
+      "what_it_establishes": "Published 30-versus-10 DE output and nine-sample rlog matrix"
+    },
+    {
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13338671/supplementaryFiles",
+      "local_path": "data/manuscript_audit/GSE322686/supplementary_files.response",
+      "sha256": "3931efc0c3c05063fabefc5a960f4c1026dde1d9cb49f680abb83e63d0ac4191",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "fresh_network_retrieval",
+      "what_it_establishes": "Retrieved public source or recorded error response; inspect content_type/status",
+      "http_status": 200,
+      "content_type": null,
+      "provenance_path": "data/manuscript_audit/GSE322686/supplementary_files.response.provenance.json"
+    },
+    {
+      "url": null,
+      "local_path": "data/capability/release-001/cases/GSE322686/specific/case.json",
+      "sha256": "21adf1e32e36b8130b9869c2662af961ffe0b3ac8a511421ac4632ee2b8a9e89",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "frozen_benchmark_read_only",
+      "what_it_establishes": "Frozen claim and declared benchmark method"
+    },
+    {
+      "url": null,
+      "local_path": "data/capability/release-001/cases/GSE322686/specific/_reference/full_results.tsv",
+      "sha256": "f15ab6cfcc8e7f3318e92e885a8655c62bde34adb1db313a81fc2086e51ec086",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "frozen_benchmark_read_only",
+      "what_it_establishes": "Frozen standardized reference; not original truth"
+    },
+    {
+      "url": null,
+      "local_path": "data/capability/release-001/cases/GSE322686/specific/input/samples.tsv",
+      "sha256": "bb375760dcc1c83d2e37c7a5675ce7dd14056f56874167435042b7b20748e8a6",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "frozen_benchmark_read_only",
+      "what_it_establishes": "Frozen selected cohort and covariates"
+    },
+    {
+      "url": null,
+      "local_path": "data/capability/release-001/cases/GSE322686/specific/input/counts.tsv",
+      "sha256": "ea3f7b4d10dcc65ed3f7920d8c81d00fe6f15d4abc42fc13c61a2ac53f5a57da",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "frozen_benchmark_read_only",
+      "what_it_establishes": "Frozen staged input counts"
+    }
+  ],
+  "derived_evidence": [
+    {
+      "local_path": "data/manuscript_audit/GSE322686/htseq_summary_audit.json",
+      "sha256": "5a5a0ae213afb1cfdc1908c255e23633209a3292c0130506113ae18b1bf5edfa",
+      "role": "read_only_source_audit_evidence"
+    },
+    {
+      "local_path": "data/manuscript_audit/GSE322686/htseq_summary_reference_results.tsv",
+      "sha256": "880b7e7dd2b808555249739dc57f67eaec3701b6acbd3c556b34c538f838618a",
+      "role": "read_only_source_audit_evidence"
+    },
+    {
+      "local_path": "data/manuscript_audit/GSE322686/htseq_summary_rows.tsv",
+      "sha256": "8920c96465bbd146b5200304c3805338355912dd8d4527c0a2af09a2003c305c",
+      "role": "read_only_source_audit_evidence"
+    },
+    {
+      "local_path": "data/manuscript_audit/GSE322686/reference_comparison_summary.json",
+      "sha256": "8e990a482be306b7c89fd957f2e226eace9776c1ef4e9f913e3418ad09446770",
+      "role": "read_only_source_audit_evidence"
+    }
+  ],
+  "search_log": [
+    {
+      "date": "2026-10-30",
+      "scope": "Frozen specific case, reference source_review, staged inputs and config sources; existingdata/raw original papers/GEO/supplements inspected",
+      "result": "Cohort, contrast and benchmark assumptions recorded separately from original specification"
+    },
+    {
+      "date": "2026-10-30",
+      "scope": "GitHub connector code search",
+      "query": "GSE322686",
+      "topn": 30,
+      "evidence_path": "data/manuscript_audit/GSE322686/github_accession_search_complete.json",
+      "result": "No originating study-specific DEG script identified among returned indexed results; benchmark repository hits are not original-paper code"
+    },
+    {
+      "date": "2026-10-30",
+      "scope": "Primary manuscript methods/data availability and linked GEO supplement inventory",
+      "result": "Main data statement points to GEO. GEO provides raw counts, rlog/DE workbook, and spatial files. Main paper and indexed accession search reveal no original DEG script. The code-like title DeSeq2_metadata.xlsx is a result workbook, not executable code or sample metadata."
+    },
+    {
+      "date": "2026-10-30",
+      "scope": "public source retrieval",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13338671/supplementaryFiles",
+      "http_status": 200,
+      "content_type": null,
+      "bytes": null,
+      "error": null,
+      "evidence_path": "data/manuscript_audit/GSE322686/supplementary_files.response.provenance.json"
+    }
+  ],
+  "discrepancies": [
+    {
+      "category": "benchmark_data_staging_annotation_error",
+      "status": "established",
+      "finding": "Five HTSeq assignment-summary rows occur in frozen counts, and three nonzero counters (__no_feature, __ambiguous, __alignment_not_unique) occur in the fitted reference. They are not genes. They are the only three reference IDs not present in the published gene table. Excluding them is not an agent error merely because it departs from the frozen reference.",
+      "evidence": "htseq_summary_rows.tsv; htseq_summary_reference_results.tsv; published table; reference TSV"
+    },
+    {
+      "category": "method_version_filter_threshold_difference",
+      "status": "established",
+      "finding": "Published DESeq2 1.40.2 and 17,342 exported genes differ from benchmark DESeq2 1.50.2, explicit count filter, and 15,661 fitted rows including three counters. No original code establishes otherwise matched settings.",
+      "evidence": "GEO; paper; workbook; case contract"
+    },
+    {
+      "category": "cohort_or_estimand_mismatch",
+      "status": "candidate_explanation",
+      "finding": "Nine rlog sample columns (10/20/30 weeks) and one 30-versus-10 DE block are exported. Use of all nine samples for dispersion estimation is plausible, but cannot be asserted as fact without code. The benchmark uses six endpoint samples.",
+      "evidence": "Workbook Sheet1 A:P and header rows 1-2"
+    },
+    {
+      "category": "published_reference_numerical_difference",
+      "status": "descriptive",
+      "finding": "Saa1: paper log2FC 6.93218395604558, adjusted P 1.83188668631517e-08; reference log2FC 6.9166588240765, adjusted P 3.05007007695629e-10. Both support the frozen direction. Differences do not establish an original error.",
+      "evidence": "Published row Saa1; frozen reference row Saa1"
+    }
+  ],
+  "limitations": [
+    "Original design, low-count rule, full fitted cohort, exact annotation release, and original DEG script remain unknown.",
+    "The supplementary PDF could not be retrieved through prior PMC attempts or the current Europe PMC supplement API (not in OA service).",
+    "The endpoint is a cross-sectional age/stage association; an age-independent disease effect is not identifiable.",
+    "Frozen counts/reference were not repaired. Counter inclusion can affect computation, but its numerical effect was not isolated by a matched refit in this source audit."
+  ],
+  "summary": "The published workbook contains usable full DE output for the exact endpoint contrast. It also reveals a concrete benchmark feature-universe error: three HTSeq assignment counters were fitted by the frozen reference, although the original published table excludes them. The biological-gene effect estimates are otherwise very close, while fitting cohort and filtering remain incompletely specified.",
+  "reference_comparison_summary_path": "data/manuscript_audit/GSE322686/reference_comparison_summary.json",
+  "attribution_rule": "Published mismatch is not automatically an agent or original-paper error. Exact matched inputs/methods are needed to locate computational failure. Original scores and frozen artifacts are unchanged."
+}

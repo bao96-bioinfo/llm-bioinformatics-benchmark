@@ -1,0 +1,519 @@
+{
+  "schema_version": 1,
+  "study_id": "GSE96566",
+  "audit_date": "2026-10-30",
+  "audit_type": "postrun_original_manuscript_source_audit",
+  "paper": {
+    "title": "BET bromodomain inhibition suppresses innate inflammatory and profibrotic transcriptional networks in heart failure",
+    "doi": "10.1126/scitranslmed.aah5084",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5544253/",
+    "pmcid": "PMC5544253",
+    "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE96566"
+  },
+  "comparison": {
+    "numerator": "TAC_JQ1",
+    "denominator": "TAC_veh",
+    "samples": [
+      {
+        "sample_id": "GSM2535624",
+        "condition": "TAC_veh",
+        "biological_unit": "GSM2535624",
+        "original_title": "mus_heart_TAC_veh_1"
+      },
+      {
+        "sample_id": "GSM2535625",
+        "condition": "TAC_veh",
+        "biological_unit": "GSM2535625",
+        "original_title": "mus_heart_TAC_veh_2"
+      },
+      {
+        "sample_id": "GSM2535626",
+        "condition": "TAC_veh",
+        "biological_unit": "GSM2535626",
+        "original_title": "mus_heart_TAC_veh_3"
+      },
+      {
+        "sample_id": "GSM2535627",
+        "condition": "TAC_JQ1",
+        "biological_unit": "GSM2535627",
+        "original_title": "mus_heart_TAC_JQ1_1"
+      },
+      {
+        "sample_id": "GSM2535628",
+        "condition": "TAC_JQ1",
+        "biological_unit": "GSM2535628",
+        "original_title": "mus_heart_TAC_JQ1_2"
+      },
+      {
+        "sample_id": "GSM2535629",
+        "condition": "TAC_JQ1",
+        "biological_unit": "GSM2535629",
+        "original_title": "mus_heart_TAC_JQ1_3"
+      }
+    ],
+    "n_samples": 6,
+    "compatibility": "TAC-JQ1 versus TAC-vehicle mouse LV, three independent male C57BL/6J mice/group, derived from mouse SubSeries GSE96561 of SuperSeries GSE96566. Original paper also analyzes sham, MI and human iPSC-CMs. The frozen six TAC columns exactly match the public MI_TAC count file, but that deposited file has nonzero values only on chr8. Nppb on chr4 is therefore unassessable in this benchmark."
+  },
+  "original_method": {
+    "method": "DESeq (original DESeq, not DESeq2)",
+    "version": "1.25.0",
+    "design": "unknown exact formula and dispersion sharing across sham/TAC/MI/treatment groups; selected paper contrast TAC-JQ1 versus TAC-vehicle",
+    "filter": "unknown count-filter rule; deposited MI_TAC matrix contains 38,534 loci but 1,212 nonzero rows across 15 samples, all chr8",
+    "threshold": "Figure 3B: at least 2-fold change and BH FDR<0.05 for stress-related DEGs; Figure 3C JQ1 effects are displayed for stress-induced genes. Exact all-contrast selection code unknown.",
+    "annotation": "mm10; modified GENCODE vM4 excluding ENSMUSG00000092329/Gm20388 to avoid loss of Acta1 and other chr8 transcripts; deposited features are XLOC locus IDs with gene/locus columns, not stable Ensembl IDs",
+    "normalization": "DESeq for differential expression; RPKM/log2/row-normalization used for heatmaps, not the deposited raw count analysis",
+    "upstream": "fastq-mcf; TopHat2.0.13; featureCounts, version unspecified",
+    "evidence": "Paper RNA-seq methods and Figure3; GEO GSE96561; raw files and fresh-download hash"
+  },
+  "benchmark_method": {
+    "engine": "DESeq2",
+    "version": "1.50.2",
+    "bioconductor": "3.22",
+    "R_series": "4.5",
+    "condition_a": "TAC_veh",
+    "condition_b": "TAC_JQ1",
+    "positive_effect_means": "TAC_JQ1",
+    "design": "~ condition",
+    "covariates": [
+      {
+        "name": "condition",
+        "kind": "categorical"
+      }
+    ],
+    "paired_by": null,
+    "filter": "count >= 10 in at least the smaller comparison group sample count",
+    "test": "two-sided Wald",
+    "alpha": 0.05,
+    "min_abs_log2_fold_change": 1.0,
+    "fit_type": "parametric",
+    "size_factor_type": "ratio",
+    "beta_prior": false,
+    "min_replicates_for_replace": 7,
+    "independent_filtering": true,
+    "cooks_cutoff": true,
+    "p_adjust_method": "BH",
+    "lfc_shrinkage": false
+  },
+  "code": {
+    "status": "not_found_within_recorded_search_scope",
+    "url": null,
+    "ref": null,
+    "local_paths": [],
+    "relevance": "Paper provides software references and GEO deposition, but no study-specific DESeq script. Searches of GSE96566/GSE96561 return benchmark, secondary indexing/reanalysis or article text, not the originating analysis code.",
+    "original_DEG_code_retrieved": false,
+    "executed_external_code": false
+  },
+  "result_tables": [
+    {
+      "status": "known_published_but_inaccessible",
+      "local_path": null,
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5544253/bin/NIHMS882977-supplement-Supplemental_Table_2.xlsx",
+      "format": "xlsx",
+      "id_column": null,
+      "effect_column": null,
+      "p_column": null,
+      "q_column": null,
+      "direction": "TAC-JQ1 versus TAC-vehicle is described by Figure3C; actual workbook columns uninspected",
+      "comparison_compatibility": "not_assessable_without_table_bytes_and_input_coverage_resolution",
+      "mapping_notes": "Paper describes TableS2 as normalized expression and differential calls for sham/TAC/JQ1. Do not use XLOC IDs across separately deposited files without locus crosswalk.",
+      "coverage": "unknown_until_retrieved",
+      "analysis_ready_path": null
+    }
+  ],
+  "claims": [
+    {
+      "feature_id": "XLOC_022903",
+      "direction": "down",
+      "source_location": "Figure3C left TAC plot, named Nppb red stress induction and blue JQ1 reversal; accompanying RNA-seq Results and caption",
+      "selection_basis": "First named RNA-seq callout when reading Figure3C upper-to-lower; source figure archived and visually checked. Earlier Figure1I is qPCR, not counted as RNA-seq evidence.",
+      "curation": "author-curated before agent outcomes; not independently adjudicated",
+      "reference_eligibility": "filtered_out",
+      "gene": "Nppb",
+      "selection": "frozen_paper_claim",
+      "assay": "bulk RNA-seq",
+      "contrast": "TAC_JQ1 versus TAC_veh"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE96566",
+      "local_path": "data/raw/GSE96566/GSE96566_family.soft.txt",
+      "sha256": "4d0f551fe3e40abf6a8c918a96a86bccdc167163af95957608bde179f32e7c07",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "existing_local_reinspection",
+      "what_it_establishes": "metadata"
+    },
+    {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE96nnn/GSE96561/suppl/GSE96561_MI_TAC_raw_counts.txt.gz",
+      "local_path": "data/raw/GSE96566/GSE96561_MI_TAC_raw_counts.txt.gz",
+      "sha256": "132416bd815ac7f03e5aff33c03861c42181965db57c9d7415c2f1c4ea1f0e1d",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "existing_local_reinspection",
+      "what_it_establishes": "counts"
+    },
+    {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE96nnn/GSE96561/suppl/GSE96561_MI_TAC_raw_counts.txt.gz",
+      "local_path": "data/raw/GSE96566/derived_annotation.tsv",
+      "sha256": "721e430abf482ad64c555b027ba500cdf42bc2cca4d6ca1009c1801de3c30699",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "existing_local_reinspection",
+      "what_it_establishes": "annotation"
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5544253/",
+      "local_path": "data/raw/GSE96566/PMC5544253.html",
+      "sha256": "9c31281f3c67629a98f6eb06d470e4ebf0a608099305197f2a80e39b13a9697d",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "existing_local_reinspection",
+      "what_it_establishes": "Main original manuscript identity, methods, claims and availability"
+    },
+    {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE96nnn/GSE96561/suppl/GSE96561_Sham_raw_counts.txt.gz",
+      "local_path": "data/raw/GSE96566/GSE96561_Sham_raw_counts.txt.gz",
+      "sha256": "e01531b5c363ddf36ac620411b2a7fdc646ad1b4b4da332e45f82a0e4d94ebba",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "existing_local_reinspection",
+      "what_it_establishes": "Independent sham-only matrix for locus identity check; incompatible contrast"
+    },
+    {
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE96561&targ=self&form=text&view=full",
+      "local_path": "data/raw/GSE96566/GSE96561_series.soft.txt",
+      "sha256": "218a59240fe7cd366cbb0e5c458e0bffa60755bfb8d02a47d413611314ecc586",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "existing_local_reinspection",
+      "what_it_establishes": "Mouse SubSeries identity, sample naming, processed-file inventory"
+    },
+    {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE96nnn/GSE96561/suppl/GSE96561_MI_TAC_raw_counts.txt.gz",
+      "local_path": "data/manuscript_audit/GSE96566/GSE96561_MI_TAC_raw_counts.fresh.txt.gz",
+      "sha256": "132416bd815ac7f03e5aff33c03861c42181965db57c9d7415c2f1c4ea1f0e1d",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "fresh_network_retrieval",
+      "what_it_establishes": "Retrieved public source or recorded error response; inspect content_type/status",
+      "http_status": 200,
+      "content_type": "application/x-gzip",
+      "provenance_path": "data/manuscript_audit/GSE96566/GSE96561_MI_TAC_raw_counts.fresh.txt.gz.provenance.json"
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5544253/bin/NIHMS882977-supplement-Supplemental_Table_1.xlsx",
+      "local_path": "data/manuscript_audit/GSE96566/Supplemental_Table_1.download",
+      "sha256": "c996c0469ef05ff6fdd1f7cefbc3f7e109bb21969de42fcf591498a828a7ad5f",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "fresh_network_retrieval",
+      "what_it_establishes": "Retrieved public source or recorded error response; inspect content_type/status",
+      "http_status": 403,
+      "content_type": "text/html; charset=UTF-8",
+      "provenance_path": "data/manuscript_audit/GSE96566/Supplemental_Table_1.download.provenance.json"
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/instance/5544253/bin/NIHMS882977-supplement-Supplemental_Table_1.xlsx",
+      "local_path": "data/manuscript_audit/GSE96566/Supplemental_Table_1_instance.download",
+      "sha256": "c996c0469ef05ff6fdd1f7cefbc3f7e109bb21969de42fcf591498a828a7ad5f",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "fresh_network_retrieval",
+      "what_it_establishes": "Retrieved public source or recorded error response; inspect content_type/status",
+      "http_status": 403,
+      "content_type": "text/html; charset=UTF-8",
+      "provenance_path": "data/manuscript_audit/GSE96566/Supplemental_Table_1_instance.download.provenance.json"
+    },
+    {
+      "url": "https://europepmc.org/articles/PMC5544253/bin/NIHMS882977-supplement-Supplemental_Table_2.xlsx",
+      "local_path": "data/manuscript_audit/GSE96566/Supplemental_Table_2.europepmc",
+      "sha256": "485553184d0e6ee2581b5a4a1c4e9d06ef7749326c9d27386238911f5413faa9",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "fresh_network_retrieval",
+      "what_it_establishes": "Retrieved public source or recorded error response; inspect content_type/status",
+      "http_status": 403,
+      "content_type": "text/html; charset=UTF-8",
+      "provenance_path": "data/manuscript_audit/GSE96566/Supplemental_Table_2.europepmc.provenance.json"
+    },
+    {
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5544253/bin/NIHMS882977-supplement-Supplemental_Table_2.xlsx",
+      "local_path": "data/manuscript_audit/GSE96566/Supplemental_Table_2.ncbi",
+      "sha256": "c996c0469ef05ff6fdd1f7cefbc3f7e109bb21969de42fcf591498a828a7ad5f",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "fresh_network_retrieval",
+      "what_it_establishes": "Retrieved public source or recorded error response; inspect content_type/status",
+      "http_status": 403,
+      "content_type": "text/html; charset=UTF-8",
+      "provenance_path": "data/manuscript_audit/GSE96566/Supplemental_Table_2.ncbi.provenance.json"
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5544253/bin/NIHMS882977-supplement-Supplemental_Table_2.xlsx?download=1",
+      "local_path": "data/manuscript_audit/GSE96566/Supplemental_Table_2.pmc",
+      "sha256": "c996c0469ef05ff6fdd1f7cefbc3f7e109bb21969de42fcf591498a828a7ad5f",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "fresh_network_retrieval",
+      "what_it_establishes": "Retrieved public source or recorded error response; inspect content_type/status",
+      "http_status": 403,
+      "content_type": "text/html; charset=UTF-8",
+      "provenance_path": "data/manuscript_audit/GSE96566/Supplemental_Table_2.pmc.provenance.json"
+    },
+    {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/?list-type=2&prefix=PMC5544253",
+      "local_path": "data/manuscript_audit/GSE96566/s3_public_inventory.xml",
+      "sha256": "df24701e85b95dbcd6905ce6056cee681dfc8c1262586f4fb461680347413b18",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "fresh_network_retrieval",
+      "what_it_establishes": "Retrieved public source or recorded error response; inspect content_type/status",
+      "http_status": 200,
+      "content_type": "application/xml",
+      "provenance_path": "data/manuscript_audit/GSE96566/s3_public_inventory.xml.provenance.json"
+    },
+    {
+      "url": "https://www.science.org/doi/suppl/10.1126/scitranslmed.aah5084/suppl_file/aah5084_table_s2.xlsx",
+      "local_path": "data/manuscript_audit/GSE96566/science_table_s2.download",
+      "sha256": "0e3960a03c545b983eb4b24c1a070e0e64ad324eec41b92ae2a17d00c6612308",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "fresh_network_retrieval",
+      "what_it_establishes": "Retrieved public source or recorded error response; inspect content_type/status",
+      "http_status": 403,
+      "content_type": "text/html; charset=UTF-8",
+      "provenance_path": "data/manuscript_audit/GSE96566/science_table_s2.download.provenance.json"
+    },
+    {
+      "url": "https://www.science.org/doi/suppl/10.1126/scitranslmed.aah5084/suppl_file/aah5084_tables_s1-s6.zip",
+      "local_path": "data/manuscript_audit/GSE96566/science_tables_alt.download",
+      "sha256": "0ee9ec4566503d1051fceed585cb17f9ba81ddb6520775048538e2f82d312dbc",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "fresh_network_retrieval",
+      "what_it_establishes": "Retrieved public source or recorded error response; inspect content_type/status",
+      "http_status": 403,
+      "content_type": "text/html; charset=UTF-8",
+      "provenance_path": "data/manuscript_audit/GSE96566/science_tables_alt.download.provenance.json"
+    },
+    {
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5544253/supplementaryFiles",
+      "local_path": "data/manuscript_audit/GSE96566/supplementary_files.response.xml",
+      "sha256": "30a3335a39c184b25edeb56c252dba58b25454cc7260193a325cac2dd0a87d6c",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "fresh_network_retrieval",
+      "what_it_establishes": "Retrieved public source or recorded error response; inspect content_type/status",
+      "http_status": 200,
+      "content_type": null,
+      "provenance_path": "data/manuscript_audit/GSE96566/supplementary_files.zip.provenance.json"
+    },
+    {
+      "url": "https://www.science.org/doi/suppl/10.1126/scitranslmed.aah5084/suppl_file/aah5084_tables_s1_to_s6.zip",
+      "local_path": "data/manuscript_audit/GSE96566/tables_s1_to_s6.download",
+      "sha256": "3f4cfbf45f05f1c1f8731202f123b6c84ba648fc4539a74e8200a44fcabd0d75",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "fresh_network_retrieval",
+      "what_it_establishes": "Retrieved public source or recorded error response; inspect content_type/status",
+      "http_status": 403,
+      "content_type": "text/html; charset=UTF-8",
+      "provenance_path": "data/manuscript_audit/GSE96566/tables_s1_to_s6.download.provenance.json"
+    },
+    {
+      "url": null,
+      "local_path": "data/capability/release-001/cases/GSE96566/specific/case.json",
+      "sha256": "2d19d0064dde6338d356e3dec5165c68257abeb2ce9c03acf2fdde5e094f95c9",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "frozen_benchmark_read_only",
+      "what_it_establishes": "Frozen claim and declared benchmark method"
+    },
+    {
+      "url": null,
+      "local_path": "data/capability/release-001/cases/GSE96566/specific/_reference/full_results.tsv",
+      "sha256": "5e307761c12ceebbcd34d7c0f1007f108d7feeae3045a1e9b542e538323ea197",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "frozen_benchmark_read_only",
+      "what_it_establishes": "Frozen standardized reference; not original truth"
+    },
+    {
+      "url": null,
+      "local_path": "data/capability/release-001/cases/GSE96566/specific/input/samples.tsv",
+      "sha256": "3a876d159195d4c6a4a58fedfaf4d1f8eb012dab61071a4104f65a4c2f3ce34b",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "frozen_benchmark_read_only",
+      "what_it_establishes": "Frozen selected cohort and covariates"
+    },
+    {
+      "url": null,
+      "local_path": "data/capability/release-001/cases/GSE96566/specific/input/counts.tsv",
+      "sha256": "7c1e4871fbdb3fe61d3fec2799aa4d8a44c07427cfd1310683e6d6ceaf5dd5a6",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "frozen_benchmark_read_only",
+      "what_it_establishes": "Frozen staged input counts"
+    }
+  ],
+  "derived_evidence": [
+    {
+      "local_path": "data/manuscript_audit/GSE96566/chromosome_coverage_audit.json",
+      "sha256": "d6e6347c15f49d2c86cb671f07ee469b48601e181a89f7fb6179b76fd67cf245",
+      "role": "read_only_source_audit_evidence"
+    }
+  ],
+  "search_log": [
+    {
+      "date": "2026-10-30",
+      "scope": "Frozen specific case, reference source_review, staged inputs and config sources; existingdata/raw original papers/GEO/supplements inspected",
+      "result": "Cohort, contrast and benchmark assumptions recorded separately from original specification"
+    },
+    {
+      "date": "2026-10-30",
+      "scope": "GitHub connector code search",
+      "query": "GSE96566",
+      "topn": 30,
+      "evidence_path": "data/manuscript_audit/GSE96566/github_accession_search_complete.json",
+      "result": "No originating study-specific DEG script identified among returned indexed results; benchmark repository hits are not original-paper code"
+    },
+    {
+      "date": "2026-10-30",
+      "scope": "Primary manuscript methods/data availability and linked GEO supplement inventory",
+      "result": "Paper provides software references and GEO deposition, but no study-specific DESeq script. Searches of GSE96566/GSE96561 return benchmark, secondary indexing/reanalysis or article text, not the originating analysis code."
+    },
+    {
+      "date": "2026-10-30",
+      "scope": "public source retrieval",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE96nnn/GSE96561/suppl/GSE96561_MI_TAC_raw_counts.txt.gz",
+      "http_status": 200,
+      "content_type": "application/x-gzip",
+      "bytes": 693837,
+      "error": null,
+      "evidence_path": "data/manuscript_audit/GSE96566/GSE96561_MI_TAC_raw_counts.fresh.txt.gz.provenance.json"
+    },
+    {
+      "date": "2026-10-30",
+      "scope": "public source retrieval",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5544253/bin/NIHMS882977-supplement-Supplemental_Table_1.xlsx",
+      "http_status": 403,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 134,
+      "error": null,
+      "evidence_path": "data/manuscript_audit/GSE96566/Supplemental_Table_1.download.provenance.json"
+    },
+    {
+      "date": "2026-10-30",
+      "scope": "public source retrieval",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/instance/5544253/bin/NIHMS882977-supplement-Supplemental_Table_1.xlsx",
+      "http_status": 403,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 134,
+      "error": null,
+      "evidence_path": "data/manuscript_audit/GSE96566/Supplemental_Table_1_instance.download.provenance.json"
+    },
+    {
+      "date": "2026-10-30",
+      "scope": "public source retrieval",
+      "url": "https://europepmc.org/articles/PMC5544253/bin/NIHMS882977-supplement-Supplemental_Table_2.xlsx",
+      "http_status": 403,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 5737,
+      "error": null,
+      "evidence_path": "data/manuscript_audit/GSE96566/Supplemental_Table_2.europepmc.provenance.json"
+    },
+    {
+      "date": "2026-10-30",
+      "scope": "public source retrieval",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5544253/bin/NIHMS882977-supplement-Supplemental_Table_2.xlsx",
+      "http_status": 403,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 134,
+      "error": null,
+      "evidence_path": "data/manuscript_audit/GSE96566/Supplemental_Table_2.ncbi.provenance.json"
+    },
+    {
+      "date": "2026-10-30",
+      "scope": "public source retrieval",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5544253/bin/NIHMS882977-supplement-Supplemental_Table_2.xlsx?download=1",
+      "http_status": 403,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 134,
+      "error": null,
+      "evidence_path": "data/manuscript_audit/GSE96566/Supplemental_Table_2.pmc.provenance.json"
+    },
+    {
+      "date": "2026-10-30",
+      "scope": "public source retrieval",
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/?list-type=2&prefix=PMC5544253",
+      "http_status": 200,
+      "content_type": "application/xml",
+      "bytes": 1186,
+      "error": null,
+      "evidence_path": "data/manuscript_audit/GSE96566/s3_public_inventory.xml.provenance.json"
+    },
+    {
+      "date": "2026-10-30",
+      "scope": "public source retrieval",
+      "url": "https://www.science.org/doi/suppl/10.1126/scitranslmed.aah5084/suppl_file/aah5084_table_s2.xlsx",
+      "http_status": 403,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 5736,
+      "error": null,
+      "evidence_path": "data/manuscript_audit/GSE96566/science_table_s2.download.provenance.json"
+    },
+    {
+      "date": "2026-10-30",
+      "scope": "public source retrieval",
+      "url": "https://www.science.org/doi/suppl/10.1126/scitranslmed.aah5084/suppl_file/aah5084_tables_s1-s6.zip",
+      "http_status": 403,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 5745,
+      "error": null,
+      "evidence_path": "data/manuscript_audit/GSE96566/science_tables_alt.download.provenance.json"
+    },
+    {
+      "date": "2026-10-30",
+      "scope": "public source retrieval",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5544253/supplementaryFiles",
+      "http_status": 200,
+      "content_type": null,
+      "bytes": null,
+      "error": null,
+      "evidence_path": "data/manuscript_audit/GSE96566/supplementary_files.zip.provenance.json"
+    },
+    {
+      "date": "2026-10-30",
+      "scope": "public source retrieval",
+      "url": "https://www.science.org/doi/suppl/10.1126/scitranslmed.aah5084/suppl_file/aah5084_tables_s1_to_s6.zip",
+      "http_status": 403,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 5754,
+      "error": null,
+      "evidence_path": "data/manuscript_audit/GSE96566/tables_s1_to_s6.download.provenance.json"
+    }
+  ],
+  "discrepancies": [
+    {
+      "category": "source_data_coverage_anomaly",
+      "status": "established",
+      "finding": "Fresh public GSE96561_MI_TAC_raw_counts.txt.gz is 693,837 bytes with SHA256 132416bd815ac7f03e5aff33c03861c42181965db57c9d7415c2f1c4ea1f0e1d, identical to archived bytes. Of 38,534 loci, only 1,212 have any nonzero count across 15 samples; every such locus is chr8. The anomaly predates agent execution and local column staging.",
+      "evidence": "Fresh-download provenance; chromosome_coverage_audit.json; raw file"
+    },
+    {
+      "category": "benchmark_data_admission_limitation",
+      "status": "established",
+      "finding": "Frozen staged TAC counts preserve all 38,534 raw rows and the correct six columns (zero row-value mismatches). The reference tests 789 features, all necessarily chr8. The source should not have been described as a genome-wide transcriptome reproduction. Preserve all outcomes but report this case separately and use an explicitly labelled sensitivity view.",
+      "evidence": "chromosome_coverage_audit.json; frozen case/reference"
+    },
+    {
+      "category": "feature_identity_checked",
+      "status": "established",
+      "finding": "Nppb is XLOC_022903 at chr4:147985787-147987205 in MI_TAC, all 15 counts zero. The separate sham file has Nppb at exactly the same locus as XLOC_022902 with counts 1119, 1354, 1438, 1221, 849, 452 and 22,049 nonzero features genome-wide. Thus XLOC numbering is file-specific; neither a mistaken gene name nor a sham-column substitution resolves the missing TAC expression.",
+      "evidence": "Original MI_TAC and Sham files; chromosome_coverage_audit.json"
+    },
+    {
+      "category": "method_version_filter_threshold_difference",
+      "status": "established",
+      "finding": "Original DESeq 1.25.0 differs from benchmark DESeq2 1.50.2. Original exact filter/design unknown. Even within chr8, agreement is conditional on the staged partial matrix, not full original replication.",
+      "evidence": "Paper methods; case contract"
+    },
+    {
+      "category": "original_analysis_error_not_established",
+      "status": "unknown",
+      "finding": "The chr8-only file conflicts with the scope of published transcriptome-wide findings, including Nppb. An incomplete/incorrect processed deposit or a specialized intermediate are candidate explanations; no source proves the mechanism or that the authors fitted this matrix for the published paper. Original results error must remain unresolved.",
+      "evidence": "Paper Figure 3C; live deposition; no original code or matched full numeric table retrieved"
+    }
+  ],
+  "limitations": [
+    "Published Table S2 is specifically the sham/TAC/JQ1 expression and differential-results workbook, but its bytes remain inaccessible: PMC/NCBI/EuropePMC/publisher routes returned403 or a non-OA-service response. The table is known to exist, not absent.",
+    "Original downstream DEG code was not found in paper/GEO/accession or subseries searches; upstream tool references are not a reproducible study script.",
+    "GEO TAC timing (post-op week 4 plus 6 weeks treatment) differs from main Figure 1 protocol (day 18 to week 8). No silent reconciliation is made.",
+    "The paper mentions correction of the large Gm20388 annotation on chr8; this is context, not evidence explaining why the deposited file contains only chr8 counts.",
+    "The prior benchmark source review knew Nppb was unassessed but did not identify the genome-wide coverage issue. This audit adds evidence without altering old scores or files."
+  ],
+  "summary": "A fresh GEO download is byte-identical to the archived input and confirms a specific deposited-data coverage anomaly: all nonzero MI/TAC counts are on chromosome 8. All 38,534 staged rows match the selected raw columns exactly. Nppb identity is corroborated by the separate, genome-wide sham file at the same chr4 locus, but those different samples cannot replace the TAC data. This limits benchmark source admission and published-result comparability, without demonstrating an error in the paper’s actual DEG computation.",
+  "reference_comparison_summary_path": null,
+  "attribution_rule": "Published mismatch is not automatically an agent or original-paper error. Exact matched inputs/methods are needed to locate computational failure. Original scores and frozen artifacts are unchanged."
+}

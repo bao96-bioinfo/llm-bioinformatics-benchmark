@@ -1,0 +1,19 @@
+{
+  "post_hoc": true,
+  "orientation": "All normalized files already use the benchmark numerator/denominator; do not reverse again.",
+  "studies": [
+    {"study_id":"GSE103001","path":"data/manuscript_audit/GSE103001/published_genes_analysis_ready.tsv","compatibility":"same_contrast_different_estimand","coverage":"selected_gene_pairs","direction_column":"log2_mean_pairwise_ratio","note":"Mean of within-patient ratios among nonzero pairs, not a fitted DESeq2 coefficient; no published gene-level p/q in this table."},
+    {"study_id":"GSE184233","path":null,"compatibility":"claim_only","coverage":"named_gene","note":"Prespecified Cldn4 direction only; no matched genome-wide published table retrieved."},
+    {"study_id":"GSE190384","path":null,"compatibility":"claim_only","coverage":"named_gene","note":"Retrieved differential tables concern proteomics/RIME, not this RNA contrast; TFF1 direction retained separately."},
+    {"study_id":"GSE194273","path":"data/manuscript_audit/GSE194273/published_selp_high_vs_low.tsv","compatibility":"matched","coverage":"complete_tested_table","note":"Original paired edgeR analysis; versionless IDs explicitly mapped to unique versioned frozen IDs, with original IDs retained."},
+    {"study_id":"GSE200616","path":"data/manuscript_audit/GSE200616/published_deg_analysis_ready.tsv","compatibility":"matched","coverage":"selected_DEGs","note":"Selected published table; source effect reversed once in normalized file to shBrca2/shControl."},
+    {"study_id":"GSE218522","path":"data/manuscript_audit/GSE218522/published_comparison.tsv","compatibility":"matched","coverage":"complete_tested_table","note":"Exact hypoxia_TAC/normoxia_TAC contrast; original full-cohort fit specification not fully recoverable."},
+    {"study_id":"GSE239853","path":"data/manuscript_audit/GSE239853/published_deg_analysis_ready.tsv","compatibility":"matched","coverage":"selected_DEGs","note":"Original patient-adjusted limma table; Excel date-converted identifier retained literally, not silently repaired."},
+    {"study_id":"GSE240483","path":null,"compatibility":"claim_only","coverage":"expression_and_ANOVA","note":"Published Nppa source includes ZT22 and ZT10 and two-factor ANOVA; not the ZT10-only DESeq2 p-value."},
+    {"study_id":"GSE254695","path":"data/manuscript_audit/GSE254695/published_comparison.tsv","compatibility":"matched","coverage":"selected_DEGs","note":"Selected table extracted from supplemental PDF; finite precision and protein-coding/filter/version differences retained."},
+    {"study_id":"GSE271603","path":null,"compatibility":"claim_only","coverage":"named_gene","note":"Original paired limma-trend analysis; no matched full DEG table retrieved."},
+    {"study_id":"GSE305898","path":null,"compatibility":"claim_only","coverage":"named_gene","note":"Available early-versus-late table is a different contrast from doxorubicin/early control; not substituted."},
+    {"study_id":"GSE322686","path":"data/manuscript_audit/GSE322686/published_comparison.tsv","compatibility":"matched","coverage":"complete_tested_table","note":"Published 30week/10week contrast. Frozen reference also contains three HTSeq counters; separate sensitivity fit supplied."},
+    {"study_id":"GSE96566","path":null,"compatibility":"input_coverage_anomaly","coverage":"unassessed","note":"Original deposited MI/TAC matrix has nonzero counts only on chromosome8; Nppb is allzero. Original runs retained, breadth sensitivity shown separately."}
+  ]
+}

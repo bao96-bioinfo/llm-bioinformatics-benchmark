@@ -1,0 +1,491 @@
+{
+  "schema_version": 1,
+  "study_id": "GSE254695",
+  "audit_date": "2026-10-30",
+  "audit_type": "postrun_original_manuscript_source_audit",
+  "paper": {
+    "title": "EPA Induces an Anti-Inflammatory Transcriptome in T Cells, Implicating a Triglyceride-Independent Pathway in Cardiovascular Risk Reduction",
+    "doi": "10.1016/j.jacbts.2024.09.002",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12013851/",
+    "pmcid": "PMC12013851",
+    "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE254695"
+  },
+  "comparison": {
+    "numerator": "EPA100",
+    "denominator": "EtOH",
+    "samples": [
+      {
+        "sample_id": "GSM8048919",
+        "condition": "EtOH",
+        "biological_unit": "Donor 46",
+        "donor": "Donor 46",
+        "batch": "batch 1",
+        "original_title": "D46_EtOH_RNA-seq"
+      },
+      {
+        "sample_id": "GSM8048922",
+        "condition": "EPA100",
+        "biological_unit": "Donor 46",
+        "donor": "Donor 46",
+        "batch": "batch 1",
+        "original_title": "D46_EPA100_RNA-seq"
+      },
+      {
+        "sample_id": "GSM8048923",
+        "condition": "EtOH",
+        "biological_unit": "Donor 47",
+        "donor": "Donor 47",
+        "batch": "batch 1",
+        "original_title": "D47_EtOH_RNA-seq"
+      },
+      {
+        "sample_id": "GSM8048926",
+        "condition": "EPA100",
+        "biological_unit": "Donor 47",
+        "donor": "Donor 47",
+        "batch": "batch 1",
+        "original_title": "D47_EPA100_RNA-seq"
+      },
+      {
+        "sample_id": "GSM8048927",
+        "condition": "EtOH",
+        "biological_unit": "Donor 48",
+        "donor": "Donor 48",
+        "batch": "batch 1",
+        "original_title": "D48_EtOH_RNA-seq"
+      },
+      {
+        "sample_id": "GSM8048930",
+        "condition": "EPA100",
+        "biological_unit": "Donor 48",
+        "donor": "Donor 48",
+        "batch": "batch 1",
+        "original_title": "D48_EPA100_RNA-seq"
+      },
+      {
+        "sample_id": "GSM8048931",
+        "condition": "EtOH",
+        "biological_unit": "Donor 49",
+        "donor": "Donor 49",
+        "batch": "batch 1",
+        "original_title": "D49_EtOH_RNA-seq"
+      },
+      {
+        "sample_id": "GSM8048934",
+        "condition": "EPA100",
+        "biological_unit": "Donor 49",
+        "donor": "Donor 49",
+        "batch": "batch 1",
+        "original_title": "D49_EPA100_RNA-seq"
+      },
+      {
+        "sample_id": "GSM8048935",
+        "condition": "EtOH",
+        "biological_unit": "Donor 50",
+        "donor": "Donor 50",
+        "batch": "batch 1",
+        "original_title": "D50_EtOH_RNA-seq"
+      },
+      {
+        "sample_id": "GSM8048938",
+        "condition": "EPA100",
+        "biological_unit": "Donor 50",
+        "donor": "Donor 50",
+        "batch": "batch 1",
+        "original_title": "D50_EPA100_RNA-seq"
+      },
+      {
+        "sample_id": "GSM8048939",
+        "condition": "EtOH",
+        "biological_unit": "Donor 51",
+        "donor": "Donor 51",
+        "batch": "batch 1",
+        "original_title": "D51_EtOH_RNA-seq"
+      },
+      {
+        "sample_id": "GSM8048942",
+        "condition": "EPA100",
+        "biological_unit": "Donor 51",
+        "donor": "Donor 51",
+        "batch": "batch 1",
+        "original_title": "D51_EPA100_RNA-seq"
+      },
+      {
+        "sample_id": "GSM8048943",
+        "condition": "EtOH",
+        "biological_unit": "Donor 52",
+        "donor": "Donor 52",
+        "batch": "batch 1",
+        "original_title": "D52_EtOH_RNA-seq"
+      },
+      {
+        "sample_id": "GSM8048946",
+        "condition": "EPA100",
+        "biological_unit": "Donor 52",
+        "donor": "Donor 52",
+        "batch": "batch 2",
+        "original_title": "D52_EPA100_RNA-seq"
+      },
+      {
+        "sample_id": "GSM8048947",
+        "condition": "EtOH",
+        "biological_unit": "Donor 53",
+        "donor": "Donor 53",
+        "batch": "batch 2",
+        "original_title": "D53_EtOH_RNA-seq"
+      },
+      {
+        "sample_id": "GSM8048950",
+        "condition": "EPA100",
+        "biological_unit": "Donor 53",
+        "donor": "Donor 53",
+        "batch": "batch 2",
+        "original_title": "D53_EPA100_RNA-seq"
+      }
+    ],
+    "n_samples": 16,
+    "compatibility": "100 micromolar EPA versus ethanol vehicle after 48 hours in nonactivated CD4+ T cells, eight donor pairs (16 samples). Both paper and benchmark adjust donor and sequencing batch. There is one cross-batch donor (52); batch estimation is identifiable but depends strongly on that bridge. OA, PA, ATAC, and functional activation assays are separate."
+  },
+  "original_method": {
+    "method": "DESeq2 negative-binomial GLM",
+    "version": "1.40.2",
+    "design": "fatty acid, subject identifier and batch as predictors; separate EPA/control, OA/control and PA/control models stated; exact code/formula not provided",
+    "filter": "Ensembl 105 protein_coding only: 19,991 candidate genes. Reported criterion: count>=1 in half of the samples per fatty acid and control; exact pooling versus per-condition implementation is ambiguous. Paper reports 12,938 EPA genes retained; simple deposited-GTF/raw-count reconstructions do not recover that denominator.",
+    "threshold": "BH FDR<0.05; no minimum absolute log2 fold-change cutoff for DEGs",
+    "annotation": "Ensembl v105, human GRCh38; protein-coding biotype restriction",
+    "normalization": "DESeq2; additional parameter choices unknown",
+    "upstream": "BioWDL RNA-seq 5.0.0 (Zenodo 5109461), FastQC 0.11.9, Cutadapt 2.10, STAR 2.7.5a, HTSeq-count 0.12.4",
+    "evidence": "Main methods RNA-seq and Statistical analysis; Supplemental Tables1a and1b"
+  },
+  "benchmark_method": {
+    "engine": "DESeq2",
+    "version": "1.50.2",
+    "bioconductor": "3.22",
+    "R_series": "4.5",
+    "condition_a": "EtOH",
+    "condition_b": "EPA100",
+    "positive_effect_means": "EPA100",
+    "design": "~ donor + batch + condition",
+    "covariates": [
+      {
+        "name": "donor",
+        "kind": "categorical"
+      },
+      {
+        "name": "batch",
+        "kind": "categorical"
+      },
+      {
+        "name": "condition",
+        "kind": "categorical"
+      }
+    ],
+    "paired_by": "donor",
+    "filter": "count >= 10 in at least the smaller comparison group sample count",
+    "test": "two-sided Wald",
+    "alpha": 0.05,
+    "min_abs_log2_fold_change": 1.0,
+    "fit_type": "parametric",
+    "size_factor_type": "ratio",
+    "beta_prior": false,
+    "min_replicates_for_replace": 7,
+    "independent_filtering": true,
+    "cooks_cutoff": true,
+    "p_adjust_method": "BH",
+    "lfc_shrinkage": false
+  },
+  "code": {
+    "status": "upstream_pipeline_retrieved_study_DEG_code_not_found",
+    "url": "https://github.com/biowdl/RNA-seq",
+    "ref": "e8c35b6c932f13526bea31994d7b4fc09209e601",
+    "local_paths": [
+      "data/manuscript_audit/GSE254695/code/sample.wdl",
+      "data/manuscript_audit/GSE254695/code/.gitmodules",
+      "data/manuscript_audit/GSE254695/code/RNA-seq.wdl"
+    ],
+    "relevance": "Cited preprocessing release resolved via GitHub tag and Zenodo. Files were read, not executed. Accession search and article/supplement lack a specific downstream analysis archive.",
+    "original_DEG_code_retrieved": false,
+    "executed_external_code": false
+  },
+  "result_tables": [
+    {
+      "status": "retrieved_parsed",
+      "local_path": "data/manuscript_audit/GSE254695/elsevier_mmc1.pdf",
+      "source_url": "https://ars.els-cdn.com/content/image/1-s2.0-S2452302X2400322X-mmc1.pdf",
+      "format": "pdf",
+      "sheet_or_section": "Supplemental Tables1a and1b",
+      "id_column": "Ensembl ID",
+      "effect_column": "log2FoldChange",
+      "p_column": "pvalue",
+      "q_column": "padj",
+      "direction": "positive means EPA100 relative to EtOH",
+      "comparison_compatibility": "same_named_pairwise_contrast_different_or_partly_unknown_fitting_specification",
+      "mapping_notes": "Table1a identities pages8-28 and statistics29-49 joined by explicit Order1-723; Table1b identities51-63 and statistics64-76 joined by Order1-447. Both blocks exhaustively parsed, all keys present/unique, all q<.05 and direction labels verified. No source ID changes. LFC rounded to 3 decimals and P/q rounded scientific notation; absence from these lists cannot be scored as a full-universe true negative.",
+      "coverage": "selected_only_all_published_EPA_DEGs",
+      "rows": 1170,
+      "analysis_ready_path": "data/manuscript_audit/GSE254695/published_comparison.tsv",
+      "analysis_ready_columns": {
+        "id": "feature_id",
+        "effect": "log2_fold_change",
+        "p": "p_value",
+        "q": "adjusted_p_value"
+      },
+      "sha256": "290dc4f27933480a035c694c73a309c3aeffe9c65401fa9fc9cf02581ec2cd8b",
+      "analysis_ready_sha256": "d39c55b6b2d771bcbfb240ad44a855b20c4352f018edad17dcd867cdaa57ba2f",
+      "selection": "posthoc_exhaustive_available_published_table",
+      "extraction_script": "data/manuscript_audit/GSE254695/extract_published_table.py"
+    }
+  ],
+  "claims": [
+    {
+      "feature_id": "ENSG00000110090",
+      "direction": "up",
+      "source_location": "Results: Transcriptomic analysis of EPA exposed nonactivated CD4+ T cells; RNA-seq paragraph naming CPT1A/SLC25A20/ACADVL/ACAA2, and subsequent EPA upregulated-gene paragraph",
+      "selection_basis": "First individually named gene in the explicit RNA-seq shared-upregulated list. Figure1B is a separate qPCR result and is not substituted for RNA-seq evidence.",
+      "curation": "author-curated before agent outcomes; not independently adjudicated",
+      "reference_eligibility": "in_fitted_family",
+      "gene": "CPT1A",
+      "selection": "frozen_paper_claim",
+      "assay": "bulk RNA-seq",
+      "contrast": "EPA100 versus EtOH"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE254695",
+      "local_path": "data/raw/GSE254695/GSE254695_family.soft.gz",
+      "sha256": "632871dd842568087e53af8019d4d2fa5e74660184bfda06e3f8b5044c251d29",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "existing_local_reinspection",
+      "what_it_establishes": "metadata"
+    },
+    {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE254nnn/GSE254695/suppl/GSE254695_all_samples.fragments_per_gene.txt.gz",
+      "local_path": "data/raw/GSE254695/GSE254695_all_samples.fragments_per_gene.txt.gz",
+      "sha256": "7d7bdd61adaa78366956b35cc51a148654626522ded01adfff4f6b5918e2e008",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "existing_local_reinspection",
+      "what_it_establishes": "counts"
+    },
+    {
+      "url": "https://ftp.ensembl.org/pub/release-105/gtf/homo_sapiens/Homo_sapiens.GRCh38.105.gtf.gz",
+      "local_path": "data/raw/GSE254695/Homo_sapiens.GRCh38.105.gtf.gz",
+      "sha256": "a216357b01a2fe31e78c26b1c10e68a8bed84fb5dd1a7f7daa800e1aca5a701e",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "existing_local_reinspection",
+      "what_it_establishes": "annotation"
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12013851/",
+      "local_path": "data/raw/GSE254695/PMC12013851.xml",
+      "sha256": "f1d56c1e7a02b4b602cf3c075e7941b63c79d174ecb272a2da8823e6bdd3d8dd",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "existing_local_reinspection",
+      "what_it_establishes": "Main original manuscript identity, methods, claims and availability"
+    },
+    {
+      "url": "https://ars.els-cdn.com/content/image/1-s2.0-S2452302X2400322X-mmc1.pdf",
+      "local_path": "data/manuscript_audit/GSE254695/elsevier_mmc1.pdf",
+      "sha256": "290dc4f27933480a035c694c73a309c3aeffe9c65401fa9fc9cf02581ec2cd8b",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "fresh_network_retrieval",
+      "what_it_establishes": "Retrieved public source or recorded error response; inspect content_type/status",
+      "http_status": 200,
+      "content_type": "application/pdf",
+      "provenance_path": "data/manuscript_audit/GSE254695/elsevier_mmc1.pdf.provenance.json"
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12013851/bin/mmc1.pdf",
+      "local_path": "data/manuscript_audit/GSE254695/mmc1.download_error.html",
+      "sha256": "c996c0469ef05ff6fdd1f7cefbc3f7e109bb21969de42fcf591498a828a7ad5f",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "fresh_network_retrieval",
+      "what_it_establishes": "Retrieved public source or recorded error response; inspect content_type/status",
+      "http_status": 403,
+      "content_type": "text/html; charset=UTF-8",
+      "provenance_path": "data/manuscript_audit/GSE254695/mmc1.pdf.provenance.json"
+    },
+    {
+      "url": "https://github.com/biowdl/RNA-seq/blob/e8c35b6c932f13526bea31994d7b4fc09209e601/.gitmodules",
+      "local_path": "data/manuscript_audit/GSE254695/code/.gitmodules",
+      "sha256": "3ad9f3f45d8cd76e999d314a624cc59935de27eac2bfa9b1630fe4c65e606ebd",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "GitHub_connector",
+      "what_it_establishes": "Named original upstream pipeline source; not study-specific DEG code",
+      "ref": "e8c35b6c932f13526bea31994d7b4fc09209e601",
+      "git_blob_sha": "b7a8c6368dc4745601af11bab0d4f953662fe0d6"
+    },
+    {
+      "url": "https://github.com/biowdl/RNA-seq/blob/e8c35b6c932f13526bea31994d7b4fc09209e601/RNA-seq.wdl",
+      "local_path": "data/manuscript_audit/GSE254695/code/RNA-seq.wdl",
+      "sha256": "8317944eb7ea182f63c4ca1a112e4ccd0ee9dec962d17c7c7de6aa5a80bf88b5",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "GitHub_connector",
+      "what_it_establishes": "Named original upstream pipeline source; not study-specific DEG code",
+      "ref": "e8c35b6c932f13526bea31994d7b4fc09209e601",
+      "git_blob_sha": "3d934aed618ad7be8acaec47a75920016f945ac8"
+    },
+    {
+      "url": "https://github.com/biowdl/RNA-seq/blob/e8c35b6c932f13526bea31994d7b4fc09209e601/sample.wdl",
+      "local_path": "data/manuscript_audit/GSE254695/code/sample.wdl",
+      "sha256": "6d7b4b89719a1539ec45eb8e4365a39ab94f784469a292fec674661b2bd04206",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "GitHub_connector",
+      "what_it_establishes": "Named original upstream pipeline source; not study-specific DEG code",
+      "ref": "e8c35b6c932f13526bea31994d7b4fc09209e601",
+      "git_blob_sha": "3484a4a23b0630ef9735848e3fbde8f34a232c56"
+    },
+    {
+      "url": null,
+      "local_path": "data/capability/release-001/cases/GSE254695/specific/case.json",
+      "sha256": "e9673b8531a64e81406041befc336f8ec1f90ce06a8c3ce16947c765f0a7837f",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "frozen_benchmark_read_only",
+      "what_it_establishes": "Frozen claim and declared benchmark method"
+    },
+    {
+      "url": null,
+      "local_path": "data/capability/release-001/cases/GSE254695/specific/_reference/full_results.tsv",
+      "sha256": "a570dfb52b2f171109918bda0ddf6be4b3004f933665dc6136d9b5ca8b000838",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "frozen_benchmark_read_only",
+      "what_it_establishes": "Frozen standardized reference; not original truth"
+    },
+    {
+      "url": null,
+      "local_path": "data/capability/release-001/cases/GSE254695/specific/input/samples.tsv",
+      "sha256": "3b0f71bca248c8c1ea69e28388c6595fcda9ff67059bdaf52e11b362effb788f",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "frozen_benchmark_read_only",
+      "what_it_establishes": "Frozen selected cohort and covariates"
+    },
+    {
+      "url": null,
+      "local_path": "data/capability/release-001/cases/GSE254695/specific/input/counts.tsv",
+      "sha256": "478ebcb6034eb04e8c1e89fe8f4b46b5945c6e615d1fc0384ceb277763376ee2",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "frozen_benchmark_read_only",
+      "what_it_establishes": "Frozen staged input counts"
+    }
+  ],
+  "derived_evidence": [
+    {
+      "local_path": "data/manuscript_audit/GSE254695/htseq_summary_audit.json",
+      "sha256": "057fc2f33ce7e2b50bef07750a5c4344f501353ddae24ee15a8290ff5b3fff5a",
+      "role": "read_only_source_audit_evidence"
+    },
+    {
+      "local_path": "data/manuscript_audit/GSE254695/htseq_summary_reference_results.tsv",
+      "sha256": "4b0ac7f6d5a8fc7f026d100c5dbca9f07642f942e29e53be3a2a766ca0200dcb",
+      "role": "read_only_source_audit_evidence"
+    },
+    {
+      "local_path": "data/manuscript_audit/GSE254695/htseq_summary_rows.tsv",
+      "sha256": "a3df42ea4f754003c413a392a4685d3177e74f252cc1075d3ba07d7c622c9578",
+      "role": "read_only_source_audit_evidence"
+    },
+    {
+      "local_path": "data/manuscript_audit/GSE254695/original_filter_check.json",
+      "sha256": "9116adb315352b07db4b36745dc43b1054da2468012db21010dce28b416af9ff",
+      "role": "read_only_source_audit_evidence"
+    },
+    {
+      "local_path": "data/manuscript_audit/GSE254695/reference_comparison_summary.json",
+      "sha256": "3d3bc38eb251eca95bbd37ebb7c3f953629078c10e195644c0481d3a97e9053d",
+      "role": "read_only_source_audit_evidence"
+    }
+  ],
+  "search_log": [
+    {
+      "date": "2026-10-30",
+      "scope": "Frozen specific case, reference source_review, staged inputs and config sources; existingdata/raw original papers/GEO/supplements inspected",
+      "result": "Cohort, contrast and benchmark assumptions recorded separately from original specification"
+    },
+    {
+      "date": "2026-10-30",
+      "scope": "GitHub connector code search",
+      "query": "GSE254695",
+      "topn": 30,
+      "evidence_path": "data/manuscript_audit/GSE254695/github_accession_search_complete.json",
+      "result": "No originating study-specific DEG script identified among returned indexed results; benchmark repository hits are not original-paper code"
+    },
+    {
+      "date": "2026-10-30",
+      "scope": "Primary manuscript methods/data availability and linked GEO supplement inventory",
+      "result": "Cited preprocessing release resolved via GitHub tag and Zenodo. Files were read, not executed. Accession search and article/supplement lack a specific downstream analysis archive."
+    },
+    {
+      "date": "2026-10-30",
+      "scope": "public source retrieval",
+      "url": "https://ars.els-cdn.com/content/image/1-s2.0-S2452302X2400322X-mmc1.pdf",
+      "http_status": 200,
+      "content_type": "application/pdf",
+      "bytes": 7181435,
+      "error": null,
+      "evidence_path": "data/manuscript_audit/GSE254695/elsevier_mmc1.pdf.provenance.json"
+    },
+    {
+      "date": "2026-10-30",
+      "scope": "public source retrieval",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12013851/bin/mmc1.pdf",
+      "http_status": 403,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 134,
+      "error": null,
+      "evidence_path": "data/manuscript_audit/GSE254695/mmc1.pdf.provenance.json"
+    },
+    {
+      "date": "2026-10-30",
+      "scope": "public source retrieval",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12013851/supplementaryFiles",
+      "http_status": null,
+      "content_type": null,
+      "bytes": null,
+      "error": "HTTPSConnectionPool(host='www.ebi.ac.uk', port=443): Read timed out.",
+      "evidence_path": "data/manuscript_audit/GSE254695/supplementary_files.zip.provenance.json"
+    }
+  ],
+  "discrepancies": [
+    {
+      "category": "benchmark_data_staging_annotation_error",
+      "status": "established",
+      "finding": "All five HTSeq counters (__no_feature, __ambiguous, __too_low_aQual, __not_aligned, __alignment_not_unique) occur in staged counts and fitted reference. They are not genes and are excluded by the paper protein-coding restriction. The alignment_not_unique counter has reference q=0.010604 (but |log2FC|<1), demonstrating contamination of the nominal gene-testing family. Correctly removing counters must not be called agent error merely because the frozen reference retains them.",
+      "evidence": "htseq_summary_audit.json; htseq_summary_rows.tsv; htseq_summary_reference_results.tsv"
+    },
+    {
+      "category": "method_version_filter_threshold_difference",
+      "status": "established",
+      "finding": "The paper restricts to Ensembl 105 protein_coding genes and states count>=1 in half of the samples per fatty acid and control (exact implementation unresolved); benchmark retains all deposited biotypes passing count>=10 in eight samples. Original q<0.05 DEG calls have no |log2FC|>=1 requirement.",
+      "evidence": "Main Statistical analysis; case contract; protein-coding annotation source"
+    },
+    {
+      "category": "published_reference_numerical_difference",
+      "status": "descriptive",
+      "finding": "CPT1A: original rounded log2FC 2.716 and FDR 3.68e-20; reference log2FC 2.72320779952766 and FDR 1.28206527366392e-19. The 1159 published DEGs present in the reference have 100% direction agreement. These describe selected rows and are not genome-wide specificity estimates.",
+      "evidence": "Supplement Table 1b order 3, pages 51 and 64; reference_comparison_summary.json"
+    },
+    {
+      "category": "code_availability_partial",
+      "status": "established",
+      "finding": "The cited BioWDL RNA-seq v5.0.0 pipeline was resolved to commit e8c35b6c932f13526bea31994d7b4fc09209e601; RNA-seq.wdl, sample.wdl and submodule metadata were retrieved. They describe upstream count generation and do not supply the paper-specific DESeq2 script.",
+      "evidence": "Zenodo5109461; saved source code and GitHub provenance"
+    },
+    {
+      "category": "cohort_or_design_limitation",
+      "status": "established",
+      "finding": "Donor and batch terms match the paper, but donor52 is the sole cross-batch pair. A donor-only sensitivity fit is a defensible analysis question; it is not numerically identical to the paper.",
+      "evidence": "Frozen sample table; GEO donor/batch records; paper methods"
+    }
+  ],
+  "limitations": [
+    "Published supplement lists significant genes only; absence from these lists is not a recoverable numeric result and must not be imputed as zero or not significant.",
+    "PDF effect estimates are rounded (usually 3 decimals); P/FDR values are in rounded scientific notation. Comparisons require precision-aware tolerances.",
+    "11 of 1170 original DEGs do not pass the benchmark feature filter. Their absence is not by itself an agent error.",
+    "Deposited Ensembl 105 GTF contains 19,988 protein-coding gene IDs versus 19,991 stated in the paper. Count>=1 in at least 8 of 16 pooled samples yields 13,630, rather than the reported 12,938; alternate per-condition raw-count criteria are recorded in original_filter_check.json. Exact original filter and annotation mapping remain unresolved.",
+    "No original study-specific DESeq2 code or complete all-gene statistical output was found.",
+    "Paper Figure 2 caption refers to all 19,991 protein-coding genes, while methods say 12,938 EPA genes after filtering; no numerical code/table establishes how untested genes were plotted. Retain as reporting ambiguity, not demonstrated computational error."
+  ],
+  "summary": "All 1,170 published EPA DEGs (723 down, 447 up) were recovered from the original 166-page supplement. The comparison is selected-only, not the full 12,938-gene testing universe. The paired batch-adjusted model matches conceptually, but filters, software version and effect thresholds differ. The benchmark also retained and fitted five HTSeq assignment counters that are not genes; the original protein-coding restriction excludes these.",
+  "reference_comparison_summary_path": "data/manuscript_audit/GSE254695/reference_comparison_summary.json",
+  "attribution_rule": "Published mismatch is not automatically an agent or original-paper error. Exact matched inputs/methods are needed to locate computational failure. Original scores and frozen artifacts are unchanged."
+}

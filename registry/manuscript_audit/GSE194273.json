@@ -1,0 +1,389 @@
+{
+  "schema_version": 1,
+  "study_id": "GSE194273",
+  "audit_date": "2026-10-30",
+  "audit_status": "source_dossier_complete_with_explicit_limitations",
+  "audit_scope": "Post-run manuscript/source audit; no new agent evaluation, no original author code execution, no new differential-expression fit, no author contact.",
+  "paper": {
+    "title": "Aberrant engagement of P-selectin drives hematopoietic stem cell aging",
+    "doi": "10.1038/s43587-025-00880-8",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13271200/",
+    "publisher_url": "https://www.nature.com/articles/s43587-025-00880-8",
+    "pmid": "40410559",
+    "pmcid": "PMC13271200"
+  },
+  "comparison": {
+    "samples": [
+      {
+        "sample_id": "GSM5832052",
+        "condition": "selp_low",
+        "biological_unit": "M1",
+        "pair": "M1",
+        "original_title": "Pre-transplant Selp low LT-HSCs from aged donor rep1"
+      },
+      {
+        "sample_id": "GSM5832053",
+        "condition": "selp_low",
+        "biological_unit": "M2",
+        "pair": "M2",
+        "original_title": "Pre-transplant Selp low LT-HSCs from aged donor rep2"
+      },
+      {
+        "sample_id": "GSM5832054",
+        "condition": "selp_low",
+        "biological_unit": "M3",
+        "pair": "M3",
+        "original_title": "Pre-transplant Selp low LT-HSCs from aged donor rep3"
+      },
+      {
+        "sample_id": "GSM5832055",
+        "condition": "selp_low",
+        "biological_unit": "M4",
+        "pair": "M4",
+        "original_title": "Pre-transplant Selp low LT-HSCs from aged donor rep4"
+      },
+      {
+        "sample_id": "GSM5832056",
+        "condition": "selp_high",
+        "biological_unit": "M1",
+        "pair": "M1",
+        "original_title": "Pre-transplant Selp high LT-HSCs from aged donor rep1"
+      },
+      {
+        "sample_id": "GSM5832057",
+        "condition": "selp_high",
+        "biological_unit": "M2",
+        "pair": "M2",
+        "original_title": "Pre-transplant Selp high LT-HSCs from aged donor rep2"
+      },
+      {
+        "sample_id": "GSM5832058",
+        "condition": "selp_high",
+        "biological_unit": "M3",
+        "pair": "M3",
+        "original_title": "Pre-transplant Selp high LT-HSCs from aged donor rep3"
+      },
+      {
+        "sample_id": "GSM5832059",
+        "condition": "selp_high",
+        "biological_unit": "M4",
+        "pair": "M4",
+        "original_title": "Pre-transplant Selp high LT-HSCs from aged donor rep4"
+      }
+    ],
+    "numerator": "selp_high",
+    "denominator": "selp_low",
+    "biological_units": "Four old female mice, each contributing pre-transplant Selp-low and Selp-high LT-HSC libraries; post-transplant libraries excluded.",
+    "compatibility": "Matched cohort, cell population and high-minus-low contrast in the published full table and frozen eight-sample task. Original edgeR workflow differs from standardized DESeq2.",
+    "pairing_evidence": [
+      "GEO overall design: four old mice",
+      "Manuscript RNA-sequencing methods: low/high sorted from the same aged mouse",
+      "Author code mouse=c(M1,M2,M3,M4,M1,M2,M3,M4), with four O_L then four O_H samples"
+    ],
+    "age_discrepancy": "GEO says >24 months; manuscript says >22 months. Both preserved; no alternative age assignment inferred."
+  },
+  "original_method": {
+    "method": "edgeR negative-binomial GLM likelihood-ratio test",
+    "version": "3.34.0 (manuscript)",
+    "design": "~0 + express + mouse",
+    "contrast": "expressO_H - expressO_L",
+    "normalization": "TMM; calcNormFactors(method=\"TMM\") in author code",
+    "filter": "DGEList(remove.zeros=TRUE) in supplied code. Preprocessing/selection of required EW210520_annt_donor.tsv is not supplied. The published 22,286-row family excludes 8,015 nonzero rows from the deposited eight-library counts.",
+    "dispersion": "estimateGLMTrendedDisp, then estimateGLMTagwiseDisp(prior.df=10), then estimateGLMRobustDisp(prior.df=10), then glmFit(prior.count=0.125)",
+    "threshold": "FDR < 0.01, with no absolute log2 fold-change cutoff, for Fig3b and the reported 162 DEGs",
+    "multiple_testing": "BH via topTags(adjust.method=\"BH\", n=Inf); independently recomputed on all 22,286 PValue entries, max absolute FDR difference 2.89e-15",
+    "annotation": "Declared GENCODE GRCm38 M13; source STAR rows preserve versioned Ensembl IDs. Exact M13 IDs/versions cover 45,737/55,450 deposited feature IDs; 9,713 do not match. Published table uses versionless Ensembl IDs.",
+    "alignment_counting": "FastQC 0.11.9, Picard 2.23.0, STAR 2.7.0d; unstranded STAR gene-count column; stated outFilterMatchNminOverLread and outFilterScoreMinOverLread both 0.4.",
+    "R_version": null,
+    "dependency_lockfile": null,
+    "independent_filtering": null,
+    "lfc_shrinkage": "glmFit prior.count=0.125; no separate shrinkage call in inspected code",
+    "evidence": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC13271200/",
+      "https://github.com/daozheng367/Selp_Nature_aging/blob/d6769787ad257f6dbeab15bb1302d142c41f3d01/DEG_volcano_Selplo_Selphi_paired.R",
+      "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs43587-025-00880-8/MediaObjects/43587_2025_880_MOESM3_ESM.xlsx"
+    ]
+  },
+  "code": {
+    "status": "matched_author_DEG_code_retrieved_and_inspected_not_executed",
+    "url": "https://github.com/daozheng367/Selp_Nature_aging",
+    "ref": "d6769787ad257f6dbeab15bb1302d142c41f3d01",
+    "local_paths": [
+      "data/manuscript_audit/GSE194273/code/DEG_volcano_Selplo_Selphi_paired.R"
+    ],
+    "relevance": "Direct paired Selp-high versus Selp-low edgeR fit and Fig3b export/plot; the other SelpKO and transplant scripts target different experiments.",
+    "original_input_required": "EW210520_annt_donor.tsv",
+    "missing_inputs": [
+      "The exact preannotated input file and its upstream feature-selection procedure are not in the retrieved repository tree.",
+      "R/session/package lock not supplied; the script installs current packages without version pins."
+    ],
+    "reproduction_feasibility": "Eight deposited count files, complete published feature IDs, pairing and edgeR calls are available. A reviewed reconstruction using the 22,286 published unique Ensembl rows is feasible, but would be an explicitly reconstructed input; the upstream filter and exact historical environment remain unverified.",
+    "executed": false
+  },
+  "result_tables": [
+    {
+      "local_path": "data/manuscript_audit/GSE194273/43587_2025_880_MOESM3_ESM.xlsx",
+      "source_url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs43587-025-00880-8/MediaObjects/43587_2025_880_MOESM3_ESM.xlsx",
+      "format": "xlsx",
+      "sheet": "DEGs Selp_hi vs Selp_lo",
+      "id_column": "Row.names",
+      "effect_column": "logFC",
+      "p_column": "PValue",
+      "q_column": "FDR",
+      "direction": "Positive logFC means higher expression in Selp-high than Selp-low.",
+      "comparison_compatibility": "matched_cohort_and_contrast_method_differs",
+      "comparable_to_benchmark": true,
+      "coverage": "complete_published_tested_family",
+      "n_rows": 22286,
+      "n_significant_FDR_lt_0_01": 162,
+      "analysis_ready_path": "data/manuscript_audit/GSE194273/published_selp_high_vs_low.tsv",
+      "analysis_ready_sha256": "12d906c39accfa4ec425283ce3b8a8fc79ab887ac586fbd3794bb7d1b728c134",
+      "analysis_ready_columns": {
+        "id": "feature_id",
+        "effect": "log2_fold_change",
+        "p": "p_value",
+        "q": "adjusted_p_value"
+      },
+      "mapping_notes": "Each versionless source Row.names value maps to exactly one original versioned frozen count feature_id. All 22,286 map uniquely, with no absent or ambiguous bases. Original source_feature_id and gene_name are retained; four source symbols are blank. No symbol alias or alternative GTF remapping.",
+      "mapping_path": "data/manuscript_audit/GSE194273/published_id_mapping.tsv",
+      "reference_overlap": {
+        "shared_rows": 15533,
+        "reference_only_rows": 94,
+        "published_only_rows": 6753
+      }
+    },
+    {
+      "local_path": "data/manuscript_audit/GSE194273/43587_2025_880_MOESM9_ESM.xlsx",
+      "source_url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs43587-025-00880-8/MediaObjects/43587_2025_880_MOESM9_ESM.xlsx",
+      "format": "xlsx",
+      "sheet": "Fig. 3b",
+      "id_column": "Row.names",
+      "effect_column": "logFC",
+      "p_column": "PValue",
+      "q_column": "FDR",
+      "direction": "Selp-high minus Selp-low",
+      "comparison_compatibility": "identical_duplicate_of_primary_table",
+      "coverage": "complete_published_tested_family_duplicate",
+      "n_rows": 22286,
+      "analysis_ready_path": null,
+      "mapping_notes": "Cell-for-cell identical to Supplementary Table 1 DE sheet; do not count twice."
+    }
+  ],
+  "claims": [
+    {
+      "gene": "Cebpb",
+      "feature_id": "ENSMUSG00000056501.3",
+      "source_feature_id": "ENSMUSG00000056501",
+      "direction": "down",
+      "source_location": "Results: P-selectin presenting HSCs harbor transcriptional hallmarks of aging; Fig3a-b; Supplementary Table 1 DE sheet row49.",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13271200/",
+      "selection": "prespecified_in_frozen_case_before_agent_outputs",
+      "assay": "bulk RNA-seq",
+      "contrast": "Selp-high versus Selp-low pre-transplant LT-HSCs from the same four old mice",
+      "published_log2_fold_change": -0.578625943911272,
+      "published_p_value": 1.10775188744157e-07,
+      "published_adjusted_p_value": 5.07687559850659e-05,
+      "interpretation": "Published significant decrease is supported. The standardized reference also has a negative effect and small q, but |LFC|<1 fails its separate effect-size decision rule; this is not a direction reversal or an original-paper error."
+    },
+    {
+      "gene": "Foxm1",
+      "feature_id": "ENSMUSG00000001517.14",
+      "source_feature_id": "ENSMUSG00000001517",
+      "direction": "down",
+      "source_location": "Same Results paragraph; Supplementary Table 1 DE sheet row61.",
+      "source_url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs43587-025-00880-8/MediaObjects/43587_2025_880_MOESM3_ESM.xlsx",
+      "selection": "posthoc_companion_claim_selected_during_source_audit",
+      "assay": "bulk RNA-seq",
+      "contrast": "Selp-high versus Selp-low",
+      "published_log2_fold_change": -0.985478714188914,
+      "published_p_value": 6.51867686534535e-07,
+      "published_adjusted_p_value": 0.000242125387701811
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.nature.com/articles/s43587-025-00880-8",
+      "local_path": "data/manuscript_audit/GSE194273/paper_publisher.html",
+      "sha256": "0799591fb00e294131f06331542f6135614dc7a89bf3ab49256a269897f04fd7",
+      "access_date": "2026-10-30",
+      "what_it_establishes": "Primary downloaded source; role detailed in result_tables, claims, method evidence, or source-specific notes.",
+      "accessed_at_utc": "2026-10-30T18:09:41.259468+00:00"
+    },
+    {
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE194273&targ=self&view=full&form=text",
+      "local_path": "data/manuscript_audit/GSE194273/geo_series.soft.txt",
+      "sha256": "80e91f642f09136ced1399db15006ad6c3b6efdcb5eacee679af3a9dcaa35584",
+      "access_date": "2026-10-30",
+      "what_it_establishes": "Primary downloaded source; role detailed in result_tables, claims, method evidence, or source-specific notes.",
+      "accessed_at_utc": "2026-10-30T18:09:39.757146+00:00"
+    },
+    {
+      "url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs43587-025-00880-8/MediaObjects/43587_2025_880_MOESM3_ESM.xlsx",
+      "local_path": "data/manuscript_audit/GSE194273/43587_2025_880_MOESM3_ESM.xlsx",
+      "sha256": "2a84b27fa3c5ecad4f360d4e20ef46bf1cff7b8a2f7c16f859b34bf0be820e48",
+      "access_date": "2026-10-30",
+      "what_it_establishes": "Primary downloaded source; role detailed in result_tables, claims, method evidence, or source-specific notes.",
+      "accessed_at_utc": "2026-10-30T18:10:19.432496+00:00"
+    },
+    {
+      "url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs43587-025-00880-8/MediaObjects/43587_2025_880_MOESM9_ESM.xlsx",
+      "local_path": "data/manuscript_audit/GSE194273/43587_2025_880_MOESM9_ESM.xlsx",
+      "sha256": "60dea273e97b4d0911c660d394603df75ea467f7dd3a59120c50bf0b0566abf6",
+      "access_date": "2026-10-30",
+      "what_it_establishes": "Primary downloaded source; role detailed in result_tables, claims, method evidence, or source-specific notes.",
+      "accessed_at_utc": "2026-10-30T18:10:22.821167+00:00"
+    },
+    {
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE194273&targ=all&view=full&form=text",
+      "local_path": "data/manuscript_audit/GSE194273/geo_family.soft.txt",
+      "sha256": "f4cdedc450b149677d1b1f16166b951a2bd04bcf9f9cb41d65029224bfeea358",
+      "access_date": "2026-10-30",
+      "what_it_establishes": "Primary downloaded source; role detailed in result_tables, claims, method evidence, or source-specific notes.",
+      "accessed_at_utc": "2026-10-30T18:12:55.228784+00:00"
+    },
+    {
+      "url": "https://media.springernature.com/full/springer-static/image/art%3A10.1038%2Fs43587-025-00880-8/MediaObjects/43587_2025_880_Fig3_HTML.png",
+      "local_path": "data/manuscript_audit/GSE194273/figure3.png",
+      "sha256": "cc13fb5a86d1ea21688b382d7eaedd9bd0cbc212916a91e361ec7d30c238286d",
+      "access_date": "2026-10-30",
+      "what_it_establishes": "Primary downloaded source; role detailed in result_tables, claims, method evidence, or source-specific notes.",
+      "accessed_at_utc": "2026-10-30T18:14:28.269205+00:00"
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13271200/",
+      "local_path": "data/raw/GSE194273/PMC13271200.html",
+      "sha256": "f5a8dd2c96f6512dfcea5ed1a6c622387c33695e2605c06d20589efc95d24121",
+      "access_date": "2026-10-30",
+      "what_it_establishes": "Full author manuscript text: paired old-HSC experiment, edgeR version, Cebpb/Foxm1 direction; independently reopened online during this audit.",
+      "provenance": "Existing primary snapshot inspected; source URL reaccessed on audit date."
+    },
+    {
+      "url": "https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M13/gencode.vM13.annotation.gtf.gz",
+      "local_path": "data/raw/GSE194273/gencode.vM13.annotation.gtf.gz",
+      "sha256": "7d52b435e0b6b9e06cadc123ca61e9fd96529faf12702b7ede824b0056892648",
+      "access_date": "2026-10-30",
+      "what_it_establishes": "Declared annotation release used for an independently repeated exact identifier/version audit.",
+      "provenance": "Previously downloaded primary GTF, audited read-only."
+    },
+    {
+      "url": "https://github.com/daozheng367/Selp_Nature_aging/blob/d6769787ad257f6dbeab15bb1302d142c41f3d01/DEG_volcano_Selplo_Selphi_paired.R",
+      "local_path": "data/manuscript_audit/GSE194273/code/DEG_volcano_Selplo_Selphi_paired.R",
+      "sha256": "10e5adcb463921b398b27b21d131eb8a1e126e1c9f2a67a5a303827428aa0b73",
+      "access_date": "2026-10-30",
+      "what_it_establishes": "Exact author-repository blob inspected as text; not executed.",
+      "git_blob_sha": "b2f40004747b26d31739203737ea2e865151dd52",
+      "git_blob_verified": true
+    },
+    {
+      "url": "https://github.com/daozheng367/Selp_Nature_aging",
+      "local_path": "data/manuscript_audit/GSE194273/github_tree.json",
+      "sha256": "6eefed958541bc6ee6caf4f2d5ae9c98dae692cc60430f2f0d48c8cf7e58a485",
+      "access_date": "2026-10-30",
+      "what_it_establishes": "Repository contents and immutable commit identity as retrieved on the audit date."
+    },
+    {
+      "url": "https://github.com/daozheng367/Selp_Nature_aging",
+      "local_path": "data/manuscript_audit/GSE194273/github_ref.json",
+      "sha256": "e866ae27b2601f52e44fb1b52a60c09f770ccf49817bfab372c3e0a8ea806500",
+      "access_date": "2026-10-30",
+      "what_it_establishes": "Repository contents and immutable commit identity as retrieved on the audit date."
+    },
+    {
+      "url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs43587-025-00880-8/MediaObjects/43587_2025_880_MOESM3_ESM.xlsx",
+      "local_path": "data/manuscript_audit/GSE194273/numerical_crosscheck.json",
+      "sha256": "516652084b82febc02456c4ee36ee7e7c8055cf48d5bd716c037f8dcc4f63a0e",
+      "access_date": "2026-10-30",
+      "what_it_establishes": "Full table BH arithmetic, reference overlap/effect comparison, raw-count equality and annotation checks."
+    }
+  ],
+  "search_log": [
+    {
+      "date": "2026-10-30",
+      "action": "Read frozen case/source review, samples, raw-count input and reference.",
+      "outcome": "Prespecified Cebpb claim and comparison retained."
+    },
+    {
+      "date": "2026-10-30",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13271200/",
+      "action": "Open manuscript and inspect RNA-seq methods/results.",
+      "outcome": "edgeR 3.34.0 and FDR<0.01 are specific to this comparison; other study arms use DESeq2."
+    },
+    {
+      "date": "2026-10-30",
+      "url": "https://www.nature.com/articles/s43587-025-00880-8",
+      "action": "Inspect publisher code/data availability and supplementary links.",
+      "outcome": "Author GitHub and primary full DE table identified."
+    },
+    {
+      "date": "2026-10-30",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/instance/13271200/bin/NIHMS2180578-supplement-Table_1.xlsx",
+      "outcome": "HTTP200 HTML challenge, not a workbook. Retrieved publisher-hosted equivalent instead."
+    },
+    {
+      "date": "2026-10-30",
+      "url": "https://github.com/daozheng367/Selp_Nature_aging/blob/d6769787ad257f6dbeab15bb1302d142c41f3d01/DEG_volcano_Selplo_Selphi_paired.R",
+      "action": "GitHub connector tree/ref/file/blob reads; exact Git blob verified.",
+      "outcome": "Matched code retrieved; required preannotated count input absent from complete repository tree."
+    },
+    {
+      "date": "2026-10-30",
+      "url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs43587-025-00880-8/MediaObjects/43587_2025_880_MOESM3_ESM.xlsx",
+      "action": "Parse all rows and verify duplicate Fig3b source table.",
+      "outcome": "22,286 rows, 75 up and87 down at FDR<0.01. All IDs uniquely mapped; complete table ready for all-run comparison."
+    }
+  ],
+  "discrepancies": [
+    {
+      "category": "methodological_version_threshold_difference",
+      "status": "established",
+      "finding": "edgeR/TMM/robust GLM FDR<0.01 and no effect-size cutoff versus reference DESeq2 1.50.2, count prefilter, BH<0.05 plus |LFC|>=1.",
+      "evidence": [
+        "https://github.com/daozheng367/Selp_Nature_aging/blob/d6769787ad257f6dbeab15bb1302d142c41f3d01/DEG_volcano_Selplo_Selphi_paired.R",
+        "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs43587-025-00880-8/MediaObjects/43587_2025_880_MOESM3_ESM.xlsx",
+        "data/capability/release-001/cases/GSE194273/specific/case.json"
+      ],
+      "attribution": "Expected analysis-definition difference; not an agent or paper error by itself."
+    },
+    {
+      "category": "source_annotation_inconsistency",
+      "status": "established_identifier_mismatch_origin_unresolved",
+      "finding": "9,713 of55,450 original count ID versions fail exact matching to declared GENCODE M13; Cebpb matches exactly. All frozen unstranded count values match deposited source files.",
+      "evidence": [
+        "data/manuscript_audit/GSE194273/numerical_crosscheck.json"
+      ],
+      "attribution": "Source annotation/provenance ambiguity. No blanket benchmark symbol correction applied."
+    },
+    {
+      "category": "unresolved_upstream_feature_selection",
+      "status": "unresolved",
+      "finding": "22,286 published rows versus30,301 nonzero deposited rows; 8,015 nonzero rows absent from export. Required preannotated input is unavailable.",
+      "evidence": [
+        "https://github.com/daozheng367/Selp_Nature_aging/blob/d6769787ad257f6dbeab15bb1302d142c41f3d01/DEG_volcano_Selplo_Selphi_paired.R",
+        "data/manuscript_audit/GSE194273/numerical_crosscheck.json"
+      ],
+      "attribution": "Incomplete original pipeline specification; not evidence that filtering was wrong."
+    },
+    {
+      "category": "possible_original_reporting_inconsistency",
+      "status": "code_figure_quantity_label_mismatch",
+      "finding": "Published Fig3b y-axis and caption say -log10 FDR; archived author code passes y=\"PValue\" while color/cutoff use FDR. Maximum source -log10 PValue is59.51 versus55.16 for FDR; the displayed top point is near60.",
+      "evidence": [
+        "https://github.com/daozheng367/Selp_Nature_aging/blob/d6769787ad257f6dbeab15bb1302d142c41f3d01/DEG_volcano_Selplo_Selphi_paired.R",
+        "data/manuscript_audit/GSE194273/figure3.png",
+        "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs43587-025-00880-8/MediaObjects/43587_2025_880_MOESM3_ESM.xlsx"
+      ],
+      "attribution": "Plot quantity/label ambiguity in available original artifacts. Exact executed figure script is unknown. DEG table and162 gene classification are internally consistent; no underlying DE error asserted."
+    }
+  ],
+  "limitations": [
+    "No original code was executed; exact historical full environment is unavailable.",
+    "Full comparison covers the published tested family, not every gene in the deposited raw matrix.",
+    "Versionless-to-versioned mapping is explicit and unique here; it does not resolve declared GENCODE provenance.",
+    "Descriptions of source discrepancies are post hoc and do not establish misconduct or an error in the underlying biological conclusion."
+  ],
+  "numerical_crosscheck": {
+    "local_path": "data/manuscript_audit/GSE194273/numerical_crosscheck.json",
+    "sha256": "516652084b82febc02456c4ee36ee7e7c8055cf48d5bd716c037f8dcc4f63a0e",
+    "scope": "Deterministic source arithmetic, identifiers, source-count staging and descriptive scripted-reference comparison; not a fresh agent evaluation."
+  }
+}

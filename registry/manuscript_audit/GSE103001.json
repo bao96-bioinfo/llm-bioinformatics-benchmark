@@ -1,0 +1,296 @@
+{
+  "schema_version": 1,
+  "study_id": "GSE103001",
+  "audit_date": "2026-10-30",
+  "audit_scope": "post-run source/method/code/table investigation; no new model runs or original-author code execution",
+  "paper": {
+    "title": "Transcriptome-wide analysis of natural antisense transcripts shows their potential role in breast cancer",
+    "doi": "10.1038/s41598-017-17811-2",
+    "url": "https://doi.org/10.1038/s41598-017-17811-2",
+    "pmcid": "PMC5727077"
+  },
+  "comparison": {
+    "numerator": "tumor",
+    "denominator": "normal",
+    "samples": {
+      "staged_n": 44,
+      "staged_group_sizes": {
+        "normal": 22,
+        "tumor": 22
+      },
+      "staged_sample_ids": [
+        "GSM2752350",
+        "GSM2752351",
+        "GSM2752352",
+        "GSM2752353",
+        "GSM2752354",
+        "GSM2752355",
+        "GSM2752356",
+        "GSM2752357",
+        "GSM2752358",
+        "GSM2752359",
+        "GSM2752360",
+        "GSM2752361",
+        "GSM2752362",
+        "GSM2752363",
+        "GSM2752364",
+        "GSM2752365",
+        "GSM2752366",
+        "GSM2752367",
+        "GSM2752368",
+        "GSM2752369",
+        "GSM2752370",
+        "GSM2752371",
+        "GSM2752372",
+        "GSM2752373",
+        "GSM2752374",
+        "GSM2752375",
+        "GSM2752376",
+        "GSM2752377",
+        "GSM2752378",
+        "GSM2752379",
+        "GSM2752380",
+        "GSM2752381",
+        "GSM2752382",
+        "GSM2752383",
+        "GSM2752384",
+        "GSM2752385",
+        "GSM2752386",
+        "GSM2752387",
+        "GSM2752388",
+        "GSM2752389",
+        "GSM2752390",
+        "GSM2752391",
+        "GSM2752392",
+        "GSM2752393"
+      ],
+      "staged_sample_manifest": "data/capability/release-001/cases/GSE103001/specific/input/samples.tsv",
+      "staged_sample_manifest_sha256": "b01bbbf176018a66e171816c5f4e6882c146627edfa4cea11fd528e81748b187",
+      "original_enrolled_patients": 23,
+      "original_analyzed_patients": 22,
+      "excluded_patient": "13-16",
+      "exclusion_evidence": "Supplemental File 1, Figure S14, PDF page 66: tumor incorrect-strand ratio 0.22482; final deposited titles exclude 13-16."
+    },
+    "compatibility": "Same 22 matched tumor/adjacent-nonmalignant patient pairs. Original pair-table MeanFC is an arithmetic average of within-patient ratios, not a fitted DESeq2 coefficient; numeric coefficient agreement is ineligible."
+  },
+  "original_method": {
+    "method": "DESeq2",
+    "version": "1.10.1",
+    "design": "Standard multifactor workflow for paired samples, explicitly stated in ncNATDiffExp list methods; exact formula not published. Patient pairing is supported; do not substitute an unreported literal formula.",
+    "filter": "Independent filtering by mean normalized count, optimal quantile reported as 33%. Differential expression performed for all genes. Subsequent antisense-pair analyses restrict 9632 overlapping pairs to 4884 pairs with >=7 nonzero values in each of PC-normal, PC-tumor, NAT-normal, NAT-tumor. This is not the benchmark count>=10 in >=22 samples filter.",
+    "threshold": "Adjusted p<0.05 for ncNATDiffExp; no minimum absolute log2 fold change stated.",
+    "annotation": "GRCh37/hg19, Ensembl release 75; overlap opposite strands with one protein_coding and one allowed noncoding/pseudogene biotype.",
+    "alignment": "STAR 2.4.1c; htseq-count 0.6.1; FastQC 0.11.2; Picard 1.127 in paper (GEO rounds to 1.1).",
+    "normalization": "DESeq2 normalized counts; variance stabilization also described. XLS individual counts are normalized counts.",
+    "test": "Not explicitly named beyond standard DESeq2 workflow",
+    "p_adjustment": "Adjusted p values reported; exact function/options not supplied",
+    "lfc_shrinkage": "Unknown; no original executable code or explicit betaPrior setting located",
+    "source_locations": [
+      "Methods: Gene expression quantification by RNA-Sequencing (Par38)",
+      "Methods: ncNATDiffExp list (Par48)",
+      "Results expression restriction (Par14)",
+      "Supplemental File 1 Figures S14 and S17, PDF pages 66 and 69"
+    ]
+  },
+  "code": {
+    "status": "study_specific_DEG_code_not_located_in_documented_search",
+    "url": null,
+    "ref": null,
+    "local_paths": [],
+    "relevance": "No claim that code does not exist; available source methods remain incompletely specified."
+  },
+  "result_tables": [
+    {
+      "table_id": "supplemental_file_2_pairs",
+      "local_path": "data/manuscript_audit/GSE103001/supplements/41598_2017_17811_MOESM2_ESM.xls",
+      "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41598-017-17811-2/MediaObjects/41598_2017_17811_MOESM2_ESM.xls",
+      "format": "xls",
+      "sheet": "PC_NAT pairs",
+      "header_row": 71,
+      "row_count": 9632,
+      "unique_gene_count": 15373,
+      "selected_only": true,
+      "selection_scope": "All 9632 annotated PC/NAT overlap pairs, not a transcriptome-wide fit table; 4884 pass the secondary expression restriction. This subset is not selected only by DE significance.",
+      "coverage": "6513 distinct PC and 8860 distinct NAT identifiers; 13619 unique genes have numeric MeanFC; 15040 have a nonblank DE-status label; 6576 identifiers overlap scripted-reference tested family.",
+      "id_column": [
+        "PC-Ensembl",
+        "NAT-Ensembl"
+      ],
+      "effect_column": [
+        "PC-MeanFC",
+        "NAT-MeanFC"
+      ],
+      "p_column": null,
+      "q_column": null,
+      "published_significance_columns": [
+        "PC-diffExp_status",
+        "NAT-diffExp_status"
+      ],
+      "direction": "MeanFC>1 denotes tumor higher in the arithmetic mean of paired normalized tumor/normal ratios; verified by count reconstruction.",
+      "comparison_compatibility": "different_effect_estimand_direction_or_descriptive_only",
+      "include_in_numeric_comparison": false,
+      "analysis_ready_path": "data/manuscript_audit/GSE103001/published_genes_analysis_ready.tsv",
+      "raw_extraction_path": "data/manuscript_audit/GSE103001/published_pairs_original.tsv",
+      "mapping_notes": "Exact Ensembl IDs retained; flatten PC and NAT records and collapse repeated gene IDs only after confirming identical name, MeanFC and DE-status (0 conflicts). Source rows retained. Fitted log2_fold_change, p_value and adjusted_p_value deliberately blank. Separate log2_mean_pairwise_ratio is log2(MeanFC), NOT a fitted coefficient. Source noDiffExp does not distinguish nonsignificance from unavailable/filtered q.",
+      "normalization": "Original normalized count ratios; average uses only patients with both gene counts >0. All 17399 evaluable occurrences agree within 5.0e-11 rounding error.",
+      "available_code": "Original fitting/selection code not located",
+      "statistics": {
+        "pair_rows": 9632,
+        "unique_genes": 15373,
+        "finite_mean_fc": 13619,
+        "nonmissing_de_status": 15040,
+        "matched_to_reference": 6576,
+        "duplicate_conflicts": 0,
+        "exact_numeric_lfc_comparison": false,
+        "matched_to_staged_counts": 15373,
+        "absent_from_staged_counts": []
+      }
+    }
+  ],
+  "claims": [],
+  "sources": [
+    {
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5727077/fullTextXML",
+      "local_path": "data/manuscript_audit/GSE103001/paper.xml",
+      "sha256": "611c3e858991ad1b50baf6768419f3b63f1c14dbf35b0c3d09c8e16884dcf9ac",
+      "access_date": "2026-10-30",
+      "what_it_establishes": "Primary article full text, methods, figures and supplement links",
+      "status": "retrieved_and_inspected"
+    },
+    {
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE103001&targ=all&form=text&view=full",
+      "local_path": "data/manuscript_audit/GSE103001/geo-family.txt",
+      "sha256": "bcc029d730232e85fd92408c190ab1e524f76cdc830c7f4450168231ad873e76",
+      "access_date": "2026-10-30",
+      "what_it_establishes": "Independent retrieval of GEO family metadata and sample identities",
+      "status": "retrieved_and_inspected"
+    },
+    {
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5727077/supplementaryFiles",
+      "local_path": "data/manuscript_audit/GSE103001/supplementary-files.zip",
+      "sha256": "d48825bed505ca7e7dc126064d23d405d6a39080d5626547cf1ec5bfcf9108ee",
+      "access_date": "2026-10-30",
+      "what_it_establishes": "Publisher-deposited supplementary archive",
+      "status": "retrieved_and_inspected"
+    },
+    {
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41598-017-17811-2/MediaObjects/41598_2017_17811_MOESM2_ESM.xls",
+      "local_path": "data/manuscript_audit/GSE103001/supplements/41598_2017_17811_MOESM2_ESM.xls",
+      "sha256": "17538b477f31b81f07f94d545cd973cc36c284140f8a6288cc9253e759f94be9",
+      "access_date": "2026-10-30",
+      "what_it_establishes": "9632 PC/NAT pairs, identifiers, normalized counts, arithmetic MeanFC and categorical DE status",
+      "status": "retrieved_and_inspected"
+    },
+    {
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41598-017-17811-2/MediaObjects/41598_2017_17811_MOESM1_ESM.pdf",
+      "local_path": "data/manuscript_audit/GSE103001/supplements/41598_2017_17811_MOESM1_ESM.pdf",
+      "sha256": "74c1f8ba2e88c9225af04819a3cd7d1cccface65e270d7e960ccd0e195204bf4",
+      "access_date": "2026-10-30",
+      "what_it_establishes": "QC/exclusion, expression filtering, selected pair lists; inspected as PDF text and selected page content",
+      "status": "retrieved_and_inspected"
+    },
+    {
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41598-017-17811-2/MediaObjects/41598_2017_17811_MOESM2_ESM.xls",
+      "local_path": "data/manuscript_audit/GSE103001/meanfc-estimand-check.json",
+      "sha256": "0b29808a6905d061d68092a15292613d38dc0a35d9b991a0cabd66a91a276bb8",
+      "access_date": "2026-10-30",
+      "what_it_establishes": "Audit arithmetic reconstruction of every evaluable reported MeanFC from published normalized counts",
+      "status": "derived_from_primary_table"
+    },
+    {
+      "url": null,
+      "local_path": "data/capability/release-001/cases/GSE103001/specific/case.json",
+      "sha256": "e07d64db3808bf5a45c83d8d1c9947f51ac7b148c87c0bb62c5d60d128403236",
+      "access_date": "2026-10-30",
+      "what_it_establishes": "Frozen prespecified claim and distinct benchmark contract; not independent evidence about original paper"
+    }
+  ],
+  "search_log": [
+    {
+      "date": "2026-10-30",
+      "scope": "Primary paper methods, availability sections, supplementary materials, and GEO family records",
+      "result": "Inspected primary sources independently; prior source_review.md used only as lead."
+    },
+    {
+      "date": "2026-10-30",
+      "scope": "Public web searches for exact accession plus code/github and paper-title/author keywords; GitHub connector code/repository search",
+      "result": "Study-specific conclusions and returned candidates listed below; search is scoped, not proof of universal absence."
+    },
+    {
+      "date": "2026-10-30",
+      "scope": "GitHub searches GSE103001, Wenric antisense, Wenric; public web Wenric natural antisense github and full title code",
+      "result": "No linked author analysis repository in paper/GEO/supplements. GSE103001 hits were current benchmark, VitoBarra/BSBProject coursework/reanalysis, RNAEditingIndexer test resources and TEffectR example reuse; not original DEG code."
+    },
+    {
+      "date": "2026-10-30",
+      "scope": "Publisher supplement downloads",
+      "result": "Initial springer-cdn hostname DNS failure and PMC attachment 403; successful retrieval via static-content.springer.com, plus EPMC supplementary archive."
+    }
+  ],
+  "discrepancies": [
+    {
+      "id": "different_meanfc_estimand",
+      "category": "cohort_or_estimand_mismatch",
+      "finding": "Published MeanFC equals arithmetic mean of positive paired normalized tumor/normal ratios. Comparing log2(MeanFC) to an agent fitted coefficient as a numerical error would be invalid.",
+      "evidence": "XLS columns H/BJ and normalized paired columns; meanfc-estimand-check.json",
+      "status": "established_quantity_difference"
+    },
+    {
+      "id": "excluded_patient_resolved",
+      "category": "source_annotation_reconciliation",
+      "finding": "Patient 13-16 was the strand-specificity exclusion; final GEO/staged 22-pair cohort is consistent.",
+      "evidence": "Supplemental File 1 Fig S14 page 66; GEO sample titles",
+      "status": "resolved"
+    },
+    {
+      "id": "differential_correlation_p_values",
+      "category": "quantity_mismatch_guard",
+      "finding": "Table 3 and XLS pVal_DiffCor fields test correlation differences, not gene differential expression.",
+      "evidence": "Main Table 3 and XLS column glossary",
+      "status": "established_noncomparable_assay_quantity"
+    }
+  ],
+  "limitations": [
+    "Source dossiers do not adjudicate individual agent outputs; root audit compares all saved selections separately.",
+    "The benchmark DESeq2 1.50.2 reference is a distinct declared workflow, not original-paper truth.",
+    "No prespecified manuscript-direction claim existed in frozen case.json; any use of additional source genes is post hoc.",
+    "Gene-level numerical DE p/q and original fitted coefficient table were not located; paired ratio directions may differ from model-coefficient directions without either being erroneous.",
+    "Source DESeq2 fitting options and exact multiplicity family are not fully reconstructible from prose alone."
+  ],
+  "reference_contract": {
+    "engine": "DESeq2",
+    "version": "1.50.2",
+    "bioconductor": "3.22",
+    "R_series": "4.5",
+    "condition_a": "normal",
+    "condition_b": "tumor",
+    "positive_effect_means": "tumor",
+    "filter": "count >= 10 in at least the smaller comparison group sample count",
+    "test": "two-sided Wald",
+    "alpha": 0.05,
+    "min_abs_log2_fold_change": 1.0,
+    "fit_type": "parametric",
+    "size_factor_type": "ratio",
+    "beta_prior": false,
+    "min_replicates_for_replace": 7,
+    "independent_filtering": true,
+    "cooks_cutoff": true,
+    "p_adjust_method": "BH",
+    "lfc_shrinkage": false,
+    "design": "~ patient + condition",
+    "paired_by": "patient",
+    "covariates": [
+      {
+        "name": "patient",
+        "kind": "categorical"
+      },
+      {
+        "name": "condition",
+        "kind": "categorical"
+      }
+    ]
+  },
+  "crosscheck_path": "data/manuscript_audit/GSE103001/reference-example-crosscheck.json",
+  "notes_path": "docs/research/manuscript-audit/GSE103001.md",
+  "file_manifest_path": "data/manuscript_audit/GSE103001/file-manifest.json"
+}
