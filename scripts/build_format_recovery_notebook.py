@@ -358,6 +358,8 @@ for condition in ('ordinary','specific'):
         'All three pass': sum(scores[i]['workflow_conformance'] is True for i in ids)})
 table(summary_rows)
 ''')
+from reliability_notebook_addendum import addendum_cells
+cells.extend(addendum_cells())
 md('appendix')
 code('''
 table([{'Episode ID': e['episode_id'],'Study': e['study_id'],'Model / effort': labels[e['config_id']],
@@ -389,7 +391,12 @@ if __name__ == '__main__':
         'kernelspec': dict(previous_metadata.get('kernelspec', {'display_name':'Python 3','language':'python','name':'python3'})),
         'language_info': dict(previous_metadata.get('language_info', {'name':'python'})),
         'ai4de': {'purpose':'intuitive walkthrough of the saved strict and format-assisted DE evaluation',
-                  'model_calls':False,'presentation_version':2,'prose_source':'docs/research/evaluation-walkthrough.md'}}
+                  'model_calls':False,'presentation_version':3,'prose_source':'docs/research/evaluation-walkthrough.md'}}
+    # Preserve the user's existing folded control-cell preference.
+    for cell in cells:
+        if cell.cell_type=='code' and cell.source.startswith('PLOT_VIEW ='):
+            cell.metadata['jupyter']={'source_hidden':True}
+    cells[0].source = '# Stability and reliability of agents performing differential-expression analysis\n\n'+cells[0].source.split('\n',1)[-1].lstrip()
     notebook = nbf.v4.new_notebook(cells=cells, metadata=metadata)
     nbf.validate(notebook)
     target = ROOT/'notebooks/agentic_de_format_recovery.ipynb'

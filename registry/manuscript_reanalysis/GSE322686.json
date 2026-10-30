@@ -1,0 +1,1103 @@
+{
+  "schema_version": 1,
+  "study_id": "GSE322686",
+  "source_dossier": "registry/manuscript_audit/GSE322686.json",
+  "paper": {
+    "title": "Longitudinal Multiomic and Spatial Transcriptomic Profiling of Lupus Nephritis Progression in a Murine Model",
+    "doi": "10.1093/jimmun/vkag100",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13338671/",
+    "pmcid": "PMC13338671",
+    "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE322686"
+  },
+  "data_checks": {
+    "n_samples": 9,
+    "n_raw_features": 24426,
+    "frozen_selected_count_mismatches": 0,
+    "published_family": 17342,
+    "candidate_filters": [
+      {
+        "count_at_least": 1,
+        "samples_at_least": 1,
+        "n_retained": 21476,
+        "missing_published": 0,
+        "extra_vs_published": 4134
+      },
+      {
+        "count_at_least": 1,
+        "samples_at_least": 2,
+        "n_retained": 20431,
+        "missing_published": 0,
+        "extra_vs_published": 3089
+      },
+      {
+        "count_at_least": 1,
+        "samples_at_least": 3,
+        "n_retained": 19728,
+        "missing_published": 0,
+        "extra_vs_published": 2386
+      },
+      {
+        "count_at_least": 1,
+        "samples_at_least": 4,
+        "n_retained": 19138,
+        "missing_published": 2,
+        "extra_vs_published": 1798
+      },
+      {
+        "count_at_least": 1,
+        "samples_at_least": 6,
+        "n_retained": 18092,
+        "missing_published": 38,
+        "extra_vs_published": 788
+      },
+      {
+        "count_at_least": 2,
+        "samples_at_least": 1,
+        "n_retained": 20026,
+        "missing_published": 0,
+        "extra_vs_published": 2684
+      },
+      {
+        "count_at_least": 2,
+        "samples_at_least": 2,
+        "n_retained": 19007,
+        "missing_published": 0,
+        "extra_vs_published": 1665
+      },
+      {
+        "count_at_least": 2,
+        "samples_at_least": 3,
+        "n_retained": 18372,
+        "missing_published": 2,
+        "extra_vs_published": 1032
+      },
+      {
+        "count_at_least": 2,
+        "samples_at_least": 4,
+        "n_retained": 17891,
+        "missing_published": 34,
+        "extra_vs_published": 583
+      },
+      {
+        "count_at_least": 2,
+        "samples_at_least": 6,
+        "n_retained": 17117,
+        "missing_published": 305,
+        "extra_vs_published": 80
+      },
+      {
+        "count_at_least": 5,
+        "samples_at_least": 1,
+        "n_retained": 17986,
+        "missing_published": 16,
+        "extra_vs_published": 660
+      },
+      {
+        "count_at_least": 5,
+        "samples_at_least": 2,
+        "n_retained": 17217,
+        "missing_published": 211,
+        "extra_vs_published": 86
+      },
+      {
+        "count_at_least": 5,
+        "samples_at_least": 3,
+        "n_retained": 16802,
+        "missing_published": 540,
+        "extra_vs_published": 0
+      },
+      {
+        "count_at_least": 5,
+        "samples_at_least": 4,
+        "n_retained": 16454,
+        "missing_published": 888,
+        "extra_vs_published": 0
+      },
+      {
+        "count_at_least": 5,
+        "samples_at_least": 6,
+        "n_retained": 15939,
+        "missing_published": 1403,
+        "extra_vs_published": 0
+      },
+      {
+        "count_at_least": 10,
+        "samples_at_least": 1,
+        "n_retained": 16650,
+        "missing_published": 711,
+        "extra_vs_published": 19
+      },
+      {
+        "count_at_least": 10,
+        "samples_at_least": 2,
+        "n_retained": 16130,
+        "missing_published": 1212,
+        "extra_vs_published": 0
+      },
+      {
+        "count_at_least": 10,
+        "samples_at_least": 3,
+        "n_retained": 15827,
+        "missing_published": 1515,
+        "extra_vs_published": 0
+      },
+      {
+        "count_at_least": 10,
+        "samples_at_least": 4,
+        "n_retained": 15526,
+        "missing_published": 1816,
+        "extra_vs_published": 0
+      },
+      {
+        "count_at_least": 10,
+        "samples_at_least": 6,
+        "n_retained": 15091,
+        "missing_published": 2251,
+        "extra_vs_published": 0
+      },
+      {
+        "count_at_least": 20,
+        "samples_at_least": 1,
+        "n_retained": 15512,
+        "missing_published": 1830,
+        "extra_vs_published": 0
+      },
+      {
+        "count_at_least": 20,
+        "samples_at_least": 2,
+        "n_retained": 15183,
+        "missing_published": 2159,
+        "extra_vs_published": 0
+      },
+      {
+        "count_at_least": 20,
+        "samples_at_least": 3,
+        "n_retained": 14933,
+        "missing_published": 2409,
+        "extra_vs_published": 0
+      },
+      {
+        "count_at_least": 20,
+        "samples_at_least": 4,
+        "n_retained": 14605,
+        "missing_published": 2737,
+        "extra_vs_published": 0
+      },
+      {
+        "count_at_least": 20,
+        "samples_at_least": 6,
+        "n_retained": 14249,
+        "missing_published": 3093,
+        "extra_vs_published": 0
+      },
+      {
+        "sum_at_least": 1,
+        "n_retained": 21476,
+        "missing_published": 0,
+        "extra_vs_published": 4134
+      },
+      {
+        "sum_at_least": 5,
+        "n_retained": 19411,
+        "missing_published": 0,
+        "extra_vs_published": 2069
+      },
+      {
+        "sum_at_least": 10,
+        "n_retained": 18412,
+        "missing_published": 0,
+        "extra_vs_published": 1070
+      },
+      {
+        "sum_at_least": 20,
+        "n_retained": 17406,
+        "missing_published": 0,
+        "extra_vs_published": 64
+      },
+      {
+        "sum_at_least": 21,
+        "n_retained": 17342,
+        "missing_published": 0,
+        "extra_vs_published": 0
+      },
+      {
+        "sum_at_least": 50,
+        "n_retained": 16177,
+        "missing_published": 1165,
+        "extra_vs_published": 0
+      },
+      {
+        "sum_at_least": 100,
+        "n_retained": 15356,
+        "missing_published": 1986,
+        "extra_vs_published": 0
+      }
+    ],
+    "input_sha256": {
+      "data/raw/GSE322686/GSE322686_BulkRNA_rawcounts.txt.gz": "9b59d0ea9c41361b34a95e790f9ba890c75e01114f7566711f8d201cf6d2405c",
+      "data/raw/GSE322686/GSE322686_DeSeq2_metadata.xlsx": "e5eae42d1145a53924943fcecde10291dfe042707edcbae34af14f5c064e8427",
+      "data/manuscript_reanalysis/GSE322686/counts_all.tsv": "7072870a4837556d971f0400782c88df6bf8e823a14d7bb3e06ea1928cf9784e",
+      "data/manuscript_reanalysis/GSE322686/samples_all.tsv": "3ce5246a0df7659f7d0c01bfdf1a913cad6bd6ad934e3f68f47c577bcb8abec3"
+    },
+    "exact_total_count_rule": {
+      "sum_at_least": 21,
+      "n_retained": 17342,
+      "missing_published": 0,
+      "extra_vs_published": 0
+    }
+  },
+  "code_inspection": {
+    "status": "not_found_within_recorded_search_scope",
+    "url": null,
+    "ref": null,
+    "local_paths": [],
+    "relevance": "Main data statement points to GEO. GEO provides raw counts, rlog/DE workbook, and spatial files. Main paper and indexed accession search reveal no original DEG script. The code-like title DeSeq2_metadata.xlsx is a result workbook, not executable code or sample metadata.",
+    "original_DEG_code_retrieved": false,
+    "executed_external_code": false,
+    "new_work": "Executed reconstruction of reported procedures and isolated factor controls; retrieved upstream author code is not represented as downstream study code.",
+    "originating_DEG_script_executed": false,
+    "local_source_reinspection": []
+  },
+  "experiments": [
+    {
+      "id": "joint_cohort_and_family",
+      "hypothesis": "All nine bulk mice and the original family reproduce published30-versus10-week results.",
+      "fixed_factors": [
+        "same endpoint contrast",
+        "same count cells",
+        "DESeq2 1.50.2"
+      ],
+      "changed_factors": [
+        "six versus nine fitting samples",
+        "benchmark versus total-count>20 family",
+        "full-cohort size factors"
+      ],
+      "script": "analysis/reanalysis/GSE322686/fit.R",
+      "inputs": [
+        "data/manuscript_reanalysis/GSE322686"
+      ],
+      "environment": "results/manuscript_reanalysis/GSE322686/execution.json",
+      "outputs": [
+        "results/manuscript_reanalysis/GSE322686/six_published_family.tsv",
+        "results/manuscript_reanalysis/GSE322686/nine_published_family.tsv",
+        "results/manuscript_reanalysis/GSE322686/nine_benchmark_genes.tsv",
+        "results/manuscript_reanalysis/GSE322686/six_published_family_full_sizefactors.tsv"
+      ],
+      "numerical_metrics": {
+        "factor_comparisons": {
+          "six_as_staged__vs__six_benchmark_genes": {
+            "n_output_a": 15661,
+            "n_output_b": 15658,
+            "n_shared": 15658,
+            "n_a_only": 3,
+            "n_b_only": 0,
+            "n_finite_p_a": 15657,
+            "n_finite_p_b": 15654,
+            "n_finite_effect_pairs": 15658,
+            "lfc_sign_agreement": 0.9999361348831268,
+            "median_absolute_lfc_difference": 4.105524025543178e-05,
+            "lfc_spearman": 0.9999999994310896,
+            "baseMean": {
+              "n_finite_pairs": 15658,
+              "missing_mask_disagreements": 0,
+              "median_absolute_difference": 0.001042525145919626,
+              "max_absolute_difference": 3.653259716986213,
+              "n_close_rtol1e5_atol1e7_including_equal_missing": 15228,
+              "median_absolute_log10_difference": 8.87964280438247e-07
+            },
+            "lfcSE": {
+              "n_finite_pairs": 15658,
+              "missing_mask_disagreements": 0,
+              "median_absolute_difference": 1.4892012876008276e-05,
+              "max_absolute_difference": 0.000789560598005945,
+              "n_close_rtol1e5_atol1e7_including_equal_missing": 1177,
+              "median_absolute_log10_difference": 3.301233387187352e-05
+            },
+            "p_value": {
+              "n_finite_pairs": 15654,
+              "missing_mask_disagreements": 0,
+              "median_absolute_difference": 3.405208449649977e-05,
+              "max_absolute_difference": 0.0006265515460389948,
+              "n_close_rtol1e5_atol1e7_including_equal_missing": 2755,
+              "median_absolute_log10_difference": 0.000172186764328508
+            },
+            "adjusted_p_value": {
+              "n_finite_pairs": 15654,
+              "missing_mask_disagreements": 0,
+              "median_absolute_difference": 4.384594390599572e-05,
+              "max_absolute_difference": 0.0007272952473859617,
+              "n_close_rtol1e5_atol1e7_including_equal_missing": 2364,
+              "median_absolute_log10_difference": 0.00014564321976179295
+            },
+            "q005": {
+              "n_a": 5455,
+              "n_b": 5456,
+              "n_intersection": 5455,
+              "n_union": 5456,
+              "jaccard_union": 0.9998167155425219,
+              "jaccard_shared": 0.9998167155425219,
+              "a_DE_missing_in_b": 0,
+              "b_DE_missing_in_a": 0
+            },
+            "q005_abs_lfc1": {
+              "n_a": 2356,
+              "n_b": 2357,
+              "n_intersection": 2356,
+              "n_union": 2357,
+              "jaccard_union": 0.9995757318625371,
+              "jaccard_shared": 0.9995757318625371,
+              "a_DE_missing_in_b": 0,
+              "b_DE_missing_in_a": 0
+            },
+            "q01": {
+              "n_a": 6414,
+              "n_b": 6416,
+              "n_intersection": 6414,
+              "n_union": 6416,
+              "jaccard_union": 0.9996882793017456,
+              "jaccard_shared": 0.9996882793017456,
+              "a_DE_missing_in_b": 0,
+              "b_DE_missing_in_a": 0
+            }
+          },
+          "six_benchmark_genes__vs__nine_benchmark_genes": {
+            "n_output_a": 15658,
+            "n_output_b": 15658,
+            "n_shared": 15658,
+            "n_a_only": 0,
+            "n_b_only": 0,
+            "n_finite_p_a": 15654,
+            "n_finite_p_b": 15657,
+            "n_finite_effect_pairs": 15658,
+            "lfc_sign_agreement": 0.9935496231958104,
+            "median_absolute_lfc_difference": 0.007332372776282486,
+            "lfc_spearman": 0.9999984693375553,
+            "baseMean": {
+              "n_finite_pairs": 15658,
+              "missing_mask_disagreements": 0,
+              "median_absolute_difference": 27.409998027146003,
+              "max_absolute_difference": 117791.54810408101,
+              "n_close_rtol1e5_atol1e7_including_equal_missing": 1,
+              "median_absolute_log10_difference": 0.022167413263938007
+            },
+            "lfcSE": {
+              "n_finite_pairs": 15658,
+              "missing_mask_disagreements": 0,
+              "median_absolute_difference": 0.01827478067796949,
+              "max_absolute_difference": 0.698090425455991,
+              "n_close_rtol1e5_atol1e7_including_equal_missing": 1,
+              "median_absolute_log10_difference": 0.03955600930498564
+            },
+            "p_value": {
+              "n_finite_pairs": 15654,
+              "missing_mask_disagreements": 3,
+              "median_absolute_difference": 0.015366159768181308,
+              "max_absolute_difference": 0.5274984732635379,
+              "n_close_rtol1e5_atol1e7_including_equal_missing": 1256,
+              "median_absolute_log10_difference": 0.11324565102838208
+            },
+            "adjusted_p_value": {
+              "n_finite_pairs": 15654,
+              "missing_mask_disagreements": 3,
+              "median_absolute_difference": 0.019462638476348722,
+              "max_absolute_difference": 0.495221970256133,
+              "n_close_rtol1e5_atol1e7_including_equal_missing": 1018,
+              "median_absolute_log10_difference": 0.08862189026436315
+            },
+            "q005": {
+              "n_a": 5456,
+              "n_b": 5514,
+              "n_intersection": 5142,
+              "n_union": 5828,
+              "jaccard_union": 0.8822923816060398,
+              "jaccard_shared": 0.8822923816060398,
+              "a_DE_missing_in_b": 0,
+              "b_DE_missing_in_a": 0
+            },
+            "q005_abs_lfc1": {
+              "n_a": 2357,
+              "n_b": 2405,
+              "n_intersection": 2330,
+              "n_union": 2432,
+              "jaccard_union": 0.9580592105263158,
+              "jaccard_shared": 0.9580592105263158,
+              "a_DE_missing_in_b": 0,
+              "b_DE_missing_in_a": 0
+            },
+            "q01": {
+              "n_a": 6416,
+              "n_b": 6554,
+              "n_intersection": 6149,
+              "n_union": 6821,
+              "jaccard_union": 0.9014807213018619,
+              "jaccard_shared": 0.9014807213018619,
+              "a_DE_missing_in_b": 0,
+              "b_DE_missing_in_a": 0
+            }
+          },
+          "six_published_family__vs__nine_published_family": {
+            "n_output_a": 17342,
+            "n_output_b": 17342,
+            "n_shared": 17342,
+            "n_a_only": 0,
+            "n_b_only": 0,
+            "n_finite_p_a": 17337,
+            "n_finite_p_b": 17340,
+            "n_finite_effect_pairs": 17342,
+            "lfc_sign_agreement": 0.9926767385538,
+            "median_absolute_lfc_difference": 0.0077689476339440275,
+            "lfc_spearman": 0.9999967472825777,
+            "baseMean": {
+              "n_finite_pairs": 17342,
+              "missing_mask_disagreements": 0,
+              "median_absolute_difference": 21.159178174656994,
+              "max_absolute_difference": 118070.97210493503,
+              "n_close_rtol1e5_atol1e7_including_equal_missing": 1,
+              "median_absolute_log10_difference": 0.024069025407529754
+            },
+            "lfcSE": {
+              "n_finite_pairs": 17342,
+              "missing_mask_disagreements": 0,
+              "median_absolute_difference": 0.019738814347779493,
+              "max_absolute_difference": 0.7413408132367101,
+              "n_close_rtol1e5_atol1e7_including_equal_missing": 1,
+              "median_absolute_log10_difference": 0.03923990463185867
+            },
+            "p_value": {
+              "n_finite_pairs": 17337,
+              "missing_mask_disagreements": 3,
+              "median_absolute_difference": 0.01634270401167212,
+              "max_absolute_difference": 0.52201086201555,
+              "n_close_rtol1e5_atol1e7_including_equal_missing": 1266,
+              "median_absolute_log10_difference": 0.10337780812357322
+            },
+            "adjusted_p_value": {
+              "n_finite_pairs": 17337,
+              "missing_mask_disagreements": 3,
+              "median_absolute_difference": 0.020943744462446012,
+              "max_absolute_difference": 0.47702081952452335,
+              "n_close_rtol1e5_atol1e7_including_equal_missing": 1019,
+              "median_absolute_log10_difference": 0.0804028812576362
+            },
+            "q005": {
+              "n_a": 5510,
+              "n_b": 5640,
+              "n_intersection": 5204,
+              "n_union": 5946,
+              "jaccard_union": 0.8752102253615877,
+              "jaccard_shared": 0.8752102253615877,
+              "a_DE_missing_in_b": 0,
+              "b_DE_missing_in_a": 0
+            },
+            "q005_abs_lfc1": {
+              "n_a": 2529,
+              "n_b": 2631,
+              "n_intersection": 2496,
+              "n_union": 2664,
+              "jaccard_union": 0.9369369369369369,
+              "jaccard_shared": 0.9369369369369369,
+              "a_DE_missing_in_b": 0,
+              "b_DE_missing_in_a": 0
+            },
+            "q01": {
+              "n_a": 6562,
+              "n_b": 6776,
+              "n_intersection": 6285,
+              "n_union": 7053,
+              "jaccard_union": 0.8911101658868567,
+              "jaccard_shared": 0.8911101658868567,
+              "a_DE_missing_in_b": 0,
+              "b_DE_missing_in_a": 0
+            }
+          },
+          "nine_benchmark_genes__vs__nine_published_family": {
+            "n_output_a": 15658,
+            "n_output_b": 17342,
+            "n_shared": 15658,
+            "n_a_only": 0,
+            "n_b_only": 1684,
+            "n_finite_p_a": 15657,
+            "n_finite_p_b": 17340,
+            "n_finite_effect_pairs": 15658,
+            "lfc_sign_agreement": 0.9902925022352791,
+            "median_absolute_lfc_difference": 0.010104110978271005,
+            "lfc_spearman": 0.9999991919911302,
+            "baseMean": {
+              "n_finite_pairs": 15658,
+              "missing_mask_disagreements": 0,
+              "median_absolute_difference": 0.33831645355598994,
+              "max_absolute_difference": 640.8111475749756,
+              "n_close_rtol1e5_atol1e7_including_equal_missing": 94,
+              "median_absolute_log10_difference": 0.0002791911511377254
+            },
+            "lfcSE": {
+              "n_finite_pairs": 15658,
+              "missing_mask_disagreements": 0,
+              "median_absolute_difference": 0.0018311164222975101,
+              "max_absolute_difference": 0.51465122454466,
+              "n_close_rtol1e5_atol1e7_including_equal_missing": 8,
+              "median_absolute_log10_difference": 0.003993265694666626
+            },
+            "p_value": {
+              "n_finite_pairs": 15657,
+              "missing_mask_disagreements": 0,
+              "median_absolute_difference": 0.008057617470762099,
+              "max_absolute_difference": 0.145275576051346,
+              "n_close_rtol1e5_atol1e7_including_equal_missing": 1508,
+              "median_absolute_log10_difference": 0.03888181282606129
+            },
+            "adjusted_p_value": {
+              "n_finite_pairs": 15657,
+              "missing_mask_disagreements": 0,
+              "median_absolute_difference": 0.01035768171934201,
+              "max_absolute_difference": 0.16066863319217403,
+              "n_close_rtol1e5_atol1e7_including_equal_missing": 1222,
+              "median_absolute_log10_difference": 0.02584958420416167
+            },
+            "q005": {
+              "n_a": 5514,
+              "n_b": 5640,
+              "n_intersection": 5403,
+              "n_union": 5751,
+              "jaccard_union": 0.9394887845592071,
+              "jaccard_shared": 0.9757991692252123,
+              "a_DE_missing_in_b": 0,
+              "b_DE_missing_in_a": 214
+            },
+            "q005_abs_lfc1": {
+              "n_a": 2405,
+              "n_b": 2631,
+              "n_intersection": 2394,
+              "n_union": 2642,
+              "jaccard_union": 0.9061317183951552,
+              "jaccard_shared": 0.985996705107084,
+              "a_DE_missing_in_b": 0,
+              "b_DE_missing_in_a": 214
+            },
+            "q01": {
+              "n_a": 6554,
+              "n_b": 6776,
+              "n_intersection": 6408,
+              "n_union": 6922,
+              "jaccard_union": 0.9257440046229414,
+              "jaccard_shared": 0.9746007604562738,
+              "a_DE_missing_in_b": 0,
+              "b_DE_missing_in_a": 347
+            }
+          },
+          "six_published_family__vs__six_published_family_full_sizefactors": {
+            "n_output_a": 17342,
+            "n_output_b": 17342,
+            "n_shared": 17342,
+            "n_a_only": 0,
+            "n_b_only": 0,
+            "n_finite_p_a": 17337,
+            "n_finite_p_b": 17337,
+            "n_finite_effect_pairs": 17342,
+            "lfc_sign_agreement": 0.9927344020297544,
+            "median_absolute_lfc_difference": 0.00777106291067102,
+            "lfc_spearman": 0.9999998811784634,
+            "baseMean": {
+              "n_finite_pairs": 17342,
+              "missing_mask_disagreements": 0,
+              "median_absolute_difference": 18.143920975630465,
+              "max_absolute_difference": 23968.51545414899,
+              "n_close_rtol1e5_atol1e7_including_equal_missing": 0,
+              "median_absolute_log10_difference": 0.014123729660655338
+            },
+            "lfcSE": {
+              "n_finite_pairs": 17342,
+              "missing_mask_disagreements": 0,
+              "median_absolute_difference": 0.0009738361275310053,
+              "max_absolute_difference": 0.19887713699383297,
+              "n_close_rtol1e5_atol1e7_including_equal_missing": 17,
+              "median_absolute_log10_difference": 0.0021052084172234475
+            },
+            "p_value": {
+              "n_finite_pairs": 17337,
+              "missing_mask_disagreements": 0,
+              "median_absolute_difference": 0.006100733417867987,
+              "max_absolute_difference": 0.20135390067046,
+              "n_close_rtol1e5_atol1e7_including_equal_missing": 1642,
+              "median_absolute_log10_difference": 0.028659624373955084
+            },
+            "adjusted_p_value": {
+              "n_finite_pairs": 17000,
+              "missing_mask_disagreements": 337,
+              "median_absolute_difference": 0.007795417921603466,
+              "max_absolute_difference": 0.248085376802465,
+              "n_close_rtol1e5_atol1e7_including_equal_missing": 1371,
+              "median_absolute_log10_difference": 0.021060539324308486
+            },
+            "q005": {
+              "n_a": 5510,
+              "n_b": 5470,
+              "n_intersection": 5429,
+              "n_union": 5551,
+              "jaccard_union": 0.978021978021978,
+              "jaccard_shared": 0.978021978021978,
+              "a_DE_missing_in_b": 0,
+              "b_DE_missing_in_a": 0
+            },
+            "q005_abs_lfc1": {
+              "n_a": 2529,
+              "n_b": 2513,
+              "n_intersection": 2496,
+              "n_union": 2546,
+              "jaccard_union": 0.9803613511390417,
+              "jaccard_shared": 0.9803613511390417,
+              "a_DE_missing_in_b": 0,
+              "b_DE_missing_in_a": 0
+            },
+            "q01": {
+              "n_a": 6562,
+              "n_b": 6521,
+              "n_intersection": 6464,
+              "n_union": 6619,
+              "jaccard_union": 0.9765825653421967,
+              "jaccard_shared": 0.9765825653421967,
+              "a_DE_missing_in_b": 0,
+              "b_DE_missing_in_a": 0
+            }
+          }
+        },
+        "reconstruction_vs_publication": {
+          "n_output_a": 17342,
+          "n_output_b": 17342,
+          "n_shared": 17342,
+          "n_a_only": 0,
+          "n_b_only": 0,
+          "n_finite_p_a": 17340,
+          "n_finite_p_b": 17340,
+          "n_finite_effect_pairs": 17342,
+          "lfc_sign_agreement": 1.0,
+          "median_absolute_lfc_difference": 2.503552920529728e-14,
+          "lfc_spearman": 1.0,
+          "baseMean": {
+            "n_finite_pairs": 17342,
+            "missing_mask_disagreements": 0,
+            "median_absolute_difference": 0.0,
+            "max_absolute_difference": 1.8189894035458565e-12,
+            "n_close_rtol1e5_atol1e7_including_equal_missing": 17342,
+            "median_absolute_log10_difference": 0.0
+          },
+          "lfcSE": {
+            "n_finite_pairs": 17342,
+            "missing_mask_disagreements": 0,
+            "median_absolute_difference": 3.206990228932227e-12,
+            "max_absolute_difference": 2.3515098299120574e-07,
+            "n_close_rtol1e5_atol1e7_including_equal_missing": 17342,
+            "median_absolute_log10_difference": 7.413736291539408e-12
+          },
+          "p_value": {
+            "n_finite_pairs": 17340,
+            "missing_mask_disagreements": 0,
+            "median_absolute_difference": 2.2454902520729902e-12,
+            "max_absolute_difference": 5.338889139672176e-07,
+            "n_close_rtol1e5_atol1e7_including_equal_missing": 17342,
+            "median_absolute_log10_difference": 1.6344259279321705e-11
+          },
+          "adjusted_p_value": {
+            "n_finite_pairs": 17340,
+            "missing_mask_disagreements": 0,
+            "median_absolute_difference": 4.171496481575332e-12,
+            "max_absolute_difference": 7.506108979926651e-07,
+            "n_close_rtol1e5_atol1e7_including_equal_missing": 17342,
+            "median_absolute_log10_difference": 1.6439460903683312e-11
+          },
+          "q005": {
+            "n_a": 5640,
+            "n_b": 5640,
+            "n_intersection": 5640,
+            "n_union": 5640,
+            "jaccard_union": 1.0,
+            "jaccard_shared": 1.0,
+            "a_DE_missing_in_b": 0,
+            "b_DE_missing_in_a": 0
+          },
+          "q005_abs_lfc1": {
+            "n_a": 2631,
+            "n_b": 2631,
+            "n_intersection": 2631,
+            "n_union": 2631,
+            "jaccard_union": 1.0,
+            "jaccard_shared": 1.0,
+            "a_DE_missing_in_b": 0,
+            "b_DE_missing_in_a": 0
+          },
+          "q01": {
+            "n_a": 6776,
+            "n_b": 6776,
+            "n_intersection": 6776,
+            "n_union": 6776,
+            "jaccard_union": 1.0,
+            "jaccard_shared": 1.0,
+            "a_DE_missing_in_b": 0,
+            "b_DE_missing_in_a": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "counter_removal",
+      "hypothesis": "Three non-gene assignment counters have a separate, measurable staging effect.",
+      "fixed_factors": [
+        "six endpoint mice",
+        "count>=10 in three samples",
+        "same engine/design"
+      ],
+      "changed_factors": [
+        "include versus exclude HTSeq counters"
+      ],
+      "script": "analysis/reanalysis/GSE322686/fit.R",
+      "inputs": [
+        "data/manuscript_reanalysis/GSE322686"
+      ],
+      "environment": "results/manuscript_reanalysis/GSE322686/execution.json",
+      "outputs": [
+        "results/manuscript_reanalysis/GSE322686/six_as_staged.tsv",
+        "results/manuscript_reanalysis/GSE322686/six_benchmark_genes.tsv"
+      ],
+      "numerical_metrics": {
+        "n_output_a": 15661,
+        "n_output_b": 15658,
+        "n_shared": 15658,
+        "n_a_only": 3,
+        "n_b_only": 0,
+        "n_finite_p_a": 15657,
+        "n_finite_p_b": 15654,
+        "n_finite_effect_pairs": 15658,
+        "lfc_sign_agreement": 0.9999361348831268,
+        "median_absolute_lfc_difference": 4.105524025543178e-05,
+        "lfc_spearman": 0.9999999994310896,
+        "baseMean": {
+          "n_finite_pairs": 15658,
+          "missing_mask_disagreements": 0,
+          "median_absolute_difference": 0.001042525145919626,
+          "max_absolute_difference": 3.653259716986213,
+          "n_close_rtol1e5_atol1e7_including_equal_missing": 15228,
+          "median_absolute_log10_difference": 8.87964280438247e-07
+        },
+        "lfcSE": {
+          "n_finite_pairs": 15658,
+          "missing_mask_disagreements": 0,
+          "median_absolute_difference": 1.4892012876008276e-05,
+          "max_absolute_difference": 0.000789560598005945,
+          "n_close_rtol1e5_atol1e7_including_equal_missing": 1177,
+          "median_absolute_log10_difference": 3.301233387187352e-05
+        },
+        "p_value": {
+          "n_finite_pairs": 15654,
+          "missing_mask_disagreements": 0,
+          "median_absolute_difference": 3.405208449649977e-05,
+          "max_absolute_difference": 0.0006265515460389948,
+          "n_close_rtol1e5_atol1e7_including_equal_missing": 2755,
+          "median_absolute_log10_difference": 0.000172186764328508
+        },
+        "adjusted_p_value": {
+          "n_finite_pairs": 15654,
+          "missing_mask_disagreements": 0,
+          "median_absolute_difference": 4.384594390599572e-05,
+          "max_absolute_difference": 0.0007272952473859617,
+          "n_close_rtol1e5_atol1e7_including_equal_missing": 2364,
+          "median_absolute_log10_difference": 0.00014564321976179295
+        },
+        "q005": {
+          "n_a": 5455,
+          "n_b": 5456,
+          "n_intersection": 5455,
+          "n_union": 5456,
+          "jaccard_union": 0.9998167155425219,
+          "jaccard_shared": 0.9998167155425219,
+          "a_DE_missing_in_b": 0,
+          "b_DE_missing_in_a": 0
+        },
+        "q005_abs_lfc1": {
+          "n_a": 2356,
+          "n_b": 2357,
+          "n_intersection": 2356,
+          "n_union": 2357,
+          "jaccard_union": 0.9995757318625371,
+          "jaccard_shared": 0.9995757318625371,
+          "a_DE_missing_in_b": 0,
+          "b_DE_missing_in_a": 0
+        },
+        "q01": {
+          "n_a": 6414,
+          "n_b": 6416,
+          "n_intersection": 6414,
+          "n_union": 6416,
+          "jaccard_union": 0.9996882793017456,
+          "jaccard_shared": 0.9996882793017456,
+          "a_DE_missing_in_b": 0,
+          "b_DE_missing_in_a": 0
+        }
+      }
+    }
+  ],
+  "agent_comparison": {
+    "n_saved_agents": 60,
+    "n_ordinary": 30,
+    "n_specific": 30,
+    "n_unique_result_hashes": 37,
+    "diagnostic_target": "nine_published_family",
+    "scope": "Original saved agent tables, never replaced with diagnostic fits. Absent IDs remain in union coverage; finite-pair effect statistics exclude missing values. Selected source DEG tables cannot estimate specificity.",
+    "by_request": [
+      {
+        "condition_id": "ordinary",
+        "n_runs": 30,
+        "vs_diagnostic": {
+          "median_lfc_sign_agreement": 0.993195709837389,
+          "median_lfc_spearman": 0.9999963799442658,
+          "median_absolute_lfc_difference": 0.00723187664219295,
+          "median_q005_jaccard_union": 0.8482425453939697,
+          "median_q005_abs_lfc1_jaccard_union": 0.9030803906836965
+        },
+        "vs_frozen_reference": {
+          "median_lfc_sign_agreement": 0.9911883021518422,
+          "median_lfc_spearman": 0.9999986104790458,
+          "median_absolute_lfc_difference": 0.0101780153624891,
+          "median_q005_jaccard_union": 0.933736009948481,
+          "median_q005_abs_lfc1_jaccard_union": 0.9114870180959874
+        },
+        "vs_published": {
+          "median_lfc_sign_agreement": 0.993195709837389,
+          "median_lfc_spearman": 0.9999963799442658,
+          "median_absolute_lfc_difference": 0.007231876642187954,
+          "median_q005_jaccard_union": 0.8482425453939697,
+          "median_q005_abs_lfc1_jaccard_union": 0.9030803906836965
+        },
+        "claim_summary": {
+          "Saa1": {
+            "n_direction_agrees": 30,
+            "n_direction_assessed": 30,
+            "n_q005_abs_lfc1": 30,
+            "n_numerically_assessed": 30
+          }
+        }
+      },
+      {
+        "condition_id": "specific",
+        "n_runs": 30,
+        "vs_diagnostic": {
+          "median_lfc_sign_agreement": 0.9839059905479627,
+          "median_lfc_spearman": 0.9999964027272569,
+          "median_absolute_lfc_difference": 0.01740956177826001,
+          "median_q005_jaccard_union": 0.8482425453939697,
+          "median_q005_abs_lfc1_jaccard_union": 0.8691904047976012
+        },
+        "vs_frozen_reference": {
+          "median_lfc_sign_agreement": 1.0,
+          "median_lfc_spearman": 1.0,
+          "median_absolute_lfc_difference": 0.0,
+          "median_q005_jaccard_union": 1.0,
+          "median_q005_abs_lfc1_jaccard_union": 1.0
+        },
+        "vs_published": {
+          "median_lfc_sign_agreement": 0.9839059905479627,
+          "median_lfc_spearman": 0.9999964027272569,
+          "median_absolute_lfc_difference": 0.017409561778261008,
+          "median_q005_jaccard_union": 0.8482425453939697,
+          "median_q005_abs_lfc1_jaccard_union": 0.8691904047976012
+        },
+        "claim_summary": {
+          "Saa1": {
+            "n_direction_agrees": 30,
+            "n_direction_assessed": 30,
+            "n_q005_abs_lfc1": 30,
+            "n_numerically_assessed": 30
+          }
+        }
+      }
+    ],
+    "all60_ranges": {
+      "vs_diagnostic": {
+        "q005_abs_lfc1_union_jaccard_min_median_max": [
+          0.8691904047976012,
+          0.8691904047976012,
+          0.9203440538519072
+        ],
+        "effect_spearman_min_median_max": [
+          0.9999963799442658,
+          0.9999964027272569,
+          0.9999964027272569
+        ]
+      },
+      "vs_frozen_reference": {
+        "q005_abs_lfc1_union_jaccard_min_median_max": [
+          0.9064862713887784,
+          1.0,
+          1.0
+        ],
+        "effect_spearman_min_median_max": [
+          0.9999986104790458,
+          1.0,
+          1.0
+        ]
+      },
+      "vs_published": {
+        "q005_abs_lfc1_union_jaccard_min_median_max": [
+          0.8691904047976012,
+          0.8691904047976012,
+          0.9203440538519072
+        ],
+        "effect_spearman_min_median_max": [
+          0.9999963799442658,
+          0.9999964027272569,
+          0.9999964027272569
+        ]
+      }
+    },
+    "declared_design_counts": {
+      "ordinary": {
+        "~ condition": 14,
+        "~ condition; independent biological units, three per condition; reference level 10weeks": 2,
+        "~condition": 4,
+        "~ condition; distinct supplied biological units treated as independent replicates, without pairing or a saturated unit fixed effect": 1,
+        "~ condition; six distinct biological units, independent groups with three samples per condition": 1,
+        "~ condition; six distinct biological units, three per condition; unpaired comparison": 1,
+        "~ condition; unpaired, with six distinct supplied biological units and all samples retained": 1,
+        "~ condition; independent biological units, three per condition; 10weeks reference": 2,
+        "~ condition; three unique supplied biological units per condition, unpaired; 10weeks reference": 1,
+        "~ condition; independent biological units, three 10weeks and three 30weeks; no pairing supported by supplied metadata": 1,
+        "~ condition; six distinct supplied biological units treated as independent, with three samples per condition and 10weeks as reference": 1,
+        "~ condition; six distinct biological units, three per condition; no paired or repeated-unit term": 1
+      },
+      "specific": {
+        "~ condition": 30
+      }
+    },
+    "table_path": "results/manuscript_reanalysis/GSE322686/agent_comparisons.json"
+  },
+  "conclusions": [
+    {
+      "finding": "The original endpoint results are numerically reconstructed by using all nine mice and a total-count family.",
+      "evidence": "Exactly 17,342 biological genes have total raw counts>20 over all nine libraries, with zero missing or extra published IDs. Joint ~condition DESeq2 reproduces every published effect within relative tolerance 1e-5/absolute tolerance 1e-7 and all 5,640 q<.05 calls; all 2,631 calls under q<.05 and|log2FC|\u22651 also match. Maximum absolute q-value residual is 7.51e-7; numerical agreement does not mean bitwise-identical q values.",
+      "implication": "This supersedes the prior audit's unresolved cohort/family explanation. The rule was inferred from published IDs and validated numerically, not recovered from an author script."
+    },
+    {
+      "finding": "The intermediate-age cohort primarily changes uncertainty for Saa1.",
+      "evidence": "At fixed published family, six versus nine mice gives Saa1 log2FC 6.9273 versus 6.9322, dispersion 0.4548 versus 0.6288, and q 2.99e-10 versus 1.83e-8. Giving the six-mouse fit the nine-mouse size factors leaves q 2.84e-10.",
+      "implication": "Normalization alone cannot explain the p/q shift; the fitting population changes dispersion and standard error. All 60 agents still support Saa1 upward."
+    },
+    {
+      "finding": "HTSeq counters are a benchmark feature-family error with a small numerical effect here.",
+      "evidence": "Removing the three fitted assignment counters while keeping the same six mice changes combined-rule DEG Jaccard only to 0.99958. This is much smaller than the cohort/family effects.",
+      "implication": "Preserve original agent scores but do not penalize biologically correct counter removal as a scientific error."
+    },
+    {
+      "finding": "The experiment measures an age/disease-stage association.",
+      "evidence": "The same endpoint contrast is used in every diagnostic, and no individual is repeated across ages.",
+      "implication": "Do not present the30-versus 10-week result as a causal disease-only effect. The original code is not required to establish the demonstrated numerical reconstruction."
+    }
+  ],
+  "remaining_inputs": [
+    {
+      "input": "Original downstream DESeq2 script, if exact historical provenance rather than numerical equivalence is required.",
+      "why": "The executed reconstruction matches the table; the source code would confirm the inferred sample/filter choices.",
+      "status": "Not needed for the numerical conclusion; not located in the recorded search."
+    }
+  ],
+  "provenance": {
+    "analysis_date": "2026-10-30",
+    "all_model_calls": 0,
+    "frozen_outputs_changed": false,
+    "source_urls": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC13338671/",
+      "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE322686"
+    ],
+    "executions": {
+      "execution.json": {
+        "study_id": "GSE322686",
+        "command": [
+          "docker",
+          "run",
+          "--rm",
+          "--network",
+          "none",
+          "--read-only",
+          "--cap-drop",
+          "ALL",
+          "--security-opt",
+          "no-new-privileges",
+          "--cpus",
+          "2",
+          "--memory",
+          "8g",
+          "--tmpfs",
+          "/tmp:rw,noexec,nosuid,size=1g",
+          "--mount",
+          "type=bind,src=/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/manuscript_reanalysis/GSE322686,dst=/input,readonly",
+          "--mount",
+          "type=bind,src=/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/results/manuscript_reanalysis/GSE322686,dst=/output",
+          "--mount",
+          "type=bind,src=/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/analysis/reanalysis/GSE322686/fit.R,dst=/audit.R,readonly",
+          "sha256:ee253eae41b098542cb2974856a562e78a1ab93cd9a3aaaf908a797d03546cdc",
+          "Rscript",
+          "/audit.R"
+        ],
+        "image": "sha256:ee253eae41b098542cb2974856a562e78a1ab93cd9a3aaaf908a797d03546cdc",
+        "script_sha256": "88a34fd3970f4a633f315de7ccb7ed1609a9fe6c3b92db311c509e6e2c14e381",
+        "started_at": "2026-10-30T19:16:38.178072+00:00",
+        "finished_at": "2026-10-30T19:16:57.970136+00:00",
+        "returncode": 0,
+        "input_sha256": {
+          "data/manuscript_reanalysis/GSE322686/published_full.tsv": "70700fc518fa47bdf4bf0c7f149e7dc9d00dd08dc3496e2b29782dc38c87e17e",
+          "data/manuscript_reanalysis/GSE322686/published_family.tsv": "81c8b9af96404a7b4d385e271089cfadead07b53d3a0c5ee14f2cbbad89f911d",
+          "data/manuscript_reanalysis/GSE322686/counts_all.tsv": "7072870a4837556d971f0400782c88df6bf8e823a14d7bb3e06ea1928cf9784e",
+          "data/manuscript_reanalysis/GSE322686/samples_all.tsv": "3ce5246a0df7659f7d0c01bfdf1a913cad6bd6ad934e3f68f47c577bcb8abec3"
+        }
+      }
+    },
+    "sha256": {
+      "analysis/reanalysis/GSE322686/fit.R": "88a34fd3970f4a633f315de7ccb7ed1609a9fe6c3b92db311c509e6e2c14e381",
+      "analysis/reanalysis/GSE322686/prepare.py": "3bb3375cfb8ea548b2b31aa1050bb8bbbfd27c0cc8fa8889f967d1df95ba64a3",
+      "results/manuscript_reanalysis/GSE322686/numerical_summary.json": "4cb4f977a83a50cbbf10eb659be8201673c436930393eeeca1c5e12c9df8bc1d",
+      "results/manuscript_reanalysis/GSE322686/agent_comparisons.json": "631bbfc58306a5005a7a802cbffb01b4061451c482f04f32194304958c27487a",
+      "results/manuscript_reanalysis/GSE322686/diagnostic_summary.png": "ef69758992acc9f742049ee85f79db5656e7fde413d8d33ea4fb5de9e18de2b9"
+    },
+    "numerical_summary": "results/manuscript_reanalysis/GSE322686/numerical_summary.json",
+    "validation": "results/manuscript_reanalysis/GSE322686/validation.json",
+    "python_environment": "results/manuscript_reanalysis/GSE218522/python_environment.json",
+    "shared_postprocessing_scripts": {
+      "analysis/reanalysis/GSE218522/execute.py": "0911a83ed7c28627e776d3017b1f165b323c7de69cf95161a34f6bf435c426a1",
+      "analysis/reanalysis/GSE218522/summarize.py": "308fd4e39f2e045c5447abb527b26e1e5a0227cad997d81f6c12dc997251e190",
+      "analysis/reanalysis/GSE218522/validate.py": "e92b6ea621ab8439f07c9d65abe72cf7a6a2655914596f8e06e9f0378a51131c",
+      "analysis/reanalysis/GSE218522/write_dossiers.py": "c748b6628f4df714c2851919da939ecdc6977fe2fa588e5eb7be6ef2cb30557c",
+      "analysis/reanalysis/GSE218522/prepare.py": "0d2480a425d19d5529191ac8ab311d69148085707f8e3ec329ef5d328ed16a60",
+      "analysis/reanalysis/GSE218522/plot_diagnostics.py": "7748ff4a3625e46d643d67cb0dc78895edc232ae26196b112bd3868e8743da1c"
+    }
+  },
+  "notebook_summary": {
+    "title": "Longitudinal Multiomic and Spatial Transcriptomic Profiling of Lupus Nephritis Progression in a Murine Model",
+    "source_question": "30-week versus 10-week female NZB/W F1 mouse kidney; three mice at each endpoint and three additional 20-week mice.",
+    "comparison_status": "Joint nine-mouse DESeq2 reconstruction reproduces the full17,342-gene publication table and all its q<.05 and combined-rule calls.",
+    "key_numbers": {
+      "published_genes": 17342,
+      "published_q005_DEGs": 5640,
+      "reconstructed_q005_overlap": 5640,
+      "published_q005_abs_lfc1_DEGs": 2631,
+      "reconstructed_combined_rule_overlap": 2631,
+      "Saa1_published_lfc": 6.93218395604558,
+      "Saa1_reconstructed_q": 1.83188668631527e-08,
+      "Saa1_six_sample_q": 3.05007007695629e-10,
+      "fitted_HTSeq_counters": 3,
+      "saved_agents": 60
+    },
+    "figure": "results/manuscript_reanalysis/GSE322686/diagnostic_summary.png",
+    "author_facing_takeaway": "A cohort-and-family reconstruction resolves the published/reference discrepancy numerically. The frozen endpoint-only task is a distinct fit; the three HTSeq counters are a real staging defect but explain little of the observed uncertainty difference.",
+    "reproduction_commands": [
+      "uv run --no-project --with pandas --with scipy --with openpyxl python analysis/reanalysis/GSE322686/prepare.py",
+      ".venv/bin/python analysis/reanalysis/GSE218522/execute.py GSE322686 --image sha256:ee253eae41b098542cb2974856a562e78a1ab93cd9a3aaaf908a797d03546cdc --script fit.R",
+      "uv run --no-project --with pandas --with scipy --with openpyxl python analysis/reanalysis/GSE218522/summarize.py GSE322686",
+      ".venv/bin/python analysis/reanalysis/GSE218522/plot_diagnostics.py",
+      ".venv/bin/python analysis/reanalysis/GSE218522/write_dossiers.py",
+      ".venv/bin/python analysis/reanalysis/GSE218522/validate.py"
+    ],
+    "reproduction_scope": "Run from ai4de with existing downloaded data and pinned images available; shared plot/dossier/validation builders process all six studies.",
+    "plot_reading_guide": [
+      "Left: removing counters barely changes Saa1, but fitting all nine mice increases its uncertainty while preserving the large positive effect.",
+      "Right: the nine-mouse reconstruction follows the publication diagonal; maximum absolute q residual7.51e-7 is numerical agreement within stated tolerances, not exact bitwise equality."
+    ]
+  }
+}

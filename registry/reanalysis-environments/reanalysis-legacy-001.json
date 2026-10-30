@@ -1,0 +1,55 @@
+{
+  "container_image": "sha256:a63672cf848e3c42432790d36fe6c29acfb4c0d291eafccc859b31b7390a897d",
+  "base_image": "sha256:f70202dc51fa515ef0576e0e5fb3bc073c3ac663cb57f4f78ccd73e5f52b5806",
+  "sources": [
+    {
+      "name": "edgeR",
+      "version": "3.34.0",
+      "release": "3.13",
+      "url": "https://ftp.gwdg.de/pub/misc/bioconductor/packages/3.13/bioc/src/contrib/Archive/edgeR/edgeR_3.34.0.tar.gz",
+      "path": "data/runtime/reanalysis-001/build-context/edgeR_3.34.0.tar.gz",
+      "sha256": "cff4a761756f03a96a14dee581baca7c2c1088f0bdf9b0b215e90a098d4f74c6",
+      "failed_urls": [
+        {
+          "url": "https://bioconductor.posit.co/packages/3.13/bioc/src/contrib/edgeR_3.34.0.tar.gz",
+          "error": "HTTP Error 404: Not Found"
+        },
+        {
+          "url": "https://ftp.gwdg.de/pub/misc/bioconductor/packages/3.13/bioc/src/contrib/edgeR_3.34.0.tar.gz",
+          "error": "HTTP Error 404: Not Found"
+        },
+        {
+          "url": "https://bioconductor.org/packages/3.13/bioc/src/contrib/edgeR_3.34.0.tar.gz",
+          "error": "HTTP Error 403: Forbidden"
+        },
+        {
+          "url": "https://bioconductor.posit.co/packages/3.13/bioc/src/contrib/Archive/edgeR/edgeR_3.34.0.tar.gz",
+          "error": "HTTP Error 404: Not Found"
+        }
+      ]
+    },
+    {
+      "name": "edgeR",
+      "version": "3.28.1",
+      "release": "3.10",
+      "url": "https://ftp.gwdg.de/pub/misc/bioconductor/packages/3.10/bioc/src/contrib/edgeR_3.28.1.tar.gz",
+      "path": "data/runtime/reanalysis-001/build-context/edgeR_3.28.1.tar.gz",
+      "sha256": "26579c436c4df8702422fd927b300cebb2674a2ee060f6ad30cac943674abb1d",
+      "failed_urls": [
+        {
+          "url": "https://bioconductor.posit.co/packages/3.10/bioc/src/contrib/edgeR_3.28.1.tar.gz",
+          "error": "HTTP Error 404: Not Found"
+        }
+      ]
+    }
+  ],
+  "probes": {
+    "3.34.0": "3.34.0 100-gene fit completed\n",
+    "3.28.1": "3.28.1 100-gene fit completed\n"
+  },
+  "compatibility_patch": "data/runtime/reanalysis-legacy-001/compatibility.patch",
+  "compatibility_patch_sha256": "460ca70d9ca12cf0c3f9ea50c8f651cc927255f7f14c78f1134ac9846e05aeb2",
+  "compiler_flags": "PKG_CPPFLAGS += -DCalloc=R_Calloc -DFree=R_Free -DRealloc=R_Realloc\n",
+  "scope": "Historical edgeR statistical algorithms compiled in R4.5.2; added Fortran character-length FCONE arguments and remapped legacy allocation macros only. This is not a full historical OS/R/dependency recreation.",
+  "portable_compatibility_patch": "registry/reanalysis-environments/legacy-edger-compatibility.patch"
+}

@@ -1,0 +1,36 @@
+suppressPackageStartupMessages(library(limma))
+suppressPackageStartupMessages(library(edgeR))
+cnt=as.matrix(read.delim('/input/all_counts.tsv',row.names=1,check.names=FALSE))
+s=read.delim('/input/samples.tsv');rownames(s)=s$sample_id
+s$pair=factor(s$pair);s$condition=factor(s$condition,levels=c('internodular','nodular'))
+paired=model.matrix(~pair+condition,s);simple=model.matrix(~condition,s)
+expr=as.matrix(read.delim('/input/log2_rpkm_plus1.tsv',row.names=1,check.names=FALSE))
+expr_round=as.matrix(read.delim('/input/log2_rounded_rpkm_plus1.tsv',row.names=1,check.names=FALSE))
+expr_end=as.matrix(read.delim('/input/log2_endminusstart_rpkm_plus1.tsv',row.names=1,check.names=FALSE))
+expr_endround=as.matrix(read.delim('/input/log2_rounded_endminusstart_rpkm_plus1.tsv',row.names=1,check.names=FALSE))
+writefit=function(x,des,id,trend=FALSE){
+ f=eBayes(lmFit(x,des),trend=trend)
+ r=topTable(f,coef=ncol(des),number=Inf,sort.by='none')
+ z=data.frame(feature_id=rownames(r),log2_fold_change=r$logFC,base_mean=r$AveExpr,
+              p_value=r$P.Value,adjusted_p_value=r$adj.P.Val)
+ write.table(z,paste0('/output/',id,'.tsv'),sep='\t',quote=FALSE,row.names=FALSE)
+ capture.output(list(id=id,design=des,df_prior=f$df.prior,s2_prior=f$s2.prior,df_residual=unique(f$df.residual),
+                      trend=trend),file=paste0('/output/',id,'_settings.txt'))
+}
+writefit(expr,paired,'rpkm_paired_full')
+writefit(expr,simple,'rpkm_unpaired_full')
+corrected=removeBatchEffect(expr,batch=s$pair,design=simple)
+writefit(corrected,simple,'rpkm_patient_removed_then_unpaired')
+writefit(corrected,paired,'rpkm_patient_removed_then_paired')
+writefit(expr,paired,'rpkm_paired_trend_full',TRUE)
+writefit(removeBatchEffect(expr_round,batch=s$pair,design=simple),simple,'rounded_rpkm_patient_removed_then_unpaired')
+writefit(expr_end,paired,'endminusstart_rpkm_paired_full')
+writefit(removeBatchEffect(expr_end,batch=s$pair,design=simple),simple,'endminusstart_rpkm_patient_removed_then_unpaired')
+writefit(removeBatchEffect(expr_endround,batch=s$pair,design=simple),simple,'rounded_endminusstart_rpkm_patient_removed_then_unpaired')
+keep=rowSums(cnt>=10)>=13
+writefit(expr[keep,],paired,'rpkm_paired_benchmark_family')
+d=calcNormFactors(DGEList(cnt[keep,]))
+v=voom(d,paired,plot=FALSE)
+writefit(v,paired,'voom_paired_benchmark_family')
+writefit(cpm(d,log=TRUE,prior.count=2),paired,'logcpm_paired_trend_benchmark_family',TRUE)
+capture.output(sessionInfo(),file='/output/sessionInfo.txt')

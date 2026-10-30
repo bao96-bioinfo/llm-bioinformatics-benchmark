@@ -1,0 +1,62 @@
+{
+  "container_image": "sha256:e9a3b32c1934250e863ce2f38f3dd1abe9dd59387361022ff17d88413879504c",
+  "base_image": "sha256:f70202dc51fa515ef0576e0e5fb3bc073c3ac663cb57f4f78ccd73e5f52b5806",
+  "packages": [
+    {
+      "name": "truncnorm",
+      "version": "1.0-9",
+      "url": "https://cloud.r-project.org/src/contrib/truncnorm_1.0-9.tar.gz",
+      "sha256": "5156acc4d63243bf95326d6285b0ba3cdf710697d67c233a12ae56f3d87ec708",
+      "failed_urls": []
+    },
+    {
+      "name": "SQUAREM",
+      "version": "2026.1",
+      "url": "https://cloud.r-project.org/src/contrib/SQUAREM_2026.1.tar.gz",
+      "sha256": "e9b32a384876b3a6646ea4262aedd738292220cd1852b2a289855606f56cfcad",
+      "failed_urls": []
+    },
+    {
+      "name": "etrunct",
+      "version": "0.1",
+      "url": "https://cloud.r-project.org/src/contrib/etrunct_0.1.tar.gz",
+      "sha256": "19b36c739e382be2f19bdbe4107337935d52a1ab8eb301326612318afdfbca2b",
+      "failed_urls": []
+    },
+    {
+      "name": "invgamma",
+      "version": "1.2",
+      "url": "https://cloud.r-project.org/src/contrib/invgamma_1.2.tar.gz",
+      "sha256": "f74229bad5f14cadb4e0b1acc85072a08dc8b6de1b93f1384fcb6c448ad56601",
+      "failed_urls": []
+    },
+    {
+      "name": "irlba",
+      "version": "2.3.5.1",
+      "url": "https://cloud.r-project.org/src/contrib/Archive/irlba/irlba_2.3.5.1.tar.gz",
+      "sha256": "2cfe6384fef91c223a9920895ce89496f990d1450d731e44309fdbec2bb5c5cf",
+      "failed_urls": [
+        {
+          "url": "https://cloud.r-project.org/src/contrib/irlba_2.3.5.1.tar.gz",
+          "error": "HTTP Error 404: Not Found"
+        }
+      ]
+    },
+    {
+      "name": "mixsqp",
+      "version": "0.3-54",
+      "url": "https://cloud.r-project.org/src/contrib/mixsqp_0.3-54.tar.gz",
+      "sha256": "f7d0de918a221c58b3618dc3290a0ebe052256999ee3be35a19384f26b1dfb8e",
+      "failed_urls": []
+    },
+    {
+      "name": "ashr",
+      "version": "2.2-63",
+      "url": "https://cloud.r-project.org/src/contrib/ashr_2.2-63.tar.gz",
+      "sha256": "7fa1957ed3cf0f1f20939b6ebf71fc04ab983ca77616f7b80ce9e9e6fad457c9",
+      "failed_urls": []
+    }
+  ],
+  "probe": "2.2.63",
+  "purpose": "Post hoc diagnostic shrinkage hypothesis; no change to model runtime"
+}

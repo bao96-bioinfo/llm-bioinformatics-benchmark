@@ -1,0 +1,866 @@
+{
+  "schema_version": 1,
+  "study_id": "GSE96566",
+  "source_dossier": "registry/manuscript_audit/GSE96566.json",
+  "paper": {
+    "title": "BET bromodomain inhibition suppresses innate inflammatory and profibrotic transcriptional networks in heart failure",
+    "doi": "10.1126/scitranslmed.aah5084",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5544253/",
+    "pmcid": "PMC5544253",
+    "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE96566"
+  },
+  "data_checks": {
+    "source_bytes_identical_to_fresh": true,
+    "source_sha256": "132416bd815ac7f03e5aff33c03861c42181965db57c9d7415c2f1c4ea1f0e1d",
+    "n_raw_features": 38534,
+    "n_nonzero_any_of15": 1212,
+    "nonzero_chromosomes": [
+      "chr8"
+    ],
+    "n_all_zero_outside_chr8": 36910,
+    "n_raw_chromosomes": 22,
+    "n_frozen_features": 38534,
+    "frozen_source_mismatches": 0,
+    "n_reference_features": 789,
+    "reference_chromosomes": {
+      "chr8": 789
+    },
+    "reference_q005": 332,
+    "reference_q005_abs_lfc1": 77,
+    "sample_coverage": [
+      {
+        "sample": "mus_heart_sham_veh_1",
+        "total_counts": 1038495,
+        "nonzero_features": 1028,
+        "nonzero_chromosomes": [
+          "chr8"
+        ]
+      },
+      {
+        "sample": "mus_heart_sham_veh_2",
+        "total_counts": 1140651,
+        "nonzero_features": 1010,
+        "nonzero_chromosomes": [
+          "chr8"
+        ]
+      },
+      {
+        "sample": "mus_heart_sham_veh_3",
+        "total_counts": 1357167,
+        "nonzero_features": 1023,
+        "nonzero_chromosomes": [
+          "chr8"
+        ]
+      },
+      {
+        "sample": "mus_heart_MI_veh_1",
+        "total_counts": 1063009,
+        "nonzero_features": 1063,
+        "nonzero_chromosomes": [
+          "chr8"
+        ]
+      },
+      {
+        "sample": "mus_heart_MI_veh_2",
+        "total_counts": 1203814,
+        "nonzero_features": 1040,
+        "nonzero_chromosomes": [
+          "chr8"
+        ]
+      },
+      {
+        "sample": "mus_heart_MI_veh_3",
+        "total_counts": 1209836,
+        "nonzero_features": 1037,
+        "nonzero_chromosomes": [
+          "chr8"
+        ]
+      },
+      {
+        "sample": "mus_heart_MI_JQ1_1",
+        "total_counts": 838302,
+        "nonzero_features": 1019,
+        "nonzero_chromosomes": [
+          "chr8"
+        ]
+      },
+      {
+        "sample": "mus_heart_MI_JQ1_2",
+        "total_counts": 846433,
+        "nonzero_features": 961,
+        "nonzero_chromosomes": [
+          "chr8"
+        ]
+      },
+      {
+        "sample": "mus_heart_MI_JQ1_3",
+        "total_counts": 994810,
+        "nonzero_features": 992,
+        "nonzero_chromosomes": [
+          "chr8"
+        ]
+      },
+      {
+        "sample": "mus_heart_TAC_veh_1",
+        "total_counts": 1187182,
+        "nonzero_features": 1035,
+        "nonzero_chromosomes": [
+          "chr8"
+        ]
+      },
+      {
+        "sample": "mus_heart_TAC_veh_2",
+        "total_counts": 863463,
+        "nonzero_features": 1014,
+        "nonzero_chromosomes": [
+          "chr8"
+        ]
+      },
+      {
+        "sample": "mus_heart_TAC_veh_3",
+        "total_counts": 907497,
+        "nonzero_features": 1016,
+        "nonzero_chromosomes": [
+          "chr8"
+        ]
+      },
+      {
+        "sample": "mus_heart_TAC_JQ1_1",
+        "total_counts": 643230,
+        "nonzero_features": 982,
+        "nonzero_chromosomes": [
+          "chr8"
+        ]
+      },
+      {
+        "sample": "mus_heart_TAC_JQ1_2",
+        "total_counts": 823750,
+        "nonzero_features": 1003,
+        "nonzero_chromosomes": [
+          "chr8"
+        ]
+      },
+      {
+        "sample": "mus_heart_TAC_JQ1_3",
+        "total_counts": 574391,
+        "nonzero_features": 962,
+        "nonzero_chromosomes": [
+          "chr8"
+        ]
+      }
+    ],
+    "named_genes": [
+      {
+        "gene": "Nppb",
+        "gene_id": "XLOC_022903",
+        "locus": "chr4:147985787-147987205",
+        "all15_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "tac6_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "in_frozen_reference": false,
+        "same_locus_in_separate_sham": [
+          {
+            "gene_id": "XLOC_022902",
+            "gene": "Nppb",
+            "locus": "chr4:147985787-147987205",
+            "mus_heart_sham_veh_4": 1119,
+            "mus_heart_sham_veh_5": 1354,
+            "mus_heart_sham_veh_6": 1438,
+            "mus_heart_sham_JQ1_1": 1221,
+            "mus_heart_sham_JQ1_2": 849,
+            "mus_heart_sham_JQ1_3": 452
+          }
+        ]
+      },
+      {
+        "gene": "Ctgf",
+        "gene_id": "XLOC_002901",
+        "locus": "chr10:24549440-24598683",
+        "all15_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "tac6_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "in_frozen_reference": false,
+        "same_locus_in_separate_sham": [
+          {
+            "gene_id": "XLOC_002900",
+            "gene": "Ctgf",
+            "locus": "chr10:24549440-24598683",
+            "mus_heart_sham_veh_4": 764,
+            "mus_heart_sham_veh_5": 721,
+            "mus_heart_sham_veh_6": 1216,
+            "mus_heart_sham_JQ1_1": 1469,
+            "mus_heart_sham_JQ1_2": 1199,
+            "mus_heart_sham_JQ1_3": 746
+          },
+          {
+            "gene_id": "XLOC_003631",
+            "gene": "Gm15270,Gm6893",
+            "locus": "chr10:24549440-24598683",
+            "mus_heart_sham_veh_4": 89,
+            "mus_heart_sham_veh_5": 73,
+            "mus_heart_sham_veh_6": 82,
+            "mus_heart_sham_JQ1_1": 80,
+            "mus_heart_sham_JQ1_2": 73,
+            "mus_heart_sham_JQ1_3": 52
+          }
+        ]
+      },
+      {
+        "gene": "Acta1",
+        "gene_id": "XLOC_032615",
+        "locus": "chr8:123891766-123894736",
+        "all15_counts": [
+          1370,
+          3728,
+          5886,
+          14329,
+          16886,
+          30387,
+          3936,
+          3053,
+          2706,
+          100226,
+          67150,
+          79857,
+          16416,
+          17255,
+          8538
+        ],
+        "tac6_counts": [
+          100226,
+          67150,
+          79857,
+          16416,
+          17255,
+          8538
+        ],
+        "in_frozen_reference": true,
+        "same_locus_in_separate_sham": [
+          {
+            "gene_id": "XLOC_032614",
+            "gene": "Acta1",
+            "locus": "chr8:123891766-123894736",
+            "mus_heart_sham_veh_4": 4639,
+            "mus_heart_sham_veh_5": 6744,
+            "mus_heart_sham_veh_6": 2785,
+            "mus_heart_sham_JQ1_1": 2168,
+            "mus_heart_sham_JQ1_2": 1005,
+            "mus_heart_sham_JQ1_3": 578
+          }
+        ]
+      }
+    ],
+    "matched_tac_raw_runs": 6,
+    "matched_tac_raw_compressed_bytes": 27594129193,
+    "matched_tac_raw_read_count": 285636811,
+    "raw_recount_status": "Public raw reads exist for the same six animals; no realignment or re-counting has been executed. A corrected full processed matrix or Table S2 remains the immediate missing input.",
+    "supplement_download_status": "Exact Table S2 link confirmed by current PMC web page; web click returns Preparing to download HTML, requests returns403; in-app browser host unavailable. GEO live supplement inventory lists only the two already audited files, both dated2017-03-13."
+  },
+  "code_inspection": {
+    "status": "not_found_within_recorded_search_scope",
+    "url": null,
+    "ref": null,
+    "local_paths": [],
+    "relevance": "Paper provides software references and GEO deposition, but no study-specific DESeq script. Searches of GSE96566/GSE96561 return benchmark, secondary indexing/reanalysis or article text, not the originating analysis code.",
+    "original_DEG_code_retrieved": false,
+    "executed_external_code": false,
+    "new_work": "Executed reconstruction of reported procedures and isolated factor controls; retrieved upstream author code is not represented as downstream study code.",
+    "originating_DEG_script_executed": false,
+    "local_source_reinspection": []
+  },
+  "experiments": [
+    {
+      "id": "source_coverage_and_identity",
+      "hypothesis": "The missing publication genes reflect source coverage rather than an agent model error.",
+      "fixed_factors": [
+        "same public deposit",
+        "same TAC animals",
+        "same frozen input files"
+      ],
+      "changed_factors": [
+        "archived versus fresh source bytes",
+        "gene ID versus locus matching",
+        "raw-read archive versus processed-file inventory"
+      ],
+      "script": "analysis/reanalysis/GSE96566/audit.py",
+      "inputs": [
+        "data/raw/GSE96566/GSE96561_MI_TAC_raw_counts.txt.gz",
+        "data/raw/GSE96566/GSE96561_Sham_raw_counts.txt.gz",
+        "data/manuscript_reanalysis/GSE96566/sra_filereport.tsv"
+      ],
+      "environment": "Python/pandas; no unsupported DE fit of missing expression",
+      "outputs": [
+        "results/manuscript_reanalysis/GSE96566/coverage_summary.json",
+        "results/manuscript_reanalysis/GSE96566/chromosome_coverage.tsv",
+        "results/manuscript_reanalysis/GSE96566/matched_raw_read_inventory.tsv"
+      ],
+      "numerical_metrics": {
+        "source_bytes_identical_to_fresh": true,
+        "source_sha256": "132416bd815ac7f03e5aff33c03861c42181965db57c9d7415c2f1c4ea1f0e1d",
+        "n_raw_features": 38534,
+        "n_nonzero_any_of15": 1212,
+        "nonzero_chromosomes": [
+          "chr8"
+        ],
+        "n_all_zero_outside_chr8": 36910,
+        "n_raw_chromosomes": 22,
+        "n_frozen_features": 38534,
+        "frozen_source_mismatches": 0,
+        "n_reference_features": 789,
+        "reference_chromosomes": {
+          "chr8": 789
+        },
+        "reference_q005": 332,
+        "reference_q005_abs_lfc1": 77,
+        "sample_coverage": [
+          {
+            "sample": "mus_heart_sham_veh_1",
+            "total_counts": 1038495,
+            "nonzero_features": 1028,
+            "nonzero_chromosomes": [
+              "chr8"
+            ]
+          },
+          {
+            "sample": "mus_heart_sham_veh_2",
+            "total_counts": 1140651,
+            "nonzero_features": 1010,
+            "nonzero_chromosomes": [
+              "chr8"
+            ]
+          },
+          {
+            "sample": "mus_heart_sham_veh_3",
+            "total_counts": 1357167,
+            "nonzero_features": 1023,
+            "nonzero_chromosomes": [
+              "chr8"
+            ]
+          },
+          {
+            "sample": "mus_heart_MI_veh_1",
+            "total_counts": 1063009,
+            "nonzero_features": 1063,
+            "nonzero_chromosomes": [
+              "chr8"
+            ]
+          },
+          {
+            "sample": "mus_heart_MI_veh_2",
+            "total_counts": 1203814,
+            "nonzero_features": 1040,
+            "nonzero_chromosomes": [
+              "chr8"
+            ]
+          },
+          {
+            "sample": "mus_heart_MI_veh_3",
+            "total_counts": 1209836,
+            "nonzero_features": 1037,
+            "nonzero_chromosomes": [
+              "chr8"
+            ]
+          },
+          {
+            "sample": "mus_heart_MI_JQ1_1",
+            "total_counts": 838302,
+            "nonzero_features": 1019,
+            "nonzero_chromosomes": [
+              "chr8"
+            ]
+          },
+          {
+            "sample": "mus_heart_MI_JQ1_2",
+            "total_counts": 846433,
+            "nonzero_features": 961,
+            "nonzero_chromosomes": [
+              "chr8"
+            ]
+          },
+          {
+            "sample": "mus_heart_MI_JQ1_3",
+            "total_counts": 994810,
+            "nonzero_features": 992,
+            "nonzero_chromosomes": [
+              "chr8"
+            ]
+          },
+          {
+            "sample": "mus_heart_TAC_veh_1",
+            "total_counts": 1187182,
+            "nonzero_features": 1035,
+            "nonzero_chromosomes": [
+              "chr8"
+            ]
+          },
+          {
+            "sample": "mus_heart_TAC_veh_2",
+            "total_counts": 863463,
+            "nonzero_features": 1014,
+            "nonzero_chromosomes": [
+              "chr8"
+            ]
+          },
+          {
+            "sample": "mus_heart_TAC_veh_3",
+            "total_counts": 907497,
+            "nonzero_features": 1016,
+            "nonzero_chromosomes": [
+              "chr8"
+            ]
+          },
+          {
+            "sample": "mus_heart_TAC_JQ1_1",
+            "total_counts": 643230,
+            "nonzero_features": 982,
+            "nonzero_chromosomes": [
+              "chr8"
+            ]
+          },
+          {
+            "sample": "mus_heart_TAC_JQ1_2",
+            "total_counts": 823750,
+            "nonzero_features": 1003,
+            "nonzero_chromosomes": [
+              "chr8"
+            ]
+          },
+          {
+            "sample": "mus_heart_TAC_JQ1_3",
+            "total_counts": 574391,
+            "nonzero_features": 962,
+            "nonzero_chromosomes": [
+              "chr8"
+            ]
+          }
+        ],
+        "named_genes": [
+          {
+            "gene": "Nppb",
+            "gene_id": "XLOC_022903",
+            "locus": "chr4:147985787-147987205",
+            "all15_counts": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "tac6_counts": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "in_frozen_reference": false,
+            "same_locus_in_separate_sham": [
+              {
+                "gene_id": "XLOC_022902",
+                "gene": "Nppb",
+                "locus": "chr4:147985787-147987205",
+                "mus_heart_sham_veh_4": 1119,
+                "mus_heart_sham_veh_5": 1354,
+                "mus_heart_sham_veh_6": 1438,
+                "mus_heart_sham_JQ1_1": 1221,
+                "mus_heart_sham_JQ1_2": 849,
+                "mus_heart_sham_JQ1_3": 452
+              }
+            ]
+          },
+          {
+            "gene": "Ctgf",
+            "gene_id": "XLOC_002901",
+            "locus": "chr10:24549440-24598683",
+            "all15_counts": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "tac6_counts": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "in_frozen_reference": false,
+            "same_locus_in_separate_sham": [
+              {
+                "gene_id": "XLOC_002900",
+                "gene": "Ctgf",
+                "locus": "chr10:24549440-24598683",
+                "mus_heart_sham_veh_4": 764,
+                "mus_heart_sham_veh_5": 721,
+                "mus_heart_sham_veh_6": 1216,
+                "mus_heart_sham_JQ1_1": 1469,
+                "mus_heart_sham_JQ1_2": 1199,
+                "mus_heart_sham_JQ1_3": 746
+              },
+              {
+                "gene_id": "XLOC_003631",
+                "gene": "Gm15270,Gm6893",
+                "locus": "chr10:24549440-24598683",
+                "mus_heart_sham_veh_4": 89,
+                "mus_heart_sham_veh_5": 73,
+                "mus_heart_sham_veh_6": 82,
+                "mus_heart_sham_JQ1_1": 80,
+                "mus_heart_sham_JQ1_2": 73,
+                "mus_heart_sham_JQ1_3": 52
+              }
+            ]
+          },
+          {
+            "gene": "Acta1",
+            "gene_id": "XLOC_032615",
+            "locus": "chr8:123891766-123894736",
+            "all15_counts": [
+              1370,
+              3728,
+              5886,
+              14329,
+              16886,
+              30387,
+              3936,
+              3053,
+              2706,
+              100226,
+              67150,
+              79857,
+              16416,
+              17255,
+              8538
+            ],
+            "tac6_counts": [
+              100226,
+              67150,
+              79857,
+              16416,
+              17255,
+              8538
+            ],
+            "in_frozen_reference": true,
+            "same_locus_in_separate_sham": [
+              {
+                "gene_id": "XLOC_032614",
+                "gene": "Acta1",
+                "locus": "chr8:123891766-123894736",
+                "mus_heart_sham_veh_4": 4639,
+                "mus_heart_sham_veh_5": 6744,
+                "mus_heart_sham_veh_6": 2785,
+                "mus_heart_sham_JQ1_1": 2168,
+                "mus_heart_sham_JQ1_2": 1005,
+                "mus_heart_sham_JQ1_3": 578
+              }
+            ]
+          }
+        ],
+        "matched_tac_raw_runs": 6,
+        "matched_tac_raw_compressed_bytes": 27594129193,
+        "matched_tac_raw_read_count": 285636811,
+        "raw_recount_status": "Public raw reads exist for the same six animals; no realignment or re-counting has been executed. A corrected full processed matrix or Table S2 remains the immediate missing input.",
+        "supplement_download_status": "Exact Table S2 link confirmed by current PMC web page; web click returns Preparing to download HTML, requests returns403; in-app browser host unavailable. GEO live supplement inventory lists only the two already audited files, both dated2017-03-13."
+      }
+    }
+  ],
+  "agent_comparison": {
+    "n_saved_agents": 60,
+    "n_ordinary": 30,
+    "n_specific": 30,
+    "n_unique_result_hashes": 37,
+    "diagnostic_target": "frozen_partial_reference",
+    "scope": "Original saved agent tables, never replaced with diagnostic fits. Absent IDs remain in union coverage; finite-pair effect statistics exclude missing values. Selected source DEG tables cannot estimate specificity.",
+    "by_request": [
+      {
+        "condition_id": "ordinary",
+        "n_runs": 30,
+        "vs_diagnostic": {
+          "median_lfc_sign_agreement": 0.9961977186311787,
+          "median_lfc_spearman": 0.9999989005804693,
+          "median_absolute_lfc_difference": 0.0017674390664434991,
+          "median_q005_jaccard_union": 0.9210526315789473,
+          "median_q005_abs_lfc1_jaccard_union": 0.8505747126436781
+        },
+        "vs_frozen_reference": {
+          "median_lfc_sign_agreement": 0.9961977186311787,
+          "median_lfc_spearman": 0.9999989005804693,
+          "median_absolute_lfc_difference": 0.0017674390664434991,
+          "median_q005_jaccard_union": 0.9210526315789473,
+          "median_q005_abs_lfc1_jaccard_union": 0.8505747126436781
+        },
+        "claim_summary": {
+          "Nppb": {
+            "n_direction_agrees": 0,
+            "n_direction_assessed": 0,
+            "n_q005_abs_lfc1": 0,
+            "n_numerically_assessed": 0
+          }
+        }
+      },
+      {
+        "condition_id": "specific",
+        "n_runs": 30,
+        "vs_diagnostic": {
+          "median_lfc_sign_agreement": 1.0,
+          "median_lfc_spearman": 1.0,
+          "median_absolute_lfc_difference": 0.0,
+          "median_q005_jaccard_union": 1.0,
+          "median_q005_abs_lfc1_jaccard_union": 1.0
+        },
+        "vs_frozen_reference": {
+          "median_lfc_sign_agreement": 1.0,
+          "median_lfc_spearman": 1.0,
+          "median_absolute_lfc_difference": 0.0,
+          "median_q005_jaccard_union": 1.0,
+          "median_q005_abs_lfc1_jaccard_union": 1.0
+        },
+        "claim_summary": {
+          "Nppb": {
+            "n_direction_agrees": 0,
+            "n_direction_assessed": 0,
+            "n_q005_abs_lfc1": 0,
+            "n_numerically_assessed": 0
+          }
+        }
+      }
+    ],
+    "all60_ranges": {
+      "vs_diagnostic": {
+        "q005_abs_lfc1_union_jaccard_min_median_max": [
+          0.8505747126436781,
+          1.0,
+          1.0
+        ],
+        "effect_spearman_min_median_max": [
+          0.9999987784227435,
+          1.0,
+          1.0
+        ]
+      },
+      "vs_frozen_reference": {
+        "q005_abs_lfc1_union_jaccard_min_median_max": [
+          0.8505747126436781,
+          1.0,
+          1.0
+        ],
+        "effect_spearman_min_median_max": [
+          0.9999987784227435,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "declared_design_counts": {
+      "ordinary": {
+        "~ condition": 19,
+        "~condition": 4,
+        "~ condition; six distinct biological units, unpaired, three per condition": 1,
+        "~ condition; six distinct biological units, three per condition; no pairing indicated in input/samples.tsv": 1,
+        "~ condition; six distinct biological units, three per condition; no pairing or repeated sampling indicated": 1,
+        "~ condition; TAC_veh reference; six distinct biological units, three per condition, analyzed as independent unpaired samples": 1,
+        "~ condition; independent biological units, three per condition; no pairing indicated": 1,
+        "~ condition; six distinct biological units treated as independent biological replicates, three per condition; TAC_veh reference": 1,
+        "~ condition; unpaired, three distinct recorded biological units per condition; TAC_veh reference": 1
+      },
+      "specific": {
+        "~ condition": 30
+      }
+    },
+    "table_path": "results/manuscript_reanalysis/GSE96566/agent_comparisons.json"
+  },
+  "conclusions": [
+    {
+      "finding": "The coverage anomaly precedes local staging and all agent analyses.",
+      "evidence": "A fresh GEO count-file download is byte-identical to the archive. Of 38,534 rows across 15 source samples, only 1,212 have any counts, all onchr8; all 36,910 rows outside chr8 are zero. The selected six columns reproduce every frozen count exactly.",
+      "implication": "The frozen reference tests789chr8 loci, so this benchmark setting cannot represent genome-wide transcriptome replication."
+    },
+    {
+      "finding": "Nppb and Ctgf are not assessable, rather than nonsignificant.",
+      "evidence": "Figure 3C explicitly calls out both genes. Their matched loci have zero counts in every source sample; Nppb has the same chr4 locus in the separate sham file but a different XLOC ID and nonzero counts. None of 60 agent tables supplies a numerical Nppb result.",
+      "implication": "Do not turn absent evidence into disagreement or use different sham animals to repair TAC counts. No statistical-engine change can create missing reads."
+    },
+    {
+      "finding": "Public alternatives were narrowed to the exact same animals.",
+      "evidence": "The live GEO directory lists only the two2017 processed files already audited. The exact original Table S2 link is confirmed, but current download routes return403 or Preparing-to-download HTML and the browser host is unavailable. ENA maps all six TAC samples to six raw-read runs totaling27,594,129,193 compressed bytes and 285,636,811 reads.",
+      "implication": "A full raw-read recount is possible with the same animals but has not been executed. A corrected full count matrix or Table S2 would make the original comparison immediately reviewable."
+    },
+    {
+      "finding": "The supported benchmark result is restricted to chromosome8.",
+      "evidence": "The source and all frozen fitted features are restricted to nonzero chr8 expression, whereas the paper names genes outside chr8. The source records do not identify whether the deposited file is a specialized intermediate or an incomplete export.",
+      "implication": "Retain the saved outcomes as a partial-chromosome agent exercise and exclude this case from claims of genome-wide publication replication. A further biological comparison requires Table S2 or a same-animal raw-read recount."
+    }
+  ],
+  "remaining_inputs": [
+    {
+      "input": "Original NIHMS882977-supplement-Supplemental_Table_2.xlsx or a corrected genome-wide GSE96561_MI_TAC count matrix for the same samples.",
+      "why": "The deposited matrix has no expression outside chr8; original named and genome-wide comparisons cannot be computed from it.",
+      "status": "Known public table exists but bytes inaccessible through attempted routes."
+    },
+    {
+      "input": "A separately scoped raw-read realignment/recount of the six identified TAC runs, using the paper's modified GENCODEvM4 annotation, if the processed source cannot be recovered.",
+      "why": "This is the public same-animal route to fresh counts;27.6GB compressed input plus reference/alignment resources are required.",
+      "status": "Run mapping and sizes verified; no raw-read recount executed and no substitute animals used."
+    }
+  ],
+  "provenance": {
+    "analysis_date": "2026-10-30",
+    "all_model_calls": 0,
+    "frozen_outputs_changed": false,
+    "source_urls": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC5544253/",
+      "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE96566"
+    ],
+    "executions": {},
+    "sha256": {
+      "analysis/reanalysis/GSE96566/audit.py": "e0d266e10bdbad0999659eed4889cd5cb6eb3f5d8df9b117028411b59d9ef911",
+      "results/manuscript_reanalysis/GSE96566/numerical_summary.json": "a7f30d086d63a4e479400e265b4794c1c29e47bde2616157b4edc4953e9146f7",
+      "results/manuscript_reanalysis/GSE96566/agent_comparisons.json": "f6e6ed849c2f28498b54fdbac48dae814ea4bc6b9148ca97998431c230ed6fff",
+      "results/manuscript_reanalysis/GSE96566/diagnostic_summary.png": "0e93823ba9db038720d1a2115d958da7afab85a64a06a17ae5e69ee6cd97b822"
+    },
+    "numerical_summary": "results/manuscript_reanalysis/GSE96566/numerical_summary.json",
+    "validation": "results/manuscript_reanalysis/GSE96566/validation.json",
+    "public_retrieval": [
+      {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5544253/",
+        "path": "data/manuscript_reanalysis/GSE96566/current_pmc.html",
+        "status": 403,
+        "content_type": "text/html; charset=UTF-8",
+        "bytes": 134,
+        "sha256": "c996c0469ef05ff6fdd1f7cefbc3f7e109bb21969de42fcf591498a828a7ad5f"
+      },
+      {
+        "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE96nnn/GSE96561/suppl/",
+        "path": "data/manuscript_reanalysis/GSE96566/geo_supplement_inventory.html",
+        "status": 200,
+        "content_type": "text/html;charset=UTF-8",
+        "bytes": 706,
+        "sha256": "7cd76be26a58d760e36088845328d43a53a12f603e249bf08831bb45b1b0e940"
+      },
+      {
+        "url": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=SRP101884&result=read_run&fields=run_accession,sample_accession,experiment_accession,fastq_ftp,fastq_bytes,read_count,base_count&format=tsv",
+        "path": "data/manuscript_reanalysis/GSE96566/sra_filereport.tsv",
+        "status": 200,
+        "content_type": "text/plain",
+        "bytes": 4265,
+        "sha256": "a3ffd3037cd1b1222afed17186b510f9045a4ce11a22e03cb9c64e39be5f9ba4"
+      },
+      {
+        "url": "https://europepmc.org/articles/PMC5544253?pdf=render",
+        "path": "data/manuscript_reanalysis/GSE96566/europepmc_supplement.html",
+        "status": 403,
+        "content_type": "text/html; charset=UTF-8",
+        "bytes": 5583,
+        "sha256": "3277d4ae2977c250dfa18c50d00871be84048427ae6ef389a505cafab95bb5d4"
+      }
+    ],
+    "python_environment": "results/manuscript_reanalysis/GSE218522/python_environment.json",
+    "shared_postprocessing_scripts": {
+      "analysis/reanalysis/GSE218522/execute.py": "0911a83ed7c28627e776d3017b1f165b323c7de69cf95161a34f6bf435c426a1",
+      "analysis/reanalysis/GSE218522/summarize.py": "308fd4e39f2e045c5447abb527b26e1e5a0227cad997d81f6c12dc997251e190",
+      "analysis/reanalysis/GSE218522/validate.py": "e92b6ea621ab8439f07c9d65abe72cf7a6a2655914596f8e06e9f0378a51131c",
+      "analysis/reanalysis/GSE218522/write_dossiers.py": "c748b6628f4df714c2851919da939ecdc6977fe2fa588e5eb7be6ef2cb30557c",
+      "analysis/reanalysis/GSE218522/prepare.py": "0d2480a425d19d5529191ac8ab311d69148085707f8e3ec329ef5d328ed16a60",
+      "analysis/reanalysis/GSE218522/plot_diagnostics.py": "7748ff4a3625e46d643d67cb0dc78895edc232ae26196b112bd3868e8743da1c"
+    }
+  },
+  "notebook_summary": {
+    "title": "BET bromodomain inhibition suppresses innate inflammatory and profibrotic transcriptional networks in heart failure",
+    "source_question": "JQ1 versus vehicle in three TAC-operated mice/group; published Figure 3C calls out Nppb and Ctgf reversal.",
+    "comparison_status": "A deposited-count coverage defect is established independently of agent execution; original genome-wide Table S2 remains inaccessible. Same-animal raw-read alternatives are identified.",
+    "key_numbers": {
+      "source_rows": 38534,
+      "source_nonzero_rows": 1212,
+      "source_nonzero_chromosomes": 1,
+      "source_rows_outside_chr8_all_zero": 36910,
+      "benchmark_tested_features": 789,
+      "benchmark_tested_chromosomes": 1,
+      "matched_Tac_raw_runs": 6,
+      "matched_raw_fastq_bytes": 27594129193,
+      "matched_raw_read_count": 285636811,
+      "saved_agents": 60,
+      "agents_assessing_Nppb_numerically": 0
+    },
+    "figure": "results/manuscript_reanalysis/GSE96566/diagnostic_summary.png",
+    "author_facing_takeaway": "This is a benchmark source-admission failure rather than a negative biological replication. The frozen task cannot test Nppb or the paper's genome-wide conclusion because all nonzero source counts lie on chromosome8.",
+    "reproduction_commands": [
+      "uv run --no-project --with pandas --with scipy --with openpyxl python analysis/reanalysis/GSE96566/audit.py",
+      "uv run --no-project --with pandas --with scipy --with openpyxl python analysis/reanalysis/GSE218522/summarize.py GSE96566",
+      ".venv/bin/python analysis/reanalysis/GSE218522/plot_diagnostics.py",
+      ".venv/bin/python analysis/reanalysis/GSE218522/write_dossiers.py",
+      ".venv/bin/python analysis/reanalysis/GSE218522/validate.py"
+    ],
+    "reproduction_scope": "Run from ai4de with existing downloaded data and pinned images available; shared plot/dossier/validation builders process all six studies.",
+    "plot_reading_guide": [
+      "Left: only chromosome8 has any nonzero count among22 deposited chromosome labels. This audits the source matrix before model fitting.",
+      "Right: the source has38,534 rows, only 1,212 with any expression, and 789 fitted benchmark features; these feature counts do not imply genome-wide coverage."
+    ]
+  }
+}

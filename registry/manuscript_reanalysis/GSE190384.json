@@ -1,0 +1,777 @@
+{
+  "study_id": "GSE190384",
+  "schema_version": 1,
+  "source_dossier": "registry/manuscript_audit/GSE190384.json",
+  "data_checks": {
+    "staged_genes": 25369,
+    "staged_samples": 10,
+    "staged_count_sha256": "50b8300d097fdec5efbf250aa390a97c88fb4c4ff6bd9168b2da2495fe006f54",
+    "all_integer": true,
+    "raw_target_equals_staged": true,
+    "raw_genes": 25369,
+    "all_RNA_samples": 45,
+    "cell_line_counts": {
+      "MCF7": 15,
+      "LTED_wt": 15,
+      "LTED_MUT": 15
+    }
+  },
+  "code_inspection": {
+    "status": "study_specific_DEG_code_not_located_in_documented_search",
+    "url": null,
+    "ref": null,
+    "local_paths": [],
+    "relevance": "No claim that code does not exist; available source methods remain incompletely specified."
+  },
+  "experiments": [
+    {
+      "id": "cohort_and_feature_family",
+      "hypothesis": "Other deposited RNA groups might alter the target result via normalization/dispersion estimation.",
+      "fixed_factors": [
+        "parental elacestrant/fulvestrant contrast",
+        "original HTSeq genes",
+        "Wald/DESeq2 1.50.2"
+      ],
+      "changed_factors": [
+        "benchmark prefilter vs all genes",
+        "10 target vs15 parental vs45 nine-group libraries"
+      ],
+      "script": "analysis/reanalysis/GSE190384/fit.R",
+      "inputs": [
+        "data/manuscript_reanalysis/GSE190384/all_samples.tsv",
+        "data/manuscript_reanalysis/GSE190384/samples.tsv",
+        "data/manuscript_reanalysis/GSE190384/counts.tsv",
+        "data/manuscript_reanalysis/GSE190384/all_counts.tsv"
+      ],
+      "environment": "results/manuscript_reanalysis/GSE190384/fits/sessionInfo.txt",
+      "outputs": [
+        "results/manuscript_reanalysis/GSE190384/rna_panel_reconstruction.tsv"
+      ],
+      "numerical_metrics": {
+        "pair10_allgenes": {
+          "n_a": 25369,
+          "n_b": 13542,
+          "shared_genes": 13542,
+          "a_only_genes": 11827,
+          "b_only_genes": 0,
+          "finite_log2_fold_change_pairs": 13542,
+          "effect_sign_agreement": 0.9942401417811254,
+          "effect_spearman": 0.999999234470346,
+          "median_absolute_effect_difference": 0.003928371717807605,
+          "maximum_absolute_effect_difference": 0.00937191763493006,
+          "finite_p_value_pairs": 13532,
+          "median_absolute_log10_p_value_difference": 0.04052519442342628,
+          "maximum_absolute_log10_p_value_difference": 6.446601961978516,
+          "finite_adjusted_p_value_pairs": 13532,
+          "median_absolute_log10_adjusted_p_value_difference": 0.030379585029912393,
+          "maximum_absolute_log10_adjusted_p_value_difference": 6.090650343051276,
+          "q05": {
+            "a_all_reported_genes": 6213,
+            "b_all_reported_genes": 6205,
+            "a_shared_genes": 6157,
+            "b_shared_genes": 6205,
+            "intersection": 6123,
+            "jaccard_shared": 0.9814072768071807,
+            "observed_set_jaccard_union": 0.9726767275615568,
+            "source_positive_recovery": 0.986784850926672,
+            "scope": "Observed sets only. A selected publication table cannot establish transcriptome-wide specificity."
+          },
+          "q05_lfc1": {
+            "a_all_reported_genes": 453,
+            "b_all_reported_genes": 396,
+            "a_shared_genes": 397,
+            "b_shared_genes": 396,
+            "intersection": 390,
+            "jaccard_shared": 0.967741935483871,
+            "observed_set_jaccard_union": 0.8496732026143791,
+            "source_positive_recovery": 0.9848484848484849,
+            "scope": "Observed sets only. A selected publication table cannot establish transcriptome-wide specificity."
+          }
+        },
+        "parental15_allgenes": {
+          "n_a": 25369,
+          "n_b": 13542,
+          "shared_genes": 13542,
+          "a_only_genes": 11827,
+          "b_only_genes": 0,
+          "finite_log2_fold_change_pairs": 13542,
+          "effect_sign_agreement": 0.9883325948899719,
+          "effect_spearman": 0.9999943942627331,
+          "median_absolute_effect_difference": 0.009251634401412995,
+          "maximum_absolute_effect_difference": 0.028499564103425024,
+          "finite_p_value_pairs": 13530,
+          "median_absolute_log10_p_value_difference": 0.18571115181153797,
+          "maximum_absolute_log10_p_value_difference": 39.86400530655936,
+          "finite_adjusted_p_value_pairs": 13530,
+          "median_absolute_log10_adjusted_p_value_difference": 0.1643254665353216,
+          "maximum_absolute_log10_adjusted_p_value_difference": 38.44042259774277,
+          "q05": {
+            "a_all_reported_genes": 5184,
+            "b_all_reported_genes": 6205,
+            "a_shared_genes": 5126,
+            "b_shared_genes": 6205,
+            "intersection": 5066,
+            "jaccard_shared": 0.8086193136472466,
+            "observed_set_jaccard_union": 0.8012019610944172,
+            "source_positive_recovery": 0.8164383561643835,
+            "scope": "Observed sets only. A selected publication table cannot establish transcriptome-wide specificity."
+          },
+          "q05_lfc1": {
+            "a_all_reported_genes": 450,
+            "b_all_reported_genes": 396,
+            "a_shared_genes": 392,
+            "b_shared_genes": 396,
+            "intersection": 378,
+            "jaccard_shared": 0.9219512195121952,
+            "observed_set_jaccard_union": 0.8076923076923077,
+            "source_positive_recovery": 0.9545454545454546,
+            "scope": "Observed sets only. A selected publication table cannot establish transcriptome-wide specificity."
+          }
+        },
+        "all45_ninegroups": {
+          "n_a": 25369,
+          "n_b": 13542,
+          "shared_genes": 13542,
+          "a_only_genes": 11827,
+          "b_only_genes": 0,
+          "finite_log2_fold_change_pairs": 13542,
+          "effect_sign_agreement": 0.9926155663860582,
+          "effect_spearman": 0.9999860715467986,
+          "median_absolute_effect_difference": 0.006061355582723499,
+          "maximum_absolute_effect_difference": 0.05703951714191399,
+          "finite_p_value_pairs": 13532,
+          "median_absolute_log10_p_value_difference": 0.3422217182155708,
+          "maximum_absolute_log10_p_value_difference": 54.3503628653972,
+          "finite_adjusted_p_value_pairs": 13527,
+          "median_absolute_log10_adjusted_p_value_difference": 0.3278673107367661,
+          "maximum_absolute_log10_adjusted_p_value_difference": 52.178063343515355,
+          "q05": {
+            "a_all_reported_genes": 4199,
+            "b_all_reported_genes": 6205,
+            "a_shared_genes": 4144,
+            "b_shared_genes": 6205,
+            "intersection": 4060,
+            "jaccard_shared": 0.6455716330100175,
+            "observed_set_jaccard_union": 0.6399747793190416,
+            "source_positive_recovery": 0.6543110394842868,
+            "scope": "Observed sets only. A selected publication table cannot establish transcriptome-wide specificity."
+          },
+          "q05_lfc1": {
+            "a_all_reported_genes": 425,
+            "b_all_reported_genes": 396,
+            "a_shared_genes": 370,
+            "b_shared_genes": 396,
+            "intersection": 359,
+            "jaccard_shared": 0.8820638820638821,
+            "observed_set_jaccard_union": 0.7770562770562771,
+            "source_positive_recovery": 0.9065656565656566,
+            "scope": "Observed sets only. A selected publication table cannot establish transcriptome-wide specificity."
+          }
+        }
+      }
+    },
+    {
+      "id": "published_RNA_panel",
+      "hypothesis": "The source five-gene directional claim is testable in deposited RNA despite missing full RNA DEG table.",
+      "fixed_factors": [
+        "exact treatment identities",
+        "five source-named estrogen target genes"
+      ],
+      "changed_factors": [
+        "normalization and dispersion cohort"
+      ],
+      "script": "analysis/reanalysis/GSE190384/fit.R",
+      "inputs": [
+        "data/manuscript_reanalysis/GSE190384/all_samples.tsv",
+        "data/manuscript_reanalysis/GSE190384/samples.tsv",
+        "data/manuscript_reanalysis/GSE190384/counts.tsv",
+        "data/manuscript_reanalysis/GSE190384/all_counts.tsv"
+      ],
+      "environment": "results/manuscript_reanalysis/GSE190384/fits/sessionInfo.txt",
+      "outputs": [
+        "results/manuscript_reanalysis/GSE190384/rna_panel_reconstruction.tsv",
+        "results/manuscript_reanalysis/GSE190384/agent_rna_panel.tsv"
+      ],
+      "numerical_metrics": {
+        "panel_rows": [
+          {
+            "fit": "benchmark_reference",
+            "feature_id": "TFF1",
+            "base_mean": 15398.3749381771,
+            "log2_fold_change": -2.51339158410046,
+            "lfc_se": 0.32092880496473,
+            "statistic": -7.83161730956709,
+            "p_value": 4.81633658617836e-15,
+            "adjusted_p_value": 1.20917748950215e-13
+          },
+          {
+            "fit": "benchmark_reference",
+            "feature_id": "TFF3",
+            "base_mean": 1785.49582576628,
+            "log2_fold_change": -0.61030669315768,
+            "lfc_se": 0.376314095395476,
+            "statistic": -1.62180131072767,
+            "p_value": 0.104845897712233,
+            "adjusted_p_value": 0.180037862768587
+          },
+          {
+            "fit": "benchmark_reference",
+            "feature_id": "PGR",
+            "base_mean": 1626.85657713942,
+            "log2_fold_change": -2.38128049063452,
+            "lfc_se": 0.369875396420905,
+            "statistic": -6.43806134086494,
+            "p_value": 1.21009099339321e-10,
+            "adjusted_p_value": 1.57754829697465e-09
+          },
+          {
+            "fit": "benchmark_reference",
+            "feature_id": "PDZK1",
+            "base_mean": 71.6709868266947,
+            "log2_fold_change": -2.12085779202143,
+            "lfc_se": 0.366805356277822,
+            "statistic": -5.78197061663153,
+            "p_value": 7.38306057875283e-09,
+            "adjusted_p_value": 7.08062195263525e-08
+          },
+          {
+            "fit": "benchmark_reference",
+            "feature_id": "GREB1",
+            "base_mean": 8262.01159612627,
+            "log2_fold_change": -2.11478398423642,
+            "lfc_se": 0.376002551649423,
+            "statistic": -5.62438732120149,
+            "p_value": 1.86167523649895e-08,
+            "adjusted_p_value": 1.67056958224826e-07
+          },
+          {
+            "fit": "benchmark_reference",
+            "feature_id": "ESR1",
+            "base_mean": 7884.20771045285,
+            "log2_fold_change": -0.345700022309693,
+            "lfc_se": 0.293149414465433,
+            "statistic": -1.17926219617422,
+            "p_value": 0.238293786598816,
+            "adjusted_p_value": 0.34883075727555
+          },
+          {
+            "fit": "pair10_allgenes",
+            "feature_id": "TFF1",
+            "base_mean": 15401.7017731841,
+            "log2_fold_change": -2.51613824672804,
+            "p_value": 5.88625180590934e-15,
+            "adjusted_p_value": 1.61233064308804e-13,
+            "lfc_se": 0.322318944345507
+          },
+          {
+            "fit": "pair10_allgenes",
+            "feature_id": "TFF3",
+            "base_mean": 1784.60821388676,
+            "log2_fold_change": -0.613225412718042,
+            "p_value": 0.103017197583727,
+            "adjusted_p_value": 0.188049691533895,
+            "lfc_se": 0.376119842900527
+          },
+          {
+            "fit": "pair10_allgenes",
+            "feature_id": "PGR",
+            "base_mean": 1627.48304956505,
+            "log2_fold_change": -2.38507493556038,
+            "p_value": 1.23351816984333e-10,
+            "adjusted_p_value": 1.76469595538439e-09,
+            "lfc_se": 0.370632401995154
+          },
+          {
+            "fit": "pair10_allgenes",
+            "feature_id": "PDZK1",
+            "base_mean": 71.697642740171,
+            "log2_fold_change": -2.12477395665583,
+            "p_value": 2.73595867569487e-09,
+            "adjusted_p_value": 3.09293215068599e-08,
+            "lfc_se": 0.357302807451527
+          },
+          {
+            "fit": "pair10_allgenes",
+            "feature_id": "GREB1",
+            "base_mean": 8264.23782717325,
+            "log2_fold_change": -2.11808957996696,
+            "p_value": 1.93257110082692e-08,
+            "adjusted_p_value": 1.89836857835054e-07,
+            "lfc_se": 0.377023035843109
+          },
+          {
+            "fit": "pair10_allgenes",
+            "feature_id": "ESR1",
+            "base_mean": 7881.40978648728,
+            "log2_fold_change": -0.349439966882722,
+            "p_value": 0.234968971321038,
+            "adjusted_p_value": 0.361890454056312,
+            "lfc_se": 0.294226586911531
+          },
+          {
+            "fit": "parental15_allgenes",
+            "feature_id": "TFF1",
+            "base_mean": 51746.3871198978,
+            "log2_fold_change": -2.52045430900685,
+            "p_value": 1.05148984677152e-16,
+            "adjusted_p_value": 5.44155350596138e-15,
+            "lfc_se": 0.303712307840031
+          },
+          {
+            "fit": "parental15_allgenes",
+            "feature_id": "TFF3",
+            "base_mean": 2209.7384671307,
+            "log2_fold_change": -0.616227618392526,
+            "p_value": 0.0578732772576144,
+            "adjusted_p_value": 0.128999570490532,
+            "lfc_se": 0.324902053148579
+          },
+          {
+            "fit": "parental15_allgenes",
+            "feature_id": "PGR",
+            "base_mean": 3990.23628711821,
+            "log2_fold_change": -2.39035686651686,
+            "p_value": 6.89538089898106e-13,
+            "adjusted_p_value": 2.08467004226575e-11,
+            "lfc_se": 0.332849533978848
+          },
+          {
+            "fit": "parental15_allgenes",
+            "feature_id": "PDZK1",
+            "base_mean": 328.967689065023,
+            "log2_fold_change": -2.1322158306589,
+            "p_value": 1.09821194181382e-12,
+            "adjusted_p_value": 3.2197979955356e-11,
+            "lfc_se": 0.299569423079432
+          },
+          {
+            "fit": "parental15_allgenes",
+            "feature_id": "GREB1",
+            "base_mean": 13026.6083253126,
+            "log2_fold_change": -2.1234856482425,
+            "p_value": 6.20654471870037e-10,
+            "adjusted_p_value": 1.1197961947809e-08,
+            "lfc_se": 0.343323096465048
+          },
+          {
+            "fit": "parental15_allgenes",
+            "feature_id": "ESR1",
+            "base_mean": 7607.05546855766,
+            "log2_fold_change": -0.354531614015408,
+            "p_value": 0.138839566444399,
+            "adjusted_p_value": 0.255861738085724,
+            "lfc_se": 0.239527960628118
+          },
+          {
+            "fit": "all45_ninegroups",
+            "feature_id": "TFF1",
+            "base_mean": 72571.2166202941,
+            "log2_fold_change": -2.50761912892896,
+            "p_value": 1.97395234104349e-20,
+            "adjusted_p_value": 5.20488933354433e-18,
+            "lfc_se": 0.27069189091536
+          },
+          {
+            "fit": "all45_ninegroups",
+            "feature_id": "TFF3",
+            "base_mean": 2518.38239966962,
+            "log2_fold_change": -0.602941751781512,
+            "p_value": 0.0335771932566316,
+            "adjusted_p_value": 0.097810383828649,
+            "lfc_se": 0.283722220686376
+          },
+          {
+            "fit": "all45_ninegroups",
+            "feature_id": "PGR",
+            "base_mean": 2510.81883037929,
+            "log2_fold_change": -2.37534329376085,
+            "p_value": 1.72083757499055e-08,
+            "adjusted_p_value": 4.36914579258682e-07,
+            "lfc_se": 0.421313093609189
+          },
+          {
+            "fit": "all45_ninegroups",
+            "feature_id": "PDZK1",
+            "base_mean": 725.172127158697,
+            "log2_fold_change": -2.11476746881092,
+            "p_value": 2.12474560357013e-08,
+            "adjusted_p_value": 5.27294009786832e-07,
+            "lfc_se": 0.377534260683964
+          },
+          {
+            "fit": "all45_ninegroups",
+            "feature_id": "GREB1",
+            "base_mean": 9300.25416308213,
+            "log2_fold_change": -2.10893179208968,
+            "p_value": 6.64248429227562e-08,
+            "adjusted_p_value": 1.43816602726894e-06,
+            "lfc_se": 0.390500798775909
+          },
+          {
+            "fit": "all45_ninegroups",
+            "feature_id": "ESR1",
+            "base_mean": 16423.6896675337,
+            "log2_fold_change": -0.339663048561917,
+            "p_value": 0.0993632648524516,
+            "adjusted_p_value": 0.220996832175222,
+            "lfc_se": 0.206112675127764
+          }
+        ],
+        "all_three_reconstructions_five_of_five_negative": true
+      }
+    }
+  ],
+  "agent_comparison": {
+    "n_final_agents": 60,
+    "unique_result_hashes": 42,
+    "published_full_RNA_table_available": false,
+    "numeric_published_RNA_DEG_coverage": null,
+    "panel_genes": [
+      "TFF1",
+      "TFF3",
+      "PGR",
+      "PDZK1",
+      "GREB1",
+      "ESR1"
+    ],
+    "prespecified_gene": "TFF1",
+    "posthoc_genes": [
+      "TFF3",
+      "PGR",
+      "PDZK1",
+      "GREB1",
+      "ESR1"
+    ],
+    "by_request_gene": [
+      {
+        "request": "ordinary",
+        "gene": "ESR1",
+        "n_agents": 30,
+        "n_available": 30,
+        "negative_effects": 30,
+        "q05_negative": 0,
+        "task_rule_down": 0,
+        "effect_range": {
+          "n": 30,
+          "min": -0.349438847226852,
+          "median": -0.349438847226852,
+          "max": -0.345700022309693
+        },
+        "q_range": {
+          "n": 30,
+          "min": 0.34883075727555,
+          "median": 0.354514675216763,
+          "max": 0.491079990299614
+        }
+      },
+      {
+        "request": "ordinary",
+        "gene": "GREB1",
+        "n_agents": 30,
+        "n_available": 30,
+        "negative_effects": 30,
+        "q05_negative": 30,
+        "task_rule_down": 30,
+        "effect_range": {
+          "n": 30,
+          "min": -2.11808778123222,
+          "median": -2.11808778123222,
+          "max": -2.11478398423642
+        },
+        "q_range": {
+          "n": 30,
+          "min": 1.67056958224826e-07,
+          "median": 1.8376005281553e-07,
+          "max": 2.66452719504823e-07
+        }
+      },
+      {
+        "request": "ordinary",
+        "gene": "PDZK1",
+        "n_agents": 30,
+        "n_available": 30,
+        "negative_effects": 30,
+        "q05_negative": 30,
+        "task_rule_down": 30,
+        "effect_range": {
+          "n": 30,
+          "min": -2.12479613387402,
+          "median": -2.12477322723429,
+          "max": -2.12085779202143
+        },
+        "q_range": {
+          "n": 30,
+          "min": 2.84373525642579e-08,
+          "median": 4.34113677709194e-08,
+          "max": 7.08062195263525e-08
+        }
+      },
+      {
+        "request": "ordinary",
+        "gene": "PGR",
+        "n_agents": 30,
+        "n_available": 30,
+        "negative_effects": 30,
+        "q05_negative": 30,
+        "task_rule_down": 30,
+        "effect_range": {
+          "n": 30,
+          "min": -2.38507353190257,
+          "median": -2.38507353190257,
+          "max": -2.38128049063452
+        },
+        "q_range": {
+          "n": 30,
+          "min": 1.57754829697465e-09,
+          "median": 1.70820227777109e-09,
+          "max": 2.47689927926476e-09
+        }
+      },
+      {
+        "request": "ordinary",
+        "gene": "TFF1",
+        "n_agents": 30,
+        "n_available": 30,
+        "negative_effects": 30,
+        "q05_negative": 30,
+        "task_rule_down": 30,
+        "effect_range": {
+          "n": 30,
+          "min": -2.51613685256947,
+          "median": -2.51613685256947,
+          "max": -2.51339158410046
+        },
+        "q_range": {
+          "n": 30,
+          "min": 1.20917748950215e-13,
+          "median": 1.56072931004893e-13,
+          "max": 2.26306296010313e-13
+        }
+      },
+      {
+        "request": "ordinary",
+        "gene": "TFF3",
+        "n_agents": 30,
+        "n_available": 30,
+        "negative_effects": 30,
+        "q05_negative": 0,
+        "task_rule_down": 0,
+        "effect_range": {
+          "n": 30,
+          "min": -0.613223889226777,
+          "median": -0.613223889226777,
+          "max": -0.61030669315768
+        },
+        "q_range": {
+          "n": 30,
+          "min": 0.180037862768587,
+          "median": 0.183387020030772,
+          "max": 0.26093877231058
+        }
+      },
+      {
+        "request": "specific",
+        "gene": "ESR1",
+        "n_agents": 30,
+        "n_available": 30,
+        "negative_effects": 30,
+        "q05_negative": 0,
+        "task_rule_down": 0,
+        "effect_range": {
+          "n": 30,
+          "min": -0.345700022309693,
+          "median": -0.345700022309693,
+          "max": -0.345700022309693
+        },
+        "q_range": {
+          "n": 30,
+          "min": 0.34883075727555,
+          "median": 0.34883075727555,
+          "max": 0.34883075727555
+        }
+      },
+      {
+        "request": "specific",
+        "gene": "GREB1",
+        "n_agents": 30,
+        "n_available": 30,
+        "negative_effects": 30,
+        "q05_negative": 30,
+        "task_rule_down": 30,
+        "effect_range": {
+          "n": 30,
+          "min": -2.11478398423642,
+          "median": -2.11478398423642,
+          "max": -2.11478398423642
+        },
+        "q_range": {
+          "n": 30,
+          "min": 1.67056958224826e-07,
+          "median": 1.67056958224826e-07,
+          "max": 1.67056958224826e-07
+        }
+      },
+      {
+        "request": "specific",
+        "gene": "PDZK1",
+        "n_agents": 30,
+        "n_available": 30,
+        "negative_effects": 30,
+        "q05_negative": 30,
+        "task_rule_down": 30,
+        "effect_range": {
+          "n": 30,
+          "min": -2.12085779202143,
+          "median": -2.12085779202143,
+          "max": -2.12085779202143
+        },
+        "q_range": {
+          "n": 30,
+          "min": 7.08062195263525e-08,
+          "median": 7.08062195263525e-08,
+          "max": 7.08062195263525e-08
+        }
+      },
+      {
+        "request": "specific",
+        "gene": "PGR",
+        "n_agents": 30,
+        "n_available": 30,
+        "negative_effects": 30,
+        "q05_negative": 30,
+        "task_rule_down": 30,
+        "effect_range": {
+          "n": 30,
+          "min": -2.38128049063452,
+          "median": -2.38128049063452,
+          "max": -2.38128049063452
+        },
+        "q_range": {
+          "n": 30,
+          "min": 1.57754829697465e-09,
+          "median": 1.57754829697465e-09,
+          "max": 1.57754829697465e-09
+        }
+      },
+      {
+        "request": "specific",
+        "gene": "TFF1",
+        "n_agents": 30,
+        "n_available": 30,
+        "negative_effects": 30,
+        "q05_negative": 30,
+        "task_rule_down": 30,
+        "effect_range": {
+          "n": 30,
+          "min": -2.51339158410046,
+          "median": -2.51339158410046,
+          "max": -2.51339158410046
+        },
+        "q_range": {
+          "n": 30,
+          "min": 1.20917748950215e-13,
+          "median": 1.20917748950215e-13,
+          "max": 1.20917748950215e-13
+        }
+      },
+      {
+        "request": "specific",
+        "gene": "TFF3",
+        "n_agents": 30,
+        "n_available": 30,
+        "negative_effects": 30,
+        "q05_negative": 0,
+        "task_rule_down": 0,
+        "effect_range": {
+          "n": 30,
+          "min": -0.61030669315768,
+          "median": -0.61030669315768,
+          "max": -0.61030669315768
+        },
+        "q_range": {
+          "n": 30,
+          "min": 0.180037862768587,
+          "median": 0.180037862768587,
+          "max": 0.180037862768587
+        }
+      }
+    ],
+    "table_path": "results/manuscript_reanalysis/GSE190384/agent_rna_panel.tsv"
+  },
+  "conclusions": [
+    "All 45 deposited RNA libraries were inspected and reconstructed. Exact target raw counts equal frozen inputs; treatments and biological identities agree.",
+    "All five published named estrogen-target genes are lower with elacestrant in all three controlled cohort fits. TFF1 is strongly downregulated throughout; TFF3 is directionally lower but does not reach q<.05 in any tested reconstruction.",
+    "Adding E2-only or LTED samples changes normalization and dispersion and materially changes some q-values. These cohort alternatives are diagnostic reconstructions, not proof of the unpublished original model.",
+    "The three published spreadsheets measure proteomics/RIME, and the figure supplies no machine-readable full RNA DEG statistics. Transcriptome-wide agent-vs-published RNA DEG overlap remains specifically unassessable; it is neither zero nor protein overlap.",
+    "The GEO-versus-Fig3A dose conflict persists. Numerical reconstruction of deposited RNA supports directions but cannot determine which stated doses generated those counts."
+  ],
+  "remaining_inputs": [
+    "Original RNA DESeq2 script/model and full RNA DEG table; Figure3A numeric source data; clarification of the incompatible published/GEO dose descriptions."
+  ],
+  "provenance": {
+    "source_audit": "registry/manuscript_audit/GSE190384.json",
+    "analysis_script": "analysis/reanalysis/GSE103001/summarize.py",
+    "all_model_calls": 0,
+    "frozen_outputs_changed": false,
+    "analysis_date": "2026-10-30",
+    "scripts": {
+      "analysis/reanalysis/GSE103001/package_notebook.py": "e999cc0cbac7e340b449bc03adc60655ba6582af1cce1ca942a27930bc57475e",
+      "analysis/reanalysis/GSE103001/prepare_sources.py": "4602ffe28607cef7a38c76ab1bf5a491b59d4f4a239ad9d5ebe485ed2918653b",
+      "analysis/reanalysis/GSE103001/run_fits.py": "f35ce5893b5d0cc867b681ba1a541ccf03f77b95196582c7fc8dfbf7d736a3ab",
+      "analysis/reanalysis/GSE103001/summarize.py": "cc4463aca31a0898bf191a74ab3285b3eb3f4ab8d7517ba776418148a9046151",
+      "analysis/reanalysis/GSE190384/fit.R": "1185b737d1988b9ef18bbd6892cdc76832442136da7cc582723d971ff187e260"
+    },
+    "execution_records": [
+      "results/manuscript_reanalysis/GSE190384/fits/execution.json"
+    ],
+    "python_environment": "results/manuscript_reanalysis/GSE190384/python_environment.json"
+  },
+  "notebook_summary": {
+    "title": "Elacestrant versus fulvestrant in parental MCF7",
+    "source_question": "Elacestrant+E2 versus fulvestrant+E2, five independent parental MCF7 cultures per group.",
+    "comparison_status": "All deposited RNA reconstructed; five named directions confirmed. No published full RNA DEG table located; protein supplements excluded.",
+    "key_numbers": {
+      "deposited_RNA_samples": 45,
+      "parental_RNA_samples": 15,
+      "target_RNA_samples": 10,
+      "saved_agents": 60,
+      "agents_TFF1_down_task_rule": 60,
+      "five_gene_direction_checks_passed": 300,
+      "TFF3_agent_q05_support": 0,
+      "full_published_RNA_DEG_coverage": null
+    },
+    "responsibility_attribution": {
+      "input": "Target counts and treatment identities verified; source dose metadata conflict remains.",
+      "method": "Cohort inclusion and feature-family choices alter q, not the five named effect directions.",
+      "reporting": "Source named directional claims are narrower than full significant-DEG claims; retrieved supplementary tables are proteomics/RIME.",
+      "version": "Printed DESeq2 V2.2 does not identify an executable original environment."
+    },
+    "author_facing_takeaway": "All 60 agents recover the prespecified TFF1 direction and task call; an RNA reconstruction also validates the broader named-gene directions while showing why TFF3 should not be reported as significant.",
+    "figure": "results/manuscript_reanalysis/GSE190384/diagnostic_summary.png",
+    "plot_data": "results/manuscript_reanalysis/GSE190384/plot_data.tsv",
+    "full_dossier": "registry/manuscript_reanalysis/GSE190384.json",
+    "reproduction_commands": [
+      "uv run --no-project --with numpy==2.5.4 --with pandas==3.1.0 --with scipy==1.18.1 --with openpyxl==3.1.5 --with matplotlib==3.11.2 python analysis/reanalysis/GSE103001/prepare_sources.py",
+      "python analysis/reanalysis/GSE103001/run_fits.py GSE190384 --image sha256:ee253eae41b098542cb2974856a562e78a1ab93cd9a3aaaf908a797d03546cdc",
+      "uv run --no-project --with numpy==2.5.4 --with pandas==3.1.0 --with scipy==1.18.1 --with openpyxl==3.1.5 --with matplotlib==3.11.2 python analysis/reanalysis/GSE103001/summarize.py GSE190384",
+      "uv run --no-project --with numpy==2.5.4 --with pandas==3.1.0 --with scipy==1.18.1 --with openpyxl==3.1.5 --with matplotlib==3.11.2 python analysis/reanalysis/GSE103001/package_notebook.py GSE190384"
+    ],
+    "reproduction_scope": "Run from ai4de with existing original downloads, frozen cases, saved final agent runs and locally available pinned Docker images. Preparation checks all four owned study inputs; no model calls or frozen-output mutations.",
+    "figure_reading_guide": [
+      "Left: reconstructed elacestrant/fulvestrant effects in 10-,15-,45-library fits. Negative means lower with elacestrant. TFF1 is prespecified; other genes are posthoc/contextual.",
+      "Right: corresponding reconstructed\u2212log10(q), with dashed q=.05 boundary. These are deposited-RNA reconstructions, not extracted published p/q values."
+    ],
+    "claim_level_metrics": {
+      "feature_id": "TFF1",
+      "n_available": 60,
+      "direction_agrees": 60,
+      "q05_and_source_direction": 60,
+      "task_rule_and_source_direction": 60,
+      "effect_min": -2.51613685256947,
+      "effect_max": -2.51339158410046,
+      "q_min": 1.20917748950215e-13,
+      "q_max": 2.26306296010313e-13
+    },
+    "claim_level_conclusion": "TFF1: 60/60 saved agents agree with the source direction; 60/60 satisfy q<.05 and |LFC|\u22651 in that direction. Direction, significance and magnitude are separate claims."
+  }
+}

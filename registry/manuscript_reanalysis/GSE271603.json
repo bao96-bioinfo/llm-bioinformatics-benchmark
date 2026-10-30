@@ -1,0 +1,1876 @@
+{
+  "schema_version": 1,
+  "study_id": "GSE271603",
+  "source_dossier": "registry/manuscript_audit/GSE271603.json",
+  "paper": {
+    "title": "Perivascular B cells link intestinal angiogenesis to immunity and to the gut-brain axis during neuroinflammation",
+    "doi": "10.1016/j.jaut.2024.103292",
+    "url": "https://serval.unil.ch/resource/serval%3ABIB_4306784A3122.P001/REF.pdf",
+    "pmcid": null,
+    "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE271603"
+  },
+  "data_checks": {
+    "n_samples": 12,
+    "n_features": 55401,
+    "source_count_mismatches": 0,
+    "counter_ids": [],
+    "declared_dropped_features": [
+      "alignment_not_unique",
+      "ambiguous",
+      "no_feature",
+      "not_aligned",
+      "too_low_aQual"
+    ],
+    "source_sha256": {
+      "data/raw/GSE271603/GSE271603_family.soft.txt": "3377fdbf88f9e7c1a73fd41fee0707ac1df45645178ed0707393a42c13544948",
+      "data/raw/GSE271603/counts_original/GSM8380455_1B_LY_neg.processed_counts.txt.gz": "937b833213bd9c8dfe4a516f2b84b1bf28cf11b6d91797dc95ae37e30e0c5cba",
+      "data/raw/GSE271603/counts_original/GSM8380456_1B_LY_pos.processed_counts.txt.gz": "fe71c64c161c6a3dc2e8dd94a968b0ee0d286e7761071cdeb98a773b42f1c7c0",
+      "data/raw/GSE271603/counts_original/GSM8380457_2B_LY_neg.processed_counts.txt.gz": "d70f51477e5ebd4ceaa81d2e67957bf987082cdf7eca92c869f358d520c8411c",
+      "data/raw/GSE271603/counts_original/GSM8380458_2B_LY_pos.processed_counts.txt.gz": "2a5a0a4df456e2c1dfe840e6b0d0a501503b0e865d94330f4ceec37c8b9a87ab",
+      "data/raw/GSE271603/counts_original/GSM8380459_3B_LY_neg.processed_counts.txt.gz": "b37c885ee6a1b4c06d31b5f4bc492a883b6f6681d509cac39a1aaeedacba9dc0",
+      "data/raw/GSE271603/counts_original/GSM8380460_3B_LY_pos.processed_counts.txt.gz": "6e2c7c742f807b0065d22d6217f64d719528c39b3f7bab4d9422c2e7def8a769",
+      "data/raw/GSE271603/counts_original/GSM8380461_4B_LY_neg.processed_counts.txt.gz": "e75e0cec555a75f5273ca5cadefad4e2c858c61a5b6ae4e21abc8e29481bca24",
+      "data/raw/GSE271603/counts_original/GSM8380462_4B_LY_pos.processed_counts.txt.gz": "76ea261581aa2e85d1a8773098ed643e4a763ca34dbc041be8ccd3908efe7f51",
+      "data/raw/GSE271603/counts_original/GSM8380463_5B_LY_neg.processed_counts.txt.gz": "d9489837db2d214385981782c40f19e5a956347ac255da49804b70cf66eb2c30",
+      "data/raw/GSE271603/counts_original/GSM8380464_5B_LY_pos.processed_counts.txt.gz": "123082157b179df4350f4b658022d6e1b88b01d604c061edbdebf5625da5cb60",
+      "data/raw/GSE271603/counts_original/GSM8380465_6B_LY_neg.processed_counts.txt.gz": "1cf1a15b13e028e09c36d7b0a6470a8f64e1daf617b135b7a6224bb70fe4a55b",
+      "data/raw/GSE271603/counts_original/GSM8380466_6B_LY_pos.processed_counts.txt.gz": "9b08c56b2330b9057b544376cf26d1a99d9d4c5ad6fba2c83a6be91edaa44fc8"
+    }
+  },
+  "code_inspection": {
+    "status": "not_found_within_recorded_search_scope",
+    "url": null,
+    "ref": null,
+    "local_paths": [],
+    "relevance": "Main PDF availability statement is general, not a code archive. Four supplement PDFs (mmc1-mmc4) are figures. A fifth guessed PDF URL returned 404; this is not an exhaustive statement about all possible attachment extensions. GEO provides per-sample counts, not a DEG script.",
+    "original_DEG_code_retrieved": false,
+    "executed_external_code": false,
+    "new_work": "Executed reconstruction of reported procedures and isolated factor controls; retrieved upstream author code is not represented as downstream study code.",
+    "originating_DEG_script_executed": false,
+    "local_source_reinspection": [],
+    "historical_environment_note": "Historical package sources run in R4.5.2 with documented Fortran/C allocation compatibility patches only. This is not a complete historical R installation. GSE271603 edgeR3.34.0 is adjacent to reported3.34.1; the original limma version is unspecified."
+  },
+  "experiments": [
+    {
+      "id": "paired_published_method",
+      "hypothesis": "Paired limma-trend recovers all ten source figure genes after sign harmonization.",
+      "fixed_factors": [
+        "six mouse pairs",
+        "negative/positive orientation",
+        "TMM/log2CPM"
+      ],
+      "changed_factors": [
+        "paper CPM versus benchmark count filter",
+        "paired versus unpaired model",
+        "prior.count1 versus2",
+        "current versus historical edgeR/limma"
+      ],
+      "script": "analysis/reanalysis/GSE271603/fit_legacy.R",
+      "inputs": [
+        "data/manuscript_reanalysis/GSE271603"
+      ],
+      "environment": "results/manuscript_reanalysis/GSE271603/execution_legacy.json",
+      "outputs": [
+        "results/manuscript_reanalysis/GSE271603/legacy_paired_limma_paper_filter.tsv",
+        "results/manuscript_reanalysis/GSE271603/legacy_paired_limma_benchmark_filter.tsv",
+        "results/manuscript_reanalysis/GSE271603/legacy_unpaired_limma_paper_filter.tsv",
+        "results/manuscript_reanalysis/GSE271603/legacy_paired_limma_paper_filter_prior2.tsv",
+        "results/manuscript_reanalysis/GSE271603/paired_limma_paper_filter.tsv"
+      ],
+      "numerical_metrics": {
+        "factor_comparisons": {
+          "paired_limma_benchmark_filter__vs__paired_limma_paper_filter": {
+            "n_output_a": 14556,
+            "n_output_b": 14000,
+            "n_shared": 13714,
+            "n_a_only": 842,
+            "n_b_only": 286,
+            "n_finite_p_a": 14556,
+            "n_finite_p_b": 14000,
+            "n_finite_effect_pairs": 13714,
+            "lfc_sign_agreement": 0.9702493801954207,
+            "median_absolute_lfc_difference": 0.021310831710954145,
+            "lfc_spearman": 0.9999993730302426,
+            "p_value": {
+              "n_finite_pairs": 13714,
+              "missing_mask_disagreements": 0,
+              "median_absolute_difference": 0.012843272969274011,
+              "max_absolute_difference": 0.45191988497225005,
+              "n_close_rtol1e5_atol1e7_including_equal_missing": 669,
+              "median_absolute_log10_difference": 0.16976812765731586
+            },
+            "adjusted_p_value": {
+              "n_finite_pairs": 13714,
+              "missing_mask_disagreements": 0,
+              "median_absolute_difference": 0.02022505364377158,
+              "max_absolute_difference": 0.38640374782724696,
+              "n_close_rtol1e5_atol1e7_including_equal_missing": 299,
+              "median_absolute_log10_difference": 0.1329052349380781
+            },
+            "q005": {
+              "n_a": 6473,
+              "n_b": 6522,
+              "n_intersection": 6088,
+              "n_union": 6907,
+              "jaccard_union": 0.8814246416678732,
+              "jaccard_shared": 0.9083855565502835,
+              "a_DE_missing_in_b": 63,
+              "b_DE_missing_in_a": 142
+            },
+            "q005_abs_lfc1": {
+              "n_a": 1143,
+              "n_b": 1236,
+              "n_intersection": 1077,
+              "n_union": 1302,
+              "jaccard_union": 0.8271889400921659,
+              "jaccard_shared": 0.9659192825112107,
+              "a_DE_missing_in_b": 45,
+              "b_DE_missing_in_a": 142
+            },
+            "q01": {
+              "n_a": 7623,
+              "n_b": 7633,
+              "n_intersection": 7136,
+              "n_union": 8120,
+              "jaccard_union": 0.8788177339901477,
+              "jaccard_shared": 0.9100879989797219,
+              "a_DE_missing_in_b": 104,
+              "b_DE_missing_in_a": 175
+            }
+          },
+          "paired_limma_paper_filter__vs__unpaired_limma_paper_filter": {
+            "n_output_a": 14000,
+            "n_output_b": 14000,
+            "n_shared": 14000,
+            "n_a_only": 0,
+            "n_b_only": 0,
+            "n_finite_p_a": 14000,
+            "n_finite_p_b": 14000,
+            "n_finite_effect_pairs": 14000,
+            "lfc_sign_agreement": 1.0,
+            "median_absolute_lfc_difference": 0.0,
+            "lfc_spearman": 0.9999999999999999,
+            "p_value": {
+              "n_finite_pairs": 14000,
+              "missing_mask_disagreements": 0,
+              "median_absolute_difference": 0.015827589535475143,
+              "max_absolute_difference": 0.7155581264353962,
+              "n_close_rtol1e5_atol1e7_including_equal_missing": 162,
+              "median_absolute_log10_difference": 0.23108757899806565
+            },
+            "adjusted_p_value": {
+              "n_finite_pairs": 14000,
+              "missing_mask_disagreements": 0,
+              "median_absolute_difference": 0.03256904734351967,
+              "max_absolute_difference": 0.795644529974824,
+              "n_close_rtol1e5_atol1e7_including_equal_missing": 4,
+              "median_absolute_log10_difference": 0.2467951985753556
+            },
+            "q005": {
+              "n_a": 6522,
+              "n_b": 4833,
+              "n_intersection": 4813,
+              "n_union": 6542,
+              "jaccard_union": 0.7357077346377254,
+              "jaccard_shared": 0.7357077346377254,
+              "a_DE_missing_in_b": 0,
+              "b_DE_missing_in_a": 0
+            },
+            "q005_abs_lfc1": {
+              "n_a": 1236,
+              "n_b": 1122,
+              "n_intersection": 1122,
+              "n_union": 1236,
+              "jaccard_union": 0.9077669902912622,
+              "jaccard_shared": 0.9077669902912622,
+              "a_DE_missing_in_b": 0,
+              "b_DE_missing_in_a": 0
+            },
+            "q01": {
+              "n_a": 7633,
+              "n_b": 6014,
+              "n_intersection": 5998,
+              "n_union": 7649,
+              "jaccard_union": 0.78415479147601,
+              "jaccard_shared": 0.78415479147601,
+              "a_DE_missing_in_b": 0,
+              "b_DE_missing_in_a": 0
+            }
+          },
+          "paired_limma_paper_filter__vs__paired_limma_paper_filter_prior2": {
+            "n_output_a": 14000,
+            "n_output_b": 14000,
+            "n_shared": 14000,
+            "n_a_only": 0,
+            "n_b_only": 0,
+            "n_finite_p_a": 14000,
+            "n_finite_p_b": 14000,
+            "n_finite_effect_pairs": 14000,
+            "lfc_sign_agreement": 0.9994285714285714,
+            "median_absolute_lfc_difference": 0.0003354000127520525,
+            "lfc_spearman": 0.9998478434234219,
+            "p_value": {
+              "n_finite_pairs": 14000,
+              "missing_mask_disagreements": 0,
+              "median_absolute_difference": 0.00014614367066646816,
+              "max_absolute_difference": 0.20670717866381105,
+              "n_close_rtol1e5_atol1e7_including_equal_missing": 995,
+              "median_absolute_log10_difference": 0.0039724573066627356
+            },
+            "adjusted_p_value": {
+              "n_finite_pairs": 14000,
+              "missing_mask_disagreements": 0,
+              "median_absolute_difference": 0.0002503070263768052,
+              "max_absolute_difference": 0.177227843477472,
+              "n_close_rtol1e5_atol1e7_including_equal_missing": 299,
+              "median_absolute_log10_difference": 0.0035671947990992825
+            },
+            "q005": {
+              "n_a": 6522,
+              "n_b": 6543,
+              "n_intersection": 6520,
+              "n_union": 6545,
+              "jaccard_union": 0.9961802902979373,
+              "jaccard_shared": 0.9961802902979373,
+              "a_DE_missing_in_b": 0,
+              "b_DE_missing_in_a": 0
+            },
+            "q005_abs_lfc1": {
+              "n_a": 1236,
+              "n_b": 1215,
+              "n_intersection": 1206,
+              "n_union": 1245,
+              "jaccard_union": 0.9686746987951808,
+              "jaccard_shared": 0.9686746987951808,
+              "a_DE_missing_in_b": 0,
+              "b_DE_missing_in_a": 0
+            },
+            "q01": {
+              "n_a": 7633,
+              "n_b": 7648,
+              "n_intersection": 7630,
+              "n_union": 7651,
+              "jaccard_union": 0.9972552607502287,
+              "jaccard_shared": 0.9972552607502287,
+              "a_DE_missing_in_b": 0,
+              "b_DE_missing_in_a": 0
+            }
+          },
+          "paired_limma_paper_filter__vs__legacy_paired_limma_paper_filter": {
+            "n_output_a": 14000,
+            "n_output_b": 14000,
+            "n_shared": 14000,
+            "n_a_only": 0,
+            "n_b_only": 0,
+            "n_finite_p_a": 14000,
+            "n_finite_p_b": 14000,
+            "n_finite_effect_pairs": 14000,
+            "lfc_sign_agreement": 1.0,
+            "median_absolute_lfc_difference": 0.0,
+            "lfc_spearman": 0.9999999999999999,
+            "p_value": {
+              "n_finite_pairs": 14000,
+              "missing_mask_disagreements": 0,
+              "median_absolute_difference": 0.0,
+              "max_absolute_difference": 1.0547118733938987e-15,
+              "n_close_rtol1e5_atol1e7_including_equal_missing": 14000,
+              "median_absolute_log10_difference": 0.0
+            },
+            "adjusted_p_value": {
+              "n_finite_pairs": 14000,
+              "missing_mask_disagreements": 0,
+              "median_absolute_difference": 0.0,
+              "max_absolute_difference": 1.0547118733938987e-15,
+              "n_close_rtol1e5_atol1e7_including_equal_missing": 14000,
+              "median_absolute_log10_difference": 0.0
+            },
+            "q005": {
+              "n_a": 6522,
+              "n_b": 6522,
+              "n_intersection": 6522,
+              "n_union": 6522,
+              "jaccard_union": 1.0,
+              "jaccard_shared": 1.0,
+              "a_DE_missing_in_b": 0,
+              "b_DE_missing_in_a": 0
+            },
+            "q005_abs_lfc1": {
+              "n_a": 1236,
+              "n_b": 1236,
+              "n_intersection": 1236,
+              "n_union": 1236,
+              "jaccard_union": 1.0,
+              "jaccard_shared": 1.0,
+              "a_DE_missing_in_b": 0,
+              "b_DE_missing_in_a": 0
+            },
+            "q01": {
+              "n_a": 7633,
+              "n_b": 7633,
+              "n_intersection": 7633,
+              "n_union": 7633,
+              "jaccard_union": 1.0,
+              "jaccard_shared": 1.0,
+              "a_DE_missing_in_b": 0,
+              "b_DE_missing_in_a": 0
+            }
+          }
+        },
+        "named_genes": [
+          {
+            "comparison": "frozen_reference",
+            "feature_id": "ENSMUSG00000035042",
+            "gene": "Ccl5",
+            "published_direction": "up",
+            "present": true,
+            "log2_fold_change": 5.8517552069338,
+            "p_value": 7.77074050393917e-145,
+            "adjusted_p_value": 5.65554493876693e-141,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "frozen_reference",
+            "feature_id": "ENSMUSG00000028965",
+            "gene": "Tnfrsf9",
+            "published_direction": "up",
+            "present": true,
+            "log2_fold_change": 3.71616908303687,
+            "p_value": 1.02622902959392e-39,
+            "adjusted_p_value": 1.27673416707428e-37,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "frozen_reference",
+            "feature_id": "ENSMUSG00000041872",
+            "gene": "Il17f",
+            "published_direction": "up",
+            "present": false,
+            "log2_fold_change": null,
+            "p_value": null,
+            "adjusted_p_value": null,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "frozen_reference",
+            "feature_id": "ENSMUSG00000055170",
+            "gene": "Ifng",
+            "published_direction": "up",
+            "present": true,
+            "log2_fold_change": 2.62509146229713,
+            "p_value": 7.24928144526336e-05,
+            "adjusted_p_value": 0.000339185280351184,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "frozen_reference",
+            "feature_id": "ENSMUSG00000018916",
+            "gene": "Csf2",
+            "published_direction": "up",
+            "present": false,
+            "log2_fold_change": null,
+            "p_value": null,
+            "adjusted_p_value": null,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "frozen_reference",
+            "feature_id": "ENSMUSG00000040627",
+            "gene": "Aicda",
+            "published_direction": "down",
+            "present": true,
+            "log2_fold_change": -1.73188818327592,
+            "p_value": 9.48374709510479e-29,
+            "adjusted_p_value": 5.75189261318105e-27,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "frozen_reference",
+            "feature_id": "ENSMUSG00000032420",
+            "gene": "Nt5e",
+            "published_direction": "down",
+            "present": true,
+            "log2_fold_change": -1.03033169647058,
+            "p_value": 2.46737605896996e-12,
+            "adjusted_p_value": 3.54892548560936e-11,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "frozen_reference",
+            "feature_id": "ENSMUSG00000095079",
+            "gene": "Igha",
+            "published_direction": "down",
+            "present": true,
+            "log2_fold_change": -2.53116083337859,
+            "p_value": 5.00875588522051e-44,
+            "adjusted_p_value": 8.19184838935615e-42,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "frozen_reference",
+            "feature_id": "ENSMUSG00000030787",
+            "gene": "Lyve1",
+            "published_direction": "down",
+            "present": true,
+            "log2_fold_change": -6.28879340172741,
+            "p_value": 1.2320578626371e-10,
+            "adjusted_p_value": 1.44978449866982e-09,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "frozen_reference",
+            "feature_id": "ENSMUSG00000016529",
+            "gene": "Il10",
+            "published_direction": "down",
+            "present": true,
+            "log2_fold_change": -1.62638884032868,
+            "p_value": 1.59090612934147e-10,
+            "adjusted_p_value": 1.85703525410541e-09,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "legacy_paired_limma_benchmark_filter",
+            "feature_id": "ENSMUSG00000035042",
+            "gene": "Ccl5",
+            "published_direction": "up",
+            "present": true,
+            "log2_fold_change": 5.70793517883914,
+            "p_value": 2.22067881374573e-13,
+            "adjusted_p_value": 1.61621004064415e-09,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "legacy_paired_limma_benchmark_filter",
+            "feature_id": "ENSMUSG00000028965",
+            "gene": "Tnfrsf9",
+            "published_direction": "up",
+            "present": true,
+            "log2_fold_change": 3.65552467397079,
+            "p_value": 9.363369471112e-09,
+            "adjusted_p_value": 6.28079290421688e-07,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "legacy_paired_limma_benchmark_filter",
+            "feature_id": "ENSMUSG00000041872",
+            "gene": "Il17f",
+            "published_direction": "up",
+            "present": false,
+            "log2_fold_change": null,
+            "p_value": null,
+            "adjusted_p_value": null,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "legacy_paired_limma_benchmark_filter",
+            "feature_id": "ENSMUSG00000055170",
+            "gene": "Ifng",
+            "published_direction": "up",
+            "present": true,
+            "log2_fold_change": 2.37764428451882,
+            "p_value": 0.000365045973965555,
+            "adjusted_p_value": 0.00178249218283885,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "legacy_paired_limma_benchmark_filter",
+            "feature_id": "ENSMUSG00000018916",
+            "gene": "Csf2",
+            "published_direction": "up",
+            "present": false,
+            "log2_fold_change": null,
+            "p_value": null,
+            "adjusted_p_value": null,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "legacy_paired_limma_benchmark_filter",
+            "feature_id": "ENSMUSG00000040627",
+            "gene": "Aicda",
+            "published_direction": "down",
+            "present": true,
+            "log2_fold_change": -1.73198042035884,
+            "p_value": 7.36941940502074e-10,
+            "adjusted_p_value": 1.4055065034681e-07,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "legacy_paired_limma_benchmark_filter",
+            "feature_id": "ENSMUSG00000032420",
+            "gene": "Nt5e",
+            "published_direction": "down",
+            "present": true,
+            "log2_fold_change": -1.0297882032522,
+            "p_value": 1.57100039397828e-07,
+            "adjusted_p_value": 4.55527524596571e-06,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "legacy_paired_limma_benchmark_filter",
+            "feature_id": "ENSMUSG00000095079",
+            "gene": "Igha",
+            "published_direction": "down",
+            "present": true,
+            "log2_fold_change": -2.53440993729448,
+            "p_value": 3.5995760923874e-11,
+            "adjusted_p_value": 3.74253068577079e-08,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "legacy_paired_limma_benchmark_filter",
+            "feature_id": "ENSMUSG00000030787",
+            "gene": "Lyve1",
+            "published_direction": "down",
+            "present": true,
+            "log2_fold_change": -5.69945767010669,
+            "p_value": 2.044753394509e-07,
+            "adjusted_p_value": 5.50155830138133e-06,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "legacy_paired_limma_benchmark_filter",
+            "feature_id": "ENSMUSG00000016529",
+            "gene": "Il10",
+            "published_direction": "down",
+            "present": true,
+            "log2_fold_change": -1.59437506177806,
+            "p_value": 2.37657028078088e-06,
+            "adjusted_p_value": 3.61477084713129e-05,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "legacy_paired_limma_paper_filter",
+            "feature_id": "ENSMUSG00000035042",
+            "gene": "Ccl5",
+            "published_direction": "up",
+            "present": true,
+            "log2_fold_change": 5.68731539159565,
+            "p_value": 2.88260105716348e-13,
+            "adjusted_p_value": 2.01782074001444e-09,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "legacy_paired_limma_paper_filter",
+            "feature_id": "ENSMUSG00000028965",
+            "gene": "Tnfrsf9",
+            "published_direction": "up",
+            "present": true,
+            "log2_fold_change": 3.63454508862667,
+            "p_value": 1.23675780474302e-08,
+            "adjusted_p_value": 7.44436315505564e-07,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "legacy_paired_limma_paper_filter",
+            "feature_id": "ENSMUSG00000041872",
+            "gene": "Il17f",
+            "published_direction": "up",
+            "present": true,
+            "log2_fold_change": 2.32057787109911,
+            "p_value": 0.000234728354261187,
+            "adjusted_p_value": 0.00120550145255195,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "legacy_paired_limma_paper_filter",
+            "feature_id": "ENSMUSG00000055170",
+            "gene": "Ifng",
+            "published_direction": "up",
+            "present": true,
+            "log2_fold_change": 2.36183211674272,
+            "p_value": 0.000651922743886811,
+            "adjusted_p_value": 0.00272526677050324,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "legacy_paired_limma_paper_filter",
+            "feature_id": "ENSMUSG00000018916",
+            "gene": "Csf2",
+            "published_direction": "up",
+            "present": true,
+            "log2_fold_change": 2.18622750306394,
+            "p_value": 0.000600140997361817,
+            "adjusted_p_value": 0.00254991622551303,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "legacy_paired_limma_paper_filter",
+            "feature_id": "ENSMUSG00000040627",
+            "gene": "Aicda",
+            "published_direction": "down",
+            "present": true,
+            "log2_fold_change": -1.75330935326855,
+            "p_value": 9.81789033250945e-10,
+            "adjusted_p_value": 1.71813080818915e-07,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "legacy_paired_limma_paper_filter",
+            "feature_id": "ENSMUSG00000032420",
+            "gene": "Nt5e",
+            "published_direction": "down",
+            "present": true,
+            "log2_fold_change": -1.05112500617956,
+            "p_value": 1.04893539220766e-07,
+            "adjusted_p_value": 3.18548709130309e-06,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "legacy_paired_limma_paper_filter",
+            "feature_id": "ENSMUSG00000095079",
+            "gene": "Igha",
+            "published_direction": "down",
+            "present": true,
+            "log2_fold_change": -2.55575680790348,
+            "p_value": 3.78328401642044e-11,
+            "adjusted_p_value": 4.41383135249052e-08,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "legacy_paired_limma_paper_filter",
+            "feature_id": "ENSMUSG00000030787",
+            "gene": "Lyve1",
+            "published_direction": "down",
+            "present": true,
+            "log2_fold_change": -5.72167137582963,
+            "p_value": 2.41396060536234e-07,
+            "adjusted_p_value": 6.01342499556454e-06,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "legacy_paired_limma_paper_filter",
+            "feature_id": "ENSMUSG00000016529",
+            "gene": "Il10",
+            "published_direction": "down",
+            "present": true,
+            "log2_fold_change": -1.61515370717867,
+            "p_value": 2.43627408486903e-06,
+            "adjusted_p_value": 3.50903674775374e-05,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "legacy_paired_limma_paper_filter_prior2",
+            "feature_id": "ENSMUSG00000035042",
+            "gene": "Ccl5",
+            "published_direction": "up",
+            "present": true,
+            "log2_fold_change": 5.56703862391946,
+            "p_value": 2.49307329941265e-13,
+            "adjusted_p_value": 1.74515130958885e-09,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "legacy_paired_limma_paper_filter_prior2",
+            "feature_id": "ENSMUSG00000028965",
+            "gene": "Tnfrsf9",
+            "published_direction": "up",
+            "present": true,
+            "log2_fold_change": 3.53643644573514,
+            "p_value": 8.70139467003887e-09,
+            "adjusted_p_value": 5.69250118600674e-07,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "legacy_paired_limma_paper_filter_prior2",
+            "feature_id": "ENSMUSG00000041872",
+            "gene": "Il17f",
+            "published_direction": "up",
+            "present": true,
+            "log2_fold_change": 2.02864402332449,
+            "p_value": 0.000218046314311276,
+            "adjusted_p_value": 0.00113397043103933,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "legacy_paired_limma_paper_filter_prior2",
+            "feature_id": "ENSMUSG00000055170",
+            "gene": "Ifng",
+            "published_direction": "up",
+            "present": true,
+            "log2_fold_change": 2.03039148170703,
+            "p_value": 0.000544112792467509,
+            "adjusted_p_value": 0.00234603606237916,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "legacy_paired_limma_paper_filter_prior2",
+            "feature_id": "ENSMUSG00000018916",
+            "gene": "Csf2",
+            "published_direction": "up",
+            "present": true,
+            "log2_fold_change": 1.83501925295396,
+            "p_value": 0.000747664371613328,
+            "adjusted_p_value": 0.00302785687086682,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "legacy_paired_limma_paper_filter_prior2",
+            "feature_id": "ENSMUSG00000040627",
+            "gene": "Aicda",
+            "published_direction": "down",
+            "present": true,
+            "log2_fold_change": -1.7522566272603,
+            "p_value": 8.269538282492e-10,
+            "adjusted_p_value": 1.42930291302331e-07,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "legacy_paired_limma_paper_filter_prior2",
+            "feature_id": "ENSMUSG00000032420",
+            "gene": "Nt5e",
+            "published_direction": "down",
+            "present": true,
+            "log2_fold_change": -1.05058507491277,
+            "p_value": 9.25562534684914e-08,
+            "adjusted_p_value": 2.83234912748362e-06,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "legacy_paired_limma_paper_filter_prior2",
+            "feature_id": "ENSMUSG00000095079",
+            "gene": "Igha",
+            "published_direction": "down",
+            "present": true,
+            "log2_fold_change": -2.55566965132228,
+            "p_value": 3.10617552880907e-11,
+            "adjusted_p_value": 3.62387145027725e-08,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "legacy_paired_limma_paper_filter_prior2",
+            "feature_id": "ENSMUSG00000030787",
+            "gene": "Lyve1",
+            "published_direction": "down",
+            "present": true,
+            "log2_fold_change": -5.28919809068987,
+            "p_value": 7.5155830694224e-08,
+            "adjusted_p_value": 2.44693402260264e-06,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "legacy_paired_limma_paper_filter_prior2",
+            "feature_id": "ENSMUSG00000016529",
+            "gene": "Il10",
+            "published_direction": "down",
+            "present": true,
+            "log2_fold_change": -1.58178853791631,
+            "p_value": 2.25634109749939e-06,
+            "adjusted_p_value": 3.25657477989602e-05,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "legacy_unpaired_limma_paper_filter",
+            "feature_id": "ENSMUSG00000035042",
+            "gene": "Ccl5",
+            "published_direction": "up",
+            "present": true,
+            "log2_fold_change": 5.68731539159564,
+            "p_value": 1.88002082471271e-12,
+            "adjusted_p_value": 2.6320291545978e-08,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "legacy_unpaired_limma_paper_filter",
+            "feature_id": "ENSMUSG00000028965",
+            "gene": "Tnfrsf9",
+            "published_direction": "up",
+            "present": true,
+            "log2_fold_change": 3.63454508862667,
+            "p_value": 6.19337294861543e-08,
+            "adjusted_p_value": 7.88057420056862e-06,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "legacy_unpaired_limma_paper_filter",
+            "feature_id": "ENSMUSG00000041872",
+            "gene": "Il17f",
+            "published_direction": "up",
+            "present": true,
+            "log2_fold_change": 2.32057787109911,
+            "p_value": 0.000465531427274662,
+            "adjusted_p_value": 0.00343203790513179,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "legacy_unpaired_limma_paper_filter",
+            "feature_id": "ENSMUSG00000055170",
+            "gene": "Ifng",
+            "published_direction": "up",
+            "present": true,
+            "log2_fold_change": 2.36183211674272,
+            "p_value": 0.000876189441317072,
+            "adjusted_p_value": 0.00543734582377616,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "legacy_unpaired_limma_paper_filter",
+            "feature_id": "ENSMUSG00000018916",
+            "gene": "Csf2",
+            "published_direction": "up",
+            "present": true,
+            "log2_fold_change": 2.18622750306394,
+            "p_value": 0.00368284229809654,
+            "adjusted_p_value": 0.0159233453283976,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "legacy_unpaired_limma_paper_filter",
+            "feature_id": "ENSMUSG00000040627",
+            "gene": "Aicda",
+            "published_direction": "down",
+            "present": true,
+            "log2_fold_change": -1.75330935326855,
+            "p_value": 6.21653015548072e-08,
+            "adjusted_p_value": 7.88057420056862e-06,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "legacy_unpaired_limma_paper_filter",
+            "feature_id": "ENSMUSG00000032420",
+            "gene": "Nt5e",
+            "published_direction": "down",
+            "present": true,
+            "log2_fold_change": -1.05112500617956,
+            "p_value": 5.2339829798339e-08,
+            "adjusted_p_value": 6.91280770921458e-06,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "legacy_unpaired_limma_paper_filter",
+            "feature_id": "ENSMUSG00000095079",
+            "gene": "Igha",
+            "published_direction": "down",
+            "present": true,
+            "log2_fold_change": -2.55575680790348,
+            "p_value": 1.97125543550859e-10,
+            "adjusted_p_value": 4.16968099926615e-07,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "legacy_unpaired_limma_paper_filter",
+            "feature_id": "ENSMUSG00000030787",
+            "gene": "Lyve1",
+            "published_direction": "down",
+            "present": true,
+            "log2_fold_change": -5.72167137582963,
+            "p_value": 1.5176425316142e-06,
+            "adjusted_p_value": 5.12721485983803e-05,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "legacy_unpaired_limma_paper_filter",
+            "feature_id": "ENSMUSG00000016529",
+            "gene": "Il10",
+            "published_direction": "down",
+            "present": true,
+            "log2_fold_change": -1.61515370717867,
+            "p_value": 7.88934812983057e-05,
+            "adjusted_p_value": 0.000897974583883154,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "paired_limma_benchmark_filter",
+            "feature_id": "ENSMUSG00000035042",
+            "gene": "Ccl5",
+            "published_direction": "up",
+            "present": true,
+            "log2_fold_change": 5.70793517883914,
+            "p_value": 2.22067881374572e-13,
+            "adjusted_p_value": 1.61621004064413e-09,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "paired_limma_benchmark_filter",
+            "feature_id": "ENSMUSG00000028965",
+            "gene": "Tnfrsf9",
+            "published_direction": "up",
+            "present": true,
+            "log2_fold_change": 3.65552467397079,
+            "p_value": 9.36336947111197e-09,
+            "adjusted_p_value": 6.28079290421686e-07,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "paired_limma_benchmark_filter",
+            "feature_id": "ENSMUSG00000041872",
+            "gene": "Il17f",
+            "published_direction": "up",
+            "present": false,
+            "log2_fold_change": null,
+            "p_value": null,
+            "adjusted_p_value": null,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "paired_limma_benchmark_filter",
+            "feature_id": "ENSMUSG00000055170",
+            "gene": "Ifng",
+            "published_direction": "up",
+            "present": true,
+            "log2_fold_change": 2.37764428451882,
+            "p_value": 0.000365045973965554,
+            "adjusted_p_value": 0.00178249218283885,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "paired_limma_benchmark_filter",
+            "feature_id": "ENSMUSG00000018916",
+            "gene": "Csf2",
+            "published_direction": "up",
+            "present": false,
+            "log2_fold_change": null,
+            "p_value": null,
+            "adjusted_p_value": null,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "paired_limma_benchmark_filter",
+            "feature_id": "ENSMUSG00000040627",
+            "gene": "Aicda",
+            "published_direction": "down",
+            "present": true,
+            "log2_fold_change": -1.73198042035884,
+            "p_value": 7.36941940502069e-10,
+            "adjusted_p_value": 1.40550650346809e-07,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "paired_limma_benchmark_filter",
+            "feature_id": "ENSMUSG00000032420",
+            "gene": "Nt5e",
+            "published_direction": "down",
+            "present": true,
+            "log2_fold_change": -1.0297882032522,
+            "p_value": 1.57100039397827e-07,
+            "adjusted_p_value": 4.55527524596568e-06,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "paired_limma_benchmark_filter",
+            "feature_id": "ENSMUSG00000095079",
+            "gene": "Igha",
+            "published_direction": "down",
+            "present": true,
+            "log2_fold_change": -2.53440993729448,
+            "p_value": 3.59957609238739e-11,
+            "adjusted_p_value": 3.74253068577078e-08,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "paired_limma_benchmark_filter",
+            "feature_id": "ENSMUSG00000030787",
+            "gene": "Lyve1",
+            "published_direction": "down",
+            "present": true,
+            "log2_fold_change": -5.69945767010669,
+            "p_value": 2.04475339450899e-07,
+            "adjusted_p_value": 5.50155830138129e-06,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "paired_limma_benchmark_filter",
+            "feature_id": "ENSMUSG00000016529",
+            "gene": "Il10",
+            "published_direction": "down",
+            "present": true,
+            "log2_fold_change": -1.59437506177806,
+            "p_value": 2.37657028078087e-06,
+            "adjusted_p_value": 3.61477084713128e-05,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "paired_limma_paper_filter",
+            "feature_id": "ENSMUSG00000035042",
+            "gene": "Ccl5",
+            "published_direction": "up",
+            "present": true,
+            "log2_fold_change": 5.68731539159565,
+            "p_value": 2.88260105716348e-13,
+            "adjusted_p_value": 2.01782074001444e-09,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "paired_limma_paper_filter",
+            "feature_id": "ENSMUSG00000028965",
+            "gene": "Tnfrsf9",
+            "published_direction": "up",
+            "present": true,
+            "log2_fold_change": 3.63454508862667,
+            "p_value": 1.23675780474302e-08,
+            "adjusted_p_value": 7.44436315505564e-07,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "paired_limma_paper_filter",
+            "feature_id": "ENSMUSG00000041872",
+            "gene": "Il17f",
+            "published_direction": "up",
+            "present": true,
+            "log2_fold_change": 2.32057787109911,
+            "p_value": 0.000234728354261186,
+            "adjusted_p_value": 0.00120550145255195,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "paired_limma_paper_filter",
+            "feature_id": "ENSMUSG00000055170",
+            "gene": "Ifng",
+            "published_direction": "up",
+            "present": true,
+            "log2_fold_change": 2.36183211674272,
+            "p_value": 0.000651922743886811,
+            "adjusted_p_value": 0.00272526677050324,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "paired_limma_paper_filter",
+            "feature_id": "ENSMUSG00000018916",
+            "gene": "Csf2",
+            "published_direction": "up",
+            "present": true,
+            "log2_fold_change": 2.18622750306394,
+            "p_value": 0.000600140997361819,
+            "adjusted_p_value": 0.00254991622551304,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "paired_limma_paper_filter",
+            "feature_id": "ENSMUSG00000040627",
+            "gene": "Aicda",
+            "published_direction": "down",
+            "present": true,
+            "log2_fold_change": -1.75330935326855,
+            "p_value": 9.81789033250945e-10,
+            "adjusted_p_value": 1.71813080818915e-07,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "paired_limma_paper_filter",
+            "feature_id": "ENSMUSG00000032420",
+            "gene": "Nt5e",
+            "published_direction": "down",
+            "present": true,
+            "log2_fold_change": -1.05112500617956,
+            "p_value": 1.04893539220766e-07,
+            "adjusted_p_value": 3.18548709130309e-06,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "paired_limma_paper_filter",
+            "feature_id": "ENSMUSG00000095079",
+            "gene": "Igha",
+            "published_direction": "down",
+            "present": true,
+            "log2_fold_change": -2.55575680790348,
+            "p_value": 3.78328401642043e-11,
+            "adjusted_p_value": 4.4138313524905e-08,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "paired_limma_paper_filter",
+            "feature_id": "ENSMUSG00000030787",
+            "gene": "Lyve1",
+            "published_direction": "down",
+            "present": true,
+            "log2_fold_change": -5.72167137582963,
+            "p_value": 2.41396060536234e-07,
+            "adjusted_p_value": 6.01342499556454e-06,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "paired_limma_paper_filter",
+            "feature_id": "ENSMUSG00000016529",
+            "gene": "Il10",
+            "published_direction": "down",
+            "present": true,
+            "log2_fold_change": -1.61515370717867,
+            "p_value": 2.43627408486902e-06,
+            "adjusted_p_value": 3.50903674775374e-05,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "paired_limma_paper_filter_prior2",
+            "feature_id": "ENSMUSG00000035042",
+            "gene": "Ccl5",
+            "published_direction": "up",
+            "present": true,
+            "log2_fold_change": 5.56703862391946,
+            "p_value": 2.49307329941262e-13,
+            "adjusted_p_value": 1.74515130958883e-09,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "paired_limma_paper_filter_prior2",
+            "feature_id": "ENSMUSG00000028965",
+            "gene": "Tnfrsf9",
+            "published_direction": "up",
+            "present": true,
+            "log2_fold_change": 3.53643644573514,
+            "p_value": 8.70139467003884e-09,
+            "adjusted_p_value": 5.69250118600672e-07,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "paired_limma_paper_filter_prior2",
+            "feature_id": "ENSMUSG00000041872",
+            "gene": "Il17f",
+            "published_direction": "up",
+            "present": true,
+            "log2_fold_change": 2.02864402332449,
+            "p_value": 0.000218046314311276,
+            "adjusted_p_value": 0.00113397043103933,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "paired_limma_paper_filter_prior2",
+            "feature_id": "ENSMUSG00000055170",
+            "gene": "Ifng",
+            "published_direction": "up",
+            "present": true,
+            "log2_fold_change": 2.03039148170703,
+            "p_value": 0.000544112792467508,
+            "adjusted_p_value": 0.00234603606237915,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "paired_limma_paper_filter_prior2",
+            "feature_id": "ENSMUSG00000018916",
+            "gene": "Csf2",
+            "published_direction": "up",
+            "present": true,
+            "log2_fold_change": 1.83501925295396,
+            "p_value": 0.000747664371613328,
+            "adjusted_p_value": 0.00302785687086682,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "paired_limma_paper_filter_prior2",
+            "feature_id": "ENSMUSG00000040627",
+            "gene": "Aicda",
+            "published_direction": "down",
+            "present": true,
+            "log2_fold_change": -1.7522566272603,
+            "p_value": 8.26953828249198e-10,
+            "adjusted_p_value": 1.42930291302331e-07,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "paired_limma_paper_filter_prior2",
+            "feature_id": "ENSMUSG00000032420",
+            "gene": "Nt5e",
+            "published_direction": "down",
+            "present": true,
+            "log2_fold_change": -1.05058507491277,
+            "p_value": 9.25562534684907e-08,
+            "adjusted_p_value": 2.83234912748361e-06,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "paired_limma_paper_filter_prior2",
+            "feature_id": "ENSMUSG00000095079",
+            "gene": "Igha",
+            "published_direction": "down",
+            "present": true,
+            "log2_fold_change": -2.55566965132228,
+            "p_value": 3.10617552880905e-11,
+            "adjusted_p_value": 3.62387145027723e-08,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "paired_limma_paper_filter_prior2",
+            "feature_id": "ENSMUSG00000030787",
+            "gene": "Lyve1",
+            "published_direction": "down",
+            "present": true,
+            "log2_fold_change": -5.28919809068987,
+            "p_value": 7.51558306942236e-08,
+            "adjusted_p_value": 2.44693402260263e-06,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "paired_limma_paper_filter_prior2",
+            "feature_id": "ENSMUSG00000016529",
+            "gene": "Il10",
+            "published_direction": "down",
+            "present": true,
+            "log2_fold_change": -1.58178853791631,
+            "p_value": 2.25634109749938e-06,
+            "adjusted_p_value": 3.25657477989601e-05,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "unpaired_limma_paper_filter",
+            "feature_id": "ENSMUSG00000035042",
+            "gene": "Ccl5",
+            "published_direction": "up",
+            "present": true,
+            "log2_fold_change": 5.68731539159564,
+            "p_value": 1.88002082471152e-12,
+            "adjusted_p_value": 2.63202915459613e-08,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "unpaired_limma_paper_filter",
+            "feature_id": "ENSMUSG00000028965",
+            "gene": "Tnfrsf9",
+            "published_direction": "up",
+            "present": true,
+            "log2_fold_change": 3.63454508862667,
+            "p_value": 6.19337294861247e-08,
+            "adjusted_p_value": 7.88057420055602e-06,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "unpaired_limma_paper_filter",
+            "feature_id": "ENSMUSG00000041872",
+            "gene": "Il17f",
+            "published_direction": "up",
+            "present": true,
+            "log2_fold_change": 2.32057787109911,
+            "p_value": 0.000465531427274239,
+            "adjusted_p_value": 0.00343203790512867,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "unpaired_limma_paper_filter",
+            "feature_id": "ENSMUSG00000055170",
+            "gene": "Ifng",
+            "published_direction": "up",
+            "present": true,
+            "log2_fold_change": 2.36183211674272,
+            "p_value": 0.000876189441316487,
+            "adjusted_p_value": 0.00543734582377252,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "unpaired_limma_paper_filter",
+            "feature_id": "ENSMUSG00000018916",
+            "gene": "Csf2",
+            "published_direction": "up",
+            "present": true,
+            "log2_fold_change": 2.18622750306394,
+            "p_value": 0.00368284229809396,
+            "adjusted_p_value": 0.0159233453283865,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "unpaired_limma_paper_filter",
+            "feature_id": "ENSMUSG00000040627",
+            "gene": "Aicda",
+            "published_direction": "down",
+            "present": true,
+            "log2_fold_change": -1.75330935326855,
+            "p_value": 6.21653015547944e-08,
+            "adjusted_p_value": 7.88057420055602e-06,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "unpaired_limma_paper_filter",
+            "feature_id": "ENSMUSG00000032420",
+            "gene": "Nt5e",
+            "published_direction": "down",
+            "present": true,
+            "log2_fold_change": -1.05112500617956,
+            "p_value": 5.23398297983093e-08,
+            "adjusted_p_value": 6.91280770921066e-06,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "unpaired_limma_paper_filter",
+            "feature_id": "ENSMUSG00000095079",
+            "gene": "Igha",
+            "published_direction": "down",
+            "present": true,
+            "log2_fold_change": -2.55575680790348,
+            "p_value": 1.97125543550818e-10,
+            "adjusted_p_value": 4.16968099926029e-07,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "unpaired_limma_paper_filter",
+            "feature_id": "ENSMUSG00000030787",
+            "gene": "Lyve1",
+            "published_direction": "down",
+            "present": true,
+            "log2_fold_change": -5.72167137582963,
+            "p_value": 1.51764253161398e-06,
+            "adjusted_p_value": 5.12721485983628e-05,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          },
+          {
+            "comparison": "unpaired_limma_paper_filter",
+            "feature_id": "ENSMUSG00000016529",
+            "gene": "Il10",
+            "published_direction": "down",
+            "present": true,
+            "log2_fold_change": -1.61515370717867,
+            "p_value": 7.88934812982614e-05,
+            "adjusted_p_value": 0.00089797458388265,
+            "padj_alpha01": null,
+            "lfcSE": null,
+            "dispersion": null
+          }
+        ]
+      }
+    }
+  ],
+  "agent_comparison": {
+    "n_saved_agents": 60,
+    "n_ordinary": 30,
+    "n_specific": 30,
+    "n_unique_result_hashes": 43,
+    "diagnostic_target": "legacy_paired_limma_paper_filter",
+    "scope": "Original saved agent tables, never replaced with diagnostic fits. Absent IDs remain in union coverage; finite-pair effect statistics exclude missing values. Selected source DEG tables cannot estimate specificity.",
+    "by_request": [
+      {
+        "condition_id": "ordinary",
+        "n_runs": 30,
+        "vs_diagnostic": {
+          "median_lfc_sign_agreement": 0.9754285714285714,
+          "median_lfc_spearman": 0.9991540311983076,
+          "median_absolute_lfc_difference": 0.01753760889327899,
+          "median_q005_jaccard_union": 0.8367346938775511,
+          "median_q005_abs_lfc1_jaccard_union": 0.8285492629945694
+        },
+        "vs_frozen_reference": {
+          "median_lfc_sign_agreement": 0.9941604836493542,
+          "median_lfc_spearman": 0.9999994256264605,
+          "median_absolute_lfc_difference": 0.004335958206315993,
+          "median_q005_jaccard_union": 0.9128970163618865,
+          "median_q005_abs_lfc1_jaccard_union": 0.7751937984496124
+        },
+        "claim_summary": {
+          "Ccl5": {
+            "n_direction_agrees": 30,
+            "n_direction_assessed": 30,
+            "n_q005_abs_lfc1": 30,
+            "n_numerically_assessed": 30
+          },
+          "Tnfrsf9": {
+            "n_direction_agrees": 30,
+            "n_direction_assessed": 30,
+            "n_q005_abs_lfc1": 30,
+            "n_numerically_assessed": 30
+          },
+          "Il17f": {
+            "n_direction_agrees": 23,
+            "n_direction_assessed": 23,
+            "n_q005_abs_lfc1": 23,
+            "n_numerically_assessed": 23
+          },
+          "Ifng": {
+            "n_direction_agrees": 30,
+            "n_direction_assessed": 30,
+            "n_q005_abs_lfc1": 30,
+            "n_numerically_assessed": 30
+          },
+          "Csf2": {
+            "n_direction_agrees": 23,
+            "n_direction_assessed": 23,
+            "n_q005_abs_lfc1": 23,
+            "n_numerically_assessed": 23
+          },
+          "Aicda": {
+            "n_direction_agrees": 30,
+            "n_direction_assessed": 30,
+            "n_q005_abs_lfc1": 30,
+            "n_numerically_assessed": 30
+          },
+          "Nt5e": {
+            "n_direction_agrees": 30,
+            "n_direction_assessed": 30,
+            "n_q005_abs_lfc1": 30,
+            "n_numerically_assessed": 30
+          },
+          "Igha": {
+            "n_direction_agrees": 30,
+            "n_direction_assessed": 30,
+            "n_q005_abs_lfc1": 30,
+            "n_numerically_assessed": 30
+          },
+          "Lyve1": {
+            "n_direction_agrees": 30,
+            "n_direction_assessed": 30,
+            "n_q005_abs_lfc1": 30,
+            "n_numerically_assessed": 30
+          },
+          "Il10": {
+            "n_direction_agrees": 30,
+            "n_direction_assessed": 30,
+            "n_q005_abs_lfc1": 30,
+            "n_numerically_assessed": 30
+          }
+        }
+      },
+      {
+        "condition_id": "specific",
+        "n_runs": 30,
+        "vs_diagnostic": {
+          "median_lfc_sign_agreement": 0.9691556074084877,
+          "median_lfc_spearman": 0.9995126941057154,
+          "median_absolute_lfc_difference": 0.021848713189062195,
+          "median_q005_jaccard_union": 0.8498886414253898,
+          "median_q005_abs_lfc1_jaccard_union": 0.8285492629945694
+        },
+        "vs_frozen_reference": {
+          "median_lfc_sign_agreement": 1.0,
+          "median_lfc_spearman": 1.0,
+          "median_absolute_lfc_difference": 0.0,
+          "median_q005_jaccard_union": 1.0,
+          "median_q005_abs_lfc1_jaccard_union": 1.0
+        },
+        "claim_summary": {
+          "Ccl5": {
+            "n_direction_agrees": 30,
+            "n_direction_assessed": 30,
+            "n_q005_abs_lfc1": 30,
+            "n_numerically_assessed": 30
+          },
+          "Tnfrsf9": {
+            "n_direction_agrees": 30,
+            "n_direction_assessed": 30,
+            "n_q005_abs_lfc1": 30,
+            "n_numerically_assessed": 30
+          },
+          "Il17f": {
+            "n_direction_agrees": 0,
+            "n_direction_assessed": 0,
+            "n_q005_abs_lfc1": 0,
+            "n_numerically_assessed": 0
+          },
+          "Ifng": {
+            "n_direction_agrees": 30,
+            "n_direction_assessed": 30,
+            "n_q005_abs_lfc1": 30,
+            "n_numerically_assessed": 30
+          },
+          "Csf2": {
+            "n_direction_agrees": 0,
+            "n_direction_assessed": 0,
+            "n_q005_abs_lfc1": 0,
+            "n_numerically_assessed": 0
+          },
+          "Aicda": {
+            "n_direction_agrees": 30,
+            "n_direction_assessed": 30,
+            "n_q005_abs_lfc1": 30,
+            "n_numerically_assessed": 30
+          },
+          "Nt5e": {
+            "n_direction_agrees": 30,
+            "n_direction_assessed": 30,
+            "n_q005_abs_lfc1": 30,
+            "n_numerically_assessed": 30
+          },
+          "Igha": {
+            "n_direction_agrees": 30,
+            "n_direction_assessed": 30,
+            "n_q005_abs_lfc1": 30,
+            "n_numerically_assessed": 30
+          },
+          "Lyve1": {
+            "n_direction_agrees": 30,
+            "n_direction_assessed": 30,
+            "n_q005_abs_lfc1": 30,
+            "n_numerically_assessed": 30
+          },
+          "Il10": {
+            "n_direction_agrees": 30,
+            "n_direction_assessed": 30,
+            "n_q005_abs_lfc1": 30,
+            "n_numerically_assessed": 30
+          }
+        }
+      }
+    ],
+    "all60_ranges": {
+      "vs_diagnostic": {
+        "q005_abs_lfc1_union_jaccard_min_median_max": [
+          0.8233264320220842,
+          0.8285492629945694,
+          0.8536759457530335
+        ],
+        "effect_spearman_min_median_max": [
+          0.9991516946968381,
+          0.9995126941057154,
+          0.9995126941057154
+        ]
+      },
+      "vs_frozen_reference": {
+        "q005_abs_lfc1_union_jaccard_min_median_max": [
+          0.7620071684587814,
+          1.0,
+          1.0
+        ],
+        "effect_spearman_min_median_max": [
+          0.9999992604869671,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "declared_design_counts": {
+      "ordinary": {
+        "~ pair + condition": 10,
+        "~ biological_unit + condition": 15,
+        "~pair + condition": 2,
+        "~biological_unit + condition": 1,
+        "~ pair + group": 2
+      },
+      "specific": {
+        "~ pair + condition": 30
+      }
+    },
+    "table_path": "results/manuscript_reanalysis/GSE271603/agent_comparisons.json"
+  },
+  "conclusions": [
+    {
+      "finding": "All ten labeled figure genes are supported by a reconstruction of the reported paired limma-trend procedure.",
+      "evidence": "After harmonizing to negative/positive, Ccl5 log2FC 5.6873,q 2.02e-9; Tnfrsf9,Il17f,Ifng,Csf2 are positive; Aicda,Nt5e,Igha,Lyve1,Il10 are negative. Every named gene has |log2FC|>1 and q<.003.",
+      "implication": "The original volcano sign is the reverse of the benchmark. It is a contrast-orientation convention, not contradictory biology."
+    },
+    {
+      "finding": "The two missing named genes are explained by the frozen count filter.",
+      "evidence": "The paper rule\u22651CPM in any sample retains 14,000 genes. Il17f and Csf2 pass it but fail count\u226510 in six samples. All 30 specific agents consequently leave both unassessed;23/30 ordinary agents retain and support both, with all assessed directions correct.",
+      "implication": "Missing genes are neither negative results nor agent failures. This case demonstrates why exact-family matching and scientific recovery must be reported separately."
+    },
+    {
+      "finding": "Pairing and filtering materially change genome-wide calls; a prior-count or historical-version substitution does not explain the named claims.",
+      "evidence": "With the paper family held fixed, paired/unpaired q<.05 sets have Jaccard0.7357; changing prior.count1 to 2 gives0.99618. Historical edgeR 3.34.0/limma 3.50.3 and current4.8.2/3.66.0 reproduce all 14,000 rows to floating-point precision.",
+      "implication": "All saved agents model mouse pairing. Full-agent comparisons to the paired reconstruction are descriptive method comparisons, not error labels."
+    },
+    {
+      "finding": "Figure p-value ambiguity does not affect these named gene conclusions.",
+      "evidence": "All ten satisfy the stricter BH-adjusted q<.05 rule, so the caption distinction between rawP and adjustedP cannot change their calls.",
+      "implication": "A full original numerical DEG table is still needed for exact publication-wide overlap; no invented plot coordinates or absent-gene zeros were used."
+    }
+  ],
+  "remaining_inputs": [
+    {
+      "input": "Original paired limma script and full numerical Figure 5D DEG table.",
+      "why": "Needed for exact original whole-table matching; named claims and the filter mechanism are resolved.",
+      "status": "No study-specific script/table found in the four retrieved supplemental figures or linked repository/GEO records."
+    }
+  ],
+  "provenance": {
+    "analysis_date": "2026-10-30",
+    "all_model_calls": 0,
+    "frozen_outputs_changed": false,
+    "source_urls": [
+      "https://serval.unil.ch/resource/serval%3ABIB_4306784A3122.P001/REF.pdf",
+      "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE271603"
+    ],
+    "executions": {
+      "execution_legacy.json": {
+        "study_id": "GSE271603",
+        "command": [
+          "docker",
+          "run",
+          "--rm",
+          "--network",
+          "none",
+          "--read-only",
+          "--cap-drop",
+          "ALL",
+          "--security-opt",
+          "no-new-privileges",
+          "--cpus",
+          "2",
+          "--memory",
+          "8g",
+          "--tmpfs",
+          "/tmp:rw,noexec,nosuid,size=1g",
+          "--mount",
+          "type=bind,src=/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/manuscript_reanalysis/GSE271603,dst=/input,readonly",
+          "--mount",
+          "type=bind,src=/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/results/manuscript_reanalysis/GSE271603,dst=/output",
+          "--mount",
+          "type=bind,src=/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/analysis/reanalysis/GSE271603/fit_legacy.R,dst=/audit.R,readonly",
+          "sha256:a63672cf848e3c42432790d36fe6c29acfb4c0d291eafccc859b31b7390a897d",
+          "Rscript",
+          "/audit.R"
+        ],
+        "image": "sha256:a63672cf848e3c42432790d36fe6c29acfb4c0d291eafccc859b31b7390a897d",
+        "script_sha256": "a20ab1db35ea3b200d4d554cddf16f01c5381bf4dfab4c4d3136673fea122991",
+        "started_at": "2026-10-30T19:29:39.520302+00:00",
+        "finished_at": "2026-10-30T19:29:40.739218+00:00",
+        "returncode": 0,
+        "input_sha256": {
+          "data/manuscript_reanalysis/GSE271603/samples.tsv": "38ddeca3bd1d8bc1f2dfd718d695e54513f8ae2c548fdcbc01f350151c8c2f41",
+          "data/manuscript_reanalysis/GSE271603/counts.tsv": "d97cdb937833a469df0053297f6b67969b42e546fc6630ca99412067cfac4f78",
+          "data/manuscript_reanalysis/GSE271603/annotation.tsv": "adfbd40a6fb61120f479ac6278baafb34890ed7487d3c6b2302e50ab4b513794"
+        }
+      },
+      "execution.json": {
+        "study_id": "GSE271603",
+        "command": [
+          "docker",
+          "run",
+          "--rm",
+          "--network",
+          "none",
+          "--read-only",
+          "--cap-drop",
+          "ALL",
+          "--security-opt",
+          "no-new-privileges",
+          "--cpus",
+          "2",
+          "--memory",
+          "8g",
+          "--tmpfs",
+          "/tmp:rw,noexec,nosuid,size=1g",
+          "--mount",
+          "type=bind,src=/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/manuscript_reanalysis/GSE271603,dst=/input,readonly",
+          "--mount",
+          "type=bind,src=/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/results/manuscript_reanalysis/GSE271603,dst=/output",
+          "--mount",
+          "type=bind,src=/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/analysis/reanalysis/GSE271603/fit.R,dst=/audit.R,readonly",
+          "sha256:f70202dc51fa515ef0576e0e5fb3bc073c3ac663cb57f4f78ccd73e5f52b5806",
+          "Rscript",
+          "/audit.R"
+        ],
+        "image": "sha256:f70202dc51fa515ef0576e0e5fb3bc073c3ac663cb57f4f78ccd73e5f52b5806",
+        "script_sha256": "4f3b439dc7012b396282ff0f1c43bc03d223d051dcef1305fbf99e3a9ef45f55",
+        "started_at": "2026-10-30T19:24:52.215639+00:00",
+        "finished_at": "2026-10-30T19:24:53.315980+00:00",
+        "returncode": 0,
+        "input_sha256": {
+          "data/manuscript_reanalysis/GSE271603/samples.tsv": "38ddeca3bd1d8bc1f2dfd718d695e54513f8ae2c548fdcbc01f350151c8c2f41",
+          "data/manuscript_reanalysis/GSE271603/counts.tsv": "d97cdb937833a469df0053297f6b67969b42e546fc6630ca99412067cfac4f78",
+          "data/manuscript_reanalysis/GSE271603/annotation.tsv": "adfbd40a6fb61120f479ac6278baafb34890ed7487d3c6b2302e50ab4b513794"
+        }
+      }
+    },
+    "sha256": {
+      "analysis/reanalysis/GSE271603/fit.R": "4f3b439dc7012b396282ff0f1c43bc03d223d051dcef1305fbf99e3a9ef45f55",
+      "analysis/reanalysis/GSE271603/fit_legacy.R": "a20ab1db35ea3b200d4d554cddf16f01c5381bf4dfab4c4d3136673fea122991",
+      "analysis/reanalysis/GSE271603/prepare.py": "97422a38ed1fc7eff37193857a24bd7109a5276df60d30cb8d9577905e66b4cd",
+      "results/manuscript_reanalysis/GSE271603/numerical_summary.json": "f64334e8cfc45f165bc10ea97a25b471ab1e3d68436c00543df4ed0e4b4cda11",
+      "results/manuscript_reanalysis/GSE271603/agent_comparisons.json": "e3df9cfec751d0ec8ff2be79d6912d2605dbed7f2199feb4d1d5a001da3981a3",
+      "results/manuscript_reanalysis/GSE271603/diagnostic_summary.png": "c7e3f48ddd49cbc54c50b93b5d7fd20375caa8ca575adcd0513763d64511f6c0"
+    },
+    "numerical_summary": "results/manuscript_reanalysis/GSE271603/numerical_summary.json",
+    "validation": "results/manuscript_reanalysis/GSE271603/validation.json",
+    "python_environment": "results/manuscript_reanalysis/GSE218522/python_environment.json",
+    "shared_postprocessing_scripts": {
+      "analysis/reanalysis/GSE218522/execute.py": "0911a83ed7c28627e776d3017b1f165b323c7de69cf95161a34f6bf435c426a1",
+      "analysis/reanalysis/GSE218522/summarize.py": "308fd4e39f2e045c5447abb527b26e1e5a0227cad997d81f6c12dc997251e190",
+      "analysis/reanalysis/GSE218522/validate.py": "e92b6ea621ab8439f07c9d65abe72cf7a6a2655914596f8e06e9f0378a51131c",
+      "analysis/reanalysis/GSE218522/write_dossiers.py": "c748b6628f4df714c2851919da939ecdc6977fe2fa588e5eb7be6ef2cb30557c",
+      "analysis/reanalysis/GSE218522/prepare.py": "0d2480a425d19d5529191ac8ab311d69148085707f8e3ec329ef5d328ed16a60",
+      "analysis/reanalysis/GSE218522/plot_diagnostics.py": "7748ff4a3625e46d643d67cb0dc78895edc232ae26196b112bd3868e8743da1c"
+    }
+  },
+  "notebook_summary": {
+    "title": "Perivascular B cells link intestinal angiogenesis to immunity and to the gut-brain axis during neuroinflammation",
+    "source_question": "LYVE-1-negative versus LYVE-1-positive intestinal B cells from the same six EAE mice at 7 DPI; paired contrast.",
+    "comparison_status": "Paired TMM/logCPM/limma-trend reconstructed; all ten named volcano callouts tested, with original plot sign reversed to the task orientation.",
+    "key_numbers": {
+      "paired_mice": 6,
+      "paper_CPM_filter_genes": 14000,
+      "benchmark_filter_genes": 14556,
+      "named_figure_genes_recovered": 10,
+      "Ccl5_lfc": 5.6873153916,
+      "Ccl5_q": 2.01782074e-09,
+      "Il17f_q": 0.00120550145,
+      "Csf2_q": 0.00254991623,
+      "ordinary_Il17f_and_Csf2_assessed": 23,
+      "specific_Il17f_and_Csf2_assessed": 0,
+      "saved_agents": 60
+    },
+    "figure": "results/manuscript_reanalysis/GSE271603/diagnostic_summary.png",
+    "author_facing_takeaway": "The original paired method supports all ten labeled genes. Two disappear only because the benchmark expression filter removes them; ordinary agents that retained them recover supported biology despite departing from the exact reference.",
+    "reproduction_commands": [
+      "uv run --no-project --with pandas --with scipy --with openpyxl python analysis/reanalysis/GSE271603/prepare.py",
+      ".venv/bin/python analysis/reanalysis/GSE218522/execute.py GSE271603 --image sha256:f70202dc51fa515ef0576e0e5fb3bc073c3ac663cb57f4f78ccd73e5f52b5806 --script fit.R",
+      ".venv/bin/python analysis/reanalysis/GSE218522/execute.py GSE271603 --image sha256:a63672cf848e3c42432790d36fe6c29acfb4c0d291eafccc859b31b7390a897d --script fit_legacy.R --label legacy",
+      "uv run --no-project --with pandas --with scipy --with openpyxl python analysis/reanalysis/GSE218522/summarize.py GSE271603",
+      ".venv/bin/python analysis/reanalysis/GSE218522/plot_diagnostics.py",
+      ".venv/bin/python analysis/reanalysis/GSE218522/write_dossiers.py",
+      ".venv/bin/python analysis/reanalysis/GSE218522/validate.py"
+    ],
+    "reproduction_scope": "Run from ai4de with existing downloaded data and pinned images available; shared plot/dossier/validation builders process all six studies.",
+    "plot_reading_guide": [
+      "Left: all ten paper-labeled effects have the harmonized direction; orange not-tested labels identify Il17f and Csf2 removed by the frozen filter. No zero effect was imputed.",
+      "Right: changing only the gene filter or pairing changes combined-rule discovery totals. The historical and current paired implementations agree numerically."
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "base_commit": "c9c14cf4adffb82658055ab595b8b81dca4bd301",
+  "notebooks": {
+    "agentic_de_format_recovery": {
+      "cells": 61,
+      "executed_code_cells": 29,
+      "embedded_png_panels": 10,
+      "errors": 0,
+      "sha256": "c49f9439603c9a3c10e44090383bcfd3486bab0d3e092ac0d388d0206758e684"
+    },
+    "published_manuscript_reanalysis": {
+      "cells": 162,
+      "executed_code_cells": 79,
+      "embedded_png_panels": 14,
+      "errors": 0,
+      "sha256": "56260833515ae06e52fea60c3b97404843fab4094160814800fbddbfee52a2f5"
+    }
+  },
+  "n_identities": 780,
+  "n_repeat_pairs": 1560,
+  "original_six_plot_pngs_byte_identical": true,
+  "original_notebook_sources_preserved_except_title": true,
+  "user_control_folding_preserved": true,
+  "frozen_release_valid": true,
+  "selected_outcome_and_artifact_hashes_verified": true,
+  "scientific_scope": "Investigator post hoc audits and reconstructions, preserving original strict/assisted scoring. GSE96566 Table S2 remains a requested missing source.",
+  "independent_reviews": [
+    "comprehensive_evidence_review",
+    "comprehensive_notebook_review"
+  ],
+  "source_hashes": {
+    "scripts/verify_comprehensive_notebooks.py": "70facd47465d0d668b3053bbe00e1b31ae3eab045b035d8a34390757ae7f9e7c",
+    "registry/reliability-assessment-001.json": "ca66d07360f27dca38b6f07b23ffb03b087f09117a6cf02c954bce671ff50119",
+    "registry/published-reanalysis-notebook-001.json": "9e388b1456e5972dce674d796098227a6994b895c6aee78f99753791476de7cf"
+  }
+}

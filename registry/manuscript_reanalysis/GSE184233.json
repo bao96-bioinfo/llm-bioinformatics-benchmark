@@ -1,0 +1,914 @@
+{
+  "schema_version": 1,
+  "study_id": "GSE184233",
+  "source_dossier": "registry/manuscript_audit/GSE184233.json",
+  "paper": {
+    "title": "Consequences of collagen induced inflammatory arthritis on circadian regulation of the gut microbiome",
+    "doi": "10.1096/fj.202201728R",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10107696/",
+    "pmcid": "PMC10107696",
+    "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE184233"
+  },
+  "data_checks": {
+    "n_samples": 60,
+    "n_features": 27179,
+    "source_count_mismatches": 0,
+    "counter_ids": [],
+    "declared_dropped_features": [],
+    "source_sha256": {
+      "data/raw/GSE184233/GSE184233_family.soft.txt": "b3a2c97cbe6938abb0e9f06780327800ccb3b62fdbf729ae33d6fe8fc94a1c9f",
+      "data/raw/GSE184233/GSE184233_Colon_fc.txt.gz": "e38e0e72c9cbd06ae819e0dc49ac43b7d7b7db0fef45c6839bf9ba026bcb59ad"
+    }
+  },
+  "code_inspection": {
+    "status": "not_found_within_recorded_search_scope",
+    "url": null,
+    "ref": null,
+    "local_paths": [],
+    "relevance": "Main paper and supplement link software packages, including compareRhythms for rhythmicity, but no study-specific edgeR DEG script. Package repositories are not the original analysis. Accession search returned this benchmark plus secondary indexing/review repositories, not an originating analysis repository.",
+    "original_DEG_code_retrieved": false,
+    "executed_external_code": false,
+    "new_work": "Executed reconstruction of reported procedures and isolated factor controls; retrieved upstream author code is not represented as downstream study code.",
+    "originating_DEG_script_executed": false,
+    "local_source_reinspection": [],
+    "historical_environment_note": "Historical package sources run in R4.5.2 with documented Fortran/C allocation compatibility patches only. This is not a complete historical R installation. GSE271603 edgeR3.34.0 is adjacent to reported3.34.1; the original limma version is unspecified."
+  },
+  "experiments": [
+    {
+      "id": "reported_QLF_and_time",
+      "hypothesis": "Engine and time adjustment explain uncertainty differences while Cldn4 direction survives.",
+      "fixed_factors": [
+        "same60 mice",
+        "fixed16,762-gene benchmark family",
+        "CIA/naive orientation"
+      ],
+      "changed_factors": [
+        "edgeR3.28.1 QLF versus DESeq2 Wald",
+        "time-adjusted versus unadjusted design",
+        "robust QLF"
+      ],
+      "script": "analysis/reanalysis/GSE184233/fit_legacy.R",
+      "inputs": [
+        "data/manuscript_reanalysis/GSE184233"
+      ],
+      "environment": "results/manuscript_reanalysis/GSE184233/execution_legacy.json",
+      "outputs": [
+        "results/manuscript_reanalysis/GSE184233/legacy_edgeR_blocked_benchmark_family.tsv",
+        "results/manuscript_reanalysis/GSE184233/legacy_edgeR_unblocked_benchmark_family.tsv",
+        "results/manuscript_reanalysis/GSE184233/legacy_edgeR_blocked_benchmark_robust.tsv",
+        "results/manuscript_reanalysis/GSE184233/DESeq2_blocked_benchmark_family.tsv",
+        "results/manuscript_reanalysis/GSE184233/DESeq2_unblocked_benchmark_family.tsv"
+      ],
+      "numerical_metrics": {
+        "DESeq2_blocked_benchmark_family__vs__edgeR_blocked_benchmark_family": {
+          "n_output_a": 16762,
+          "n_output_b": 16762,
+          "n_shared": 16762,
+          "n_a_only": 0,
+          "n_b_only": 0,
+          "n_finite_p_a": 16753,
+          "n_finite_p_b": 16762,
+          "n_finite_effect_pairs": 16762,
+          "lfc_sign_agreement": 0.987471662092829,
+          "median_absolute_lfc_difference": 0.005287075637772613,
+          "lfc_spearman": 0.9999158045981094,
+          "p_value": {
+            "n_finite_pairs": 16753,
+            "missing_mask_disagreements": 9,
+            "median_absolute_difference": 0.005524132266352901,
+            "max_absolute_difference": 0.24728633665575706,
+            "n_close_rtol1e5_atol1e7_including_equal_missing": 471,
+            "median_absolute_log10_difference": 0.09503575922591995
+          },
+          "adjusted_p_value": {
+            "n_finite_pairs": 16753,
+            "missing_mask_disagreements": 9,
+            "median_absolute_difference": 0.009075534197807003,
+            "max_absolute_difference": 0.20656546037359397,
+            "n_close_rtol1e5_atol1e7_including_equal_missing": 47,
+            "median_absolute_log10_difference": 0.07876018278724062
+          },
+          "q005": {
+            "n_a": 7823,
+            "n_b": 7659,
+            "n_intersection": 7587,
+            "n_union": 7895,
+            "jaccard_union": 0.9609879670677645,
+            "jaccard_shared": 0.9609879670677645,
+            "a_DE_missing_in_b": 0,
+            "b_DE_missing_in_a": 0
+          },
+          "q005_abs_lfc1": {
+            "n_a": 167,
+            "n_b": 158,
+            "n_intersection": 156,
+            "n_union": 169,
+            "jaccard_union": 0.9230769230769231,
+            "jaccard_shared": 0.9230769230769231,
+            "a_DE_missing_in_b": 0,
+            "b_DE_missing_in_a": 0
+          },
+          "q01": {
+            "n_a": 8941,
+            "n_b": 8879,
+            "n_intersection": 8748,
+            "n_union": 9072,
+            "jaccard_union": 0.9642857142857143,
+            "jaccard_shared": 0.9642857142857143,
+            "a_DE_missing_in_b": 0,
+            "b_DE_missing_in_a": 0
+          }
+        },
+        "edgeR_blocked_benchmark_family__vs__edgeR_unblocked_benchmark_family": {
+          "n_output_a": 16762,
+          "n_output_b": 16762,
+          "n_shared": 16762,
+          "n_a_only": 0,
+          "n_b_only": 0,
+          "n_finite_p_a": 16762,
+          "n_finite_p_b": 16762,
+          "n_finite_effect_pairs": 16762,
+          "lfc_sign_agreement": 0.9863978045579287,
+          "median_absolute_lfc_difference": 0.0036883354335745687,
+          "lfc_spearman": 0.9957987020641571,
+          "p_value": {
+            "n_finite_pairs": 16762,
+            "missing_mask_disagreements": 0,
+            "median_absolute_difference": 0.008957009747158072,
+            "max_absolute_difference": 0.8574590317880318,
+            "n_close_rtol1e5_atol1e7_including_equal_missing": 462,
+            "median_absolute_log10_difference": 0.10943704054945524
+          },
+          "adjusted_p_value": {
+            "n_finite_pairs": 16762,
+            "missing_mask_disagreements": 0,
+            "median_absolute_difference": 0.0155151286432606,
+            "max_absolute_difference": 0.8862217984271323,
+            "n_close_rtol1e5_atol1e7_including_equal_missing": 101,
+            "median_absolute_log10_difference": 0.10187913549485364
+          },
+          "q005": {
+            "n_a": 7659,
+            "n_b": 6769,
+            "n_intersection": 6735,
+            "n_union": 7693,
+            "jaccard_union": 0.8754712075913168,
+            "jaccard_shared": 0.8754712075913168,
+            "a_DE_missing_in_b": 0,
+            "b_DE_missing_in_a": 0
+          },
+          "q005_abs_lfc1": {
+            "n_a": 158,
+            "n_b": 163,
+            "n_intersection": 139,
+            "n_union": 182,
+            "jaccard_union": 0.7637362637362637,
+            "jaccard_shared": 0.7637362637362637,
+            "a_DE_missing_in_b": 0,
+            "b_DE_missing_in_a": 0
+          },
+          "q01": {
+            "n_a": 8879,
+            "n_b": 8069,
+            "n_intersection": 8023,
+            "n_union": 8925,
+            "jaccard_union": 0.8989355742296918,
+            "jaccard_shared": 0.8989355742296918,
+            "a_DE_missing_in_b": 0,
+            "b_DE_missing_in_a": 0
+          }
+        },
+        "edgeR_blocked_benchmark_family__vs__edgeR_blocked_filterByExpr": {
+          "n_output_a": 16762,
+          "n_output_b": 16931,
+          "n_shared": 16761,
+          "n_a_only": 1,
+          "n_b_only": 170,
+          "n_finite_p_a": 16762,
+          "n_finite_p_b": 16931,
+          "n_finite_effect_pairs": 16761,
+          "lfc_sign_agreement": 0.9946303919813854,
+          "median_absolute_lfc_difference": 0.002348086376495001,
+          "lfc_spearman": 0.9999959763938434,
+          "p_value": {
+            "n_finite_pairs": 16761,
+            "missing_mask_disagreements": 0,
+            "median_absolute_difference": 0.0021426102374396995,
+            "max_absolute_difference": 0.11487931576337607,
+            "n_close_rtol1e5_atol1e7_including_equal_missing": 1072,
+            "median_absolute_log10_difference": 0.02644285334787022
+          },
+          "adjusted_p_value": {
+            "n_finite_pairs": 16761,
+            "missing_mask_disagreements": 0,
+            "median_absolute_difference": 0.0033157878208139036,
+            "max_absolute_difference": 0.08371499985098796,
+            "n_close_rtol1e5_atol1e7_including_equal_missing": 392,
+            "median_absolute_log10_difference": 0.020770467730461206
+          },
+          "q005": {
+            "n_a": 7659,
+            "n_b": 7628,
+            "n_intersection": 7562,
+            "n_union": 7725,
+            "jaccard_union": 0.9788996763754045,
+            "jaccard_shared": 0.9829715325620694,
+            "a_DE_missing_in_b": 1,
+            "b_DE_missing_in_a": 31
+          },
+          "q005_abs_lfc1": {
+            "n_a": 158,
+            "n_b": 163,
+            "n_intersection": 156,
+            "n_union": 165,
+            "jaccard_union": 0.9454545454545454,
+            "jaccard_shared": 0.9873417721518988,
+            "a_DE_missing_in_b": 0,
+            "b_DE_missing_in_a": 7
+          },
+          "q01": {
+            "n_a": 8879,
+            "n_b": 8844,
+            "n_intersection": 8764,
+            "n_union": 8959,
+            "jaccard_union": 0.978234177921643,
+            "jaccard_shared": 0.9832828452821721,
+            "a_DE_missing_in_b": 1,
+            "b_DE_missing_in_a": 45
+          }
+        },
+        "DESeq2_blocked_benchmark_family__vs__DESeq2_unblocked_benchmark_family": {
+          "n_output_a": 16762,
+          "n_output_b": 16762,
+          "n_shared": 16762,
+          "n_a_only": 0,
+          "n_b_only": 0,
+          "n_finite_p_a": 16753,
+          "n_finite_p_b": 16762,
+          "n_finite_effect_pairs": 16762,
+          "lfc_sign_agreement": 0.9871733683331345,
+          "median_absolute_lfc_difference": 0.003543528222687449,
+          "lfc_spearman": 0.9950443215044429,
+          "baseMean": {
+            "n_finite_pairs": 16762,
+            "missing_mask_disagreements": 0,
+            "median_absolute_difference": 0.0,
+            "max_absolute_difference": 815.0982018272898,
+            "n_close_rtol1e5_atol1e7_including_equal_missing": 16730,
+            "median_absolute_log10_difference": 0.0
+          },
+          "lfcSE": {
+            "n_finite_pairs": 16762,
+            "missing_mask_disagreements": 0,
+            "median_absolute_difference": 0.004186173849924507,
+            "max_absolute_difference": 0.26000294251301304,
+            "n_close_rtol1e5_atol1e7_including_equal_missing": 7,
+            "median_absolute_log10_difference": 0.024578965878919834
+          },
+          "p_value": {
+            "n_finite_pairs": 16753,
+            "missing_mask_disagreements": 9,
+            "median_absolute_difference": 0.008634232072550985,
+            "max_absolute_difference": 0.731933346899599,
+            "n_close_rtol1e5_atol1e7_including_equal_missing": 880,
+            "median_absolute_log10_difference": 0.1196458052525089
+          },
+          "adjusted_p_value": {
+            "n_finite_pairs": 16753,
+            "missing_mask_disagreements": 9,
+            "median_absolute_difference": 0.014835290137510948,
+            "max_absolute_difference": 0.6467897425223561,
+            "n_close_rtol1e5_atol1e7_including_equal_missing": 409,
+            "median_absolute_log10_difference": 0.11623168661873842
+          },
+          "q005": {
+            "n_a": 7823,
+            "n_b": 6964,
+            "n_intersection": 6928,
+            "n_union": 7859,
+            "jaccard_union": 0.8815370912329813,
+            "jaccard_shared": 0.8815370912329813,
+            "a_DE_missing_in_b": 0,
+            "b_DE_missing_in_a": 0
+          },
+          "q005_abs_lfc1": {
+            "n_a": 167,
+            "n_b": 161,
+            "n_intersection": 141,
+            "n_union": 187,
+            "jaccard_union": 0.7540106951871658,
+            "jaccard_shared": 0.7540106951871658,
+            "a_DE_missing_in_b": 0,
+            "b_DE_missing_in_a": 0
+          },
+          "q01": {
+            "n_a": 8941,
+            "n_b": 8144,
+            "n_intersection": 8102,
+            "n_union": 8983,
+            "jaccard_union": 0.9019258599576979,
+            "jaccard_shared": 0.9019258599576979,
+            "a_DE_missing_in_b": 0,
+            "b_DE_missing_in_a": 0
+          }
+        },
+        "edgeR_blocked_benchmark_family__vs__legacy_edgeR_blocked_benchmark_family": {
+          "n_output_a": 16762,
+          "n_output_b": 16762,
+          "n_shared": 16762,
+          "n_a_only": 0,
+          "n_b_only": 0,
+          "n_finite_p_a": 16762,
+          "n_finite_p_b": 16762,
+          "n_finite_effect_pairs": 16762,
+          "lfc_sign_agreement": 0.9998806824961222,
+          "median_absolute_lfc_difference": 4.0797445664958465e-06,
+          "lfc_spearman": 0.9999992162528933,
+          "p_value": {
+            "n_finite_pairs": 16762,
+            "missing_mask_disagreements": 0,
+            "median_absolute_difference": 3.771711451545402e-05,
+            "max_absolute_difference": 0.01668077042190097,
+            "n_close_rtol1e5_atol1e7_including_equal_missing": 2464,
+            "median_absolute_log10_difference": 0.0007067965499397144
+          },
+          "adjusted_p_value": {
+            "n_finite_pairs": 16762,
+            "missing_mask_disagreements": 0,
+            "median_absolute_difference": 6.346301239153196e-05,
+            "max_absolute_difference": 0.012951610738368036,
+            "n_close_rtol1e5_atol1e7_including_equal_missing": 1466,
+            "median_absolute_log10_difference": 0.0005906561450812475
+          },
+          "q005": {
+            "n_a": 7659,
+            "n_b": 7660,
+            "n_intersection": 7656,
+            "n_union": 7663,
+            "jaccard_union": 0.9990865196398278,
+            "jaccard_shared": 0.9990865196398278,
+            "a_DE_missing_in_b": 0,
+            "b_DE_missing_in_a": 0
+          },
+          "q005_abs_lfc1": {
+            "n_a": 158,
+            "n_b": 157,
+            "n_intersection": 157,
+            "n_union": 158,
+            "jaccard_union": 0.9936708860759493,
+            "jaccard_shared": 0.9936708860759493,
+            "a_DE_missing_in_b": 0,
+            "b_DE_missing_in_a": 0
+          },
+          "q01": {
+            "n_a": 8879,
+            "n_b": 8876,
+            "n_intersection": 8876,
+            "n_union": 8879,
+            "jaccard_union": 0.9996621241130758,
+            "jaccard_shared": 0.9996621241130758,
+            "a_DE_missing_in_b": 0,
+            "b_DE_missing_in_a": 0
+          }
+        },
+        "DESeq2_blocked_benchmark_family__vs__legacy_edgeR_blocked_benchmark_family": {
+          "n_output_a": 16762,
+          "n_output_b": 16762,
+          "n_shared": 16762,
+          "n_a_only": 0,
+          "n_b_only": 0,
+          "n_finite_p_a": 16753,
+          "n_finite_p_b": 16762,
+          "n_finite_effect_pairs": 16762,
+          "lfc_sign_agreement": 0.987471662092829,
+          "median_absolute_lfc_difference": 0.0052843662867684965,
+          "lfc_spearman": 0.9999232143984178,
+          "p_value": {
+            "n_finite_pairs": 16753,
+            "missing_mask_disagreements": 9,
+            "median_absolute_difference": 0.005543889338258001,
+            "max_absolute_difference": 0.24714433475986597,
+            "n_close_rtol1e5_atol1e7_including_equal_missing": 472,
+            "median_absolute_log10_difference": 0.0947674992144889
+          },
+          "adjusted_p_value": {
+            "n_finite_pairs": 16753,
+            "missing_mask_disagreements": 9,
+            "median_absolute_difference": 0.009039785011209195,
+            "max_absolute_difference": 0.20743287295165097,
+            "n_close_rtol1e5_atol1e7_including_equal_missing": 47,
+            "median_absolute_log10_difference": 0.07915420149162045
+          },
+          "q005": {
+            "n_a": 7823,
+            "n_b": 7660,
+            "n_intersection": 7587,
+            "n_union": 7896,
+            "jaccard_union": 0.9608662613981763,
+            "jaccard_shared": 0.9608662613981763,
+            "a_DE_missing_in_b": 0,
+            "b_DE_missing_in_a": 0
+          },
+          "q005_abs_lfc1": {
+            "n_a": 167,
+            "n_b": 157,
+            "n_intersection": 156,
+            "n_union": 168,
+            "jaccard_union": 0.9285714285714286,
+            "jaccard_shared": 0.9285714285714286,
+            "a_DE_missing_in_b": 0,
+            "b_DE_missing_in_a": 0
+          },
+          "q01": {
+            "n_a": 8941,
+            "n_b": 8876,
+            "n_intersection": 8746,
+            "n_union": 9071,
+            "jaccard_union": 0.9641715356631022,
+            "jaccard_shared": 0.9641715356631022,
+            "a_DE_missing_in_b": 0,
+            "b_DE_missing_in_a": 0
+          }
+        },
+        "legacy_edgeR_blocked_benchmark_family__vs__legacy_edgeR_unblocked_benchmark_family": {
+          "n_output_a": 16762,
+          "n_output_b": 16762,
+          "n_shared": 16762,
+          "n_a_only": 0,
+          "n_b_only": 0,
+          "n_finite_p_a": 16762,
+          "n_finite_p_b": 16762,
+          "n_finite_effect_pairs": 16762,
+          "lfc_sign_agreement": 0.9865171220618064,
+          "median_absolute_lfc_difference": 0.0036927541982795034,
+          "lfc_spearman": 0.9957505694174852,
+          "p_value": {
+            "n_finite_pairs": 16762,
+            "missing_mask_disagreements": 0,
+            "median_absolute_difference": 0.008964352107920903,
+            "max_absolute_difference": 0.8594649971083486,
+            "n_close_rtol1e5_atol1e7_including_equal_missing": 462,
+            "median_absolute_log10_difference": 0.10965638110240783
+          },
+          "adjusted_p_value": {
+            "n_finite_pairs": 16762,
+            "missing_mask_disagreements": 0,
+            "median_absolute_difference": 0.015561543712469011,
+            "max_absolute_difference": 0.887794917489855,
+            "n_close_rtol1e5_atol1e7_including_equal_missing": 97,
+            "median_absolute_log10_difference": 0.10204489230076574
+          },
+          "q005": {
+            "n_a": 7660,
+            "n_b": 6766,
+            "n_intersection": 6733,
+            "n_union": 7693,
+            "jaccard_union": 0.8752112309892109,
+            "jaccard_shared": 0.8752112309892109,
+            "a_DE_missing_in_b": 0,
+            "b_DE_missing_in_a": 0
+          },
+          "q005_abs_lfc1": {
+            "n_a": 157,
+            "n_b": 163,
+            "n_intersection": 138,
+            "n_union": 182,
+            "jaccard_union": 0.7582417582417582,
+            "jaccard_shared": 0.7582417582417582,
+            "a_DE_missing_in_b": 0,
+            "b_DE_missing_in_a": 0
+          },
+          "q01": {
+            "n_a": 8876,
+            "n_b": 8066,
+            "n_intersection": 8019,
+            "n_union": 8923,
+            "jaccard_union": 0.8986887817998431,
+            "jaccard_shared": 0.8986887817998431,
+            "a_DE_missing_in_b": 0,
+            "b_DE_missing_in_a": 0
+          }
+        }
+      },
+      "additional_scripts": [
+        "analysis/reanalysis/GSE184233/fit.R"
+      ],
+      "additional_environment": [
+        "results/manuscript_reanalysis/GSE184233/execution.json"
+      ]
+    },
+    {
+      "id": "filter_and_version_controls",
+      "hypothesis": "Unknown filter and engine version contributions can be bounded.",
+      "fixed_factors": [
+        "same samples",
+        "same contrast",
+        "explicit QLF settings"
+      ],
+      "changed_factors": [
+        "pooled filterByExpr versus fixed count filter",
+        "edgeR3.28.1 versus4.8.2 legacy QLF"
+      ],
+      "script": "analysis/reanalysis/GSE184233/fit_legacy.R",
+      "inputs": [
+        "data/manuscript_reanalysis/GSE184233"
+      ],
+      "environment": "results/manuscript_reanalysis/GSE184233/execution_legacy.json",
+      "outputs": [
+        "results/manuscript_reanalysis/GSE184233/legacy_edgeR_blocked_filterByExpr.tsv",
+        "results/manuscript_reanalysis/GSE184233/edgeR_blocked_benchmark_family.tsv",
+        "results/manuscript_reanalysis/GSE184233/legacy_edgeR_blocked_benchmark_family.tsv"
+      ],
+      "numerical_metrics": {
+        "version": {
+          "n_output_a": 16762,
+          "n_output_b": 16762,
+          "n_shared": 16762,
+          "n_a_only": 0,
+          "n_b_only": 0,
+          "n_finite_p_a": 16762,
+          "n_finite_p_b": 16762,
+          "n_finite_effect_pairs": 16762,
+          "lfc_sign_agreement": 0.9998806824961222,
+          "median_absolute_lfc_difference": 4.0797445664958465e-06,
+          "lfc_spearman": 0.9999992162528933,
+          "p_value": {
+            "n_finite_pairs": 16762,
+            "missing_mask_disagreements": 0,
+            "median_absolute_difference": 3.771711451545402e-05,
+            "max_absolute_difference": 0.01668077042190097,
+            "n_close_rtol1e5_atol1e7_including_equal_missing": 2464,
+            "median_absolute_log10_difference": 0.0007067965499397144
+          },
+          "adjusted_p_value": {
+            "n_finite_pairs": 16762,
+            "missing_mask_disagreements": 0,
+            "median_absolute_difference": 6.346301239153196e-05,
+            "max_absolute_difference": 0.012951610738368036,
+            "n_close_rtol1e5_atol1e7_including_equal_missing": 1466,
+            "median_absolute_log10_difference": 0.0005906561450812475
+          },
+          "q005": {
+            "n_a": 7659,
+            "n_b": 7660,
+            "n_intersection": 7656,
+            "n_union": 7663,
+            "jaccard_union": 0.9990865196398278,
+            "jaccard_shared": 0.9990865196398278,
+            "a_DE_missing_in_b": 0,
+            "b_DE_missing_in_a": 0
+          },
+          "q005_abs_lfc1": {
+            "n_a": 158,
+            "n_b": 157,
+            "n_intersection": 157,
+            "n_union": 158,
+            "jaccard_union": 0.9936708860759493,
+            "jaccard_shared": 0.9936708860759493,
+            "a_DE_missing_in_b": 0,
+            "b_DE_missing_in_a": 0
+          },
+          "q01": {
+            "n_a": 8879,
+            "n_b": 8876,
+            "n_intersection": 8876,
+            "n_union": 8879,
+            "jaccard_union": 0.9996621241130758,
+            "jaccard_shared": 0.9996621241130758,
+            "a_DE_missing_in_b": 0,
+            "b_DE_missing_in_a": 0
+          }
+        },
+        "filter": {
+          "n_output_a": 16762,
+          "n_output_b": 16931,
+          "n_shared": 16761,
+          "n_a_only": 1,
+          "n_b_only": 170,
+          "n_finite_p_a": 16762,
+          "n_finite_p_b": 16931,
+          "n_finite_effect_pairs": 16761,
+          "lfc_sign_agreement": 0.9946303919813854,
+          "median_absolute_lfc_difference": 0.002348086376495001,
+          "lfc_spearman": 0.9999959763938434,
+          "p_value": {
+            "n_finite_pairs": 16761,
+            "missing_mask_disagreements": 0,
+            "median_absolute_difference": 0.0021426102374396995,
+            "max_absolute_difference": 0.11487931576337607,
+            "n_close_rtol1e5_atol1e7_including_equal_missing": 1072,
+            "median_absolute_log10_difference": 0.02644285334787022
+          },
+          "adjusted_p_value": {
+            "n_finite_pairs": 16761,
+            "missing_mask_disagreements": 0,
+            "median_absolute_difference": 0.0033157878208139036,
+            "max_absolute_difference": 0.08371499985098796,
+            "n_close_rtol1e5_atol1e7_including_equal_missing": 392,
+            "median_absolute_log10_difference": 0.020770467730461206
+          },
+          "q005": {
+            "n_a": 7659,
+            "n_b": 7628,
+            "n_intersection": 7562,
+            "n_union": 7725,
+            "jaccard_union": 0.9788996763754045,
+            "jaccard_shared": 0.9829715325620694,
+            "a_DE_missing_in_b": 1,
+            "b_DE_missing_in_a": 31
+          },
+          "q005_abs_lfc1": {
+            "n_a": 158,
+            "n_b": 163,
+            "n_intersection": 156,
+            "n_union": 165,
+            "jaccard_union": 0.9454545454545454,
+            "jaccard_shared": 0.9873417721518988,
+            "a_DE_missing_in_b": 0,
+            "b_DE_missing_in_a": 7
+          },
+          "q01": {
+            "n_a": 8879,
+            "n_b": 8844,
+            "n_intersection": 8764,
+            "n_union": 8959,
+            "jaccard_union": 0.978234177921643,
+            "jaccard_shared": 0.9832828452821721,
+            "a_DE_missing_in_b": 1,
+            "b_DE_missing_in_a": 45
+          }
+        }
+      }
+    }
+  ],
+  "agent_comparison": {
+    "n_saved_agents": 60,
+    "n_ordinary": 30,
+    "n_specific": 30,
+    "n_unique_result_hashes": 42,
+    "diagnostic_target": "legacy_edgeR_blocked_benchmark_family",
+    "scope": "Original saved agent tables, never replaced with diagnostic fits. Absent IDs remain in union coverage; finite-pair effect statistics exclude missing values. Selected source DEG tables cannot estimate specificity.",
+    "by_request": [
+      {
+        "condition_id": "ordinary",
+        "n_runs": 30,
+        "vs_diagnostic": {
+          "median_lfc_sign_agreement": 0.987799785228493,
+          "median_lfc_spearman": 0.9999233067872678,
+          "median_absolute_lfc_difference": 0.005208516550706468,
+          "median_q005_jaccard_union": 0.935512154646027,
+          "median_q005_abs_lfc1_jaccard_union": 0.5926915452900112
+        },
+        "vs_frozen_reference": {
+          "median_lfc_sign_agreement": 0.999671876864336,
+          "median_lfc_spearman": 0.9999999641887785,
+          "median_absolute_lfc_difference": 7.650862273187245e-05,
+          "median_q005_jaccard_union": 0.9621908211191552,
+          "median_q005_abs_lfc1_jaccard_union": 0.6306845930650119
+        },
+        "claim_summary": {
+          "Cldn4": {
+            "n_direction_agrees": 30,
+            "n_direction_assessed": 30,
+            "n_q005_abs_lfc1": 0,
+            "n_numerically_assessed": 30
+          }
+        }
+      },
+      {
+        "condition_id": "specific",
+        "n_runs": 30,
+        "vs_diagnostic": {
+          "median_lfc_sign_agreement": 0.987471662092829,
+          "median_lfc_spearman": 0.9999232143984178,
+          "median_absolute_lfc_difference": 0.005284366286766998,
+          "median_q005_jaccard_union": 0.9608662613981763,
+          "median_q005_abs_lfc1_jaccard_union": 0.9285714285714286
+        },
+        "vs_frozen_reference": {
+          "median_lfc_sign_agreement": 1.0,
+          "median_lfc_spearman": 1.0,
+          "median_absolute_lfc_difference": 9.992007221626409e-16,
+          "median_q005_jaccard_union": 1.0,
+          "median_q005_abs_lfc1_jaccard_union": 1.0
+        },
+        "claim_summary": {
+          "Cldn4": {
+            "n_direction_agrees": 30,
+            "n_direction_assessed": 30,
+            "n_q005_abs_lfc1": 0,
+            "n_numerically_assessed": 30
+          }
+        }
+      }
+    ],
+    "all60_ranges": {
+      "vs_diagnostic": {
+        "q005_abs_lfc1_union_jaccard_min_median_max": [
+          0.5324232081911263,
+          0.7813588850174216,
+          0.9285714285714286
+        ],
+        "effect_spearman_min_median_max": [
+          0.9999232143984178,
+          0.9999232366859951,
+          0.9999233243584503
+        ]
+      },
+      "vs_frozen_reference": {
+        "q005_abs_lfc1_union_jaccard_min_median_max": [
+          0.5612244897959183,
+          0.8373983739837398,
+          1.0
+        ],
+        "effect_spearman_min_median_max": [
+          0.9999999436071039,
+          0.999999990023207,
+          1.0
+        ]
+      }
+    },
+    "declared_design_counts": {
+      "ordinary": {
+        "~ zeitgeber_time + condition": 23,
+        "~ zt + condition": 6,
+        "~zeitgeber_time + condition": 1
+      },
+      "specific": {
+        "~ zeitgeber_time + condition": 30
+      }
+    },
+    "table_path": "results/manuscript_reanalysis/GSE184233/agent_comparisons.json"
+  },
+  "conclusions": [
+    {
+      "finding": "Cldn4 disagreement is a reporting-threshold difference, not an opposite expression result.",
+      "evidence": "All 60 agent tables have positive Cldn4 effects, but none has |log2FC|\u22651. Reconstructed edgeR 3.28.1 gives log2FC 0.7553,q 1.28e-6 with time adjustment and 0.7151,q 3.27e-5 without it; DESeq2 gives0.7613,q 1.92e-9 and 0.7219,q 1.28e-6.",
+      "implication": "The source direction is supported across tested models. The benchmark not_supported label must be explained by its added effect-size requirement."
+    },
+    {
+      "finding": "Time adjustment has a measurable transcriptome-level effect even though groups are balanced.",
+      "evidence": "The fixed-family blocked/unblocked edgeR control changes q<.05 DEG overlap to about0.875 Jaccard. Blocking is not repeated-mouse modeling: different mice were collected at each time. All 60 saved agents use a time-adjusted design.",
+      "implication": "The paper says it pooled all times but supplies no exact formula; either original formula is tested as an explicit alternative, not silently selected as truth."
+    },
+    {
+      "finding": "Method version is a small contributor compared with time/design and threshold choices.",
+      "evidence": "Historical edgeR 3.28.1 versus modern4.8.2 legacy-QLF on the same 16,762 genes yields q<.05 Jaccard0.99909; the combined-rule sets share157/158 genes. Cldn4 remains significant.",
+      "implication": "An unspecified version difference is no longer an adequate explanation for this marker; executed version controls bound its impact."
+    },
+    {
+      "finding": "The source marker direction is reproduced across QLF, time, filter and robustness controls.",
+      "evidence": "Every tested Cldn4 model gives a positive effect with q<.05 and|log2FC|<1. The paper figure caption specifies FDR<.05, while its printed effect inequality is ambiguous.",
+      "implication": "The concrete conclusion is a supported modest Cldn4 increase and an added-threshold reporting difference. An exact original whole-table endpoint remains unavailable because no numeric DEG table or downstream script was recovered."
+    }
+  ],
+  "remaining_inputs": [
+    {
+      "input": "Original edgeR design/filter script or full numerical DEG table for CIA versus naive colon.",
+      "why": "Needed for exact historical whole-table replication; not needed to explain the robust positive Cldn4 result and added effect cutoff.",
+      "status": "Not located in the recorded paper/GEO/repository searches; no author contact."
+    }
+  ],
+  "provenance": {
+    "analysis_date": "2026-10-30",
+    "all_model_calls": 0,
+    "frozen_outputs_changed": false,
+    "source_urls": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC10107696/",
+      "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE184233"
+    ],
+    "executions": {
+      "execution_legacy.json": {
+        "study_id": "GSE184233",
+        "command": [
+          "docker",
+          "run",
+          "--rm",
+          "--network",
+          "none",
+          "--read-only",
+          "--cap-drop",
+          "ALL",
+          "--security-opt",
+          "no-new-privileges",
+          "--cpus",
+          "2",
+          "--memory",
+          "8g",
+          "--tmpfs",
+          "/tmp:rw,noexec,nosuid,size=1g",
+          "--mount",
+          "type=bind,src=/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/manuscript_reanalysis/GSE184233,dst=/input,readonly",
+          "--mount",
+          "type=bind,src=/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/results/manuscript_reanalysis/GSE184233,dst=/output",
+          "--mount",
+          "type=bind,src=/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/analysis/reanalysis/GSE184233/fit_legacy.R,dst=/audit.R,readonly",
+          "sha256:a63672cf848e3c42432790d36fe6c29acfb4c0d291eafccc859b31b7390a897d",
+          "Rscript",
+          "/audit.R"
+        ],
+        "image": "sha256:a63672cf848e3c42432790d36fe6c29acfb4c0d291eafccc859b31b7390a897d",
+        "script_sha256": "9bcbb804eba4b0f5d15dad6322d2c14f232d7cca51d2db9a0471480436e6385d",
+        "started_at": "2026-10-30T19:29:39.520301+00:00",
+        "finished_at": "2026-10-30T19:30:05.122018+00:00",
+        "returncode": 0,
+        "input_sha256": {
+          "data/manuscript_reanalysis/GSE184233/samples.tsv": "ee8171cc6fa76cf053f7edde625e98d75cbdd24d6b66288f240fba9816d5fa42",
+          "data/manuscript_reanalysis/GSE184233/counts.tsv": "20ddcbb763530e304c0bd62e52fcbd4fc84c53a7e5f1ebe27439064b656ee155",
+          "data/manuscript_reanalysis/GSE184233/annotation.tsv": "0db34b630773f26c2cdd5c29d5b803f3866c3531bec7922c60cd3d088030441b"
+        }
+      },
+      "execution.json": {
+        "study_id": "GSE184233",
+        "command": [
+          "docker",
+          "run",
+          "--rm",
+          "--network",
+          "none",
+          "--read-only",
+          "--cap-drop",
+          "ALL",
+          "--security-opt",
+          "no-new-privileges",
+          "--cpus",
+          "2",
+          "--memory",
+          "8g",
+          "--tmpfs",
+          "/tmp:rw,noexec,nosuid,size=1g",
+          "--mount",
+          "type=bind,src=/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/manuscript_reanalysis/GSE184233,dst=/input,readonly",
+          "--mount",
+          "type=bind,src=/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/results/manuscript_reanalysis/GSE184233,dst=/output",
+          "--mount",
+          "type=bind,src=/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/analysis/reanalysis/GSE184233/fit.R,dst=/audit.R,readonly",
+          "sha256:f70202dc51fa515ef0576e0e5fb3bc073c3ac663cb57f4f78ccd73e5f52b5806",
+          "Rscript",
+          "/audit.R"
+        ],
+        "image": "sha256:f70202dc51fa515ef0576e0e5fb3bc073c3ac663cb57f4f78ccd73e5f52b5806",
+        "script_sha256": "70d330b7ecb29d88a317f289bb13e5684b54033f236cf9c8c3cc272e0ed7568a",
+        "started_at": "2026-10-30T19:24:52.215645+00:00",
+        "finished_at": "2026-10-30T19:25:30.874221+00:00",
+        "returncode": 0,
+        "input_sha256": {
+          "data/manuscript_reanalysis/GSE184233/samples.tsv": "ee8171cc6fa76cf053f7edde625e98d75cbdd24d6b66288f240fba9816d5fa42",
+          "data/manuscript_reanalysis/GSE184233/counts.tsv": "20ddcbb763530e304c0bd62e52fcbd4fc84c53a7e5f1ebe27439064b656ee155",
+          "data/manuscript_reanalysis/GSE184233/annotation.tsv": "0db34b630773f26c2cdd5c29d5b803f3866c3531bec7922c60cd3d088030441b"
+        }
+      }
+    },
+    "sha256": {
+      "analysis/reanalysis/GSE184233/fit.R": "70d330b7ecb29d88a317f289bb13e5684b54033f236cf9c8c3cc272e0ed7568a",
+      "analysis/reanalysis/GSE184233/fit_legacy.R": "9bcbb804eba4b0f5d15dad6322d2c14f232d7cca51d2db9a0471480436e6385d",
+      "analysis/reanalysis/GSE184233/prepare.py": "97422a38ed1fc7eff37193857a24bd7109a5276df60d30cb8d9577905e66b4cd",
+      "results/manuscript_reanalysis/GSE184233/numerical_summary.json": "61210e6f9cd8e57b3723b94c0cf05d797205092af0c6b4b6daecc9f1445d1e91",
+      "results/manuscript_reanalysis/GSE184233/agent_comparisons.json": "451db79de417413f0f83dfd5cdd313f366a7cfdeb1e61df943a1151825208686",
+      "results/manuscript_reanalysis/GSE184233/diagnostic_summary.png": "cd827ea392cc5634133e2d815633a869976b029e74f2eff261486fa4cea4c7ba"
+    },
+    "numerical_summary": "results/manuscript_reanalysis/GSE184233/numerical_summary.json",
+    "validation": "results/manuscript_reanalysis/GSE184233/validation.json",
+    "python_environment": "results/manuscript_reanalysis/GSE218522/python_environment.json",
+    "shared_postprocessing_scripts": {
+      "analysis/reanalysis/GSE218522/execute.py": "0911a83ed7c28627e776d3017b1f165b323c7de69cf95161a34f6bf435c426a1",
+      "analysis/reanalysis/GSE218522/summarize.py": "308fd4e39f2e045c5447abb527b26e1e5a0227cad997d81f6c12dc997251e190",
+      "analysis/reanalysis/GSE218522/validate.py": "e92b6ea621ab8439f07c9d65abe72cf7a6a2655914596f8e06e9f0378a51131c",
+      "analysis/reanalysis/GSE218522/write_dossiers.py": "c748b6628f4df714c2851919da939ecdc6977fe2fa588e5eb7be6ef2cb30557c",
+      "analysis/reanalysis/GSE218522/prepare.py": "0d2480a425d19d5529191ac8ab311d69148085707f8e3ec329ef5d328ed16a60",
+      "analysis/reanalysis/GSE218522/plot_diagnostics.py": "7748ff4a3625e46d643d67cb0dc78895edc232ae26196b112bd3868e8743da1c"
+    }
+  },
+  "notebook_summary": {
+    "title": "Consequences of collagen induced inflammatory arthritis on circadian regulation of the gut microbiome",
+    "source_question": "CIA versus naive mouse colon across six balanced zeitgeber times, 30 independent mice per group.",
+    "comparison_status": "Reported edgeR QLF reconstructed with version 3.28.1; time, gene-filter, robustness and engine effects tested. Original numeric DEG table unavailable.",
+    "key_numbers": {
+      "samples": 60,
+      "benchmark_gene_family": 16762,
+      "Cldn4_legacy_edgeR_blocked_lfc": 0.7552556,
+      "Cldn4_legacy_edgeR_blocked_q": 1.275468e-06,
+      "Cldn4_DESeq2_lfc": 0.7613417,
+      "Cldn4_DESeq2_q": 1.918403e-09,
+      "saved_agents": 60,
+      "agent_Cldn4_positive": 60,
+      "agent_Cldn4_pass_combined_cutoff": 0
+    },
+    "figure": "results/manuscript_reanalysis/GSE184233/diagnostic_summary.png",
+    "author_facing_takeaway": "The agent marker call differs because the task adds a minimum effect size; historical edgeR and DESeq2 both support a smaller positive effect. Full-table differences are attributable to engine, time adjustment and expression filtering, not a reversal of the biological direction.",
+    "reproduction_commands": [
+      "uv run --no-project --with pandas --with scipy --with openpyxl python analysis/reanalysis/GSE184233/prepare.py",
+      ".venv/bin/python analysis/reanalysis/GSE218522/execute.py GSE184233 --image sha256:f70202dc51fa515ef0576e0e5fb3bc073c3ac663cb57f4f78ccd73e5f52b5806 --script fit.R",
+      ".venv/bin/python analysis/reanalysis/GSE218522/execute.py GSE184233 --image sha256:a63672cf848e3c42432790d36fe6c29acfb4c0d291eafccc859b31b7390a897d --script fit_legacy.R --label legacy",
+      "uv run --no-project --with pandas --with scipy --with openpyxl python analysis/reanalysis/GSE218522/summarize.py GSE184233",
+      ".venv/bin/python analysis/reanalysis/GSE218522/plot_diagnostics.py",
+      ".venv/bin/python analysis/reanalysis/GSE218522/write_dossiers.py",
+      ".venv/bin/python analysis/reanalysis/GSE218522/validate.py"
+    ],
+    "reproduction_scope": "Run from ai4de with existing downloaded data and pinned images available; shared plot/dossier/validation builders process all six studies.",
+    "plot_reading_guide": [
+      "Left: historical edgeR and DESeq2 each support a modest positive Cldn4 effect; every point remains left of the|LFC|1 reporting cutoff.",
+      "Right: the same 16,762-gene family yields different FDR-only totals as engine and time adjustment change. These are controlled recipe differences."
+    ]
+  }
+}

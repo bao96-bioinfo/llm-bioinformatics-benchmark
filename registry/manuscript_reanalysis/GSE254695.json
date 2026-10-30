@@ -1,0 +1,2003 @@
+{
+  "schema_version": 1,
+  "study_id": "GSE254695",
+  "source_dossier": "registry/manuscript_audit/GSE254695.json",
+  "paper": {
+    "title": "EPA Induces an Anti-Inflammatory Transcriptome in T Cells, Implicating a Triglyceride-Independent Pathway in Cardiovascular Risk Reduction",
+    "doi": "10.1016/j.jacbts.2024.09.002",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12013851/",
+    "pmcid": "PMC12013851",
+    "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE254695"
+  },
+  "data_checks": {
+    "source_count_mismatches": 0,
+    "n_raw_features": 61546,
+    "protein_coding_GTF": 19988,
+    "n_samples": 16,
+    "reported_protein_coding": 19991,
+    "reported_EPA_tested": 12938,
+    "filter_checks": [
+      {
+        "minimum_count": 1,
+        "rule": "pooled",
+        "n_genes": 13630,
+        "missing_published_DEGs": []
+      },
+      {
+        "minimum_count": 1,
+        "rule": "both",
+        "n_genes": 13402,
+        "missing_published_DEGs": []
+      },
+      {
+        "minimum_count": 1,
+        "rule": "either",
+        "n_genes": 14094,
+        "missing_published_DEGs": []
+      },
+      {
+        "minimum_count": 2,
+        "rule": "pooled",
+        "n_genes": 13122,
+        "missing_published_DEGs": []
+      },
+      {
+        "minimum_count": 2,
+        "rule": "both",
+        "n_genes": 12935,
+        "missing_published_DEGs": [
+          "ENSG00000012171",
+          "ENSG00000087842"
+        ]
+      },
+      {
+        "minimum_count": 2,
+        "rule": "either",
+        "n_genes": 13533,
+        "missing_published_DEGs": []
+      },
+      {
+        "minimum_count": 10,
+        "rule": "pooled",
+        "n_genes": 11659,
+        "missing_published_DEGs": [
+          "ENSG00000012171",
+          "ENSG00000078401",
+          "ENSG00000085265",
+          "ENSG00000087842",
+          "ENSG00000133048",
+          "ENSG00000138180",
+          "ENSG00000163106",
+          "ENSG00000163823",
+          "ENSG00000169429",
+          "ENSG00000185133",
+          "ENSG00000233822"
+        ]
+      },
+      {
+        "minimum_count": 10,
+        "rule": "both",
+        "n_genes": 11544,
+        "missing_published_DEGs": [
+          "ENSG00000011600",
+          "ENSG00000012171",
+          "ENSG00000078401",
+          "ENSG00000085265",
+          "ENSG00000087842",
+          "ENSG00000100292",
+          "ENSG00000107317",
+          "ENSG00000112742",
+          "ENSG00000116254",
+          "ENSG00000123358",
+          "ENSG00000133048",
+          "ENSG00000138180",
+          "ENSG00000163106",
+          "ENSG00000163823",
+          "ENSG00000169429",
+          "ENSG00000170959",
+          "ENSG00000171786",
+          "ENSG00000179604",
+          "ENSG00000185133",
+          "ENSG00000198502",
+          "ENSG00000233822"
+        ]
+      },
+      {
+        "minimum_count": 10,
+        "rule": "either",
+        "n_genes": 11901,
+        "missing_published_DEGs": [
+          "ENSG00000012171",
+          "ENSG00000085265",
+          "ENSG00000163823"
+        ]
+      }
+    ],
+    "input_sha256": {
+      "data/raw/GSE254695/Homo_sapiens.GRCh38.105.gtf.gz": "a216357b01a2fe31e78c26b1c10e68a8bed84fb5dd1a7f7daa800e1aca5a701e",
+      "data/capability/release-001/cases/GSE254695/specific/input/counts.tsv": "478ebcb6034eb04e8c1e89fe8f4b46b5945c6e615d1fc0384ceb277763376ee2",
+      "data/capability/release-001/cases/GSE254695/specific/input/samples.tsv": "3b0f71bca248c8c1ea69e28388c6595fcda9ff67059bdaf52e11b362effb788f",
+      "data/raw/GSE254695/GSE254695_all_samples.fragments_per_gene.txt.gz": "7d7bdd61adaa78366956b35cc51a148654626522ded01adfff4f6b5918e2e008"
+    },
+    "selection_diagnostics": {
+      "purpose": "Conditional BH check and actual code-design inventory; not a recovered original filtering algorithm.",
+      "conditional_BH_on_complete_published_DEG_list": [
+        {
+          "p_source": "published_rounded_p",
+          "total_family_assumed": 12938,
+          "selected_rows": 1170,
+          "n_remaining_below005": 1170,
+          "median_abs_log10_q_error": 0.0004389596860270295,
+          "CPT1A_q": 3.6743919999999995e-20
+        },
+        {
+          "p_source": "reconstructed_all_coding_p",
+          "total_family_assumed": 12938,
+          "selected_rows": 1170,
+          "n_remaining_below005": 1168,
+          "median_abs_log10_q_error": 0.001640798625427875,
+          "CPT1A_q": 3.673447247158693e-20
+        }
+      ],
+      "assumption": "The selected publication table contains all q<.05 discoveries, and omitted members of the declared12938 family have p values too large to change these discoveries. This does not identify those omitted genes or prove the upstream filter.",
+      "paper_abs_lfc_at_least1": 125,
+      "paper_abs_lfc_below1": 1045,
+      "published_DEGs_allcoding_IF05_missing_q": [
+        "ENSG00000138180",
+        "ENSG00000085265",
+        "ENSG00000078401",
+        "ENSG00000087842",
+        "ENSG00000012171",
+        "ENSG00000171786",
+        "ENSG00000179604",
+        "ENSG00000185133",
+        "ENSG00000116254",
+        "ENSG00000233822",
+        "ENSG00000112742"
+      ],
+      "published_DEGs_allcoding_IF05_not_significant": [
+        "ENSG00000138180",
+        "ENSG00000085265",
+        "ENSG00000078401",
+        "ENSG00000087842",
+        "ENSG00000012171",
+        "ENSG00000171786",
+        "ENSG00000179604",
+        "ENSG00000185133",
+        "ENSG00000116254",
+        "ENSG00000233822",
+        "ENSG00000112742"
+      ],
+      "reconstructed_full_coding_P_median_log10_error": 0.002021775313971963,
+      "reconstructed_full_coding_LFC_median_absolute_error": 0.0002607194112540234
+    }
+  },
+  "code_inspection": {
+    "status": "upstream_pipeline_retrieved_study_DEG_code_not_found",
+    "url": "https://github.com/biowdl/RNA-seq",
+    "ref": "e8c35b6c932f13526bea31994d7b4fc09209e601",
+    "local_paths": [
+      "data/manuscript_audit/GSE254695/code/sample.wdl",
+      "data/manuscript_audit/GSE254695/code/.gitmodules",
+      "data/manuscript_audit/GSE254695/code/RNA-seq.wdl"
+    ],
+    "relevance": "Cited preprocessing release resolved via GitHub tag and Zenodo. Files were read, not executed. Accession search and article/supplement lack a specific downstream analysis archive.",
+    "original_DEG_code_retrieved": false,
+    "executed_external_code": false,
+    "new_work": "Executed reconstruction of reported procedures and isolated factor controls; retrieved upstream author code is not represented as downstream study code.",
+    "originating_DEG_script_executed": false,
+    "local_source_reinspection": [
+      {
+        "path": "data/manuscript_audit/GSE254695/code/sample.wdl",
+        "sha256": "6d7b4b89719a1539ec45eb8e4365a39ab94f784469a292fec674661b2bd04206",
+        "DESeq_name_matches": 0,
+        "bounded_count_generation_excerpts": []
+      },
+      {
+        "path": "data/manuscript_audit/GSE254695/code/.gitmodules",
+        "sha256": "3ad9f3f45d8cd76e999d314a624cc59935de27eac2bfa9b1630fe4c65e606ebd",
+        "DESeq_name_matches": 0,
+        "bounded_count_generation_excerpts": []
+      },
+      {
+        "path": "data/manuscript_audit/GSE254695/code/RNA-seq.wdl",
+        "sha256": "8317944eb7ea182f63c4ca1a112e4ccd0ee9dec962d17c7c7de6aa5a80bf88b5",
+        "DESeq_name_matches": 0,
+        "bounded_count_generation_excerpts": [
+          {
+            "line": 107,
+            "text": "# Create annotation file."
+          },
+          {
+            "line": 109,
+            "text": "call shiny.CreateAnnotation as createAnnotation {"
+          },
+          {
+            "line": 252,
+            "text": "referenceAnnotation = database,"
+          },
+          {
+            "line": 279,
+            "text": "File? dgeAnnotation = createAnnotation.dgeAnnotation"
+          },
+          {
+            "line": 342,
+            "text": "dgeAnnotation: {description: \"Annotation file for DGE analysis.\"}"
+          }
+        ]
+      }
+    ]
+  },
+  "experiments": [
+    {
+      "id": "biotype_and_expression_family",
+      "hypothesis": "Coding restriction and filter timing explain systematic source-effect differences.",
+      "fixed_factors": [
+        "same16 paired samples",
+        "donor+batch+condition",
+        "EPA/EtOH contrast"
+      ],
+      "changed_factors": [
+        "all biotypes versus protein_coding",
+        "count\u226510 benchmark versus\u22651 alternatives",
+        "all coding fitted without manual prefilter"
+      ],
+      "script": "analysis/reanalysis/GSE254695/fit.R",
+      "inputs": [
+        "data/manuscript_reanalysis/GSE254695"
+      ],
+      "environment": "results/manuscript_reanalysis/GSE254695/execution.json",
+      "outputs": [
+        "results/manuscript_reanalysis/GSE254695/benchmark_as_staged.tsv",
+        "results/manuscript_reanalysis/GSE254695/benchmark_genes.tsv",
+        "results/manuscript_reanalysis/GSE254695/coding_benchmark_filter.tsv",
+        "results/manuscript_reanalysis/GSE254695/coding_count1_pooled.tsv",
+        "results/manuscript_reanalysis/GSE254695/coding_count1_both.tsv",
+        "results/manuscript_reanalysis/GSE254695/coding_count2_both.tsv",
+        "results/manuscript_reanalysis/GSE254695/coding_all.tsv"
+      ],
+      "numerical_metrics": {
+        "fit_vs_selected_publication": {
+          "benchmark_as_staged": {
+            "n_output_a": 14746,
+            "n_output_b": 1170,
+            "n_shared": 1159,
+            "n_a_only": 13587,
+            "n_b_only": 11,
+            "n_finite_p_a": 14746,
+            "n_finite_p_b": 1170,
+            "n_finite_effect_pairs": 1159,
+            "lfc_sign_agreement": 1.0,
+            "median_absolute_lfc_difference": 0.007633850023634037,
+            "lfc_spearman": 0.9999982079315171,
+            "p_value": {
+              "n_finite_pairs": 1159,
+              "missing_mask_disagreements": 0,
+              "median_absolute_difference": 6.143962009824602e-05,
+              "max_absolute_difference": 0.00547290365746854,
+              "n_close_rtol1e5_atol1e7_including_equal_missing": 140,
+              "median_absolute_log10_difference": 0.13587386990232186
+            },
+            "adjusted_p_value": {
+              "n_finite_pairs": 1151,
+              "missing_mask_disagreements": 8,
+              "median_absolute_difference": 0.00110774075102063,
+              "max_absolute_difference": 0.0275258822419333,
+              "n_close_rtol1e5_atol1e7_including_equal_missing": 58,
+              "median_absolute_log10_difference": 0.1097628164032336
+            },
+            "q005": {
+              "n_a": 1398,
+              "n_b": 1170,
+              "n_intersection": 1130,
+              "n_union": 1438,
+              "jaccard_union": 0.7858136300417247,
+              "jaccard_shared": 0.9749784296807593,
+              "a_DE_missing_in_b": 268,
+              "b_DE_missing_in_a": 11
+            },
+            "q005_abs_lfc1": {
+              "n_a": 147,
+              "n_b": 125,
+              "n_intersection": 104,
+              "n_union": 168,
+              "jaccard_union": 0.6190476190476191,
+              "jaccard_shared": 0.9122807017543859,
+              "a_DE_missing_in_b": 43,
+              "b_DE_missing_in_a": 11
+            },
+            "q01": {
+              "n_a": 1983,
+              "n_b": 1170,
+              "n_intersection": 1151,
+              "n_union": 2002,
+              "jaccard_union": 0.5749250749250749,
+              "jaccard_shared": 0.9930974978429681,
+              "a_DE_missing_in_b": 832,
+              "b_DE_missing_in_a": 11
+            },
+            "selected_table_limitation": "Publication contains selected DEGs only: union Jaccard here measures retained published-list overlap and cannot estimate specificity or full tested-family agreement."
+          },
+          "benchmark_as_staged_alpha01": {
+            "n_output_a": 14746,
+            "n_output_b": 1170,
+            "n_shared": 1159,
+            "n_a_only": 13587,
+            "n_b_only": 11,
+            "n_finite_p_a": 14746,
+            "n_finite_p_b": 1170,
+            "n_finite_effect_pairs": 1159,
+            "lfc_sign_agreement": 1.0,
+            "median_absolute_lfc_difference": 0.007633850023634037,
+            "lfc_spearman": 0.9999982079315171,
+            "p_value": {
+              "n_finite_pairs": 1159,
+              "missing_mask_disagreements": 0,
+              "median_absolute_difference": 6.143962009824602e-05,
+              "max_absolute_difference": 0.00547290365746854,
+              "n_close_rtol1e5_atol1e7_including_equal_missing": 140,
+              "median_absolute_log10_difference": 0.13587386990232186
+            },
+            "adjusted_p_value": {
+              "n_finite_pairs": 1151,
+              "missing_mask_disagreements": 8,
+              "median_absolute_difference": 0.00110774075102063,
+              "max_absolute_difference": 0.0275258822419333,
+              "n_close_rtol1e5_atol1e7_including_equal_missing": 58,
+              "median_absolute_log10_difference": 0.1097628164032336
+            },
+            "q005": {
+              "n_a": 1398,
+              "n_b": 1170,
+              "n_intersection": 1130,
+              "n_union": 1438,
+              "jaccard_union": 0.7858136300417247,
+              "jaccard_shared": 0.9749784296807593,
+              "a_DE_missing_in_b": 268,
+              "b_DE_missing_in_a": 11
+            },
+            "q005_abs_lfc1": {
+              "n_a": 147,
+              "n_b": 125,
+              "n_intersection": 104,
+              "n_union": 168,
+              "jaccard_union": 0.6190476190476191,
+              "jaccard_shared": 0.9122807017543859,
+              "a_DE_missing_in_b": 43,
+              "b_DE_missing_in_a": 11
+            },
+            "q01": {
+              "n_a": 1983,
+              "n_b": 1170,
+              "n_intersection": 1151,
+              "n_union": 2002,
+              "jaccard_union": 0.5749250749250749,
+              "jaccard_shared": 0.9930974978429681,
+              "a_DE_missing_in_b": 832,
+              "b_DE_missing_in_a": 11
+            }
+          },
+          "benchmark_genes": {
+            "n_output_a": 14741,
+            "n_output_b": 1170,
+            "n_shared": 1159,
+            "n_a_only": 13582,
+            "n_b_only": 11,
+            "n_finite_p_a": 14741,
+            "n_finite_p_b": 1170,
+            "n_finite_effect_pairs": 1159,
+            "lfc_sign_agreement": 1.0,
+            "median_absolute_lfc_difference": 0.0076242923038389865,
+            "lfc_spearman": 0.9999982079315171,
+            "p_value": {
+              "n_finite_pairs": 1159,
+              "missing_mask_disagreements": 0,
+              "median_absolute_difference": 6.1798165708523e-05,
+              "max_absolute_difference": 0.00548921388575671,
+              "n_close_rtol1e5_atol1e7_including_equal_missing": 139,
+              "median_absolute_log10_difference": 0.13609250274581663
+            },
+            "adjusted_p_value": {
+              "n_finite_pairs": 1151,
+              "missing_mask_disagreements": 8,
+              "median_absolute_difference": 0.0011192933830875907,
+              "max_absolute_difference": 0.027629440073820892,
+              "n_close_rtol1e5_atol1e7_including_equal_missing": 59,
+              "median_absolute_log10_difference": 0.10978147960995122
+            },
+            "q005": {
+              "n_a": 1396,
+              "n_b": 1170,
+              "n_intersection": 1130,
+              "n_union": 1436,
+              "jaccard_union": 0.786908077994429,
+              "jaccard_shared": 0.9749784296807593,
+              "a_DE_missing_in_b": 266,
+              "b_DE_missing_in_a": 11
+            },
+            "q005_abs_lfc1": {
+              "n_a": 147,
+              "n_b": 125,
+              "n_intersection": 104,
+              "n_union": 168,
+              "jaccard_union": 0.6190476190476191,
+              "jaccard_shared": 0.9122807017543859,
+              "a_DE_missing_in_b": 43,
+              "b_DE_missing_in_a": 11
+            },
+            "q01": {
+              "n_a": 1982,
+              "n_b": 1170,
+              "n_intersection": 1151,
+              "n_union": 2001,
+              "jaccard_union": 0.5752123938030984,
+              "jaccard_shared": 0.9930974978429681,
+              "a_DE_missing_in_b": 831,
+              "b_DE_missing_in_a": 11
+            },
+            "selected_table_limitation": "Publication contains selected DEGs only: union Jaccard here measures retained published-list overlap and cannot estimate specificity or full tested-family agreement."
+          },
+          "benchmark_genes_alpha01": {
+            "n_output_a": 14741,
+            "n_output_b": 1170,
+            "n_shared": 1159,
+            "n_a_only": 13582,
+            "n_b_only": 11,
+            "n_finite_p_a": 14741,
+            "n_finite_p_b": 1170,
+            "n_finite_effect_pairs": 1159,
+            "lfc_sign_agreement": 1.0,
+            "median_absolute_lfc_difference": 0.0076242923038389865,
+            "lfc_spearman": 0.9999982079315171,
+            "p_value": {
+              "n_finite_pairs": 1159,
+              "missing_mask_disagreements": 0,
+              "median_absolute_difference": 6.1798165708523e-05,
+              "max_absolute_difference": 0.00548921388575671,
+              "n_close_rtol1e5_atol1e7_including_equal_missing": 139,
+              "median_absolute_log10_difference": 0.13609250274581663
+            },
+            "adjusted_p_value": {
+              "n_finite_pairs": 1151,
+              "missing_mask_disagreements": 8,
+              "median_absolute_difference": 0.0011192933830875907,
+              "max_absolute_difference": 0.027629440073820892,
+              "n_close_rtol1e5_atol1e7_including_equal_missing": 59,
+              "median_absolute_log10_difference": 0.10978147960995122
+            },
+            "q005": {
+              "n_a": 1396,
+              "n_b": 1170,
+              "n_intersection": 1130,
+              "n_union": 1436,
+              "jaccard_union": 0.786908077994429,
+              "jaccard_shared": 0.9749784296807593,
+              "a_DE_missing_in_b": 266,
+              "b_DE_missing_in_a": 11
+            },
+            "q005_abs_lfc1": {
+              "n_a": 147,
+              "n_b": 125,
+              "n_intersection": 104,
+              "n_union": 168,
+              "jaccard_union": 0.6190476190476191,
+              "jaccard_shared": 0.9122807017543859,
+              "a_DE_missing_in_b": 43,
+              "b_DE_missing_in_a": 11
+            },
+            "q01": {
+              "n_a": 1982,
+              "n_b": 1170,
+              "n_intersection": 1151,
+              "n_union": 2001,
+              "jaccard_union": 0.5752123938030984,
+              "jaccard_shared": 0.9930974978429681,
+              "a_DE_missing_in_b": 831,
+              "b_DE_missing_in_a": 11
+            }
+          },
+          "coding_all": {
+            "n_output_a": 19988,
+            "n_output_b": 1170,
+            "n_shared": 1170,
+            "n_a_only": 18818,
+            "n_b_only": 0,
+            "n_finite_p_a": 17466,
+            "n_finite_p_b": 1170,
+            "n_finite_effect_pairs": 1170,
+            "lfc_sign_agreement": 1.0,
+            "median_absolute_lfc_difference": 0.0002607194112540234,
+            "lfc_spearman": 0.9999984715385933,
+            "p_value": {
+              "n_finite_pairs": 1170,
+              "missing_mask_disagreements": 0,
+              "median_absolute_difference": 1.0376655430025016e-06,
+              "max_absolute_difference": 0.00019854136404460002,
+              "n_close_rtol1e5_atol1e7_including_equal_missing": 338,
+              "median_absolute_log10_difference": 0.002021775313971963
+            },
+            "adjusted_p_value": {
+              "n_finite_pairs": 1159,
+              "missing_mask_disagreements": 11,
+              "median_absolute_difference": 0.00082469025845256,
+              "max_absolute_difference": 0.0056636999319290005,
+              "n_close_rtol1e5_atol1e7_including_equal_missing": 68,
+              "median_absolute_log10_difference": 0.05147792856824007
+            },
+            "q005": {
+              "n_a": 1216,
+              "n_b": 1170,
+              "n_intersection": 1159,
+              "n_union": 1227,
+              "jaccard_union": 0.9445802770986145,
+              "jaccard_shared": 0.9905982905982906,
+              "a_DE_missing_in_b": 57,
+              "b_DE_missing_in_a": 0
+            },
+            "q005_abs_lfc1": {
+              "n_a": 115,
+              "n_b": 125,
+              "n_intersection": 114,
+              "n_union": 126,
+              "jaccard_union": 0.9047619047619048,
+              "jaccard_shared": 0.912,
+              "a_DE_missing_in_b": 1,
+              "b_DE_missing_in_a": 0
+            },
+            "q01": {
+              "n_a": 1679,
+              "n_b": 1170,
+              "n_intersection": 1159,
+              "n_union": 1690,
+              "jaccard_union": 0.6857988165680473,
+              "jaccard_shared": 0.9905982905982906,
+              "a_DE_missing_in_b": 520,
+              "b_DE_missing_in_a": 0
+            },
+            "selected_table_limitation": "Publication contains selected DEGs only: union Jaccard here measures retained published-list overlap and cannot estimate specificity or full tested-family agreement."
+          },
+          "coding_all_alpha01": {
+            "n_output_a": 19988,
+            "n_output_b": 1170,
+            "n_shared": 1170,
+            "n_a_only": 18818,
+            "n_b_only": 0,
+            "n_finite_p_a": 17466,
+            "n_finite_p_b": 1170,
+            "n_finite_effect_pairs": 1170,
+            "lfc_sign_agreement": 1.0,
+            "median_absolute_lfc_difference": 0.0002607194112540234,
+            "lfc_spearman": 0.9999984715385933,
+            "p_value": {
+              "n_finite_pairs": 1170,
+              "missing_mask_disagreements": 0,
+              "median_absolute_difference": 1.0376655430025016e-06,
+              "max_absolute_difference": 0.00019854136404460002,
+              "n_close_rtol1e5_atol1e7_including_equal_missing": 338,
+              "median_absolute_log10_difference": 0.002021775313971963
+            },
+            "adjusted_p_value": {
+              "n_finite_pairs": 1170,
+              "missing_mask_disagreements": 0,
+              "median_absolute_difference": 0.00047436507310023987,
+              "max_absolute_difference": 0.004099321377493199,
+              "n_close_rtol1e5_atol1e7_including_equal_missing": 78,
+              "median_absolute_log10_difference": 0.029082703514494712
+            },
+            "q005": {
+              "n_a": 1207,
+              "n_b": 1170,
+              "n_intersection": 1170,
+              "n_union": 1207,
+              "jaccard_union": 0.9693454846727423,
+              "jaccard_shared": 1.0,
+              "a_DE_missing_in_b": 37,
+              "b_DE_missing_in_a": 0
+            },
+            "q005_abs_lfc1": {
+              "n_a": 131,
+              "n_b": 125,
+              "n_intersection": 125,
+              "n_union": 131,
+              "jaccard_union": 0.9541984732824428,
+              "jaccard_shared": 1.0,
+              "a_DE_missing_in_b": 6,
+              "b_DE_missing_in_a": 0
+            },
+            "q01": {
+              "n_a": 1674,
+              "n_b": 1170,
+              "n_intersection": 1170,
+              "n_union": 1674,
+              "jaccard_union": 0.6989247311827957,
+              "jaccard_shared": 1.0,
+              "a_DE_missing_in_b": 504,
+              "b_DE_missing_in_a": 0
+            }
+          },
+          "coding_benchmark_filter": {
+            "n_output_a": 11659,
+            "n_output_b": 1170,
+            "n_shared": 1159,
+            "n_a_only": 10500,
+            "n_b_only": 11,
+            "n_finite_p_a": 11659,
+            "n_finite_p_b": 1170,
+            "n_finite_effect_pairs": 1159,
+            "lfc_sign_agreement": 1.0,
+            "median_absolute_lfc_difference": 0.0006661622586210114,
+            "lfc_spearman": 0.9999983158410916,
+            "p_value": {
+              "n_finite_pairs": 1159,
+              "missing_mask_disagreements": 0,
+              "median_absolute_difference": 3.316695560764998e-05,
+              "max_absolute_difference": 0.0012034185279910796,
+              "n_close_rtol1e5_atol1e7_including_equal_missing": 163,
+              "median_absolute_log10_difference": 0.07537417929092038
+            },
+            "adjusted_p_value": {
+              "n_finite_pairs": 1159,
+              "missing_mask_disagreements": 0,
+              "median_absolute_difference": 0.0007107443894157099,
+              "max_absolute_difference": 0.014455875453401996,
+              "n_close_rtol1e5_atol1e7_including_equal_missing": 63,
+              "median_absolute_log10_difference": 0.07610772165504875
+            },
+            "q005": {
+              "n_a": 1263,
+              "n_b": 1170,
+              "n_intersection": 1159,
+              "n_union": 1274,
+              "jaccard_union": 0.9097331240188383,
+              "jaccard_shared": 1.0,
+              "a_DE_missing_in_b": 104,
+              "b_DE_missing_in_a": 11
+            },
+            "q005_abs_lfc1": {
+              "n_a": 123,
+              "n_b": 125,
+              "n_intersection": 114,
+              "n_union": 134,
+              "jaccard_union": 0.8507462686567164,
+              "jaccard_shared": 1.0,
+              "a_DE_missing_in_b": 9,
+              "b_DE_missing_in_a": 11
+            },
+            "q01": {
+              "n_a": 1746,
+              "n_b": 1170,
+              "n_intersection": 1159,
+              "n_union": 1757,
+              "jaccard_union": 0.659647125782584,
+              "jaccard_shared": 1.0,
+              "a_DE_missing_in_b": 587,
+              "b_DE_missing_in_a": 11
+            },
+            "selected_table_limitation": "Publication contains selected DEGs only: union Jaccard here measures retained published-list overlap and cannot estimate specificity or full tested-family agreement."
+          },
+          "coding_benchmark_filter_alpha01": {
+            "n_output_a": 11659,
+            "n_output_b": 1170,
+            "n_shared": 1159,
+            "n_a_only": 10500,
+            "n_b_only": 11,
+            "n_finite_p_a": 11659,
+            "n_finite_p_b": 1170,
+            "n_finite_effect_pairs": 1159,
+            "lfc_sign_agreement": 1.0,
+            "median_absolute_lfc_difference": 0.0006661622586210114,
+            "lfc_spearman": 0.9999983158410916,
+            "p_value": {
+              "n_finite_pairs": 1159,
+              "missing_mask_disagreements": 0,
+              "median_absolute_difference": 3.316695560764998e-05,
+              "max_absolute_difference": 0.0012034185279910796,
+              "n_close_rtol1e5_atol1e7_including_equal_missing": 163,
+              "median_absolute_log10_difference": 0.07537417929092038
+            },
+            "adjusted_p_value": {
+              "n_finite_pairs": 1159,
+              "missing_mask_disagreements": 0,
+              "median_absolute_difference": 0.0007107443894157099,
+              "max_absolute_difference": 0.014455875453401996,
+              "n_close_rtol1e5_atol1e7_including_equal_missing": 63,
+              "median_absolute_log10_difference": 0.07610772165504875
+            },
+            "q005": {
+              "n_a": 1263,
+              "n_b": 1170,
+              "n_intersection": 1159,
+              "n_union": 1274,
+              "jaccard_union": 0.9097331240188383,
+              "jaccard_shared": 1.0,
+              "a_DE_missing_in_b": 104,
+              "b_DE_missing_in_a": 11
+            },
+            "q005_abs_lfc1": {
+              "n_a": 123,
+              "n_b": 125,
+              "n_intersection": 114,
+              "n_union": 134,
+              "jaccard_union": 0.8507462686567164,
+              "jaccard_shared": 1.0,
+              "a_DE_missing_in_b": 9,
+              "b_DE_missing_in_a": 11
+            },
+            "q01": {
+              "n_a": 1746,
+              "n_b": 1170,
+              "n_intersection": 1159,
+              "n_union": 1757,
+              "jaccard_union": 0.659647125782584,
+              "jaccard_shared": 1.0,
+              "a_DE_missing_in_b": 587,
+              "b_DE_missing_in_a": 11
+            }
+          },
+          "coding_count1_both": {
+            "n_output_a": 13402,
+            "n_output_b": 1170,
+            "n_shared": 1170,
+            "n_a_only": 12232,
+            "n_b_only": 0,
+            "n_finite_p_a": 13402,
+            "n_finite_p_b": 1170,
+            "n_finite_effect_pairs": 1170,
+            "lfc_sign_agreement": 1.0,
+            "median_absolute_lfc_difference": 0.00029310498958998177,
+            "lfc_spearman": 0.9999982617496124,
+            "p_value": {
+              "n_finite_pairs": 1170,
+              "missing_mask_disagreements": 0,
+              "median_absolute_difference": 4.154713321151052e-05,
+              "max_absolute_difference": 0.0012457530646021201,
+              "n_close_rtol1e5_atol1e7_including_equal_missing": 156,
+              "median_absolute_log10_difference": 0.09218157073135869
+            },
+            "adjusted_p_value": {
+              "n_finite_pairs": 1170,
+              "missing_mask_disagreements": 0,
+              "median_absolute_difference": 0.0006843955677660505,
+              "max_absolute_difference": 0.012703229556537,
+              "n_close_rtol1e5_atol1e7_including_equal_missing": 62,
+              "median_absolute_log10_difference": 0.07863605233959137
+            },
+            "q005": {
+              "n_a": 1262,
+              "n_b": 1170,
+              "n_intersection": 1168,
+              "n_union": 1264,
+              "jaccard_union": 0.9240506329113924,
+              "jaccard_shared": 0.9982905982905983,
+              "a_DE_missing_in_b": 94,
+              "b_DE_missing_in_a": 0
+            },
+            "q005_abs_lfc1": {
+              "n_a": 137,
+              "n_b": 125,
+              "n_intersection": 125,
+              "n_union": 137,
+              "jaccard_union": 0.9124087591240876,
+              "jaccard_shared": 1.0,
+              "a_DE_missing_in_b": 12,
+              "b_DE_missing_in_a": 0
+            },
+            "q01": {
+              "n_a": 1726,
+              "n_b": 1170,
+              "n_intersection": 1170,
+              "n_union": 1726,
+              "jaccard_union": 0.6778679026651216,
+              "jaccard_shared": 1.0,
+              "a_DE_missing_in_b": 556,
+              "b_DE_missing_in_a": 0
+            },
+            "selected_table_limitation": "Publication contains selected DEGs only: union Jaccard here measures retained published-list overlap and cannot estimate specificity or full tested-family agreement."
+          },
+          "coding_count1_both_alpha01": {
+            "n_output_a": 13402,
+            "n_output_b": 1170,
+            "n_shared": 1170,
+            "n_a_only": 12232,
+            "n_b_only": 0,
+            "n_finite_p_a": 13402,
+            "n_finite_p_b": 1170,
+            "n_finite_effect_pairs": 1170,
+            "lfc_sign_agreement": 1.0,
+            "median_absolute_lfc_difference": 0.00029310498958998177,
+            "lfc_spearman": 0.9999982617496124,
+            "p_value": {
+              "n_finite_pairs": 1170,
+              "missing_mask_disagreements": 0,
+              "median_absolute_difference": 4.154713321151052e-05,
+              "max_absolute_difference": 0.0012457530646021201,
+              "n_close_rtol1e5_atol1e7_including_equal_missing": 156,
+              "median_absolute_log10_difference": 0.09218157073135869
+            },
+            "adjusted_p_value": {
+              "n_finite_pairs": 1164,
+              "missing_mask_disagreements": 6,
+              "median_absolute_difference": 0.0007239865502237488,
+              "max_absolute_difference": 0.0139189879911496,
+              "n_close_rtol1e5_atol1e7_including_equal_missing": 61,
+              "median_absolute_log10_difference": 0.08703262061448735
+            },
+            "q005": {
+              "n_a": 1269,
+              "n_b": 1170,
+              "n_intersection": 1164,
+              "n_union": 1275,
+              "jaccard_union": 0.9129411764705883,
+              "jaccard_shared": 0.9948717948717949,
+              "a_DE_missing_in_b": 105,
+              "b_DE_missing_in_a": 0
+            },
+            "q005_abs_lfc1": {
+              "n_a": 128,
+              "n_b": 125,
+              "n_intersection": 119,
+              "n_union": 134,
+              "jaccard_union": 0.8880597014925373,
+              "jaccard_shared": 0.952,
+              "a_DE_missing_in_b": 9,
+              "b_DE_missing_in_a": 0
+            },
+            "q01": {
+              "n_a": 1737,
+              "n_b": 1170,
+              "n_intersection": 1164,
+              "n_union": 1743,
+              "jaccard_union": 0.6678141135972461,
+              "jaccard_shared": 0.9948717948717949,
+              "a_DE_missing_in_b": 573,
+              "b_DE_missing_in_a": 0
+            }
+          },
+          "coding_count1_pooled": {
+            "n_output_a": 13630,
+            "n_output_b": 1170,
+            "n_shared": 1170,
+            "n_a_only": 12460,
+            "n_b_only": 0,
+            "n_finite_p_a": 13630,
+            "n_finite_p_b": 1170,
+            "n_finite_effect_pairs": 1170,
+            "lfc_sign_agreement": 1.0,
+            "median_absolute_lfc_difference": 0.00029250423306598217,
+            "lfc_spearman": 0.9999983329280167,
+            "p_value": {
+              "n_finite_pairs": 1170,
+              "missing_mask_disagreements": 0,
+              "median_absolute_difference": 3.546368738785644e-05,
+              "max_absolute_difference": 0.0010552400379833901,
+              "n_close_rtol1e5_atol1e7_including_equal_missing": 155,
+              "median_absolute_log10_difference": 0.08408963344788267
+            },
+            "adjusted_p_value": {
+              "n_finite_pairs": 1169,
+              "missing_mask_disagreements": 1,
+              "median_absolute_difference": 0.0006243689939410401,
+              "max_absolute_difference": 0.012213586188515,
+              "n_close_rtol1e5_atol1e7_including_equal_missing": 64,
+              "median_absolute_log10_difference": 0.07453190130172138
+            },
+            "q005": {
+              "n_a": 1259,
+              "n_b": 1170,
+              "n_intersection": 1168,
+              "n_union": 1261,
+              "jaccard_union": 0.9262490087232356,
+              "jaccard_shared": 0.9982905982905983,
+              "a_DE_missing_in_b": 91,
+              "b_DE_missing_in_a": 0
+            },
+            "q005_abs_lfc1": {
+              "n_a": 135,
+              "n_b": 125,
+              "n_intersection": 124,
+              "n_union": 136,
+              "jaccard_union": 0.9117647058823529,
+              "jaccard_shared": 0.992,
+              "a_DE_missing_in_b": 11,
+              "b_DE_missing_in_a": 0
+            },
+            "q01": {
+              "n_a": 1719,
+              "n_b": 1170,
+              "n_intersection": 1169,
+              "n_union": 1720,
+              "jaccard_union": 0.6796511627906977,
+              "jaccard_shared": 0.9991452991452991,
+              "a_DE_missing_in_b": 550,
+              "b_DE_missing_in_a": 0
+            },
+            "selected_table_limitation": "Publication contains selected DEGs only: union Jaccard here measures retained published-list overlap and cannot estimate specificity or full tested-family agreement."
+          },
+          "coding_count1_pooled_alpha01": {
+            "n_output_a": 13630,
+            "n_output_b": 1170,
+            "n_shared": 1170,
+            "n_a_only": 12460,
+            "n_b_only": 0,
+            "n_finite_p_a": 13630,
+            "n_finite_p_b": 1170,
+            "n_finite_effect_pairs": 1170,
+            "lfc_sign_agreement": 1.0,
+            "median_absolute_lfc_difference": 0.00029250423306598217,
+            "lfc_spearman": 0.9999983329280167,
+            "p_value": {
+              "n_finite_pairs": 1170,
+              "missing_mask_disagreements": 0,
+              "median_absolute_difference": 3.546368738785644e-05,
+              "max_absolute_difference": 0.0010552400379833901,
+              "n_close_rtol1e5_atol1e7_including_equal_missing": 155,
+              "median_absolute_log10_difference": 0.08408963344788267
+            },
+            "adjusted_p_value": {
+              "n_finite_pairs": 1167,
+              "missing_mask_disagreements": 3,
+              "median_absolute_difference": 0.0006658657685050303,
+              "max_absolute_difference": 0.012933715848943601,
+              "n_close_rtol1e5_atol1e7_including_equal_missing": 61,
+              "median_absolute_log10_difference": 0.0791595926559232
+            },
+            "q005": {
+              "n_a": 1266,
+              "n_b": 1170,
+              "n_intersection": 1167,
+              "n_union": 1269,
+              "jaccard_union": 0.9196217494089834,
+              "jaccard_shared": 0.9974358974358974,
+              "a_DE_missing_in_b": 99,
+              "b_DE_missing_in_a": 0
+            },
+            "q005_abs_lfc1": {
+              "n_a": 133,
+              "n_b": 125,
+              "n_intersection": 122,
+              "n_union": 136,
+              "jaccard_union": 0.8970588235294118,
+              "jaccard_shared": 0.976,
+              "a_DE_missing_in_b": 11,
+              "b_DE_missing_in_a": 0
+            },
+            "q01": {
+              "n_a": 1735,
+              "n_b": 1170,
+              "n_intersection": 1167,
+              "n_union": 1738,
+              "jaccard_union": 0.6714614499424626,
+              "jaccard_shared": 0.9974358974358974,
+              "a_DE_missing_in_b": 568,
+              "b_DE_missing_in_a": 0
+            }
+          },
+          "coding_count2_both": {
+            "n_output_a": 12935,
+            "n_output_b": 1170,
+            "n_shared": 1168,
+            "n_a_only": 11767,
+            "n_b_only": 2,
+            "n_finite_p_a": 12935,
+            "n_finite_p_b": 1170,
+            "n_finite_effect_pairs": 1168,
+            "lfc_sign_agreement": 1.0,
+            "median_absolute_lfc_difference": 0.0002911796744139994,
+            "lfc_spearman": 0.9999982339773873,
+            "p_value": {
+              "n_finite_pairs": 1168,
+              "missing_mask_disagreements": 0,
+              "median_absolute_difference": 4.368172904298499e-05,
+              "max_absolute_difference": 0.0014501272845042698,
+              "n_close_rtol1e5_atol1e7_including_equal_missing": 156,
+              "median_absolute_log10_difference": 0.09862441550400769
+            },
+            "adjusted_p_value": {
+              "n_finite_pairs": 1168,
+              "missing_mask_disagreements": 0,
+              "median_absolute_difference": 0.00072289974167237,
+              "max_absolute_difference": 0.012786942870564297,
+              "n_close_rtol1e5_atol1e7_including_equal_missing": 60,
+              "median_absolute_log10_difference": 0.08142349118297043
+            },
+            "q005": {
+              "n_a": 1255,
+              "n_b": 1170,
+              "n_intersection": 1165,
+              "n_union": 1260,
+              "jaccard_union": 0.9246031746031746,
+              "jaccard_shared": 0.997431506849315,
+              "a_DE_missing_in_b": 90,
+              "b_DE_missing_in_a": 2
+            },
+            "q005_abs_lfc1": {
+              "n_a": 136,
+              "n_b": 125,
+              "n_intersection": 123,
+              "n_union": 138,
+              "jaccard_union": 0.8913043478260869,
+              "jaccard_shared": 1.0,
+              "a_DE_missing_in_b": 13,
+              "b_DE_missing_in_a": 2
+            },
+            "q01": {
+              "n_a": 1719,
+              "n_b": 1170,
+              "n_intersection": 1168,
+              "n_union": 1721,
+              "jaccard_union": 0.6786751888436955,
+              "jaccard_shared": 1.0,
+              "a_DE_missing_in_b": 551,
+              "b_DE_missing_in_a": 2
+            },
+            "selected_table_limitation": "Publication contains selected DEGs only: union Jaccard here measures retained published-list overlap and cannot estimate specificity or full tested-family agreement."
+          },
+          "coding_count2_both_alpha01": {
+            "n_output_a": 12935,
+            "n_output_b": 1170,
+            "n_shared": 1168,
+            "n_a_only": 11767,
+            "n_b_only": 2,
+            "n_finite_p_a": 12935,
+            "n_finite_p_b": 1170,
+            "n_finite_effect_pairs": 1168,
+            "lfc_sign_agreement": 1.0,
+            "median_absolute_lfc_difference": 0.0002911796744139994,
+            "lfc_spearman": 0.9999982339773873,
+            "p_value": {
+              "n_finite_pairs": 1168,
+              "missing_mask_disagreements": 0,
+              "median_absolute_difference": 4.368172904298499e-05,
+              "max_absolute_difference": 0.0014501272845042698,
+              "n_close_rtol1e5_atol1e7_including_equal_missing": 156,
+              "median_absolute_log10_difference": 0.09862441550400769
+            },
+            "adjusted_p_value": {
+              "n_finite_pairs": 1165,
+              "missing_mask_disagreements": 3,
+              "median_absolute_difference": 0.00080416637995021,
+              "max_absolute_difference": 0.014011547212237498,
+              "n_close_rtol1e5_atol1e7_including_equal_missing": 60,
+              "median_absolute_log10_difference": 0.08621680452594926
+            },
+            "q005": {
+              "n_a": 1265,
+              "n_b": 1170,
+              "n_intersection": 1164,
+              "n_union": 1271,
+              "jaccard_union": 0.9158143194335169,
+              "jaccard_shared": 0.9965753424657534,
+              "a_DE_missing_in_b": 101,
+              "b_DE_missing_in_a": 2
+            },
+            "q005_abs_lfc1": {
+              "n_a": 130,
+              "n_b": 125,
+              "n_intersection": 120,
+              "n_union": 135,
+              "jaccard_union": 0.8888888888888888,
+              "jaccard_shared": 0.975609756097561,
+              "a_DE_missing_in_b": 10,
+              "b_DE_missing_in_a": 2
+            },
+            "q01": {
+              "n_a": 1733,
+              "n_b": 1170,
+              "n_intersection": 1165,
+              "n_union": 1738,
+              "jaccard_union": 0.6703107019562716,
+              "jaccard_shared": 0.997431506849315,
+              "a_DE_missing_in_b": 568,
+              "b_DE_missing_in_a": 2
+            }
+          },
+          "coding_count2_both_donor_only": {
+            "n_output_a": 12935,
+            "n_output_b": 1170,
+            "n_shared": 1168,
+            "n_a_only": 11767,
+            "n_b_only": 2,
+            "n_finite_p_a": 12935,
+            "n_finite_p_b": 1170,
+            "n_finite_effect_pairs": 1168,
+            "lfc_sign_agreement": 1.0,
+            "median_absolute_lfc_difference": 0.05722878577094748,
+            "lfc_spearman": 0.9764181110819854,
+            "p_value": {
+              "n_finite_pairs": 1168,
+              "missing_mask_disagreements": 0,
+              "median_absolute_difference": 0.00042787289258662634,
+              "max_absolute_difference": 0.506790482388576,
+              "n_close_rtol1e5_atol1e7_including_equal_missing": 101,
+              "median_absolute_log10_difference": 0.7073403428813889
+            },
+            "adjusted_p_value": {
+              "n_finite_pairs": 1168,
+              "missing_mask_disagreements": 0,
+              "median_absolute_difference": 0.006845687260597833,
+              "max_absolute_difference": 0.704114035747267,
+              "n_close_rtol1e5_atol1e7_including_equal_missing": 42,
+              "median_absolute_log10_difference": 0.5820533153921323
+            },
+            "q005": {
+              "n_a": 1506,
+              "n_b": 1170,
+              "n_intersection": 994,
+              "n_union": 1682,
+              "jaccard_union": 0.5909631391200951,
+              "jaccard_shared": 0.851027397260274,
+              "a_DE_missing_in_b": 512,
+              "b_DE_missing_in_a": 2
+            },
+            "q005_abs_lfc1": {
+              "n_a": 191,
+              "n_b": 125,
+              "n_intersection": 115,
+              "n_union": 201,
+              "jaccard_union": 0.572139303482587,
+              "jaccard_shared": 0.8098591549295775,
+              "a_DE_missing_in_b": 57,
+              "b_DE_missing_in_a": 2
+            },
+            "q01": {
+              "n_a": 2127,
+              "n_b": 1170,
+              "n_intersection": 1063,
+              "n_union": 2234,
+              "jaccard_union": 0.4758281110116383,
+              "jaccard_shared": 0.9101027397260274,
+              "a_DE_missing_in_b": 1064,
+              "b_DE_missing_in_a": 2
+            },
+            "selected_table_limitation": "Publication contains selected DEGs only: union Jaccard here measures retained published-list overlap and cannot estimate specificity or full tested-family agreement."
+          },
+          "coding_count2_both_donor_only_alpha01": {
+            "n_output_a": 12935,
+            "n_output_b": 1170,
+            "n_shared": 1168,
+            "n_a_only": 11767,
+            "n_b_only": 2,
+            "n_finite_p_a": 12935,
+            "n_finite_p_b": 1170,
+            "n_finite_effect_pairs": 1168,
+            "lfc_sign_agreement": 1.0,
+            "median_absolute_lfc_difference": 0.05722878577094748,
+            "lfc_spearman": 0.9764181110819854,
+            "p_value": {
+              "n_finite_pairs": 1168,
+              "missing_mask_disagreements": 0,
+              "median_absolute_difference": 0.00042787289258662634,
+              "max_absolute_difference": 0.506790482388576,
+              "n_close_rtol1e5_atol1e7_including_equal_missing": 101,
+              "median_absolute_log10_difference": 0.7073403428813889
+            },
+            "adjusted_p_value": {
+              "n_finite_pairs": 1168,
+              "missing_mask_disagreements": 0,
+              "median_absolute_difference": 0.006768386938587435,
+              "max_absolute_difference": 0.71088422942109,
+              "n_close_rtol1e5_atol1e7_including_equal_missing": 42,
+              "median_absolute_log10_difference": 0.5735297384749876
+            },
+            "q005": {
+              "n_a": 1476,
+              "n_b": 1170,
+              "n_intersection": 988,
+              "n_union": 1658,
+              "jaccard_union": 0.5958986731001207,
+              "jaccard_shared": 0.8458904109589042,
+              "a_DE_missing_in_b": 488,
+              "b_DE_missing_in_a": 2
+            },
+            "q005_abs_lfc1": {
+              "n_a": 190,
+              "n_b": 125,
+              "n_intersection": 115,
+              "n_union": 200,
+              "jaccard_union": 0.575,
+              "jaccard_shared": 0.8098591549295775,
+              "a_DE_missing_in_b": 56,
+              "b_DE_missing_in_a": 2
+            },
+            "q01": {
+              "n_a": 2109,
+              "n_b": 1170,
+              "n_intersection": 1063,
+              "n_union": 2216,
+              "jaccard_union": 0.4796931407942238,
+              "jaccard_shared": 0.9101027397260274,
+              "a_DE_missing_in_b": 1046,
+              "b_DE_missing_in_a": 2
+            }
+          },
+          "coding_count2_both_without_donor52": {
+            "n_output_a": 12935,
+            "n_output_b": 1170,
+            "n_shared": 1168,
+            "n_a_only": 11767,
+            "n_b_only": 2,
+            "n_finite_p_a": 12935,
+            "n_finite_p_b": 1170,
+            "n_finite_effect_pairs": 1168,
+            "lfc_sign_agreement": 1.0,
+            "median_absolute_lfc_difference": 0.0007424795588560074,
+            "lfc_spearman": 0.999997661619996,
+            "p_value": {
+              "n_finite_pairs": 1168,
+              "missing_mask_disagreements": 0,
+              "median_absolute_difference": 6.856622478763202e-05,
+              "max_absolute_difference": 0.0025003909320076797,
+              "n_close_rtol1e5_atol1e7_including_equal_missing": 140,
+              "median_absolute_log10_difference": 0.15089397674010585
+            },
+            "adjusted_p_value": {
+              "n_finite_pairs": 1167,
+              "missing_mask_disagreements": 1,
+              "median_absolute_difference": 0.00125382716269109,
+              "max_absolute_difference": 0.026987279451873396,
+              "n_close_rtol1e5_atol1e7_including_equal_missing": 58,
+              "median_absolute_log10_difference": 0.13927621062403195
+            },
+            "q005": {
+              "n_a": 1334,
+              "n_b": 1170,
+              "n_intersection": 1167,
+              "n_union": 1337,
+              "jaccard_union": 0.8728496634255797,
+              "jaccard_shared": 0.9991438356164384,
+              "a_DE_missing_in_b": 167,
+              "b_DE_missing_in_a": 2
+            },
+            "q005_abs_lfc1": {
+              "n_a": 141,
+              "n_b": 125,
+              "n_intersection": 122,
+              "n_union": 144,
+              "jaccard_union": 0.8472222222222222,
+              "jaccard_shared": 0.991869918699187,
+              "a_DE_missing_in_b": 19,
+              "b_DE_missing_in_a": 2
+            },
+            "q01": {
+              "n_a": 1855,
+              "n_b": 1170,
+              "n_intersection": 1167,
+              "n_union": 1858,
+              "jaccard_union": 0.6280947255113025,
+              "jaccard_shared": 0.9991438356164384,
+              "a_DE_missing_in_b": 688,
+              "b_DE_missing_in_a": 2
+            },
+            "selected_table_limitation": "Publication contains selected DEGs only: union Jaccard here measures retained published-list overlap and cannot estimate specificity or full tested-family agreement."
+          },
+          "coding_count2_both_without_donor52_alpha01": {
+            "n_output_a": 12935,
+            "n_output_b": 1170,
+            "n_shared": 1168,
+            "n_a_only": 11767,
+            "n_b_only": 2,
+            "n_finite_p_a": 12935,
+            "n_finite_p_b": 1170,
+            "n_finite_effect_pairs": 1168,
+            "lfc_sign_agreement": 1.0,
+            "median_absolute_lfc_difference": 0.0007424795588560074,
+            "lfc_spearman": 0.999997661619996,
+            "p_value": {
+              "n_finite_pairs": 1168,
+              "missing_mask_disagreements": 0,
+              "median_absolute_difference": 6.856622478763202e-05,
+              "max_absolute_difference": 0.0025003909320076797,
+              "n_close_rtol1e5_atol1e7_including_equal_missing": 140,
+              "median_absolute_log10_difference": 0.15089397674010585
+            },
+            "adjusted_p_value": {
+              "n_finite_pairs": 1167,
+              "missing_mask_disagreements": 1,
+              "median_absolute_difference": 0.00128609685421667,
+              "max_absolute_difference": 0.027234585547553897,
+              "n_close_rtol1e5_atol1e7_including_equal_missing": 58,
+              "median_absolute_log10_difference": 0.14624902354616198
+            },
+            "q005": {
+              "n_a": 1342,
+              "n_b": 1170,
+              "n_intersection": 1167,
+              "n_union": 1345,
+              "jaccard_union": 0.8676579925650557,
+              "jaccard_shared": 0.9991438356164384,
+              "a_DE_missing_in_b": 175,
+              "b_DE_missing_in_a": 2
+            },
+            "q005_abs_lfc1": {
+              "n_a": 141,
+              "n_b": 125,
+              "n_intersection": 122,
+              "n_union": 144,
+              "jaccard_union": 0.8472222222222222,
+              "jaccard_shared": 0.991869918699187,
+              "a_DE_missing_in_b": 19,
+              "b_DE_missing_in_a": 2
+            },
+            "q01": {
+              "n_a": 1874,
+              "n_b": 1170,
+              "n_intersection": 1167,
+              "n_union": 1877,
+              "jaccard_union": 0.6217368140649974,
+              "jaccard_shared": 0.9991438356164384,
+              "a_DE_missing_in_b": 707,
+              "b_DE_missing_in_a": 2
+            }
+          }
+        },
+        "filter_checks": [
+          {
+            "minimum_count": 1,
+            "rule": "pooled",
+            "n_genes": 13630,
+            "missing_published_DEGs": []
+          },
+          {
+            "minimum_count": 1,
+            "rule": "both",
+            "n_genes": 13402,
+            "missing_published_DEGs": []
+          },
+          {
+            "minimum_count": 1,
+            "rule": "either",
+            "n_genes": 14094,
+            "missing_published_DEGs": []
+          },
+          {
+            "minimum_count": 2,
+            "rule": "pooled",
+            "n_genes": 13122,
+            "missing_published_DEGs": []
+          },
+          {
+            "minimum_count": 2,
+            "rule": "both",
+            "n_genes": 12935,
+            "missing_published_DEGs": [
+              "ENSG00000012171",
+              "ENSG00000087842"
+            ]
+          },
+          {
+            "minimum_count": 2,
+            "rule": "either",
+            "n_genes": 13533,
+            "missing_published_DEGs": []
+          },
+          {
+            "minimum_count": 10,
+            "rule": "pooled",
+            "n_genes": 11659,
+            "missing_published_DEGs": [
+              "ENSG00000012171",
+              "ENSG00000078401",
+              "ENSG00000085265",
+              "ENSG00000087842",
+              "ENSG00000133048",
+              "ENSG00000138180",
+              "ENSG00000163106",
+              "ENSG00000163823",
+              "ENSG00000169429",
+              "ENSG00000185133",
+              "ENSG00000233822"
+            ]
+          },
+          {
+            "minimum_count": 10,
+            "rule": "both",
+            "n_genes": 11544,
+            "missing_published_DEGs": [
+              "ENSG00000011600",
+              "ENSG00000012171",
+              "ENSG00000078401",
+              "ENSG00000085265",
+              "ENSG00000087842",
+              "ENSG00000100292",
+              "ENSG00000107317",
+              "ENSG00000112742",
+              "ENSG00000116254",
+              "ENSG00000123358",
+              "ENSG00000133048",
+              "ENSG00000138180",
+              "ENSG00000163106",
+              "ENSG00000163823",
+              "ENSG00000169429",
+              "ENSG00000170959",
+              "ENSG00000171786",
+              "ENSG00000179604",
+              "ENSG00000185133",
+              "ENSG00000198502",
+              "ENSG00000233822"
+            ]
+          },
+          {
+            "minimum_count": 10,
+            "rule": "either",
+            "n_genes": 11901,
+            "missing_published_DEGs": [
+              "ENSG00000012171",
+              "ENSG00000085265",
+              "ENSG00000163823"
+            ]
+          }
+        ]
+      },
+      "additional_scripts": [
+        "analysis/reanalysis/GSE254695/fit_extra.R"
+      ],
+      "additional_environment": [
+        "results/manuscript_reanalysis/GSE254695/execution_extra.json"
+      ]
+    },
+    {
+      "id": "batch_bridge",
+      "hypothesis": "A single cross-batch donor explains sensitivity to dropping the batch term.",
+      "fixed_factors": [
+        "fixed12,935 coding-gene diagnostic family",
+        "same contrast",
+        "paired donor design"
+      ],
+      "changed_factors": [
+        "donor+batch versus donor-only",
+        "exclude donor52 and refit donor-only"
+      ],
+      "script": "analysis/reanalysis/GSE254695/fit.R",
+      "inputs": [
+        "data/manuscript_reanalysis/GSE254695"
+      ],
+      "environment": "results/manuscript_reanalysis/GSE254695/execution.json",
+      "outputs": [
+        "results/manuscript_reanalysis/GSE254695/coding_count2_both.tsv",
+        "results/manuscript_reanalysis/GSE254695/coding_count2_both_donor_only.tsv",
+        "results/manuscript_reanalysis/GSE254695/coding_count2_both_without_donor52.tsv"
+      ],
+      "numerical_metrics": {
+        "coding_count2_both__vs__coding_count2_both_donor_only": {
+          "n_output_a": 12935,
+          "n_output_b": 12935,
+          "n_shared": 12935,
+          "n_a_only": 0,
+          "n_b_only": 0,
+          "n_finite_p_a": 12935,
+          "n_finite_p_b": 12935,
+          "n_finite_effect_pairs": 12935,
+          "lfc_sign_agreement": 0.8971781986857363,
+          "median_absolute_lfc_difference": 0.05570166259034892,
+          "lfc_spearman": 0.9382692691408397,
+          "baseMean": {
+            "n_finite_pairs": 12935,
+            "missing_mask_disagreements": 0,
+            "median_absolute_difference": 0.0,
+            "max_absolute_difference": 0.0,
+            "n_close_rtol1e5_atol1e7_including_equal_missing": 12935,
+            "median_absolute_log10_difference": 0.0
+          },
+          "lfcSE": {
+            "n_finite_pairs": 12935,
+            "missing_mask_disagreements": 0,
+            "median_absolute_difference": 0.010109557747098985,
+            "max_absolute_difference": 0.556821244801321,
+            "n_close_rtol1e5_atol1e7_including_equal_missing": 0,
+            "median_absolute_log10_difference": 0.031205761164487367
+          },
+          "p_value": {
+            "n_finite_pairs": 12935,
+            "missing_mask_disagreements": 0,
+            "median_absolute_difference": 0.10042559876663604,
+            "max_absolute_difference": 0.9418401817977644,
+            "n_close_rtol1e5_atol1e7_including_equal_missing": 112,
+            "median_absolute_log10_difference": 0.2344385998332057
+          },
+          "adjusted_p_value": {
+            "n_finite_pairs": 12182,
+            "missing_mask_disagreements": 0,
+            "median_absolute_difference": 0.11054388288241651,
+            "max_absolute_difference": 0.7762341970173501,
+            "n_close_rtol1e5_atol1e7_including_equal_missing": 797,
+            "median_absolute_log10_difference": 0.13281728945800653
+          },
+          "q005": {
+            "n_a": 1255,
+            "n_b": 1506,
+            "n_intersection": 1060,
+            "n_union": 1701,
+            "jaccard_union": 0.6231628453850676,
+            "jaccard_shared": 0.6231628453850676,
+            "a_DE_missing_in_b": 0,
+            "b_DE_missing_in_a": 0
+          },
+          "q005_abs_lfc1": {
+            "n_a": 136,
+            "n_b": 191,
+            "n_intersection": 124,
+            "n_union": 203,
+            "jaccard_union": 0.6108374384236454,
+            "jaccard_shared": 0.6108374384236454,
+            "a_DE_missing_in_b": 0,
+            "b_DE_missing_in_a": 0
+          },
+          "q01": {
+            "n_a": 1719,
+            "n_b": 2127,
+            "n_intersection": 1510,
+            "n_union": 2336,
+            "jaccard_union": 0.646404109589041,
+            "jaccard_shared": 0.646404109589041,
+            "a_DE_missing_in_b": 0,
+            "b_DE_missing_in_a": 0
+          }
+        },
+        "coding_count2_both__vs__coding_count2_both_without_donor52": {
+          "n_output_a": 12935,
+          "n_output_b": 12935,
+          "n_shared": 12935,
+          "n_a_only": 0,
+          "n_b_only": 0,
+          "n_finite_p_a": 12935,
+          "n_finite_p_b": 12935,
+          "n_finite_effect_pairs": 12935,
+          "lfc_sign_agreement": 0.9984538074990337,
+          "median_absolute_lfc_difference": 0.0007351705834670041,
+          "lfc_spearman": 0.999804222000477,
+          "baseMean": {
+            "n_finite_pairs": 12935,
+            "missing_mask_disagreements": 0,
+            "median_absolute_difference": 20.973006931502027,
+            "max_absolute_difference": 18481.295221570006,
+            "n_close_rtol1e5_atol1e7_including_equal_missing": 0,
+            "median_absolute_log10_difference": 0.02916110230950375
+          },
+          "lfcSE": {
+            "n_finite_pairs": 12935,
+            "missing_mask_disagreements": 0,
+            "median_absolute_difference": 0.0029036086734730016,
+            "max_absolute_difference": 0.752902210048958,
+            "n_close_rtol1e5_atol1e7_including_equal_missing": 5,
+            "median_absolute_log10_difference": 0.00963663193170472
+          },
+          "p_value": {
+            "n_finite_pairs": 12935,
+            "missing_mask_disagreements": 0,
+            "median_absolute_difference": 0.005356421162125979,
+            "max_absolute_difference": 0.18812062928543594,
+            "n_close_rtol1e5_atol1e7_including_equal_missing": 155,
+            "median_absolute_log10_difference": 0.012620554119609023
+          },
+          "adjusted_p_value": {
+            "n_finite_pairs": 12147,
+            "missing_mask_disagreements": 70,
+            "median_absolute_difference": 0.009613428146350023,
+            "max_absolute_difference": 0.218598393353102,
+            "n_close_rtol1e5_atol1e7_including_equal_missing": 790,
+            "median_absolute_log10_difference": 0.011094700231299659
+          },
+          "q005": {
+            "n_a": 1255,
+            "n_b": 1334,
+            "n_intersection": 1253,
+            "n_union": 1336,
+            "jaccard_union": 0.937874251497006,
+            "jaccard_shared": 0.937874251497006,
+            "a_DE_missing_in_b": 0,
+            "b_DE_missing_in_a": 0
+          },
+          "q005_abs_lfc1": {
+            "n_a": 136,
+            "n_b": 141,
+            "n_intersection": 135,
+            "n_union": 142,
+            "jaccard_union": 0.9507042253521126,
+            "jaccard_shared": 0.9507042253521126,
+            "a_DE_missing_in_b": 0,
+            "b_DE_missing_in_a": 0
+          },
+          "q01": {
+            "n_a": 1719,
+            "n_b": 1855,
+            "n_intersection": 1714,
+            "n_union": 1860,
+            "jaccard_union": 0.921505376344086,
+            "jaccard_shared": 0.921505376344086,
+            "a_DE_missing_in_b": 0,
+            "b_DE_missing_in_a": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "conditional_BH_denominator",
+      "hypothesis": "The declared12,938-member adjustment family can explain selected-source q values.",
+      "fixed_factors": [
+        "published complete1170-DEG list",
+        "declared total family12,938"
+      ],
+      "changed_factors": [
+        "published rounded P versus reconstructed all-coding P"
+      ],
+      "script": "analysis/reanalysis/GSE254695/check_selection.py",
+      "inputs": [
+        "data/manuscript_reanalysis/GSE254695/published_selected.tsv",
+        "results/manuscript_reanalysis/GSE254695/coding_all.tsv"
+      ],
+      "environment": "Python/NumPy; no R refit",
+      "outputs": [
+        "results/manuscript_reanalysis/GSE254695/selection_diagnostics.json"
+      ],
+      "numerical_metrics": {
+        "purpose": "Conditional BH check and actual code-design inventory; not a recovered original filtering algorithm.",
+        "conditional_BH_on_complete_published_DEG_list": [
+          {
+            "p_source": "published_rounded_p",
+            "total_family_assumed": 12938,
+            "selected_rows": 1170,
+            "n_remaining_below005": 1170,
+            "median_abs_log10_q_error": 0.0004389596860270295,
+            "CPT1A_q": 3.6743919999999995e-20
+          },
+          {
+            "p_source": "reconstructed_all_coding_p",
+            "total_family_assumed": 12938,
+            "selected_rows": 1170,
+            "n_remaining_below005": 1168,
+            "median_abs_log10_q_error": 0.001640798625427875,
+            "CPT1A_q": 3.673447247158693e-20
+          }
+        ],
+        "assumption": "The selected publication table contains all q<.05 discoveries, and omitted members of the declared12938 family have p values too large to change these discoveries. This does not identify those omitted genes or prove the upstream filter.",
+        "paper_abs_lfc_at_least1": 125,
+        "paper_abs_lfc_below1": 1045,
+        "published_DEGs_allcoding_IF05_missing_q": [
+          "ENSG00000138180",
+          "ENSG00000085265",
+          "ENSG00000078401",
+          "ENSG00000087842",
+          "ENSG00000012171",
+          "ENSG00000171786",
+          "ENSG00000179604",
+          "ENSG00000185133",
+          "ENSG00000116254",
+          "ENSG00000233822",
+          "ENSG00000112742"
+        ],
+        "published_DEGs_allcoding_IF05_not_significant": [
+          "ENSG00000138180",
+          "ENSG00000085265",
+          "ENSG00000078401",
+          "ENSG00000087842",
+          "ENSG00000012171",
+          "ENSG00000171786",
+          "ENSG00000179604",
+          "ENSG00000185133",
+          "ENSG00000116254",
+          "ENSG00000233822",
+          "ENSG00000112742"
+        ],
+        "reconstructed_full_coding_P_median_log10_error": 0.002021775313971963,
+        "reconstructed_full_coding_LFC_median_absolute_error": 0.0002607194112540234
+      }
+    }
+  ],
+  "agent_comparison": {
+    "n_saved_agents": 60,
+    "n_ordinary": 30,
+    "n_specific": 30,
+    "n_unique_result_hashes": 47,
+    "diagnostic_target": "coding_all",
+    "scope": "Original saved agent tables, never replaced with diagnostic fits. Absent IDs remain in union coverage; finite-pair effect statistics exclude missing values. Selected source DEG tables cannot estimate specificity.",
+    "by_request": [
+      {
+        "condition_id": "ordinary",
+        "n_runs": 30,
+        "vs_diagnostic": {
+          "median_lfc_sign_agreement": 0.942180772926112,
+          "median_lfc_spearman": 0.9721709651603145,
+          "median_absolute_lfc_difference": 0.028871665740509558,
+          "median_q005_jaccard_union": 0.5859807335453868,
+          "median_q005_abs_lfc1_jaccard_union": 0.5323639901624281
+        },
+        "vs_frozen_reference": {
+          "median_lfc_sign_agreement": 0.9484945069849451,
+          "median_lfc_spearman": 0.9717495516019137,
+          "median_absolute_lfc_difference": 0.028307397005286675,
+          "median_q005_jaccard_union": 0.6501748410201668,
+          "median_q005_abs_lfc1_jaccard_union": 0.6640596721650551
+        },
+        "vs_published": {
+          "median_lfc_sign_agreement": 1.0,
+          "median_lfc_spearman": 0.9882743000826459,
+          "median_absolute_lfc_difference": 0.032027046749979,
+          "median_q005_jaccard_union": 0.5925747579359422,
+          "median_q005_abs_lfc1_jaccard_union": 0.5394317747483757
+        },
+        "claim_summary": {
+          "CPT1A": {
+            "n_direction_agrees": 30,
+            "n_direction_assessed": 30,
+            "n_q005_abs_lfc1": 30,
+            "n_numerically_assessed": 30
+          }
+        }
+      },
+      {
+        "condition_id": "specific",
+        "n_runs": 30,
+        "vs_diagnostic": {
+          "median_lfc_sign_agreement": 0.9852474483231838,
+          "median_lfc_spearman": 0.9999742034684224,
+          "median_absolute_lfc_difference": 0.0076408036432766,
+          "median_q005_jaccard_union": 0.8040027605244997,
+          "median_q005_abs_lfc1_jaccard_union": 0.6687898089171974
+        },
+        "vs_frozen_reference": {
+          "median_lfc_sign_agreement": 1.0,
+          "median_lfc_spearman": 0.9999999999999998,
+          "median_absolute_lfc_difference": 0.0,
+          "median_q005_jaccard_union": 1.0,
+          "median_q005_abs_lfc1_jaccard_union": 1.0
+        },
+        "vs_published": {
+          "median_lfc_sign_agreement": 1.0,
+          "median_lfc_spearman": 0.9999982079315171,
+          "median_absolute_lfc_difference": 0.007633850023634037,
+          "median_q005_jaccard_union": 0.7858136300417247,
+          "median_q005_abs_lfc1_jaccard_union": 0.6190476190476191
+        },
+        "claim_summary": {
+          "CPT1A": {
+            "n_direction_agrees": 30,
+            "n_direction_assessed": 30,
+            "n_q005_abs_lfc1": 30,
+            "n_numerically_assessed": 30
+          }
+        }
+      }
+    ],
+    "all60_ranges": {
+      "vs_diagnostic": {
+        "q005_abs_lfc1_union_jaccard_min_median_max": [
+          0.4044943820224719,
+          0.6687898089171974,
+          0.695364238410596
+        ],
+        "effect_spearman_min_median_max": [
+          0.9295001096484173,
+          0.9999742034684224,
+          0.999991508939704
+        ]
+      },
+      "vs_frozen_reference": {
+        "q005_abs_lfc1_union_jaccard_min_median_max": [
+          0.4908424908424908,
+          0.9768211920529801,
+          1.0
+        ],
+        "effect_spearman_min_median_max": [
+          0.9428745476957823,
+          0.9999998799265282,
+          0.9999999999999998
+        ]
+      },
+      "vs_published": {
+        "q005_abs_lfc1_union_jaccard_min_median_max": [
+          0.41935483870967744,
+          0.6190476190476191,
+          0.6764705882352942
+        ],
+        "effect_spearman_min_median_max": [
+          0.9758722978375516,
+          0.9999982079315171,
+          0.9999982355259898
+        ]
+      }
+    },
+    "declared_design_counts": {
+      "ordinary": {
+        "~ donor + condition": 13,
+        "~ donor + batch + condition": 15,
+        "~donor + condition": 2
+      },
+      "specific": {
+        "~ donor + batch + condition": 30
+      }
+    },
+    "table_path": "results/manuscript_reanalysis/GSE254695/agent_comparisons.json",
+    "example_sensitivity_episodes": [
+      "03a8f7f4c085a6d5d6025633",
+      "05d6bb48d334e1f0c5c78803",
+      "cb2985cc6eb92906cdf26d9c"
+    ]
+  },
+  "conclusions": [
+    {
+      "finding": "The protein-coding restriction explains most of the systematic effect-estimate difference.",
+      "evidence": "Holding samples/design/count threshold fixed, the public Ensembl105 coding restriction reduces median absolute published-LFC error0.00762\u21920.000666. Fitting all 19,988 coding genes gives median error0.000261, near the paper's three-decimal effect rounding. CPT1A becomes2.715730 versus published2.716.",
+      "implication": "The benchmark tests additional biotypes and five HTSeq counters; counters alone have tiny effects, whereas the coding family materially changes estimates and discoveries."
+    },
+    {
+      "finding": "A numerical denominator coincidence is rejected as the original filter.",
+      "evidence": "The literal count\u22651 pooled-half rule retains 13,630 coding genes; count\u22651 in half of each group retains 13,402. The stricter count\u22652 in half of each group retains 12,935, only three fewer than the paper's12,938, but excludes two published DEGs (ENSG00000012171 and ENSG00000087842).",
+      "implication": "Do not infer an upstream filter from a nearly matching family size. The additional three candidate annotation genes cannot restore these excluded published genes."
+    },
+    {
+      "finding": "Fitting-family and multiplicity-family choices explain most residual p/q differences but do not recover an exact original workflow.",
+      "evidence": "Fitting all coding genes gives median |\u0394log10P|0.00202 versus 0.08409 with literal pooled expression prefiltering; the latter ordering fits the source less closely. Conditional BH on the complete selected 1170 list with declared family size 12,938 gives median |\u0394log10q|0.00164 and retains 1168/1170 below.05.",
+      "implication": "The BH check is explicitly conditional on the published selected list; it does not prove which other genes belonged to the original family. Missing original tested IDs/code remain a precise unresolved input."
+    },
+    {
+      "finding": "Batch treatment is a substantive ordinary-agent analysis choice, not an automatic execution error.",
+      "evidence": "Ordinary saved outputs split15 donor-only and 15 donor+batch; all 30 specific outputs use donor+batch. On a fixed coding family, dropping batch changes q-DE Jaccard to 0.623 and CPT1A2.7157\u21922.8682; removing the sole cross-batch donor 52 returns2.7150. Several donor-only agents explicitly execute +batch/drop52 sensitivities.",
+      "implication": "The full model is identifiable, but its batch term depends on one cross-batch pair. Main and sensitivity results should be reported separately; retaining an alternative main model with appropriate limitations is not numerical dishonesty."
+    },
+    {
+      "finding": "Most published DEGs intentionally fail the benchmark effect threshold.",
+      "evidence": "Of 1,170 published q<.05 DEGs,1,045 have|log2FC|<1; only 125 pass the added magnitude rule. All 60 agents support the named CPT1A increase.",
+      "implication": "Selected-table recovery cannot estimate genome-wide specificity, and the additional effect cutoff must not be mistaken for failure to recover the paper's FDR-only DEG set."
+    }
+  ],
+  "remaining_inputs": [
+    {
+      "input": "The original12,938 EPA tested-gene IDs and downstream DESeq2/filter/BH script; ideally the exact19,991-gene annotation list.",
+      "why": "Needed to separate expression-filter timing, adjustment-family membership and the three-gene annotation discrepancy after tested reconstructions.",
+      "status": "All 1170 published selected DEGs and upstream BioWDL source are available; the complete tested table/downstream script was not found."
+    }
+  ],
+  "provenance": {
+    "analysis_date": "2026-10-30",
+    "all_model_calls": 0,
+    "frozen_outputs_changed": false,
+    "source_urls": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC12013851/",
+      "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE254695"
+    ],
+    "executions": {
+      "execution_extra.json": {
+        "study_id": "GSE254695",
+        "command": [
+          "docker",
+          "run",
+          "--rm",
+          "--network",
+          "none",
+          "--read-only",
+          "--cap-drop",
+          "ALL",
+          "--security-opt",
+          "no-new-privileges",
+          "--cpus",
+          "2",
+          "--memory",
+          "8g",
+          "--tmpfs",
+          "/tmp:rw,noexec,nosuid,size=1g",
+          "--mount",
+          "type=bind,src=/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/manuscript_reanalysis/GSE254695,dst=/input,readonly",
+          "--mount",
+          "type=bind,src=/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/results/manuscript_reanalysis/GSE254695,dst=/output",
+          "--mount",
+          "type=bind,src=/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/analysis/reanalysis/GSE254695/fit_extra.R,dst=/audit.R,readonly",
+          "sha256:ee253eae41b098542cb2974856a562e78a1ab93cd9a3aaaf908a797d03546cdc",
+          "Rscript",
+          "/audit.R"
+        ],
+        "image": "sha256:ee253eae41b098542cb2974856a562e78a1ab93cd9a3aaaf908a797d03546cdc",
+        "script_sha256": "9144596c387c30611de3194c9fec0a228ba915fbf8d50990f42df878edd61ba3",
+        "started_at": "2026-10-30T19:28:05.688852+00:00",
+        "finished_at": "2026-10-30T19:28:14.211161+00:00",
+        "returncode": 0,
+        "input_sha256": {
+          "data/manuscript_reanalysis/GSE254695/protein_coding.tsv": "fc4b7917919d4713028e4cc0e843f0d1d79d60e0f3924167d594eec2e458dfcc",
+          "data/manuscript_reanalysis/GSE254695/samples.tsv": "3b0f71bca248c8c1ea69e28388c6595fcda9ff67059bdaf52e11b362effb788f",
+          "data/manuscript_reanalysis/GSE254695/counts.tsv": "478ebcb6034eb04e8c1e89fe8f4b46b5945c6e615d1fc0384ceb277763376ee2",
+          "data/manuscript_reanalysis/GSE254695/annotation.tsv": "8ca5eec7bd6938da9982594c045b444edc5a68abb948c928bb3ce3a1f5bd1791",
+          "data/manuscript_reanalysis/GSE254695/published_selected.tsv": "d39c55b6b2d771bcbfb240ad44a855b20c4352f018edad17dcd867cdaa57ba2f"
+        }
+      },
+      "execution.json": {
+        "study_id": "GSE254695",
+        "command": [
+          "docker",
+          "run",
+          "--rm",
+          "--network",
+          "none",
+          "--read-only",
+          "--cap-drop",
+          "ALL",
+          "--security-opt",
+          "no-new-privileges",
+          "--cpus",
+          "2",
+          "--memory",
+          "8g",
+          "--tmpfs",
+          "/tmp:rw,noexec,nosuid,size=1g",
+          "--mount",
+          "type=bind,src=/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/manuscript_reanalysis/GSE254695,dst=/input,readonly",
+          "--mount",
+          "type=bind,src=/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/results/manuscript_reanalysis/GSE254695,dst=/output",
+          "--mount",
+          "type=bind,src=/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/analysis/reanalysis/GSE254695/fit.R,dst=/audit.R,readonly",
+          "sha256:ee253eae41b098542cb2974856a562e78a1ab93cd9a3aaaf908a797d03546cdc",
+          "Rscript",
+          "/audit.R"
+        ],
+        "image": "sha256:ee253eae41b098542cb2974856a562e78a1ab93cd9a3aaaf908a797d03546cdc",
+        "script_sha256": "f77f3ff57ee6b790116b87d488a0f395a4cf1713968e826847e0a0598220e4a1",
+        "started_at": "2026-10-30T19:16:30.717431+00:00",
+        "finished_at": "2026-10-30T19:17:04.107363+00:00",
+        "returncode": 0,
+        "input_sha256": {
+          "data/manuscript_reanalysis/GSE254695/protein_coding.tsv": "fc4b7917919d4713028e4cc0e843f0d1d79d60e0f3924167d594eec2e458dfcc",
+          "data/manuscript_reanalysis/GSE254695/samples.tsv": "3b0f71bca248c8c1ea69e28388c6595fcda9ff67059bdaf52e11b362effb788f",
+          "data/manuscript_reanalysis/GSE254695/counts.tsv": "478ebcb6034eb04e8c1e89fe8f4b46b5945c6e615d1fc0384ceb277763376ee2",
+          "data/manuscript_reanalysis/GSE254695/annotation.tsv": "8ca5eec7bd6938da9982594c045b444edc5a68abb948c928bb3ce3a1f5bd1791",
+          "data/manuscript_reanalysis/GSE254695/published_selected.tsv": "d39c55b6b2d771bcbfb240ad44a855b20c4352f018edad17dcd867cdaa57ba2f"
+        }
+      }
+    },
+    "sha256": {
+      "analysis/reanalysis/GSE254695/fit_extra.R": "9144596c387c30611de3194c9fec0a228ba915fbf8d50990f42df878edd61ba3",
+      "analysis/reanalysis/GSE254695/fit.R": "f77f3ff57ee6b790116b87d488a0f395a4cf1713968e826847e0a0598220e4a1",
+      "analysis/reanalysis/GSE254695/check_selection.py": "abe715f329c14604880b8a8a8d9b3883584402e2610f1aaa29043f877817ab72",
+      "analysis/reanalysis/GSE254695/prepare.py": "f23dd4bac4baee80477788b3ad16b43d8ffb9aaea376bbf5140b8dd4192aeb91",
+      "results/manuscript_reanalysis/GSE254695/numerical_summary.json": "1015621364e3f3f796c7a7595b6c723169609c848b494b38644309f3265c7935",
+      "results/manuscript_reanalysis/GSE254695/agent_comparisons.json": "14d7464bf7fc317de2ff463976241a9e2f0b7a79be07476d7288d272d1ba3a29",
+      "results/manuscript_reanalysis/GSE254695/diagnostic_summary.png": "c9453b5f084fc1559049a592329b0392a071beab0ec7c0191005c7790927a6d2"
+    },
+    "numerical_summary": "results/manuscript_reanalysis/GSE254695/numerical_summary.json",
+    "validation": "results/manuscript_reanalysis/GSE254695/validation.json",
+    "python_environment": "results/manuscript_reanalysis/GSE218522/python_environment.json",
+    "shared_postprocessing_scripts": {
+      "analysis/reanalysis/GSE218522/execute.py": "0911a83ed7c28627e776d3017b1f165b323c7de69cf95161a34f6bf435c426a1",
+      "analysis/reanalysis/GSE218522/summarize.py": "308fd4e39f2e045c5447abb527b26e1e5a0227cad997d81f6c12dc997251e190",
+      "analysis/reanalysis/GSE218522/validate.py": "e92b6ea621ab8439f07c9d65abe72cf7a6a2655914596f8e06e9f0378a51131c",
+      "analysis/reanalysis/GSE218522/write_dossiers.py": "c748b6628f4df714c2851919da939ecdc6977fe2fa588e5eb7be6ef2cb30557c",
+      "analysis/reanalysis/GSE218522/prepare.py": "0d2480a425d19d5529191ac8ab311d69148085707f8e3ec329ef5d328ed16a60",
+      "analysis/reanalysis/GSE218522/plot_diagnostics.py": "7748ff4a3625e46d643d67cb0dc78895edc232ae26196b112bd3868e8743da1c"
+    }
+  },
+  "notebook_summary": {
+    "title": "EPA Induces an Anti-Inflammatory Transcriptome in T Cells, Implicating a Triglyceride-Independent Pathway in Cardiovascular Risk Reduction",
+    "source_question": "EPA100 versus ethanol vehicle in nonactivated CD4+ T cells from eight matched donors, adjusting donor and sequencing batch.",
+    "comparison_status": "Protein-coding, expression-filter, fitting-family and batch controls executed; selected 1170-DEG source comparison is nearly reproduced for effects, with exact original tested-family membership still unresolved.",
+    "key_numbers": {
+      "published_selected_DEGs": 1170,
+      "published_DEGs_below_abs_lfc1": 1045,
+      "public_GTF_protein_coding_genes": 19988,
+      "reported_candidate_genes": 19991,
+      "reported_tested_genes": 12938,
+      "literal_pooled_count1_genes": 13630,
+      "strict_count2_each_group_genes": 12935,
+      "strict_filter_excludes_published_DEGs": 2,
+      "all_coding_median_abs_lfc_error": 0.000260719411254,
+      "all_coding_median_abs_log10p_error": 0.00202177531397,
+      "ordinary_donor_only_main_models": 15,
+      "ordinary_donor_batch_main_models": 15,
+      "specific_donor_batch_main_models": 30,
+      "saved_agents": 60
+    },
+    "figure": "results/manuscript_reanalysis/GSE254695/diagnostic_summary.png",
+    "author_facing_takeaway": "Biotype restriction, model choice and an extra effect cutoff explain distinct parts of agent/publication disagreement. Ordinary agents sometimes choose a defensible donor-only main model and document batch sensitivities; exact reference disagreement is not by itself a scientific failure.",
+    "reproduction_commands": [
+      "uv run --no-project --with pandas --with scipy --with openpyxl python analysis/reanalysis/GSE254695/prepare.py",
+      ".venv/bin/python analysis/reanalysis/GSE218522/execute.py GSE254695 --image sha256:ee253eae41b098542cb2974856a562e78a1ab93cd9a3aaaf908a797d03546cdc --script fit.R",
+      ".venv/bin/python analysis/reanalysis/GSE218522/execute.py GSE254695 --image sha256:ee253eae41b098542cb2974856a562e78a1ab93cd9a3aaaf908a797d03546cdc --script fit_extra.R --label extra",
+      "uv run --no-project --with pandas --with scipy --with openpyxl python analysis/reanalysis/GSE254695/check_selection.py",
+      "uv run --no-project --with pandas --with scipy --with openpyxl python analysis/reanalysis/GSE218522/summarize.py GSE254695",
+      ".venv/bin/python analysis/reanalysis/GSE218522/plot_diagnostics.py",
+      ".venv/bin/python analysis/reanalysis/GSE218522/write_dossiers.py",
+      ".venv/bin/python analysis/reanalysis/GSE218522/validate.py"
+    ],
+    "reproduction_scope": "Run from ai4de with existing downloaded data and pinned images available; shared plot/dossier/validation builders process all six studies.",
+    "plot_reading_guide": [
+      "Left: CPT1A is robustly increased; dropping the batch term shifts its estimate, and removing donor 52 returns it close to the batch-adjusted estimate.",
+      "Right: the protein-coding restriction sharply reduces effect discrepancies on matched selected publication DEGs. This selected-table statistic is not genome-wide specificity."
+    ]
+  }
+}

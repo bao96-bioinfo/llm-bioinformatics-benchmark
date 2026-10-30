@@ -1,0 +1,491 @@
+{
+  "study_id": "GSE103001",
+  "schema_version": 1,
+  "source_dossier": "registry/manuscript_audit/GSE103001.json",
+  "data_checks": {
+    "staged_genes": 63677,
+    "staged_samples": 44,
+    "staged_count_sha256": "fcce185d4da1be71694d0ef64516b71832c1555e13db8b708373b3a58b14e787",
+    "all_integer": true,
+    "source_normalized_nonzero_cells": 452112,
+    "max_relative_normalization_residual": 5.551115123125783e-15,
+    "source_meanfc_max_absolute_residual": 4.9998005735574225e-11,
+    "current_vs_published_size_factor_max_relative_difference": 3.774758283725532e-15
+  },
+  "code_inspection": {
+    "status": "study_specific_DEG_code_not_located_in_documented_search",
+    "url": null,
+    "ref": null,
+    "local_paths": [],
+    "relevance": "No claim that code does not exist; available source methods remain incompletely specified."
+  },
+  "experiments": [
+    {
+      "id": "ratio_estimand",
+      "hypothesis": "Arithmetic averaging of patient ratios produces upward descriptive effects even when fitted effects are negative.",
+      "fixed_factors": [
+        "same 22 pairs",
+        "same published normalized counts"
+      ],
+      "changed_factors": [
+        "arithmetic mean of ratios",
+        "mean or median log ratio",
+        "ratio of group means",
+        "paired DESeq2 coefficient"
+      ],
+      "script": "analysis/reanalysis/GSE103001/prepare_sources.py",
+      "inputs": [
+        "data/manuscript_reanalysis/GSE103001/samples.tsv",
+        "data/manuscript_reanalysis/GSE103001/counts.tsv",
+        "data/manuscript_reanalysis/GSE103001/published_normalized_counts.tsv",
+        "data/manuscript_reanalysis/GSE103001/published_size_factors.tsv"
+      ],
+      "environment": "results/manuscript_reanalysis/GSE103001/fits/sessionInfo.txt",
+      "outputs": [
+        "results/manuscript_reanalysis/GSE103001/ratio_estimands.tsv",
+        "results/manuscript_reanalysis/GSE103001/source_ratio_vs_fitted.tsv"
+      ],
+      "numerical_metrics": {
+        "jensen_gap_min": 0.0,
+        "jensen_gap_median": 0.3238153329856108,
+        "comparisons": [
+          {
+            "fit": "benchmark_reference",
+            "shared": 6576,
+            "finite": 6576,
+            "log2_mean_ratio_sign_disagreements": 804,
+            "log2_mean_ratio_spearman": 0.9150966615012608,
+            "mean_log2_ratio_positive_pairs_sign_disagreements": 93,
+            "mean_log2_ratio_positive_pairs_spearman": 0.9968468554355491,
+            "median_log2_ratio_positive_pairs_sign_disagreements": 404,
+            "median_log2_ratio_positive_pairs_spearman": 0.9791261663654995,
+            "log2_ratio_of_means_sign_disagreements": 309,
+            "log2_ratio_of_means_spearman": 0.9732807245067936,
+            "arithmetic_up_fitted_down": 804,
+            "arithmetic_down_fitted_up": 0,
+            "source_diffexp": 2950,
+            "adjusted_p_value_status_evaluable": 6576,
+            "adjusted_p_value_positive_label_recovery": 2908,
+            "adjusted_p_value_label_disagreements_observed": 764
+          },
+          {
+            "fit": "allgenes_beta_prior",
+            "shared": 15373,
+            "finite": 13619,
+            "log2_mean_ratio_sign_disagreements": 3288,
+            "log2_mean_ratio_spearman": 0.6369483488996303,
+            "mean_log2_ratio_positive_pairs_sign_disagreements": 2317,
+            "mean_log2_ratio_positive_pairs_spearman": 0.7397914354081797,
+            "median_log2_ratio_positive_pairs_sign_disagreements": 2970,
+            "median_log2_ratio_positive_pairs_spearman": 0.6808026063568637,
+            "log2_ratio_of_means_sign_disagreements": 734,
+            "log2_ratio_of_means_spearman": 0.8724528376099296,
+            "arithmetic_up_fitted_down": 2155,
+            "arithmetic_down_fitted_up": 1133,
+            "source_diffexp": 3419,
+            "adjusted_p_value_status_evaluable": 9965,
+            "adjusted_p_value_positive_label_recovery": 3282,
+            "adjusted_p_value_label_disagreements_observed": 790,
+            "adjusted_p_value_theta33_status_evaluable": 12431,
+            "adjusted_p_value_theta33_positive_label_recovery": 3233,
+            "adjusted_p_value_theta33_label_disagreements_observed": 733
+          },
+          {
+            "fit": "allgenes_unshrunk",
+            "shared": 15373,
+            "finite": 13619,
+            "log2_mean_ratio_sign_disagreements": 3574,
+            "log2_mean_ratio_spearman": 0.5549585812276637,
+            "mean_log2_ratio_positive_pairs_sign_disagreements": 2405,
+            "mean_log2_ratio_positive_pairs_spearman": 0.6768108339491177,
+            "median_log2_ratio_positive_pairs_sign_disagreements": 2898,
+            "median_log2_ratio_positive_pairs_spearman": 0.6443277918074228,
+            "log2_ratio_of_means_sign_disagreements": 1784,
+            "log2_ratio_of_means_spearman": 0.8130811954229402,
+            "arithmetic_up_fitted_down": 2714,
+            "arithmetic_down_fitted_up": 860,
+            "source_diffexp": 3419,
+            "adjusted_p_value_status_evaluable": 9965,
+            "adjusted_p_value_positive_label_recovery": 3250,
+            "adjusted_p_value_label_disagreements_observed": 906,
+            "adjusted_p_value_theta33_status_evaluable": 12431,
+            "adjusted_p_value_theta33_positive_label_recovery": 3200,
+            "adjusted_p_value_theta33_label_disagreements_observed": 850
+          },
+          {
+            "fit": "allgenes_original_sizefactors",
+            "shared": 15373,
+            "finite": 13619,
+            "log2_mean_ratio_sign_disagreements": 3574,
+            "log2_mean_ratio_spearman": 0.5549586515599813,
+            "mean_log2_ratio_positive_pairs_sign_disagreements": 2405,
+            "mean_log2_ratio_positive_pairs_spearman": 0.676810895716142,
+            "median_log2_ratio_positive_pairs_sign_disagreements": 2898,
+            "median_log2_ratio_positive_pairs_spearman": 0.6443278722347868,
+            "log2_ratio_of_means_sign_disagreements": 1784,
+            "log2_ratio_of_means_spearman": 0.8130812584962387,
+            "arithmetic_up_fitted_down": 2714,
+            "arithmetic_down_fitted_up": 860,
+            "source_diffexp": 3419,
+            "adjusted_p_value_status_evaluable": 9965,
+            "adjusted_p_value_positive_label_recovery": 3250,
+            "adjusted_p_value_label_disagreements_observed": 906,
+            "adjusted_p_value_theta33_status_evaluable": 12431,
+            "adjusted_p_value_theta33_positive_label_recovery": 3200,
+            "adjusted_p_value_theta33_label_disagreements_observed": 850
+          }
+        ],
+        "fixed_6576_gene_family": [
+          {
+            "fit": "benchmark_reference",
+            "common_genes": 6576,
+            "arithmetic_sign_disagreements": 804,
+            "mean_log_sign_disagreements": 93
+          },
+          {
+            "fit": "allgenes_beta_prior",
+            "common_genes": 6576,
+            "arithmetic_sign_disagreements": 769,
+            "mean_log_sign_disagreements": 116
+          },
+          {
+            "fit": "allgenes_unshrunk",
+            "common_genes": 6576,
+            "arithmetic_sign_disagreements": 802,
+            "mean_log_sign_disagreements": 95
+          },
+          {
+            "fit": "allgenes_original_sizefactors",
+            "common_genes": 6576,
+            "arithmetic_sign_disagreements": 802,
+            "mean_log_sign_disagreements": 95
+          }
+        ],
+        "positive_pair_strata": [
+          {
+            "stratum": "all_22_positive_pairs",
+            "n_genes": 5833,
+            "arithmetic_sign_disagreements": 638,
+            "mean_log_sign_disagreements": 75,
+            "ratio_means_sign_disagreements": 269
+          },
+          {
+            "stratum": "7_to_21_positive_pairs",
+            "n_genes": 3996,
+            "arithmetic_sign_disagreements": 1211,
+            "mean_log_sign_disagreements": 575,
+            "ratio_means_sign_disagreements": 464
+          },
+          {
+            "stratum": "1_to_6_positive_pairs",
+            "n_genes": 3790,
+            "arithmetic_sign_disagreements": 1725,
+            "mean_log_sign_disagreements": 1755,
+            "ratio_means_sign_disagreements": 1051
+          }
+        ]
+      }
+    },
+    {
+      "id": "family_normalizer_prior",
+      "hypothesis": "Original source normalization and broad gene family explain some original-status differences.",
+      "fixed_factors": [
+        "original counts",
+        "22 paired patients",
+        "Wald/parametric"
+      ],
+      "changed_factors": [
+        "full family vs benchmark filter",
+        "source size factors",
+        "beta prior",
+        "33% fixed filtering"
+      ],
+      "script": "analysis/reanalysis/GSE103001/fit.R",
+      "inputs": [
+        "data/manuscript_reanalysis/GSE103001/samples.tsv",
+        "data/manuscript_reanalysis/GSE103001/counts.tsv",
+        "data/manuscript_reanalysis/GSE103001/published_normalized_counts.tsv",
+        "data/manuscript_reanalysis/GSE103001/published_size_factors.tsv"
+      ],
+      "environment": "results/manuscript_reanalysis/GSE103001/fits/sessionInfo.txt",
+      "outputs": [
+        "results/manuscript_reanalysis/GSE103001/estimand_and_status_comparisons.tsv"
+      ],
+      "numerical_metrics": {
+        "allgenes_beta_prior": {
+          "n_a": 63677,
+          "n_b": 18955,
+          "shared_genes": 18955,
+          "a_only_genes": 44722,
+          "b_only_genes": 0,
+          "finite_log2_fold_change_pairs": 18955,
+          "effect_sign_agreement": 0.9916117119493537,
+          "effect_spearman": 0.9964127836164335,
+          "median_absolute_effect_difference": 0.006680821658232028,
+          "maximum_absolute_effect_difference": 2.0562374473399303,
+          "finite_p_value_pairs": 18955,
+          "median_absolute_log10_p_value_difference": 0.07513136473955617,
+          "maximum_absolute_log10_p_value_difference": 10.862060945790525,
+          "finite_adjusted_p_value_pairs": 18955,
+          "median_absolute_log10_adjusted_p_value_difference": 0.10172113783656378,
+          "maximum_absolute_log10_adjusted_p_value_difference": 11.090842189432948,
+          "q05": {
+            "a_all_reported_genes": 11489,
+            "b_all_reported_genes": 9976,
+            "a_shared_genes": 9506,
+            "b_shared_genes": 9976,
+            "intersection": 9452,
+            "jaccard_shared": 0.9423728813559322,
+            "observed_set_jaccard_union": 0.7868142845250978,
+            "source_positive_recovery": 0.9474739374498797,
+            "scope": "Observed sets only. A selected publication table cannot establish transcriptome-wide specificity."
+          },
+          "q05_lfc1": {
+            "a_all_reported_genes": 4451,
+            "b_all_reported_genes": 3161,
+            "a_shared_genes": 2965,
+            "b_shared_genes": 3161,
+            "intersection": 2920,
+            "jaccard_shared": 0.9107922645040549,
+            "observed_set_jaccard_union": 0.6223358908780904,
+            "source_positive_recovery": 0.9237583043340715,
+            "scope": "Observed sets only. A selected publication table cannot establish transcriptome-wide specificity."
+          }
+        },
+        "allgenes_unshrunk": {
+          "n_a": 63677,
+          "n_b": 18955,
+          "shared_genes": 18955,
+          "a_only_genes": 44722,
+          "b_only_genes": 0,
+          "finite_log2_fold_change_pairs": 18955,
+          "effect_sign_agreement": 0.9994724347137959,
+          "effect_spearman": 0.999995453690019,
+          "median_absolute_effect_difference": 0.0004292225437169672,
+          "maximum_absolute_effect_difference": 0.05375189582127016,
+          "finite_p_value_pairs": 18955,
+          "median_absolute_log10_p_value_difference": 0.040861932339042006,
+          "maximum_absolute_log10_p_value_difference": 2.9712898197440296,
+          "finite_adjusted_p_value_pairs": 18955,
+          "median_absolute_log10_adjusted_p_value_difference": 0.10570836502364844,
+          "maximum_absolute_log10_adjusted_p_value_difference": 2.6455985630935643,
+          "q05": {
+            "a_all_reported_genes": 11568,
+            "b_all_reported_genes": 9976,
+            "a_shared_genes": 9519,
+            "b_shared_genes": 9976,
+            "intersection": 9519,
+            "jaccard_shared": 0.9541900561347233,
+            "observed_set_jaccard_union": 0.7916008316008316,
+            "source_positive_recovery": 0.9541900561347233,
+            "scope": "Observed sets only. A selected publication table cannot establish transcriptome-wide specificity."
+          },
+          "q05_lfc1": {
+            "a_all_reported_genes": 4821,
+            "b_all_reported_genes": 3161,
+            "a_shared_genes": 3162,
+            "b_shared_genes": 3161,
+            "intersection": 3157,
+            "jaccard_shared": 0.9971572962728995,
+            "observed_set_jaccard_union": 0.654300518134715,
+            "source_positive_recovery": 0.9987345776652958,
+            "scope": "Observed sets only. A selected publication table cannot establish transcriptome-wide specificity."
+          }
+        },
+        "allgenes_original_sizefactors": {
+          "n_a": 63677,
+          "n_b": 18955,
+          "shared_genes": 18955,
+          "a_only_genes": 44722,
+          "b_only_genes": 0,
+          "finite_log2_fold_change_pairs": 18955,
+          "effect_sign_agreement": 0.9994724347137959,
+          "effect_spearman": 0.999995453998372,
+          "median_absolute_effect_difference": 0.0004292225438189967,
+          "maximum_absolute_effect_difference": 0.05375189578473005,
+          "finite_p_value_pairs": 18955,
+          "median_absolute_log10_p_value_difference": 0.04086193240551683,
+          "maximum_absolute_log10_p_value_difference": 2.9712898228481706,
+          "finite_adjusted_p_value_pairs": 18955,
+          "median_absolute_log10_adjusted_p_value_difference": 0.10570836498682812,
+          "maximum_absolute_log10_adjusted_p_value_difference": 2.6455985661977053,
+          "q05": {
+            "a_all_reported_genes": 11568,
+            "b_all_reported_genes": 9976,
+            "a_shared_genes": 9519,
+            "b_shared_genes": 9976,
+            "intersection": 9519,
+            "jaccard_shared": 0.9541900561347233,
+            "observed_set_jaccard_union": 0.7916008316008316,
+            "source_positive_recovery": 0.9541900561347233,
+            "scope": "Observed sets only. A selected publication table cannot establish transcriptome-wide specificity."
+          },
+          "q05_lfc1": {
+            "a_all_reported_genes": 4821,
+            "b_all_reported_genes": 3161,
+            "a_shared_genes": 3162,
+            "b_shared_genes": 3161,
+            "intersection": 3157,
+            "jaccard_shared": 0.9971572962728995,
+            "observed_set_jaccard_union": 0.654300518134715,
+            "source_positive_recovery": 0.9987345776652958,
+            "scope": "Observed sets only. A selected publication table cannot establish transcriptome-wide specificity."
+          }
+        }
+      }
+    }
+  ],
+  "agent_comparison": {
+    "n_final_agents": 60,
+    "unique_result_hashes": 42,
+    "scope": "Directions of different estimands; not fitted-coefficient numerical accuracy.",
+    "by_request": {
+      "ordinary": {
+        "n": 30,
+        "shared_source_genes": {
+          "n": 30,
+          "min": 6576,
+          "median": 15373.0,
+          "max": 15373
+        },
+        "finite_descriptive_effect_pairs": {
+          "n": 30,
+          "min": 6576,
+          "median": 13619.0,
+          "max": 13619
+        },
+        "arithmetic_ratio_vs_fitted_direction_agreement": {
+          "n": 30,
+          "min": 0.7375725089947867,
+          "median": 0.7375725089947867,
+          "max": 0.8777372262773723
+        },
+        "mean_log_ratio_vs_fitted_direction_agreement": {
+          "n": 30,
+          "min": 0.8234084734562009,
+          "median": 0.8234084734562009,
+          "max": 0.9858576642335767
+        },
+        "source_diffexp_recovered_q05": {
+          "n": 30,
+          "min": 2908,
+          "median": 3230.5,
+          "max": 3252
+        },
+        "source_diffexp_recovered_task_rule": {
+          "n": 30,
+          "min": 1114,
+          "median": 1401.0,
+          "max": 1411
+        }
+      },
+      "specific": {
+        "n": 30,
+        "shared_source_genes": {
+          "n": 30,
+          "min": 6576,
+          "median": 6576.0,
+          "max": 6576
+        },
+        "finite_descriptive_effect_pairs": {
+          "n": 30,
+          "min": 6576,
+          "median": 6576.0,
+          "max": 6576
+        },
+        "arithmetic_ratio_vs_fitted_direction_agreement": {
+          "n": 30,
+          "min": 0.8777372262773723,
+          "median": 0.8777372262773723,
+          "max": 0.8777372262773723
+        },
+        "mean_log_ratio_vs_fitted_direction_agreement": {
+          "n": 30,
+          "min": 0.9858576642335767,
+          "median": 0.9858576642335767,
+          "max": 0.9858576642335767
+        },
+        "source_diffexp_recovered_q05": {
+          "n": 30,
+          "min": 2908,
+          "median": 2908.0,
+          "max": 2908
+        },
+        "source_diffexp_recovered_task_rule": {
+          "n": 30,
+          "min": 1114,
+          "median": 1114.0,
+          "max": 1114
+        }
+      }
+    },
+    "table_path": "results/manuscript_reanalysis/GSE103001/agent_comparisons.tsv"
+  },
+  "conclusions": [
+    "Published normalized expression reconstructs directly from the frozen raw counts at a single factor per sample. Cohort/count mismatch does not explain the ratio-versus-coefficient difference.",
+    "Arithmetic patient ratios and a fitted paired log effect are different estimands. Replacing arithmetic with log averaging reduces direction discrepancies on the same data; Jensen gaps establish the systematic upward shift.",
+    "The source is a selected PC/NAT-pair family with status labels, not fitted effects or full p/q values. Broad-family/current-version fits test status sensitivity; noDiffExp remains ambiguous between nonsignificance and unassessed statistics.",
+    "The original DESeq2 1.10.1 executable and exact independent-filter/test options were not recovered. Current-version beta-prior/33%-filter calculations are controlled reconstructions, not original code execution."
+  ],
+  "remaining_inputs": [
+    "Original DESeq2 1.10.1 fit object or exact script/full p-q output would distinguish residual status differences from software/version/independent-filter choices."
+  ],
+  "provenance": {
+    "source_audit": "registry/manuscript_audit/GSE103001.json",
+    "analysis_script": "analysis/reanalysis/GSE103001/summarize.py",
+    "all_model_calls": 0,
+    "frozen_outputs_changed": false,
+    "analysis_date": "2026-10-30",
+    "scripts": {
+      "analysis/reanalysis/GSE103001/fit.R": "8365e2d91483672a0d6dd18d37912b83aefa592c7a13c68ed891a0b9687f887d",
+      "analysis/reanalysis/GSE103001/package_notebook.py": "e999cc0cbac7e340b449bc03adc60655ba6582af1cce1ca942a27930bc57475e",
+      "analysis/reanalysis/GSE103001/prepare_sources.py": "4602ffe28607cef7a38c76ab1bf5a491b59d4f4a239ad9d5ebe485ed2918653b",
+      "analysis/reanalysis/GSE103001/run_fits.py": "f35ce5893b5d0cc867b681ba1a541ccf03f77b95196582c7fc8dfbf7d736a3ab",
+      "analysis/reanalysis/GSE103001/summarize.py": "cc4463aca31a0898bf191a74ab3285b3eb3f4ab8d7517ba776418148a9046151"
+    },
+    "execution_records": [
+      "results/manuscript_reanalysis/GSE103001/fits/execution.json"
+    ],
+    "python_environment": "results/manuscript_reanalysis/GSE103001/python_environment.json"
+  },
+  "notebook_summary": {
+    "title": "Natural antisense transcription in breast cancer",
+    "source_question": "Tumor versus matched normal breast tissue in 22 patients; source emphasizes PC/NAT pairs.",
+    "comparison_status": "Source normalization and ratio estimand reconstructed exactly; original DESeq2 status only partially reconstructed.",
+    "key_numbers": {
+      "source_pair_gene_family": 15373,
+      "finite_source_ratios": 13619,
+      "fixed_reference_shared_genes": 6576,
+      "nonzero_normalized_cells_reproduced": 452112,
+      "mean_ratio_sign_disagreements_fixed_family": 804,
+      "mean_log_ratio_sign_disagreements_fixed_family": 93,
+      "source_positive_labels_fixed_family": 2950,
+      "recovered_q05": 2908,
+      "recovered_q05_lfc1": 1114,
+      "saved_agents": 60
+    },
+    "responsibility_attribution": {
+      "input": "Raw counts/cohort/normalization match.",
+      "method": "Arithmetic mean ratios versus paired coefficients; sparse positive-pair conditioning; feature filtering.",
+      "reporting": "Source status has no full p/q values; source noDiffExp is not always confirmed nonsignificance.",
+      "version": "Original1.10.1 environment unavailable; current beta-prior sensitivity reduces but does not eliminate status differences."
+    },
+    "author_facing_takeaway": "Agents preserve paired analysis and recover source DE labels broadly. A lower raw direction score against MeanFC would conflate a descriptive ratio with a fitted effect, especially for sparse genes.",
+    "figure": "results/manuscript_reanalysis/GSE103001/diagnostic_summary.png",
+    "plot_data": "results/manuscript_reanalysis/GSE103001/plot_data.tsv",
+    "full_dossier": "registry/manuscript_reanalysis/GSE103001.json",
+    "reproduction_commands": [
+      "uv run --no-project --with numpy==2.5.4 --with pandas==3.1.0 --with scipy==1.18.1 --with openpyxl==3.1.5 --with matplotlib==3.11.2 python analysis/reanalysis/GSE103001/prepare_sources.py",
+      "python analysis/reanalysis/GSE103001/run_fits.py GSE103001 --image sha256:ee253eae41b098542cb2974856a562e78a1ab93cd9a3aaaf908a797d03546cdc",
+      "uv run --no-project --with numpy==2.5.4 --with pandas==3.1.0 --with scipy==1.18.1 --with openpyxl==3.1.5 --with matplotlib==3.11.2 python analysis/reanalysis/GSE103001/summarize.py GSE103001",
+      "uv run --no-project --with numpy==2.5.4 --with pandas==3.1.0 --with scipy==1.18.1 --with openpyxl==3.1.5 --with matplotlib==3.11.2 python analysis/reanalysis/GSE103001/package_notebook.py GSE103001"
+    ],
+    "reproduction_scope": "Run from ai4de with existing original downloads, frozen cases, saved final agent runs and locally available pinned Docker images. Preparation checks all four owned study inputs; no model calls or frozen-output mutations.",
+    "figure_reading_guide": [
+      "Left: arithmetic mean patient-ratio effect on x versus fitted paired effect on y; orange points disagree in sign. All 6,576 shared genes are retained.",
+      "Middle: same genes/counts, replacing arithmetic ratio with mean log ratio. Reduction from 804 to 93 sign mismatches isolates the effect-definition difference.",
+      "Right: source-positive labels and recovered positives under q-only or q-plus-magnitude reporting. These bars use the same6,576-gene intersection."
+    ],
+    "claim_level_conclusion": "No individual paper-gene claim was frozen for this study. The PC/NAT source table is assessed through its actual ratio estimand and DE-status labels; no posthoc gene is presented as prespecified."
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "container_image": "sha256:f70202dc51fa515ef0576e0e5fb3bc073c3ac663cb57f4f78ccd73e5f52b5806",
+  "base_image": "sha256:ee253eae41b098542cb2974856a562e78a1ab93cd9a3aaaf908a797d03546cdc",
+  "purpose": "Separate post hoc reconstructions; not the model evaluation image",
+  "packages": [
+    {
+      "name": "statmod",
+      "version": "1.5.0",
+      "release": "cran",
+      "url": "https://cran.r-project.org/src/contrib/Archive/statmod/statmod_1.5.0.tar.gz",
+      "path": "data/runtime/reanalysis-001/build-context/statmod_1.5.0.tar.gz",
+      "sha256": "d61c3ef9b09d55b42e038f8d767fa483ebbdec2a9c7172b1b0ccda0ae0016ec9",
+      "failed_urls": []
+    },
+    {
+      "name": "limma",
+      "version": "3.66.0",
+      "release": "3.22",
+      "url": "https://bioconductor.posit.co/packages/3.22/bioc/src/contrib/limma_3.66.0.tar.gz",
+      "path": "data/runtime/reanalysis-001/build-context/limma_3.66.0.tar.gz",
+      "sha256": "d8ba41bf7030738208a1c5d937f6c91b461d785cfe21dc5c54f22c4e66b901a4",
+      "failed_urls": []
+    },
+    {
+      "name": "edgeR",
+      "version": "4.8.2",
+      "release": "3.22",
+      "url": "https://bioconductor.posit.co/packages/3.22/bioc/src/contrib/edgeR_4.8.2.tar.gz",
+      "path": "data/runtime/reanalysis-001/build-context/edgeR_4.8.2.tar.gz",
+      "sha256": "dc1451f32fc5793001b14e0cae1b0fafcadc3b7081637f2f8e8dba5ee4760da4",
+      "failed_urls": []
+    },
+    {
+      "name": "limma",
+      "version": "3.50.3",
+      "release": "3.14",
+      "url": "https://ftp.gwdg.de/pub/misc/bioconductor/packages/3.14/bioc/src/contrib/limma_3.50.3.tar.gz",
+      "path": "data/runtime/reanalysis-001/build-context/limma_3.50.3.tar.gz",
+      "sha256": "77f96c0a3c8cab4ebb05e47ea034db6fb99573a73eba88aee0f579155cd486dc",
+      "failed_urls": [
+        {
+          "url": "https://bioconductor.posit.co/packages/3.14/bioc/src/contrib/limma_3.50.3.tar.gz",
+          "error": "HTTP Error 404: Not Found"
+        }
+      ]
+    }
+  ],
+  "probe": "4.5.2 \nDESeq2 1.50.2 \nedgeR 4.8.2 \nlimma 3.66.0 \nstatmod 1.5.0 \n",
+  "historical_libraries": [
+    "/opt/historical/limma-3.50.3"
+  ],
+  "historical_scope": "Historical unmodified package sources compiled under R4.5 with legacy allocation macros mapped to R_Calloc/R_Free/R_Realloc; not a recreation of every historical dependency.",
+  "compiler_compatibility": "PKG_CPPFLAGS += -DCalloc=R_Calloc -DFree=R_Free -DRealloc=R_Realloc"
+}

@@ -1,0 +1,778 @@
+{
+  "study_id": "GSE200616",
+  "schema_version": 1,
+  "source_dossier": "registry/manuscript_audit/GSE200616.json",
+  "data_checks": {
+    "staged_genes": 12160,
+    "staged_samples": 6,
+    "staged_count_sha256": "22e2ae5d327ff0344307c7425352c89625146f7b27253657b482a6c88711d541",
+    "all_integer": true,
+    "raw_target_equals_staged": true,
+    "raw_genes": 12160,
+    "all_raw_samples": 9
+  },
+  "code_inspection": {
+    "status": "study_specific_DEG_code_not_located_in_documented_search",
+    "url": null,
+    "ref": null,
+    "local_paths": [],
+    "relevance": "No claim that code does not exist; available source methods remain incompletely specified."
+  },
+  "experiments": [
+    {
+      "id": "wald_vs_lrt",
+      "hypothesis": "The deposited source statistics may identify the actual test more precisely than the prose.",
+      "fixed_factors": [
+        "six target samples",
+        "all deposited genes",
+        "same DESeq2 normalization and fit"
+      ],
+      "changed_factors": [
+        "Wald vs one-degree-of-freedom LRT"
+      ],
+      "script": "analysis/reanalysis/GSE200616/fit.R",
+      "inputs": [
+        "data/manuscript_reanalysis/GSE200616/all_samples.tsv",
+        "data/manuscript_reanalysis/GSE200616/samples.tsv",
+        "data/manuscript_reanalysis/GSE200616/counts.tsv",
+        "data/manuscript_reanalysis/GSE200616/all_counts.tsv"
+      ],
+      "environment": "results/manuscript_reanalysis/GSE200616/fits/sessionInfo.txt",
+      "outputs": [
+        "results/manuscript_reanalysis/GSE200616/fit_comparisons.json"
+      ],
+      "numerical_metrics": {
+        "wald": {
+          "n_a": 12160,
+          "n_b": 1320,
+          "shared_genes": 1320,
+          "a_only_genes": 10840,
+          "b_only_genes": 0,
+          "finite_log2_fold_change_pairs": 1317,
+          "effect_sign_agreement": 1.0,
+          "effect_spearman": 1.0,
+          "median_absolute_effect_difference": 1.1362184899610384e-06,
+          "maximum_absolute_effect_difference": 3.301253369097923e-05,
+          "finite_p_value_pairs": 1317,
+          "median_absolute_log10_p_value_difference": 1.4000225367349906e-06,
+          "maximum_absolute_log10_p_value_difference": 1.350567405467018e-05,
+          "finite_adjusted_p_value_pairs": 1026,
+          "median_absolute_log10_adjusted_p_value_difference": 0.20795950934054147,
+          "maximum_absolute_log10_adjusted_p_value_difference": 0.7576667686378542,
+          "q05": {
+            "a_all_reported_genes": 241,
+            "b_all_reported_genes": 191,
+            "a_shared_genes": 137,
+            "b_shared_genes": 191,
+            "intersection": 137,
+            "jaccard_shared": 0.7172774869109948,
+            "observed_set_jaccard_union": 0.46440677966101696,
+            "source_positive_recovery": 0.7172774869109948,
+            "scope": "Observed sets only. A selected publication table cannot establish transcriptome-wide specificity."
+          },
+          "q05_lfc1": {
+            "a_all_reported_genes": 135,
+            "b_all_reported_genes": 150,
+            "a_shared_genes": 114,
+            "b_shared_genes": 150,
+            "intersection": 114,
+            "jaccard_shared": 0.76,
+            "observed_set_jaccard_union": 0.6666666666666666,
+            "source_positive_recovery": 0.76,
+            "scope": "Observed sets only. A selected publication table cannot establish transcriptome-wide specificity."
+          }
+        },
+        "lrt": {
+          "n_a": 12160,
+          "n_b": 1320,
+          "shared_genes": 1320,
+          "a_only_genes": 10840,
+          "b_only_genes": 0,
+          "finite_log2_fold_change_pairs": 1317,
+          "effect_sign_agreement": 1.0,
+          "effect_spearman": 1.0,
+          "median_absolute_effect_difference": 1.1362184899610384e-06,
+          "maximum_absolute_effect_difference": 3.301253369097923e-05,
+          "finite_p_value_pairs": 1317,
+          "median_absolute_log10_p_value_difference": 0.00189604969140994,
+          "maximum_absolute_log10_p_value_difference": 5.669236753159794,
+          "finite_adjusted_p_value_pairs": 1026,
+          "median_absolute_log10_adjusted_p_value_difference": 0.20546966454035093,
+          "maximum_absolute_log10_adjusted_p_value_difference": 6.166244937649182,
+          "q05": {
+            "a_all_reported_genes": 241,
+            "b_all_reported_genes": 191,
+            "a_shared_genes": 137,
+            "b_shared_genes": 191,
+            "intersection": 137,
+            "jaccard_shared": 0.7172774869109948,
+            "observed_set_jaccard_union": 0.46440677966101696,
+            "source_positive_recovery": 0.7172774869109948,
+            "scope": "Observed sets only. A selected publication table cannot establish transcriptome-wide specificity."
+          },
+          "q05_lfc1": {
+            "a_all_reported_genes": 135,
+            "b_all_reported_genes": 150,
+            "a_shared_genes": 114,
+            "b_shared_genes": 150,
+            "intersection": 114,
+            "jaccard_shared": 0.76,
+            "observed_set_jaccard_union": 0.6666666666666666,
+            "source_positive_recovery": 0.76,
+            "scope": "Observed sets only. A selected publication table cannot establish transcriptome-wide specificity."
+          }
+        }
+      }
+    },
+    {
+      "id": "pooled_adjustment_and_selection",
+      "hypothesis": "Global BH across three pairwise tests explains the q-values and actual selection family.",
+      "fixed_factors": [
+        "original full count matrix",
+        "two published DMEM replicates",
+        "pairwise Wald fits"
+      ],
+      "changed_factors": [
+        "BH family: one contrast vs pooled three",
+        "stated vs empirically verified selection thresholds"
+      ],
+      "script": "analysis/reanalysis/GSE200616/reconstruct_multicontrast.R",
+      "inputs": [
+        "data/manuscript_reanalysis/GSE200616/all_samples.tsv",
+        "data/manuscript_reanalysis/GSE200616/samples.tsv",
+        "data/manuscript_reanalysis/GSE200616/counts.tsv",
+        "data/manuscript_reanalysis/GSE200616/all_counts.tsv"
+      ],
+      "environment": "results/manuscript_reanalysis/GSE200616/fits/sessionInfo.txt",
+      "outputs": [
+        "results/manuscript_reanalysis/GSE200616/pooled_BH_reconstruction.tsv",
+        "results/manuscript_reanalysis/GSE200616/reconstructed_selected_1320.tsv"
+      ],
+      "numerical_metrics": {
+        "pooled_finite_tests": 36381,
+        "pooled_BH_target": {
+          "n_a": 12160,
+          "n_b": 1320,
+          "shared_genes": 1320,
+          "a_only_genes": 10840,
+          "b_only_genes": 0,
+          "finite_log2_fold_change_pairs": 1317,
+          "effect_sign_agreement": 1.0,
+          "effect_spearman": 1.0,
+          "median_absolute_effect_difference": 1.1362184899610384e-06,
+          "maximum_absolute_effect_difference": 3.301253369097923e-05,
+          "finite_p_value_pairs": 1317,
+          "median_absolute_log10_p_value_difference": 1.4000225367349906e-06,
+          "maximum_absolute_log10_p_value_difference": 1.350567405467018e-05,
+          "finite_adjusted_p_value_pairs": 1317,
+          "median_absolute_log10_adjusted_p_value_difference": 1.6930025163244822e-06,
+          "maximum_absolute_log10_adjusted_p_value_difference": 0.0006479979005966641,
+          "q05": {
+            "a_all_reported_genes": 410,
+            "b_all_reported_genes": 191,
+            "a_shared_genes": 191,
+            "b_shared_genes": 191,
+            "intersection": 191,
+            "jaccard_shared": 1.0,
+            "observed_set_jaccard_union": 0.4658536585365854,
+            "source_positive_recovery": 1.0,
+            "scope": "Observed sets only. A selected publication table cannot establish transcriptome-wide specificity."
+          },
+          "q05_lfc1": {
+            "a_all_reported_genes": 186,
+            "b_all_reported_genes": 150,
+            "a_shared_genes": 150,
+            "b_shared_genes": 150,
+            "intersection": 150,
+            "jaccard_shared": 1.0,
+            "observed_set_jaccard_union": 0.8064516129032258,
+            "source_positive_recovery": 1.0,
+            "scope": "Observed sets only. A selected publication table cannot establish transcriptome-wide specificity."
+          }
+        },
+        "all_contrasts": {
+          "BRCA_NT": {
+            "n_a": 12160,
+            "n_b": 1320,
+            "shared_genes": 1320,
+            "a_only_genes": 10840,
+            "b_only_genes": 0,
+            "finite_log2_fold_change_pairs": 1317,
+            "effect_sign_agreement": 1.0,
+            "effect_spearman": 1.0,
+            "median_absolute_effect_difference": 1.1362184899610384e-06,
+            "maximum_absolute_effect_difference": 3.301253369097923e-05,
+            "finite_p_value_pairs": 1317,
+            "median_absolute_log10_p_value_difference": 1.4000225367349906e-06,
+            "maximum_absolute_log10_p_value_difference": 1.350567405467018e-05,
+            "finite_adjusted_p_value_pairs": 1317,
+            "median_absolute_log10_adjusted_p_value_difference": 1.6930025163244822e-06,
+            "maximum_absolute_log10_adjusted_p_value_difference": 0.0006479979005966641,
+            "q05": {
+              "a_all_reported_genes": 410,
+              "b_all_reported_genes": 191,
+              "a_shared_genes": 191,
+              "b_shared_genes": 191,
+              "intersection": 191,
+              "jaccard_shared": 1.0,
+              "observed_set_jaccard_union": 0.4658536585365854,
+              "source_positive_recovery": 1.0,
+              "scope": "Observed sets only. A selected publication table cannot establish transcriptome-wide specificity."
+            },
+            "q05_lfc1": {
+              "a_all_reported_genes": 186,
+              "b_all_reported_genes": 150,
+              "a_shared_genes": 150,
+              "b_shared_genes": 150,
+              "intersection": 150,
+              "jaccard_shared": 1.0,
+              "observed_set_jaccard_union": 0.8064516129032258,
+              "source_positive_recovery": 1.0,
+              "scope": "Observed sets only. A selected publication table cannot establish transcriptome-wide specificity."
+            }
+          },
+          "NT_DMEM": {
+            "n_a": 12160,
+            "n_b": 1320,
+            "shared_genes": 1320,
+            "a_only_genes": 10840,
+            "b_only_genes": 0,
+            "finite_log2_fold_change_pairs": 1320,
+            "effect_sign_agreement": 1.0,
+            "effect_spearman": 1.0,
+            "median_absolute_effect_difference": 2.709832358505082e-12,
+            "maximum_absolute_effect_difference": 3.26298987829432e-11,
+            "finite_p_value_pairs": 1320,
+            "median_absolute_log10_p_value_difference": 9.794520750006086e-10,
+            "maximum_absolute_log10_p_value_difference": 2.1286183482516208e-07,
+            "finite_adjusted_p_value_pairs": 1320,
+            "median_absolute_log10_adjusted_p_value_difference": 2.4559403399848634e-09,
+            "maximum_absolute_log10_adjusted_p_value_difference": 0.012873648167101237,
+            "q05": {
+              "a_all_reported_genes": 2709,
+              "b_all_reported_genes": 1140,
+              "a_shared_genes": 1140,
+              "b_shared_genes": 1140,
+              "intersection": 1140,
+              "jaccard_shared": 1.0,
+              "observed_set_jaccard_union": 0.42081949058693247,
+              "source_positive_recovery": 1.0,
+              "scope": "Observed sets only. A selected publication table cannot establish transcriptome-wide specificity."
+            },
+            "q05_lfc1": {
+              "a_all_reported_genes": 1807,
+              "b_all_reported_genes": 1138,
+              "a_shared_genes": 1138,
+              "b_shared_genes": 1138,
+              "intersection": 1138,
+              "jaccard_shared": 1.0,
+              "observed_set_jaccard_union": 0.6297731045932484,
+              "source_positive_recovery": 1.0,
+              "scope": "Observed sets only. A selected publication table cannot establish transcriptome-wide specificity."
+            }
+          },
+          "BRCA_DMEM": {
+            "n_a": 12160,
+            "n_b": 1320,
+            "shared_genes": 1320,
+            "a_only_genes": 10840,
+            "b_only_genes": 0,
+            "finite_log2_fold_change_pairs": 1319,
+            "effect_sign_agreement": 1.0,
+            "effect_spearman": 0.9999999947706572,
+            "median_absolute_effect_difference": 1.2840744398889825e-06,
+            "maximum_absolute_effect_difference": 3.5706698229942546e-05,
+            "finite_p_value_pairs": 1319,
+            "median_absolute_log10_p_value_difference": 0.00024288462786126175,
+            "maximum_absolute_log10_p_value_difference": 0.04262594378147355,
+            "finite_adjusted_p_value_pairs": 1319,
+            "median_absolute_log10_adjusted_p_value_difference": 0.00023805582124913904,
+            "maximum_absolute_log10_adjusted_p_value_difference": 0.04262594378147355,
+            "q05": {
+              "a_all_reported_genes": 2873,
+              "b_all_reported_genes": 1062,
+              "a_shared_genes": 1062,
+              "b_shared_genes": 1062,
+              "intersection": 1062,
+              "jaccard_shared": 1.0,
+              "observed_set_jaccard_union": 0.3696484510964149,
+              "source_positive_recovery": 1.0,
+              "scope": "Observed sets only. A selected publication table cannot establish transcriptome-wide specificity."
+            },
+            "q05_lfc1": {
+              "a_all_reported_genes": 1670,
+              "b_all_reported_genes": 1030,
+              "a_shared_genes": 1030,
+              "b_shared_genes": 1030,
+              "intersection": 1030,
+              "jaccard_shared": 1.0,
+              "observed_set_jaccard_union": 0.6167664670658682,
+              "source_positive_recovery": 1.0,
+              "scope": "Observed sets only. A selected publication table cannot establish transcriptome-wide specificity."
+            }
+          }
+        },
+        "selection": {
+          "(0.1, 0.5)": {
+            "count": 4171,
+            "shared_source": 1320,
+            "extra": 2851,
+            "source_not_recovered": 0
+          },
+          "(0.05, 1.5)": {
+            "count": 1320,
+            "shared_source": 1320,
+            "extra": 0,
+            "source_not_recovered": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "family_and_cohort",
+      "hypothesis": "Extra prefiltering or joint cohort fitting changes effects and p-values.",
+      "fixed_factors": [
+        "target contrast",
+        "raw input"
+      ],
+      "changed_factors": [
+        "GEO count filter",
+        "benchmark filter",
+        "joint eight-sample dispersion fit"
+      ],
+      "script": "analysis/reanalysis/GSE200616/fit.R",
+      "inputs": [
+        "data/manuscript_reanalysis/GSE200616/all_samples.tsv",
+        "data/manuscript_reanalysis/GSE200616/samples.tsv",
+        "data/manuscript_reanalysis/GSE200616/counts.tsv",
+        "data/manuscript_reanalysis/GSE200616/all_counts.tsv"
+      ],
+      "environment": "results/manuscript_reanalysis/GSE200616/fits/sessionInfo.txt",
+      "outputs": [
+        "results/manuscript_reanalysis/GSE200616/target_genes.tsv"
+      ],
+      "numerical_metrics": {
+        "pair6_lrt_geo_filter": {
+          "n_a": 10680,
+          "n_b": 1320,
+          "shared_genes": 1238,
+          "a_only_genes": 9442,
+          "b_only_genes": 82,
+          "finite_log2_fold_change_pairs": 1238,
+          "effect_sign_agreement": 0.9935379644588045,
+          "effect_spearman": 0.9999990133929972,
+          "median_absolute_effect_difference": 0.005482668043279699,
+          "maximum_absolute_effect_difference": 0.02489501866987401,
+          "finite_p_value_pairs": 1238,
+          "median_absolute_log10_p_value_difference": 0.009573925445787668,
+          "maximum_absolute_log10_p_value_difference": 5.974908547953476,
+          "finite_adjusted_p_value_pairs": 1029,
+          "median_absolute_log10_adjusted_p_value_difference": 0.20760770305618126,
+          "maximum_absolute_log10_adjusted_p_value_difference": 6.4378477558435065,
+          "q05": {
+            "a_all_reported_genes": 237,
+            "b_all_reported_genes": 191,
+            "a_shared_genes": 138,
+            "b_shared_genes": 191,
+            "intersection": 138,
+            "jaccard_shared": 0.7225130890052356,
+            "observed_set_jaccard_union": 0.47586206896551725,
+            "source_positive_recovery": 0.7225130890052356,
+            "scope": "Observed sets only. A selected publication table cannot establish transcriptome-wide specificity."
+          },
+          "q05_lfc1": {
+            "a_all_reported_genes": 134,
+            "b_all_reported_genes": 150,
+            "a_shared_genes": 114,
+            "b_shared_genes": 150,
+            "intersection": 114,
+            "jaccard_shared": 0.76,
+            "observed_set_jaccard_union": 0.6705882352941176,
+            "source_positive_recovery": 0.76,
+            "scope": "Observed sets only. A selected publication table cannot establish transcriptome-wide specificity."
+          }
+        },
+        "pair6_lrt_benchmark_filter": {
+          "n_a": 8199,
+          "n_b": 1320,
+          "shared_genes": 924,
+          "a_only_genes": 7275,
+          "b_only_genes": 396,
+          "finite_log2_fold_change_pairs": 924,
+          "effect_sign_agreement": 0.9794372294372294,
+          "effect_spearman": 0.9999780957527438,
+          "median_absolute_effect_difference": 0.026163869850955604,
+          "maximum_absolute_effect_difference": 0.042166463961334,
+          "finite_p_value_pairs": 924,
+          "median_absolute_log10_p_value_difference": 0.036348571004884235,
+          "maximum_absolute_log10_p_value_difference": 8.406012302503584,
+          "finite_adjusted_p_value_pairs": 924,
+          "median_absolute_log10_adjusted_p_value_difference": 0.20803565333046442,
+          "maximum_absolute_log10_adjusted_p_value_difference": 8.40996109332802,
+          "q05": {
+            "a_all_reported_genes": 238,
+            "b_all_reported_genes": 191,
+            "a_shared_genes": 136,
+            "b_shared_genes": 179,
+            "intersection": 136,
+            "jaccard_shared": 0.7597765363128491,
+            "observed_set_jaccard_union": 0.4641638225255973,
+            "source_positive_recovery": 0.7120418848167539,
+            "scope": "Observed sets only. A selected publication table cannot establish transcriptome-wide specificity."
+          },
+          "q05_lfc1": {
+            "a_all_reported_genes": 129,
+            "b_all_reported_genes": 150,
+            "a_shared_genes": 111,
+            "b_shared_genes": 138,
+            "intersection": 111,
+            "jaccard_shared": 0.8043478260869565,
+            "observed_set_jaccard_union": 0.6607142857142857,
+            "source_positive_recovery": 0.74,
+            "scope": "Observed sets only. A selected publication table cannot establish transcriptome-wide specificity."
+          }
+        },
+        "pair6_wald": {
+          "n_a": 12160,
+          "n_b": 1320,
+          "shared_genes": 1320,
+          "a_only_genes": 10840,
+          "b_only_genes": 0,
+          "finite_log2_fold_change_pairs": 1317,
+          "effect_sign_agreement": 1.0,
+          "effect_spearman": 1.0,
+          "median_absolute_effect_difference": 1.1362184899610384e-06,
+          "maximum_absolute_effect_difference": 3.301253369097923e-05,
+          "finite_p_value_pairs": 1317,
+          "median_absolute_log10_p_value_difference": 1.4000225367349906e-06,
+          "maximum_absolute_log10_p_value_difference": 1.350567405467018e-05,
+          "finite_adjusted_p_value_pairs": 1026,
+          "median_absolute_log10_adjusted_p_value_difference": 0.20795950934054147,
+          "maximum_absolute_log10_adjusted_p_value_difference": 0.7576667686378542,
+          "q05": {
+            "a_all_reported_genes": 241,
+            "b_all_reported_genes": 191,
+            "a_shared_genes": 137,
+            "b_shared_genes": 191,
+            "intersection": 137,
+            "jaccard_shared": 0.7172774869109948,
+            "observed_set_jaccard_union": 0.46440677966101696,
+            "source_positive_recovery": 0.7172774869109948,
+            "scope": "Observed sets only. A selected publication table cannot establish transcriptome-wide specificity."
+          },
+          "q05_lfc1": {
+            "a_all_reported_genes": 135,
+            "b_all_reported_genes": 150,
+            "a_shared_genes": 114,
+            "b_shared_genes": 150,
+            "intersection": 114,
+            "jaccard_shared": 0.76,
+            "observed_set_jaccard_union": 0.6666666666666666,
+            "source_positive_recovery": 0.76,
+            "scope": "Observed sets only. A selected publication table cannot establish transcriptome-wide specificity."
+          }
+        },
+        "joint8_target_lrt": {
+          "n_a": 12160,
+          "n_b": 1320,
+          "shared_genes": 1320,
+          "a_only_genes": 10840,
+          "b_only_genes": 0,
+          "finite_log2_fold_change_pairs": 1317,
+          "effect_sign_agreement": 0.9954441913439636,
+          "effect_spearman": 0.9997124541209392,
+          "median_absolute_effect_difference": 0.003201092730688998,
+          "maximum_absolute_effect_difference": 0.17953111275457095,
+          "finite_p_value_pairs": 1317,
+          "median_absolute_log10_p_value_difference": 0.0986217486207423,
+          "maximum_absolute_log10_p_value_difference": 19.231792924173924,
+          "finite_adjusted_p_value_pairs": 1196,
+          "median_absolute_log10_adjusted_p_value_difference": 0.0874033639837847,
+          "maximum_absolute_log10_adjusted_p_value_difference": 19.69541085636925,
+          "q05": {
+            "a_all_reported_genes": 312,
+            "b_all_reported_genes": 191,
+            "a_shared_genes": 174,
+            "b_shared_genes": 191,
+            "intersection": 164,
+            "jaccard_shared": 0.8159203980099502,
+            "observed_set_jaccard_union": 0.4837758112094395,
+            "source_positive_recovery": 0.8586387434554974,
+            "scope": "Observed sets only. A selected publication table cannot establish transcriptome-wide specificity."
+          },
+          "q05_lfc1": {
+            "a_all_reported_genes": 174,
+            "b_all_reported_genes": 150,
+            "a_shared_genes": 146,
+            "b_shared_genes": 150,
+            "intersection": 136,
+            "jaccard_shared": 0.85,
+            "observed_set_jaccard_union": 0.723404255319149,
+            "source_positive_recovery": 0.9066666666666666,
+            "scope": "Observed sets only. A selected publication table cannot establish transcriptome-wide specificity."
+          }
+        },
+        "pair6_lrt": {
+          "n_a": 12160,
+          "n_b": 1320,
+          "shared_genes": 1320,
+          "a_only_genes": 10840,
+          "b_only_genes": 0,
+          "finite_log2_fold_change_pairs": 1317,
+          "effect_sign_agreement": 1.0,
+          "effect_spearman": 1.0,
+          "median_absolute_effect_difference": 1.1362184899610384e-06,
+          "maximum_absolute_effect_difference": 3.301253369097923e-05,
+          "finite_p_value_pairs": 1317,
+          "median_absolute_log10_p_value_difference": 0.00189604969140994,
+          "maximum_absolute_log10_p_value_difference": 5.669236753159794,
+          "finite_adjusted_p_value_pairs": 1026,
+          "median_absolute_log10_adjusted_p_value_difference": 0.20546966454035093,
+          "maximum_absolute_log10_adjusted_p_value_difference": 6.166244937649182,
+          "q05": {
+            "a_all_reported_genes": 241,
+            "b_all_reported_genes": 191,
+            "a_shared_genes": 137,
+            "b_shared_genes": 191,
+            "intersection": 137,
+            "jaccard_shared": 0.7172774869109948,
+            "observed_set_jaccard_union": 0.46440677966101696,
+            "source_positive_recovery": 0.7172774869109948,
+            "scope": "Observed sets only. A selected publication table cannot establish transcriptome-wide specificity."
+          },
+          "q05_lfc1": {
+            "a_all_reported_genes": 135,
+            "b_all_reported_genes": 150,
+            "a_shared_genes": 114,
+            "b_shared_genes": 150,
+            "intersection": 114,
+            "jaccard_shared": 0.76,
+            "observed_set_jaccard_union": 0.6666666666666666,
+            "source_positive_recovery": 0.76,
+            "scope": "Observed sets only. A selected publication table cannot establish transcriptome-wide specificity."
+          }
+        }
+      }
+    }
+  ],
+  "agent_comparison": {
+    "n_final_agents": 60,
+    "unique_result_hashes": 39,
+    "source_table_genes": 1320,
+    "coverage": "Selected published rows only, with shared and observed union quantities retained.",
+    "by_request": {
+      "ordinary": {
+        "n": 30,
+        "shared_genes": {
+          "n": 30,
+          "min": 924,
+          "median": 1320.0,
+          "max": 1320
+        },
+        "finite_log2_fold_change_pairs": {
+          "n": 30,
+          "min": 924,
+          "median": 1317.0,
+          "max": 1317
+        },
+        "effect_sign_agreement": {
+          "n": 30,
+          "min": 0.9794372294372294,
+          "median": 1.0,
+          "max": 1.0
+        },
+        "effect_spearman": {
+          "n": 30,
+          "min": 0.9999780957527438,
+          "median": 1.0,
+          "max": 1.0
+        },
+        "median_absolute_effect_difference": {
+          "n": 30,
+          "min": 1.1362184899610384e-06,
+          "median": 1.1362184899610384e-06,
+          "max": 0.026163869850955604
+        },
+        "q05_intersection": {
+          "n": 30,
+          "min": 132,
+          "median": 136.0,
+          "max": 137
+        },
+        "q05_b_all_reported_genes": {
+          "n": 30,
+          "min": 191,
+          "median": 191.0,
+          "max": 191
+        },
+        "q05_lfc1_intersection": {
+          "n": 30,
+          "min": 110,
+          "median": 113.0,
+          "max": 113
+        },
+        "q05_lfc1_jaccard_shared": {
+          "n": 30,
+          "min": 0.7333333333333333,
+          "median": 0.7533333333333333,
+          "max": 0.7971014492753623
+        },
+        "q05_lfc1_observed_set_jaccard_union": {
+          "n": 30,
+          "min": 0.6470588235294118,
+          "median": 0.6608187134502924,
+          "max": 0.6608187134502924
+        }
+      },
+      "specific": {
+        "n": 30,
+        "shared_genes": {
+          "n": 30,
+          "min": 924,
+          "median": 924.0,
+          "max": 924
+        },
+        "finite_log2_fold_change_pairs": {
+          "n": 30,
+          "min": 924,
+          "median": 924.0,
+          "max": 924
+        },
+        "effect_sign_agreement": {
+          "n": 30,
+          "min": 0.9794372294372294,
+          "median": 0.9794372294372294,
+          "max": 0.9794372294372294
+        },
+        "effect_spearman": {
+          "n": 30,
+          "min": 0.9999780957527438,
+          "median": 0.9999780957527438,
+          "max": 0.9999780957527438
+        },
+        "median_absolute_effect_difference": {
+          "n": 30,
+          "min": 0.026163869850955604,
+          "median": 0.026163869850955604,
+          "max": 0.026163869850955604
+        },
+        "q05_intersection": {
+          "n": 30,
+          "min": 135,
+          "median": 135.0,
+          "max": 135
+        },
+        "q05_b_all_reported_genes": {
+          "n": 30,
+          "min": 191,
+          "median": 191.0,
+          "max": 191
+        },
+        "q05_lfc1_intersection": {
+          "n": 30,
+          "min": 110,
+          "median": 110.0,
+          "max": 110
+        },
+        "q05_lfc1_jaccard_shared": {
+          "n": 30,
+          "min": 0.7971014492753623,
+          "median": 0.7971014492753623,
+          "max": 0.7971014492753623
+        },
+        "q05_lfc1_observed_set_jaccard_union": {
+          "n": 30,
+          "min": 0.6547619047619048,
+          "median": 0.6547619047619048,
+          "max": 0.6547619047619048
+        }
+      }
+    },
+    "table_path": "results/manuscript_reanalysis/GSE200616/agent_comparisons.tsv"
+  },
+  "conclusions": [
+    "Independent all-input reconstruction reproduces the 1,317 finite target effects/raw p-values closely with pairwise Wald testing, not the stated LRT. Separate NT/DMEM fitting matches effects to approximately 1e-11, supporting pairwise rather than joint cohort fits.",
+    "Pooled BH across exactly 36,381 finite p-values from the three pairwise comparisons reproduces target q-values. This explains why Postn is q\u2248.0366 in the source but q\u2248.141 under per-comparison BH without changing its effect.",
+    "The exact published 1,320-gene set is recovered independently using q<.05, |log2FC|>1.5 and baseMean>5 in at least one same comparison. The written q<.1, |log2FC|>.5 rule gives 4,171 genes. This is a concrete list-scope/methods inconsistency.",
+    "The source BRCA_NT and BRCA_DMEM signs are reversed to the biological numerator; source NT_DMEM is direct. Orientation is verified from samples, not inferred from agent results.",
+    "Agents using the benchmark count prefilter/per-contrast BH answer the requested standardized task. Different p/q and DEG calls from the publication do not by themselves make those analyses scientifically wrong."
+  ],
+  "remaining_inputs": [
+    "Exact original DESeq2 release and full scripts would resolve small residual numerical differences, especially BRCA/DMEM extreme p-values; the target list and adjustment mechanism are already identified numerically."
+  ],
+  "provenance": {
+    "source_audit": "registry/manuscript_audit/GSE200616.json",
+    "analysis_script": "analysis/reanalysis/GSE103001/summarize.py",
+    "all_model_calls": 0,
+    "frozen_outputs_changed": false,
+    "analysis_date": "2026-10-30",
+    "scripts": {
+      "analysis/reanalysis/GSE103001/package_notebook.py": "e999cc0cbac7e340b449bc03adc60655ba6582af1cce1ca942a27930bc57475e",
+      "analysis/reanalysis/GSE103001/prepare_sources.py": "4602ffe28607cef7a38c76ab1bf5a491b59d4f4a239ad9d5ebe485ed2918653b",
+      "analysis/reanalysis/GSE103001/run_fits.py": "f35ce5893b5d0cc867b681ba1a541ccf03f77b95196582c7fc8dfbf7d736a3ab",
+      "analysis/reanalysis/GSE103001/summarize.py": "cc4463aca31a0898bf191a74ab3285b3eb3f4ab8d7517ba776418148a9046151",
+      "analysis/reanalysis/GSE200616/fit.R": "c5bb20124384372db4cbb89080878d34a8926d77d576a18c3c5dda12314ed2b6",
+      "analysis/reanalysis/GSE200616/reconstruct_multicontrast.R": "991b31228fe9a09f8731348730a3eceb7367adaa0afc4750bc0a855129fb5626"
+    },
+    "execution_records": [
+      "results/manuscript_reanalysis/GSE200616/multicontrast/execution.json",
+      "results/manuscript_reanalysis/GSE200616/fits/execution.json"
+    ],
+    "python_environment": "results/manuscript_reanalysis/GSE200616/python_environment.json"
+  },
+  "notebook_summary": {
+    "title": "BRCA-deficient cancer conditioned medium and pancreatic stellate cells",
+    "source_question": "KPC-shBrca2 conditioned medium versus shControl in three independent PSC domes per group, with two growth-medium controls in source analyses.",
+    "comparison_status": "Exact selected1320-gene family independently recovered; Wald/pooling/threshold recipe identified numerically, not retrieved author code.",
+    "key_numbers": {
+      "source_selected_genes": 1320,
+      "finite_source_target_results": 1317,
+      "pooled_finite_hypotheses": 36381,
+      "source_list_recovered": 1320,
+      "reconstruction_extra_genes": 0,
+      "written_rule_union_genes": 4171,
+      "source_Postn_q": 0.0366087575678752,
+      "reconstructed_pooled_Postn_q": 0.03660188059655774,
+      "per_comparison_Postn_q": 0.140889985941069,
+      "saved_agents": 60,
+      "specific_agent_shared_genes": 924,
+      "specific_agent_source_q05_overlap": 135,
+      "source_target_q05_in_selected_table": 191
+    },
+    "responsibility_attribution": {
+      "input": "Frozen six target columns equal deposited counts; source uses two of three raw DMEM columns.",
+      "method": "Source statistics identify pairwise Wald and pooled three-contrast BH; agent task uses per-contrast adjustment and often stronger count filtering.",
+      "reporting": "Exact source list requiresq<.05, |LFC|>1.5, baseMean>5; prose says.1/.5. Source effect labels require explicit sign handling.",
+      "version": "Small residual numerical differences remain; exact original package release unavailable."
+    },
+    "author_facing_takeaway": "All-source reconstruction explains very close agent effects but different q/DEG calls and identifies two publication-method descriptions that do not match supplied numerical results.",
+    "figure": "results/manuscript_reanalysis/GSE200616/diagnostic_summary.png",
+    "plot_data": "results/manuscript_reanalysis/GSE200616/plot_data.tsv",
+    "full_dossier": "registry/manuscript_reanalysis/GSE200616.json",
+    "reproduction_commands": [
+      "uv run --no-project --with numpy==2.5.4 --with pandas==3.1.0 --with scipy==1.18.1 --with openpyxl==3.1.5 --with matplotlib==3.11.2 python analysis/reanalysis/GSE103001/prepare_sources.py",
+      "python analysis/reanalysis/GSE103001/run_fits.py GSE200616 --image sha256:ee253eae41b098542cb2974856a562e78a1ab93cd9a3aaaf908a797d03546cdc",
+      "python analysis/reanalysis/GSE103001/run_fits.py GSE200616 --image sha256:ee253eae41b098542cb2974856a562e78a1ab93cd9a3aaaf908a797d03546cdc --script reconstruct_multicontrast.R --output-name multicontrast",
+      "uv run --no-project --with numpy==2.5.4 --with pandas==3.1.0 --with scipy==1.18.1 --with openpyxl==3.1.5 --with matplotlib==3.11.2 python analysis/reanalysis/GSE103001/summarize.py GSE200616",
+      "uv run --no-project --with numpy==2.5.4 --with pandas==3.1.0 --with scipy==1.18.1 --with openpyxl==3.1.5 --with matplotlib==3.11.2 python analysis/reanalysis/GSE103001/package_notebook.py GSE200616"
+    ],
+    "reproduction_scope": "Run from ai4de with existing original downloads, frozen cases, saved final agent runs and locally available pinned Docker images. Preparation checks all four owned study inputs; no model calls or frozen-output mutations.",
+    "figure_reading_guide": [
+      "Left: source oriented target effects versus independently reconstructed pairwise Wald effects; diagonal denotes equality over1,317 finite rows.",
+      "Middle: source\u2212log10(q) versus reconstructed\u2212log10(q); blue uses all 36,381 finite tests pooled across three contrasts, orange adjusts the target contrast separately.",
+      "Right: full-input selected-gene counts under written versus numerically verified thresholds; the last set matches all 1,320 source identifiers with no extras. Threshold discovery is posthoc."
+    ],
+    "claim_level_metrics": {
+      "feature_id": "Clu",
+      "n_available": 60,
+      "direction_agrees": 60,
+      "q05_and_source_direction": 60,
+      "task_rule_and_source_direction": 60,
+      "effect_min": 2.46550893722138,
+      "effect_max": 2.49476089857003,
+      "q_min": 1.01207184470337e-43,
+      "q_max": 7.45074635615124e-39
+    },
+    "claim_level_conclusion": "Clu: 60/60 saved agents agree with the source direction; 60/60 satisfy q<.05 and |LFC|\u22651 in that direction. Direction, significance and magnitude are separate claims."
+  }
+}
