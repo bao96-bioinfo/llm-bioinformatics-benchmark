@@ -38,6 +38,10 @@ def clean(o):
     if isinstance(o,(np.floating,float)):return float(o) if math.isfinite(o) else None
     return o
 def main(study):
+    if study=='GSE96566' and (ROOT/'results/manuscript_reanalysis/GSE96566/table_s2_preparation.json').exists():
+        import runpy
+        runpy.run_path(str(ROOT/'analysis/reanalysis/GSE96566/compare_table_s2.py'),run_name='__main__')
+        return
     out=ROOT/'results/manuscript_reanalysis'/study;out.mkdir(parents=True,exist_ok=True)
     source=json.loads((ROOT/'registry/manuscript_audit'/f'{study}.json').read_text());ref=read(ROOT/f'data/capability/release-001/cases/{study}/specific/_reference/full_results.tsv')
     fits={p.stem:read(p) for p in sorted(out.glob('*.tsv')) if p.stem not in ('chromosome_coverage','matched_raw_read_inventory','agent_comparisons','named_gene_results') and not any(z in p.stem for z in ('_size_factors','_normalization'))}

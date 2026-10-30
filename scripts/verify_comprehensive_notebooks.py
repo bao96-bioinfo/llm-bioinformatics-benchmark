@@ -13,7 +13,7 @@ def main():
     release=load_release(ROOT/'data/capability/release-001');expected={e['episode_id'] for e in release['schedule']};assert len(expected)==780
     report={}
     notebooks={}
-    for name,expected_images in [('agentic_de_format_recovery',10),('published_manuscript_reanalysis',14)]:
+    for name,expected_images in [('agentic_de_format_recovery',10),('published_manuscript_reanalysis',15)]:
         p=ROOT/'notebooks'/f'{name}.executed.ipynb';n=nbformat.read(p,as_version=4);nbformat.validate(n);notebooks[name]=n
         codes=[c for c in n.cells if c.cell_type=='code'];errors=[o for c in codes for o in c.get('outputs',[]) if o.get('output_type')=='error']
         assert not errors and all(c.execution_count is not None for c in codes)
@@ -41,8 +41,9 @@ def main():
         assert len(p['frozen_run_summaries'])==60
         for f in p['figures']:assert SHA(ROOT/f['path'])==f['sha256']
         for script in p['diagnostic_scripts']:assert SHA(ROOT/script['path'])==script['sha256']
+        for asset in p['dossier']['provenance'].get('portable_tables',[]):assert SHA(ROOT/asset['path'])==asset['sha256']
     receipt=dict(schema_version=1,base_commit='c9c14cf4adffb82658055ab595b8b81dca4bd301',notebooks=report,n_identities=780,n_repeat_pairs=1560,original_six_plot_pngs_byte_identical=True,original_notebook_sources_preserved_except_title=True,user_control_folding_preserved=True,frozen_release_valid=True,selected_outcome_and_artifact_hashes_verified=True,
-        scientific_scope='Investigator post hoc audits and reconstructions, preserving original strict/assisted scoring. GSE96566 Table S2 remains a requested missing source.',
-        independent_reviews=['comprehensive_evidence_review','comprehensive_notebook_review'],source_hashes={str(p.relative_to(ROOT)):SHA(p) for p in [Path(__file__),ROOT/'registry/reliability-assessment-001.json',ROOT/'registry/published-reanalysis-notebook-001.json']})
+        scientific_scope='Investigator post hoc audits and reconstructions, preserving original strict/assisted scoring. GSE96566 uploaded Table S2 is incorporated with all60 original agents, checked identifiers/infinities, and12 diagnostic fits; full-genome raw-count refitting is outside this source-table comparison.',
+        independent_reviews=['comprehensive_evidence_review','comprehensive_notebook_review','gse96566_table_s2_review'],source_hashes={str(p.relative_to(ROOT)):SHA(p) for p in [Path(__file__),ROOT/'registry/reliability-assessment-001.json',ROOT/'registry/published-reanalysis-notebook-001.json']})
     (ROOT/'registry/comprehensive-notebooks-verification-001.json').write_text(json.dumps(receipt,indent=2)+'\n');print(json.dumps(receipt,indent=2))
 if __name__=='__main__':main()

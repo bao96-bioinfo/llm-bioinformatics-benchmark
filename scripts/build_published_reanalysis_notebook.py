@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Build a portable, paper-by-paper numerical reanalysis evidence notebook."""
-import argparse,csv,hashlib,json,re,shutil,textwrap
+import argparse,csv,hashlib,inspect,json,re,shutil,sys,textwrap
 from pathlib import Path
 import nbformat as nbf
 from nbclient import NotebookClient
 from manuscript_intuitive_intros import INTROS
 ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT))
+from analysis.reanalysis.GSE96566.mapping import resolve_query_ids
 STUDIES=['GSE103001','GSE190384','GSE200616','GSE239853','GSE184233','GSE271603','GSE322686','GSE218522','GSE254695','GSE96566','GSE194273','GSE305898','GSE240483']
 READ=lambda p:json.loads(Path(p).read_text())
 SHA=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
@@ -183,6 +185,44 @@ def build(snapshot):
         conclusions=papers[{sid!r}]['dossier']['conclusions']
         table([{{'Conclusion':c.get('finding',''),'Numerical evidence':c.get('evidence',''),'Implication':c.get('implication','')}} if isinstance(c,dict) else {{'Conclusion':c}} for c in conclusions])
         ''')
+        if sid == 'GSE96566':
+            md('''### Inspect a gene from the original table through the actual agents and controlled fits
+
+            Change `GENE_TO_INSPECT` below, then rerun this cell. Start with **Adam32** for the twofold boundary, **Star** for the dispersion/test difference, **Tox3** for a boundary crossing in the opposite direction, **Nppb** or **Ctgf** for missing input coverage, and **Acta1** for an expressed chromosome-8 marker. A plain XLOC identifier always means the canonical deposited ID. Prefix an original table identifier with `source:` (for example `source:XLOC_022902` for published Nppb). These identifiers must remain separate because their numbering changed. The source rows include their original Excel row number. Agent ranges summarize the saved runs; the fit table contains the separate investigator reconstructions.
+
+            The source workbook is included unchanged alongside complete mapping and numerical tables. A blank raw P field means the authors did not supply raw P in this workbook. Explicit `inf`/`-inf` effects mean a zero denominator/numerator; they are not zero effects. Six negative infinities came from the authors' `=-Inf` spreadsheet cells, checked against the group means. Source membership and absent input coverage remain visible.''')
+            code(inspect.getsource(resolve_query_ids)+'\n'+textwrap.dedent('''
+            import csv
+            GENE_TO_INSPECT = 'Star'
+            dossier=papers['GSE96566']['dossier']
+            assets={Path(a['path']).name:a for a in dossier['provenance']['portable_tables']}
+            def read_source_tsv(name):
+                with (ROOT/assets[name]['path']).open() as stream:
+                    return list(csv.DictReader(stream,delimiter='\t'))
+            source_rows=read_source_tsv('GSE96566-published-table.tsv')
+            fit_rows=read_source_tsv('GSE96566-diagnostic-gene-results.tsv')
+            selected_ids=resolve_query_ids(GENE_TO_INSPECT,source_rows,fit_rows)
+            selected_source=[r for r in source_rows if r['feature_id'] in selected_ids]
+            selected_fits=[r for r in fit_rows if r['feature_id'] in selected_ids]
+            print('Original published values, with Excel source row:')
+            table([{k:r.get(k) for k in ['gene','feature_id','published_id','chromosome','excel_row','log2_fold_change','adjusted_p_value','mean_vehicle','mean_jq1']} for r in selected_source])
+            print('Actual agents: summaries over 30 ordinary and 30 specified runs:')
+            selected_agents=[r for r in dossier['agent_comparison']['gene_summary'] if r['feature_id'] in selected_ids]
+            table(selected_agents)
+            if selected_source and not selected_agents:
+                print('This source gene has no assessable chromosome-8 result in the staged-input evaluation. Its missing result is not a negative DE call.')
+            print('Investigator diagnostic fits (separate from evaluated agents):')
+            table([{k:r.get(k) for k in ['fit','gene','feature_id','log2_fold_change','p_value','adjusted_p_value','dispersion','dispersion_vehicle']} for r in selected_fits])
+            disagreements=[]
+            for run in dossier['agent_comparison']['all60']:
+                for item in run['additional_DEGs']+run['missed_assessable_published_DEGs']:
+                    if item['feature_id'] in selected_ids:
+                        disagreements.append({'Episode':run['episode_id'],'Model/effort':run['config_id'],'Request':run['condition_id'],**item})
+            details('Every saved-case DEG disagreement involving this selected gene',disagreements)
+            details('Exact spreadsheet cells and checked interpretation of negative infinity',dossier['data_checks']['table_s2']['restored_negative_infinity_cells'])
+            print('All 12 controlled fits compared with the source chromosome-8 table:')
+            table(dossier['notebook_summary']['fit_comparison_table'])
+            '''))
         md('### Meaning for the agentic-AI result\n\n'+n['author_facing_takeaway'])
         code(f'''
         dossier=papers[{sid!r}]['dossier']

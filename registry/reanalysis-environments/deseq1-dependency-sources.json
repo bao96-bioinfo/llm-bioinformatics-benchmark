@@ -1,0 +1,100 @@
+[
+  {
+    "package": "AnnotationDbi",
+    "filename": "AnnotationDbi_1.72.0.tar.gz",
+    "version": "1.72.0",
+    "repository": "https://bioconductor.posit.co/packages/3.22/bioc/src/contrib",
+    "sha256": "6774d57293bb7a45b81fa60433ba360f5197a5427384597f400218d0519ff96f"
+  },
+  {
+    "package": "annotate",
+    "filename": "annotate_1.88.0.tar.gz",
+    "version": "1.88.0",
+    "repository": "https://bioconductor.posit.co/packages/3.22/bioc/src/contrib",
+    "sha256": "d862f9c85395badfe37b5042253625e659c69b363397ad9ce84c28864308c6e7"
+  },
+  {
+    "package": "XML",
+    "filename": "XML_3.99-0.25.tar.gz",
+    "version": "3.99-0.25",
+    "repository": "https://packagemanager.posit.co/cran/2026-10-30/src/contrib",
+    "sha256": "ffe8acb67f8ea84a28bdaa80e1cf617df7b132ab70e127624d646c7713262e92"
+  },
+  {
+    "package": "DBI",
+    "filename": "DBI_1.3.0.tar.gz",
+    "version": "1.3.0",
+    "repository": "https://packagemanager.posit.co/cran/2026-10-30/src/contrib",
+    "sha256": "9bdb59653d1e47eebfa86183117140f500e137de708fa7c196455fcbc87202ac"
+  },
+  {
+    "package": "httr",
+    "filename": "httr_1.4.9.tar.gz",
+    "version": "1.4.9",
+    "repository": "https://packagemanager.posit.co/cran/2026-10-30/src/contrib",
+    "sha256": "cd7e2e42d02f9df322a1af0bedf72d71acc96eb04b9f62640aefc825c544a9de"
+  },
+  {
+    "package": "RSQLite",
+    "filename": "RSQLite_3.53.3.tar.gz",
+    "version": "3.53.3",
+    "repository": "https://packagemanager.posit.co/cran/2026-10-30/src/contrib",
+    "sha256": "84e44c46265f65c45f082803a15c71582766b60fbeebfea2ccc9e51741a13beb"
+  },
+  {
+    "package": "KEGGREST",
+    "filename": "KEGGREST_1.50.0.tar.gz",
+    "version": "1.50.0",
+    "repository": "https://bioconductor.posit.co/packages/3.22/bioc/src/contrib",
+    "sha256": "85d5c1838cb4d02b04e3ab958a2097c3fd23f586d34e867d297c644555555c25"
+  },
+  {
+    "package": "png",
+    "filename": "png_0.1-9.tar.gz",
+    "version": "0.1-9",
+    "repository": "https://packagemanager.posit.co/cran/2026-10-30/src/contrib",
+    "sha256": "a20698d524c0f539cffa12c6b36ef5d7666279900bae0be5ac77e82d729a7eba"
+  },
+  {
+    "package": "Biostrings",
+    "filename": "Biostrings_2.78.0.tar.gz",
+    "version": "2.78.0",
+    "repository": "https://bioconductor.posit.co/packages/3.22/bioc/src/contrib",
+    "sha256": "b3ab668e0202a1be3ca04e5e09bf85c51ea6a23a6a4231df7c35eac1233fd685"
+  },
+  {
+    "package": "bit64",
+    "filename": "bit64_4.8.6.tar.gz",
+    "version": "4.8.6",
+    "repository": "https://packagemanager.posit.co/cran/2026-10-30/src/contrib",
+    "sha256": "34e53874269dc62b50a3902232fe4217fba80fb3a432699597600efa2fc494e6"
+  },
+  {
+    "package": "blob",
+    "filename": "blob_1.3.0.tar.gz",
+    "version": "1.3.0",
+    "repository": "https://packagemanager.posit.co/cran/2026-10-30/src/contrib",
+    "sha256": "b4d0c9556b26f0777788512ed9fc02b8296c11dbb0c5969b645727febaa13174"
+  },
+  {
+    "package": "bit",
+    "filename": "bit_4.6.0.tar.gz",
+    "version": "4.6.0",
+    "repository": "https://packagemanager.posit.co/cran/2026-10-30/src/contrib",
+    "sha256": "b7647b93eba46c785c1d0dc20152a150af67d2b595141f7a51ff258a06591449"
+  },
+  {
+    "package": "genefilter",
+    "filename": "genefilter_1.92.0.tar.gz",
+    "version": "1.92.0",
+    "repository": "https://bioconductor.posit.co/packages/3.22/bioc/src/contrib",
+    "sha256": "8c7ad568f01e8766a1a80f9be22a588cfb04a15d375fdd17334df4c0671fccea"
+  },
+  {
+    "package": "geneplotter",
+    "filename": "geneplotter_1.88.0.tar.gz",
+    "version": "1.88.0",
+    "repository": "https://bioconductor.posit.co/packages/3.22/bioc/src/contrib",
+    "sha256": "f577636a9b238f27b2319ab6f9e68fd25a6fcc844ba50ce34202ff9e09c051ac"
+  }
+]

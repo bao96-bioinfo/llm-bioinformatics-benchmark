@@ -105,19 +105,23 @@
   },
   "result_tables": [
     {
-      "status": "known_published_but_inaccessible",
-      "local_path": null,
-      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5544253/bin/NIHMS882977-supplement-Supplemental_Table_2.xlsx",
+      "status": "retrieved_user_supplied_and_compared",
+      "local_path": "data/manuscript_audit/GSE96566/aah5084_Table S2.xlsx",
+      "portable_path": "registry/manuscript_reanalysis/GSE96566-table-s2.xlsx",
+      "source_url": "https://www.science.org/doi/suppl/10.1126/scitranslmed.aah5084/suppl_file/aah5084_table_s2.xlsx",
+      "sha256": "b50fcf7bea66282fc6cb9b5790f7c0eeb82148a133e4c6fab0c16731f5b9e927",
       "format": "xlsx",
-      "id_column": null,
-      "effect_column": null,
+      "sheet": "Table S2 - TAC DESeq all genes",
+      "header_row": 4,
+      "id_column": "gene_id (mapped by gene and locus, never XLOC alone)",
+      "effect_column": "Log2FC(TACjq1 / TACveh)",
       "p_column": null,
-      "q_column": null,
-      "direction": "TAC-JQ1 versus TAC-vehicle is described by Figure3C; actual workbook columns uninspected",
-      "comparison_compatibility": "not_assessable_without_table_bytes_and_input_coverage_resolution",
-      "mapping_notes": "Paper describes TableS2 as normalized expression and differential calls for sham/TAC/JQ1. Do not use XLOC IDs across separately deposited files without locus crosswalk.",
-      "coverage": "unknown_until_retrieved",
-      "analysis_ready_path": null
+      "q_column": "TACveh vs TACjq1 Padj",
+      "direction": "TAC-JQ1 / TAC-vehicle",
+      "comparison_compatibility": "Matched contrast with chromosome-restricted deposited counts",
+      "mapping_notes": "13,937/13,939 rows mapped by gene and locus, including 17 Excel date conversions. All 754 chr8 rows map. Two non-chr8 ambiguities stay explicit. Six =-Inf cells are read literally and checked against zero group means.",
+      "coverage": "13,939 published rows, 754 on chromosome 8",
+      "analysis_ready_path": "data/manuscript_reanalysis/GSE96566/published_full.tsv"
     }
   ],
   "claims": [
@@ -335,6 +339,14 @@
       "access_date": "2026-10-30",
       "retrieval_mode": "frozen_benchmark_read_only",
       "what_it_establishes": "Frozen staged input counts"
+    },
+    {
+      "url": "https://www.science.org/doi/suppl/10.1126/scitranslmed.aah5084/suppl_file/aah5084_table_s2.xlsx",
+      "local_path": "data/manuscript_audit/GSE96566/aah5084_Table S2.xlsx",
+      "sha256": "b50fcf7bea66282fc6cb9b5790f7c0eeb82148a133e4c6fab0c16731f5b9e927",
+      "access_date": "2026-10-30",
+      "retrieval_mode": "user_supplied_original_table",
+      "what_it_establishes": "Original Table S2, all rows and exact spreadsheet representation"
     }
   ],
   "derived_evidence": [
@@ -500,20 +512,31 @@
       "evidence": "Paper methods; case contract"
     },
     {
-      "category": "original_analysis_error_not_established",
-      "status": "unknown",
-      "finding": "The chr8-only file conflicts with the scope of published transcriptome-wide findings, including Nppb. An incomplete/incorrect processed deposit or a specialized intermediate are candidate explanations; no source proves the mechanism or that the authors fitted this matrix for the published paper. Original results error must remain unresolved.",
-      "evidence": "Paper Figure 3C; live deposition; no original code or matched full numeric table retrieved"
+      "category": "table_s2_deposit_coverage",
+      "status": "established",
+      "finding": "The source table has positive expression outside chr8, including Nppb and Ctgf, while the deposited MI/TAC matrix has zeros there. Missing publication replication is attributable to source export/coverage and benchmark admission.",
+      "evidence": "Uploaded workbook; checked gene/locus mapping; fresh deposited-count audit."
+    },
+    {
+      "category": "table_s2_identifier_and_excel_representation",
+      "status": "established",
+      "finding": "12,646 of 13,185 naive same-XLOC matches have the wrong locus. Exact gene/locus matching plus 17 date conversions maps 13,937 rows. Six negative infinities are stored as Excel formulas; reading them restores the reported 725/401 stress counts.",
+      "evidence": "table_s2_preparation.json; complete feature-mapping TSV."
+    },
+    {
+      "category": "table_s2_effect_cutoff_and_engine",
+      "status": "established",
+      "finding": "All 60 agents recover 62/63 assessable source DEGs. Adam32 alone fails the effect cutoff. Fixed-input DESeq1 versus DESeq2 changes Star q from .11215 to .00005213; the source q is .19177.",
+      "evidence": "All60 original tables; 12 isolated fit controls."
     }
   ],
   "limitations": [
-    "Published Table S2 is specifically the sham/TAC/JQ1 expression and differential-results workbook, but its bytes remain inaccessible: PMC/NCBI/EuropePMC/publisher routes returned403 or a non-OA-service response. The table is known to exist, not absent.",
-    "Original downstream DEG code was not found in paper/GEO/accession or subseries searches; upstream tool references are not a reproducible study script.",
-    "GEO TAC timing (post-op week 4 plus 6 weeks treatment) differs from main Figure 1 protocol (day 18 to week 8). No silent reconciliation is made.",
-    "The paper mentions correction of the large Gm20388 annotation on chr8; this is context, not evidence explaining why the deposited file contains only chr8 counts.",
-    "The prior benchmark source review knew Nppb was unassessed but did not identify the genome-wide coverage issue. This audit adds evidence without altering old scores or files."
+    "Table S2 contains group means, log2 fold changes and adjusted P, but no per-sample counts or raw P. Group means are not independent biological replicates.",
+    "Deposited MI/TAC counts have no nonzero values outside chr8. Exact genome-wide fitting requires the original full counts or a same-animal raw-read recount; this does not block the completed saved-agent comparison.",
+    "Original downstream study code was not found. Unmodified DESeq 1.25.0 package source was retrieved and executed in a separately recorded modern R environment.",
+    "The conditional reconstruction uses inferred sample size factors and the published 754-gene chr8 family. It is post hoc investigator work and does not reproduce every published q value."
   ],
-  "summary": "A fresh GEO download is byte-identical to the archived input and confirms a specific deposited-data coverage anomaly: all nonzero MI/TAC counts are on chromosome 8. All 38,534 staged rows match the selected raw columns exactly. Nppb identity is corroborated by the separate, genome-wide sham file at the same chr4 locus, but those different samples cannot replace the TAC data. This limits benchmark source admission and published-result comparability, without demonstrating an error in the paper’s actual DEG computation.",
-  "reference_comparison_summary_path": null,
+  "summary": "Uploaded Table S2 resolves the original-result comparison. It reproduces the paper's 725 up/401 down stress counts after six =-Inf cells are interpreted. Under the shared JQ1/vehicle rule it contains 1,497 DEGs: 63 on chr8 and 1,434 outside. All 60 agents recover 62/63 assessable source DEGs; Adam32 is just below the twofold cutoff. The supplied count matrix cannot assess the other 1,434. Controlled DESeq1/DESeq2 fits explain additional uncertainty differences.",
+  "reference_comparison_summary_path": "results/manuscript_reanalysis/GSE96566/table_s2/comparison_summary.json",
   "attribution_rule": "Published mismatch is not automatically an agent or original-paper error. Exact matched inputs/methods are needed to locate computational failure. Original scores and frozen artifacts are unchanged."
 }

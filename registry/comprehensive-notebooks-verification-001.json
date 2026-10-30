@@ -7,14 +7,14 @@
       "executed_code_cells": 29,
       "embedded_png_panels": 10,
       "errors": 0,
-      "sha256": "c49f9439603c9a3c10e44090383bcfd3486bab0d3e092ac0d388d0206758e684"
+      "sha256": "a82235bd3a62e7b1667293d589912ccb63b7eca89f834db8dee00e325108c88a"
     },
     "published_manuscript_reanalysis": {
-      "cells": 162,
-      "executed_code_cells": 79,
-      "embedded_png_panels": 14,
+      "cells": 164,
+      "executed_code_cells": 80,
+      "embedded_png_panels": 15,
       "errors": 0,
-      "sha256": "56260833515ae06e52fea60c3b97404843fab4094160814800fbddbfee52a2f5"
+      "sha256": "4e19fafee3df4de69838b3e958ace63ce6cd253a978766ccb25877848747a918"
     }
   },
   "n_identities": 780,
@@ -24,14 +24,15 @@
   "user_control_folding_preserved": true,
   "frozen_release_valid": true,
   "selected_outcome_and_artifact_hashes_verified": true,
-  "scientific_scope": "Investigator post hoc audits and reconstructions, preserving original strict/assisted scoring. GSE96566 Table S2 remains a requested missing source.",
+  "scientific_scope": "Investigator post hoc audits and reconstructions, preserving original strict/assisted scoring. GSE96566 uploaded Table S2 is incorporated with all60 original agents, checked identifiers/infinities, and12 diagnostic fits; full-genome raw-count refitting is outside this source-table comparison.",
   "independent_reviews": [
     "comprehensive_evidence_review",
-    "comprehensive_notebook_review"
+    "comprehensive_notebook_review",
+    "gse96566_table_s2_review"
   ],
   "source_hashes": {
-    "scripts/verify_comprehensive_notebooks.py": "70facd47465d0d668b3053bbe00e1b31ae3eab045b035d8a34390757ae7f9e7c",
+    "scripts/verify_comprehensive_notebooks.py": "da645261723684b5d375249a312bc10113c31101fdcf02243aa5c66948dadd72",
     "registry/reliability-assessment-001.json": "ca66d07360f27dca38b6f07b23ffb03b087f09117a6cf02c954bce671ff50119",
-    "registry/published-reanalysis-notebook-001.json": "9e388b1456e5972dce674d796098227a6994b895c6aee78f99753791476de7cf"
+    "registry/published-reanalysis-notebook-001.json": "815fdf0a7294ab6fb8d1b423c645e07f6dcec54ab45c0489ab5a4a657b0e3313"
   }
 }

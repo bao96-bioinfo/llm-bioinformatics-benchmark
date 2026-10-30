@@ -7,6 +7,10 @@ def load(p):return json.loads((ROOT/p).read_text())
 def table(p):
     with (ROOT/p).open() as f:return {r['feature_id']:r for r in csv.DictReader(f,delimiter='\t')}
 for study in STUDIES:
+    if study=='GSE96566' and (ROOT/'results/manuscript_reanalysis/GSE96566/table_s2/comparison_summary.json').exists():
+        import runpy
+        runpy.run_path(str(ROOT/'analysis/reanalysis/GSE96566/validate_table_s2.py'),run_name='__main__')
+        continue
     base=f'results/manuscript_reanalysis/{study}';d=load(f'registry/manuscript_reanalysis/{study}.json');s=load(base+'/numerical_summary.json');a=load(base+'/agent_comparisons.json')
     checks=[]
     assert len(a)==60 and len({r['episode_id'] for r in a})==60

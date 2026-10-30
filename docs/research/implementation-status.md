@@ -1,6 +1,6 @@
 # Current result notebooks — 30 October 2026
 
-The [reliability notebook](../../notebooks/agentic_de_format_recovery.executed.ipynb) now includes every failure/disagreement diagnosis and ordinary-request scientific agreement/repeatability. The [published-study notebook](../../notebooks/published_manuscript_reanalysis.executed.ipynb) contains 13 deep numerical investigations. See the [comprehensive manuscript results](comprehensive-results.md) for current conclusions; earlier status entries below are historical. GSE96566 Table S2 remains a specific requested source input. Frozen runs and scores are preserved.
+The [reliability notebook](../../notebooks/agentic_de_format_recovery.executed.ipynb) now includes every failure/disagreement diagnosis and ordinary-request scientific agreement/repeatability. The [published-study notebook](../../notebooks/published_manuscript_reanalysis.executed.ipynb) contains 13 deep numerical investigations. See the [comprehensive manuscript results](comprehensive-results.md) for current conclusions; earlier status entries below are historical. GSE96566 Table S2 has been supplied and compared with all 60 saved outputs, with 12 historical/current-method controls and complete source-identity and spreadsheet-representation checks. Frozen runs and scores are preserved.
 
 # Implementation and scientific readiness
 

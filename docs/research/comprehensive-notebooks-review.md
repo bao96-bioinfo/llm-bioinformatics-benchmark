@@ -1,5 +1,9 @@
 # Comprehensive notebook release review — 30 October 2026
 
+**Follow-up completed:** the user subsequently supplied GSE96566 Table S2. Its source comparison, controlled reconstructions and updated notebooks have a separate [review and verification record](gse96566-table-s2-review.md). The source-input request at the end of this original review is resolved.
+
+## Original release review, before Table S2 was supplied
+
 Two fresh agent reviewers examined scientific evidence/code and notebook presentation/reproducibility separately. These are computational and code reviews, not independent human-analyst approvals.
 
 The scientific reviewer independently verified the GSE240483 cellwise normalization identity, the GSE200616 36,381-test pooled BH and exact 1,320-gene selection, full published families/missing-value patterns/DEG sets for GSE218522 and GSE322686, and equality between the actual GSE194273 author-block exports and the controlled wrapper. Source, script and execution-input hashes were checked. The reviewer found no material scientific blocker within that scope; conditional family reconstruction, inferred author procedure and unavailable endpoints remain explicitly labeled. Not every diagnostic R fit was independently rerun by the reviewer.

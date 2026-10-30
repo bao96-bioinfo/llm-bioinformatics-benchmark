@@ -95,6 +95,10 @@ CONFIG=humanize(CONFIG)
 def experiment(study,ident,hypothesis,fixed,changed,outputs,metrics,script='fit.R',legacy=False):
     return {'id':ident,'hypothesis':hypothesis,'fixed_factors':fixed,'changed_factors':changed,'script':f'analysis/reanalysis/{study}/{script}','inputs':[f'data/manuscript_reanalysis/{study}'],'environment':f'results/manuscript_reanalysis/{study}/'+('execution_legacy.json' if legacy else 'execution.json'),'outputs':[f'results/manuscript_reanalysis/{study}/{name}.tsv' for name in outputs],'numerical_metrics':metrics}
 def main(study):
+    if study=='GSE96566' and (ROOT/'results/manuscript_reanalysis/GSE96566/table_s2/comparison_summary.json').exists():
+        import runpy
+        runpy.run_path(str(ROOT/'analysis/reanalysis/GSE96566/package_table_s2.py'),run_name='__main__')
+        return
     cfg=CONFIG[study];base=f'results/manuscript_reanalysis/{study}';summary=load(base+'/numerical_summary.json');agents=load(base+'/agent_comparisons.json');source=load(f'registry/manuscript_audit/{study}.json')
     data=load(f'data/manuscript_reanalysis/{study}/preparation.json') if study!='GSE96566' else load(base+'/coverage_summary.json')
     if study in ('GSE218522','GSE322686'):
