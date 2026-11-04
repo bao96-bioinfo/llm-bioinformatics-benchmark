@@ -1,4 +1,5 @@
 from .common import Notebook, SETUP
+from .agent_figure_text import FIGURES
 
 
 def build(root):
@@ -72,16 +73,8 @@ def build(root):
             'P-value':r['p_value'],'Adjusted p-value':r['adjusted_p_value']} for r in example['result_preview']])
     details('Read the final answer from the agent',example['report'])
     ''')
-    n.md('''
-    ## Figure 1. Did the agents finish the analysis?
-
-    Initially, 666 of 780 analyses reached a final report. The other 114 stopped because the agent added explanatory text around a tool command. The interface required the entire reply to contain only the command. The command inside each rejected reply was valid.
-
-    We continued those 114 saved analyses with the same reminder about response formatting. The reminder supplied no scientific advice, data, reference results or scoring feedback. Of those cases, 108 finished after one reminder and six after two. The limit was five reminders per failed case. The original 666 completed analyses were not rerun.
-
-    **Read the figure:** the horizontal axis counts completed analyses out of 780. The vertical axis shows the initial collection and the collection after formatting help. Each bar includes both request types and all 13 studies. The change from 666 to 780 measures completion after this limited help; it does not mean every final analysis was scientifically correct. All following main figures use the results after formatting help.
-    ''')
-    n.code('''
+    n.figure('agent-1', FIGURES[1]['title'],
+        FIGURES[1]['design'], '''
     before=sum(r['strict_failure'] is None for r in runs)
     fig,ax=plt.subplots(figsize=(9,2.7))
     ax.barh([0,1],[before,len(runs)],color=['#82909A','#246B8E'])
@@ -89,28 +82,22 @@ def build(root):
            xlabel='Completed analyses, out of 780',xlim=(0,850));ax.invert_yaxis()
     for i,count in enumerate([before,len(runs)]):ax.text(count+8,i,f'{count}/780',va='center')
     show_figure(fig,'01_completion')
+    ''',
+        FIGURES[1]['explanation'], evidence='''
     failure=next(r for r in runs if r['strict_failure'])
     details('Read an actual rejected response',failure['strict_failure']['raw_reply'])
     details('Read the exact formatting reminder',saved['formatting_reminder'])
     ''')
-    n.md('''
-    ## Figure 2. What did the original automatic checks measure?
-
-    We applied three separate checks to every analysis. **A: program execution** checked whether the declared program had a successful recorded execution that produced the saved table. **B: numerical agreement** compared the complete table with our comparison analysis, including gene identities, effect sizes, p-values and adjusted p-values. The tolerance was 0.5% relative difference or an absolute difference of 0.000001. **C: reporting** checked whether the answer agreed with the agent's own table and included the required information.
-
-    **Read all three panels:** the horizontal axis is the percentage of analyses passing that check. The vertical axis lists the model and reasoning setting. Orange circles show general requests; blue squares show detailed instructions. Each large point summarizes 60 analyses: five repeats in each of 12 studies. Small pale points show the rates in individual studies. The horizontal lines show the middle 95% of values obtained by repeatedly resampling studies within the four biological areas. They describe uncertainty across the included studies, not uncertainty in an individual gene's effect.
-
-    The automatic execution check accepted 769 of all 780 analyses. Later inspection verified the other 11: they ran a separate program that called the declared analysis code and produced the recorded table. All 780 therefore have recorded execution evidence. We independently recalculated each table's multiple-testing adjustment and checked the declared sample identities; all 780 passed those checks. For 290 analyses with a saved fitted model, we also checked its stored counts and samples. These checks do not amount to independently rerunning all 780 programs.
-
-    In the main evaluation, **358 of 360 analyses with detailed instructions** passed the complete-table comparison. The other two contained extra rows with unavailable results; their tested values still agreed. With general requests, 88 of 360 passed the complete-table comparison and three more differed only by extra unavailable rows. The remaining 269 used different numerical settings or included different genes. Later figures examine whether those differences changed the scientific conclusions.
-    ''')
-    n.code('''
+    n.figure('agent-2', FIGURES[2]['title'],
+        FIGURES[2]['design'], '''
     fig,axes=plt.subplots(1,3,figsize=(18,5.1),sharey=True)
     for ax,endpoint,title in zip(axes,['execution_pass','reference_agreement','reporting_pass'],
         ['A. Program produced the table','B. Same complete numerical table','C. Answer matches saved results']):
         rate_axes(ax,endpoint,title)
     axes[0].legend(frameon=False,loc='lower left',fontsize=9)
     show_figure(fig,'02_original_checks')
+    ''',
+        FIGURES[2]['explanation'], evidence='''
     rows=[]
     for view,view_label in [('strict','Initial response rules'),('assisted','After formatting reminder')]:
         for e in saved['summaries'][view]['estimates']:
@@ -123,17 +110,10 @@ def build(root):
     details('All original check rates, including initial failures and the separate Wenric example',rows,as_table=True)
     details('Checks on saved fitted models',saved['object_checks'])
     ''')
-    n.md('''
-    ## Figure 3. How much did detailed instructions change numerical agreement?
-
-    We compare the two requests within each study and model setting. For each, we subtract the percentage passing the complete-table comparison under a general request from the percentage under detailed instructions. We then average across the 12 main studies. This directly measures the effect of supplying our statistical settings.
-
-    **Read the figure:** the horizontal axis shows the improvement in percentage points. A value of +50 means the pass rate was 50 percentage points higher with detailed instructions. Zero means no change. The vertical axis lists models and reasoning settings. Points show the study-averaged change; horizontal lines are the saved intervals from resampling studies within biological areas. The figure shows improved agreement with our specified computation, not proof that every alternative analysis was wrong.
-    ''')
-    n.code('''
+    n.figure('agent-3', FIGURES[3]['title'],
+        FIGURES[3]['design'], '''
     effects=saved['summaries']['assisted']['instruction_effects']
     selected=[e for e in effects if e['cohort']=='new_studies' and e['endpoint']=='reference_agreement']
-    details('Exact saved instruction-comparison records',selected)
     # The saved records determine both the difference and its resampling interval.
     fig,ax=plt.subplots(figsize=(9,4.5))
     for i,c in enumerate(CONFIGS):
@@ -144,15 +124,12 @@ def build(root):
     ax.set(yticks=range(6),yticklabels=[LABELS[c] for c in CONFIGS],
            xlabel='Increase in numerical-agreement rate (percentage points)',xlim=(-5,105));ax.invert_yaxis()
     show_figure(fig,'03_instruction_effect')
+    ''',
+        FIGURES[3]['explanation'], evidence='''
+    details('Exact saved instruction-comparison records',selected)
     ''')
-    n.md('''
-    ## Figure 4. Which studies passed all three automatic checks together?
-
-    An analysis passes this combined check only when its recorded execution, complete-table agreement and reporting checks all pass. This is stricter than any one component. In particular, a defensible analysis using different settings can fail the combined check because it differs from our comparison analysis.
-
-    **Read the figure:** rows are the 12 main studies. Columns are the six model/settings combinations. The left panel shows general requests and the right panel shows detailed instructions. Each number is the percentage of five repeats passing all three checks. A value of 80 means four of five passed. Darker blue means a higher percentage; the color bar runs from 0% to 100%. These are the original automatic scores, including the execution and reporting flags explained here.
-    ''')
-    n.code('''
+    n.figure('agent-4', FIGURES[4]['title'],
+        FIGURES[4]['design'], '''
     fig,axes=plt.subplots(1,2,figsize=(14,7.6),sharey=True)
     for ax,condition in zip(axes,['ordinary','specific']):
         matrix=np.array([[100*np.mean([r['original_scores']['workflow_conformance'] for r in main_runs
@@ -166,15 +143,10 @@ def build(root):
     fig.colorbar(im,cax=color_axis,label='Analyses passing all three checks (%)')
     for ext in ('png','svg','pdf'):fig.savefig(FIGURES/('04_checks_by_study.'+ext),dpi=180,bbox_inches='tight')
     display(Image(filename=str(FIGURES/'04_checks_by_study.png')));plt.close(fig)
-    ''')
-    n.md('''
-    ## Figure 5. How long did the completed work take?
-
-    We add the recorded execution intervals across each analysis's attempts, including formatting continuations and recorded infrastructure retries. This measures recorded elapsed work, not billed tokens or the time a person would need. One analysis has an incomplete duration and is excluded from complete-duration summaries; its known partial duration remains in the detailed records.
-
-    **Read the figure:** the horizontal axis is the median total recorded duration in minutes for a model/settings/request combination in the main evaluation. The vertical axis is the percentage of analyses passing all three original automatic checks. Each point represents one combination, labeled by model and effort. Orange circles show general requests; blue squares show detailed instructions. A point higher up passed more checks, while a point farther right took longer. This descriptive comparison does not establish that more reasoning always improves quality.
-    ''')
-    n.code('''
+    ''',
+        FIGURES[4]['explanation'], evidence='')
+    n.figure('agent-5', FIGURES[5]['title'],
+        FIGURES[5]['design'], r'''
     fig,ax=plt.subplots(figsize=(11,5.8));timing_rows=[]
     for condition in ['ordinary','specific']:
         for c in CONFIGS:
@@ -188,23 +160,19 @@ def build(root):
                      'opus-medium':(8,8,'left'),'opus-xhigh':(8,-22,'left')}
             dx,dy,align=offsets[c]
             if condition=='ordinary' and c=='sol-medium':dy=7
-            ax.annotate(LABELS[c].replace(' / ','\\n'),(x,y),xytext=(dx,dy),
+            ax.annotate(LABELS[c].replace(' / ','\n'),(x,y),xytext=(dx,dy),
                         textcoords='offset points',fontsize=8,ha=align)
             timing_rows.append({'Model / effort':LABELS[c],'Request':REQUESTS[condition],'Complete durations':len(vals),
                                'Scheduled analyses':len(group),'Median minutes':x,'Passing all three checks (%)':y})
     ax.set(xlabel='Median total recorded duration per analysis (minutes)',ylabel='Analyses passing all three checks (%)',ylim=(-6,108));ax.margins(x=.25);ax.legend(frameon=False)
     show_figure(fig,'05_time_and_checks')
+    ''',
+        FIGURES[5]['explanation'], evidence='''
     details('Exact timing summary and number of complete duration records',timing_rows,as_table=True)
     details('All recorded durations, including the incomplete record',saved['timing'],as_table=True)
     ''')
-    n.md('''
-    ## Figure 6. Why did some written answers fail the reporting check?
-
-    We inspected every flagged answer against its saved numerical table. Most flags concerned missing values or how information was written. For example, some agents withheld an effect estimate when an adjusted p-value was unavailable, or wrote the correct settings as text rather than in the requested structure. Two cases contained substantive reporting mismatches: one gave incorrect up/down counts, and another labeled an unavailable result as not supported rather than undetermined.
-
-    **Read the figure:** the horizontal axis counts flagged analyses among all 780. The vertical axis names the observed issue. Gray bars concern conservative decisions, rounding or representation; orange bars identify the two substantive mismatches. An analysis can have more than one flag, so the bars should not be added to estimate the number of unique failures. The figure explains the automatic reporting score rather than replacing it.
-    ''')
-    n.code('''
+    n.figure('agent-6', FIGURES[6]['title'],
+        FIGURES[6]['design'], '''
     categories=[('withheld_effect_with_unavailable_q','Effect omitted when adjusted value was missing'),
       ('conservative_missing_value_decision','Conservative decision with a missing value'),
       ('rounding_compatible_difference','Difference explained by rounding'),('settings_as_text','Settings written as text'),
@@ -216,20 +184,14 @@ def build(root):
     for i,x in enumerate(counts):ax.text(x+.3,i,str(x),va='center')
     ax.set(yticks=range(len(categories)),yticklabels=[v for _,v in categories],xlabel='Flagged analyses, among 780',xlim=(0,max(counts)+4));ax.invert_yaxis()
     show_figure(fig,'06_reporting_problems')
+    ''',
+        FIGURES[6]['explanation'], evidence='''
     details('Reported and computed values in the two substantive mismatches',
         [{'Analysis':r['episode_id'],'Study':r['study_id'],'Evidence':r['report_discrepancies']} for r in runs
          if any(k in r['report_categories'] for k in ['direction_count_mismatch','reporting_decision_discrepancy'])])
     ''')
-    n.md('''
-    ## Figure 7. Do different analysis choices still give similar scientific results?
-
-    We assess general requests beyond complete-table matching. First, we ask whether genes change in the same direction as in our comparison analysis. We use genes with numerical effect estimates in both tables. Second, we compare the lists of genes passing our common adjusted-value and twofold-change rule. List overlap is the number called differentially expressed by both analyses divided by the number called differentially expressed by either. Thus 100% means identical lists; genes unique to either list reduce the percentage. A missing estimate remains unavailable, although a gene called differentially expressed in the other table still contributes to the overlap denominator.
-
-    **Panel A:** the horizontal axis is the percentage of shared genes with the same direction of change, and the vertical axis lists studies. Points show the median across the 30 general-request analyses in each study. Horizontal lines show the lowest and highest observed values. In the main evaluation the median across all 360 general-request analyses is 99.864%. For shared genes with at least a twofold effect in our comparison, every direction agrees. The median correlation of effect rankings is 0.999999: genes are ordered almost identically by their estimated changes.
-
-    **Panel B:** the horizontal axis is the percentage overlap between the two DEG lists, and the vertical axis lists the same studies. Orange shows general requests and blue shows detailed instructions. Points are medians of 30 analyses; lines show observed minima and maxima, not confidence intervals. Across the main general-request analyses the median is 87.5%, with values from 49.1% to 100%. High directional agreement can coexist with lower list overlap because small numerical or filtering differences move genes across the reporting thresholds. Wenric is shown separately at the bottom in both panels.
-    ''')
-    n.code('''
+    n.figure('agent-7', FIGURES[7]['title'],
+        FIGURES[7]['design'], '''
     fig,axes=plt.subplots(1,2,figsize=(14,7),sharey=True)
     for i,sid in enumerate(ALL_STUDIES):
         vals=[100*r['reference_comparison']['direction_agreement'] for r in runs if r['study_id']==sid and r['condition_id']=='ordinary']
@@ -243,18 +205,14 @@ def build(root):
     for ax in axes:ax.axhline(11.5,color='#AAB3B8',linestyle='--',linewidth=.8)
     axes[1].legend(frameon=False,fontsize=9)
     show_figure(fig,'07_scientific_agreement')
+    ''',
+        FIGURES[7]['explanation'], evidence='''
     details('Every model, study and request: all numerical comparison measures',
         [{'Study':r['study_id'],'Model / effort':LABELS[r['config_id']],'Request':REQUESTS[r['condition_id']],
           'Repeat':r['repeat'],**r['reference_comparison']} for r in runs],as_table=True)
     ''')
-    n.md('''
-    ## Figure 8. Does repeating the same request give the same genes?
-
-    Five independent runs of the same request give ten pairs of results to compare. For each pair, we calculate DEG-list overlap as defined above. We take the median of those ten comparisons for each study, model and request. This measures repeatability without treating our comparison analysis as the answer.
-
-    **Read the figure:** the horizontal axis is overlap between repeated DEG lists, expressed as a percentage. The vertical axis lists models and reasoning settings. Each small dot is one of the 12 main studies. Each large diamond is the mean of their 12 median overlaps. Orange shows general requests; blue shows detailed instructions. The general-request means range from 93.0% to 95.8% across configurations; detailed instructions give 100%. There are 1,560 pair comparisons across all 13 studies, but pairs sharing a run are not independent experiments. Repeatable answers can still share the same data or method problem.
-    ''')
-    n.code('''
+    n.figure('agent-8', FIGURES[8]['title'],
+        FIGURES[8]['design'], '''
     fig,ax=plt.subplots(figsize=(10,4.7));repeat_rows=[]
     for condition,offset in [('ordinary',-.14),('specific',.14)]:
         for i,c in enumerate(CONFIGS):
@@ -267,6 +225,8 @@ def build(root):
             ax.scatter(np.mean(values),i+offset,s=95,marker='D',color=COLORS[condition],edgecolor='white',label=REQUESTS[condition] if i==0 else None)
     ax.set(yticks=range(6),yticklabels=[LABELS[c] for c in CONFIGS],xlabel='Overlap between repeated DEG lists (%)',xlim=(-2,103));ax.invert_yaxis();ax.legend(frameon=False,loc='lower left')
     show_figure(fig,'08_repeatability')
+    ''',
+        FIGURES[8]['explanation'], evidence='''
     details('Study-level repeatability values',repeat_rows,as_table=True)
     ''')
     n.md('''

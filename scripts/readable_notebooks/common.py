@@ -8,12 +8,25 @@ class Notebook:
         self.cells = []
         self.title = title
 
-    def md(self, text):
-        self.cells.append(nbf.v4.new_markdown_cell(format_markdown(textwrap.dedent(text).strip())))
+    def md(self, text, structured=False):
+        text = textwrap.dedent(text).strip()
+        self.cells.append(nbf.v4.new_markdown_cell(text if structured else format_markdown(text)))
 
     def code(self, text, visible=False):
         self.cells.append(nbf.v4.new_code_cell(textwrap.dedent(text).strip(),
             metadata={'jupyter': {'source_hidden': not visible}}))
+
+    def figure(self, key, title, design, plot, explanation, evidence='', level=2):
+        """Keep the design, plotted output and interpretation in the requested order."""
+        self.md('#' * level + ' ' + title + '\n\n' +
+                '#' * (level + 1) + ' Experiment design\n\n' + design, structured=True)
+        self.cells[-1].metadata['ai4de_figure'] = {'key': key, 'role': 'design'}
+        self.code(plot)
+        self.cells[-1].metadata['ai4de_figure'] = {'key': key, 'role': 'figure'}
+        self.md('#' * (level + 1) + ' How to read this figure\n\n' + explanation, structured=True)
+        self.cells[-1].metadata['ai4de_figure'] = {'key': key, 'role': 'explanation'}
+        if evidence:
+            self.code(evidence)
 
     def finish(self):
         return nbf.v4.new_notebook(cells=self.cells, metadata={

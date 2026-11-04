@@ -55,10 +55,19 @@ def main():
     for key,name,builder in [('agents','01_agent_analysis.ipynb',build_reliability),
                              ('papers','02_published_studies.ipynb',build_papers)]:
         if args.only and args.only!=key: continue
+        target=ROOT/'notebooks'/name
         nb=builder(ROOT)
+        if target.exists():
+            previous=nbformat.read(target,as_version=4)
+            display_settings={c.source:c.metadata.get('jupyter') for c in previous.cells if c.cell_type=='code'}
+            for cell in nb.cells:
+                if cell.cell_type=='code' and cell.source in display_settings:
+                    if display_settings[cell.source] is None:
+                        cell.metadata.pop('jupyter',None)
+                    else:
+                        cell.metadata['jupyter']=display_settings[cell.source]
         nbformat.validate(nb)
         NotebookClient(nb,timeout=600,kernel_name='python3',resources={'metadata':{'path':str(ROOT)}}).execute()
-        target=ROOT/'notebooks'/name
         nbformat.write(nb,target)
         print(f'{target.relative_to(ROOT)}: {len(nb.cells)} cells, executed successfully',flush=True)
 

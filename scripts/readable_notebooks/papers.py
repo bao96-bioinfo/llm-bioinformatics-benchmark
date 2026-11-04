@@ -2,6 +2,7 @@ import ast
 import json
 from .common import Notebook, SETUP
 from .paper_text import TEXT
+from .paper_figure_text import FIGURES, ADDITIONAL_FINDINGS
 
 
 HELPERS=r'''
@@ -98,7 +99,7 @@ def build(root):
 
     **There are three sources of results.** The original authors produced the published results. The evaluated agents analyzed prepared counts and sample descriptions without receiving the published answers. After the agent runs were complete, we performed additional calculations to explain disagreements. Those later calculations are our investigations, not work performed autonomously by the evaluated agents. Each section identifies which results its figures show.
 
-    Read the explanation, the small agent-results table, and the figure guide in each section. The boxes after the figures retain exact prompts, actual code, all saved comparisons and reproduction commands. The figures and results are already saved. Running this notebook displays the evidence and makes no model calls.
+    In each section, read the experiment design, inspect the figure, and then read its explanation below. The explanation defines each panel, its x- and y-axes, its points or bars, and its finding. The agent-results table and additional findings follow. Expandable boxes retain the full study account, exact prompts, actual code, all saved comparisons and reproduction commands. The figures and results are already saved. Running this notebook displays the evidence and makes no model calls.
     ''')
     n.md('''
     ## The quantities used in the figures
@@ -120,24 +121,26 @@ assert len(paper_figures)==15
     n.md('## Studies\n\n'+'\n'.join(f'{i}. [{TEXT[sid]["title"]} ({sid})](#study-{sid.lower()})' for i,sid in enumerate(order,1)))
     for i,sid in enumerate(order,1):
         t=TEXT[sid];p=records[sid];source=p['source']['paper']
-        n.md(f'<a id="study-{sid.lower()}"></a>\n\n## {i}. {t["title"]} — {sid}\n\n'+t['story']+
-             f'\n\n[Original paper]({source["url"]}).')
-        n.code(f'''
-        paper=papers[{sid!r}]
-        table(agent_summary(paper))
-        ''')
-        guides=[t['axes']]
-        if sid=='GSE96566':guides=[t['axes'][:4],t['axes'][4:]]
-        elif sid=='GSE305898':guides=[t['axes'][:4],t['axes'][4:]]
-        for j,guide in enumerate(guides):
-            n.md('### How to read '+('the figure' if j==0 else 'the additional figure')+'\n\n'+'\n\n'.join(guide))
-            key=sid+('_additional' if j else '')
-            n.code(f'''
+        n.md(f'<a id="study-{sid.lower()}"></a>\n\n## {i}. {t["title"]} — {sid}\n\n'
+             f'[Original paper]({source["url"]}).', structured=True)
+        keys=[sid]+([sid+'_additional'] if sid in ('GSE96566','GSE305898') else [])
+        for j,key in enumerate(keys):
+            text=FIGURES[key]
+            n.figure(key, f'Figure {i}'+('b' if j else ''), text['design'], f'''
             figure=paper_figures[{key!r}]
             path=ROOT/next(p for p in figure['paths'] if p.endswith('.png'))
             assert hashlib.sha256(path.read_bytes()).hexdigest()==figure['png_sha256']
             display(Image(filename=str(path)))
-            ''')
+            ''', text['explanation'], level=3)
+        n.md('### Results from all 60 saved agent analyses\n\n'
+             'Each request type has six model/settings combinations × five repeats = 30 analyses. '
+             'The table summarizes those original agent results; our later diagnostic calculations are described separately.', structured=True)
+        n.code(f'''
+        paper=papers[{sid!r}]
+        table(agent_summary(paper))
+        ''')
+        n.md('### Additional findings\n\n'+ADDITIONAL_FINDINGS[sid], structured=True)
+        n.code(f"details('Full study account, including the original explanation', {t['story']!r})")
         if sid=='GSE96566':
             n.md('''
             ### Inspect a particular gene

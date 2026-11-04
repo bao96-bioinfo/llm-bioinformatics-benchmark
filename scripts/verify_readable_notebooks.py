@@ -38,6 +38,18 @@ def check_notebook(path, expected_images):
     assert not [o for o in outputs if o.output_type == 'error'], path
     images = [o for o in outputs if 'image/png' in o.get('data', {})]
     assert len(images) == expected_images, (path, len(images))
+    figure_cells = [(i,c) for i,c in enumerate(notebook.cells)
+                    if c.metadata.get('ai4de_figure',{}).get('role')=='figure']
+    assert len(figure_cells)==expected_images, (path,'Missing figure blocks')
+    for index,cell in figure_cells:
+        key=cell.metadata['ai4de_figure']['key']
+        assert notebook.cells[index-1].metadata.get('ai4de_figure')=={'key':key,'role':'design'}
+        assert notebook.cells[index+1].metadata.get('ai4de_figure')=={'key':key,'role':'explanation'}
+        assert notebook.cells[index-1].cell_type==notebook.cells[index+1].cell_type=='markdown'
+        assert '**x-axis:**' in notebook.cells[index+1].source
+        assert '**y-axis:**' in notebook.cells[index+1].source
+        assert sum('image/png' in o.get('data',{}) for o in cell.outputs)==1
+        assert all('text/html' not in o.get('data',{}) for o in cell.outputs), (key,'Evidence interrupts the figure explanation')
     text = '\n'.join(c.source for c in notebook.cells if c.cell_type == 'markdown')
     for target in re.findall(r'\]\(([^)]+)\)', text):
         if target.startswith(('http:', 'https:')):
@@ -47,7 +59,8 @@ def check_notebook(path, expected_images):
         else:
             assert (path.parent / unquote(target.split('#')[0])).exists(), target
     return notebook, dict(cells=len(notebook.cells), executed_code_cells=len(codes),
-                          embedded_figures=len(images), errors=0, sha256=sha(path))
+                          embedded_figures=len(images), ordered_design_figure_explanation_blocks=len(figure_cells),
+                          errors=0, sha256=sha(path))
 
 
 def portable_replay(notebooks, bundle, figures):

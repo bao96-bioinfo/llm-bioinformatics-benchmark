@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "base_commit": "79d4d799b817afdf45fc38565a5efc04c16d4a6b",
+  "scope": "Design before every figure; plain explanation after every figure. No new model calls, statistical fits or scoring changes.",
+  "style_reference": {
+    "filename": "evaluate_cell_mtg_scaling.html",
+    "sha256": "59a944d5829357650c8a6717403988e482a8608ca8c1d17ba23c12e361efca7b"
+  },
+  "notebooks": {
+    "01_agent_analysis.ipynb": {
+      "cells": 44,
+      "executed_code_cells": 22,
+      "embedded_figures": 8,
+      "ordered_design_figure_explanation_blocks": 8,
+      "errors": 0,
+      "sha256": "a2f022029e9ec4421ebf3efd3a44c808416327fdc2ae3e24daeedf5402deaf6e"
+    },
+    "02_published_studies.ipynb": {
+      "cells": 130,
+      "executed_code_cells": 56,
+      "embedded_figures": 15,
+      "ordered_design_figure_explanation_blocks": 15,
+      "errors": 0,
+      "sha256": "7f9543ab979657574ba9bf2187b85aae7d5ccd34c2661808483bee1cb2bdb003"
+    }
+  },
+  "preservation": {
+    "01_agent_analysis.ipynb": {
+      "unchanged_figure_images": 8,
+      "figure_bytes_identical": true,
+      "matching_cell_display_settings_preserved": true
+    },
+    "02_published_studies.ipynb": {
+      "unchanged_figure_images": 15,
+      "figure_bytes_identical": true,
+      "matching_cell_display_settings_preserved": true
+    }
+  },
+  "frozen_evidence_and_selected_artifacts_verified": true,
+  "portable_replay": {
+    "01_agent_analysis.ipynb": "All cells replayed without raw inputs or run files",
+    "02_published_studies.ipynb": "All cells replayed without raw inputs or run files"
+  },
+  "full_suite_tests_passed": 210,
+  "review": {
+    "reviewer": "figure_walkthrough_review",
+    "findings_resolved": [
+      "GSE190384 grouped bars described as bars",
+      "Adam32 groups explicitly identified as 30-run medians and observed ranges"
+    ],
+    "full_study_accounts_preserved": 13
+  }
+}
