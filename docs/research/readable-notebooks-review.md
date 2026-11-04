@@ -9,3 +9,7 @@ Both current notebooks then executed without cell errors, including a separate r
 The reviewer set aside independent revalidation of every historical statistical fit, new retrieval of every original publication and execution of archived notebooks after relocation. Those exclusions are accepted: this change revises presentation, the historical evidence is preserved and hash-checked, and the archive explicitly retains original relative paths. No new model calls or statistical fits were made.
 
 See [verification record](../../registry/readable-notebooks-verification-001.json), [archive manifest](../../registry/notebook-archive-2026-11-04.json), and [current notebook guide](../../notebooks/README.md).
+
+## Formatting follow-up
+
+The user requested indentation and bullet points. Both notebooks now use nested panel guides, bulleted comparisons and findings, clear labels within each study, and numbered instructions for inspecting individual analyses. Every original word and number is preserved; all code cells, saved outputs and existing user metadata remain identical to the pre-edit files. The generator retains the new layout. A fresh read-only review (`notebook_layout_review`) confirmed the hierarchy and regeneration; both notebooks also replayed with portable evidence. Scientific revalidation was outside this formatting review. See [layout verification](../../registry/notebook-layout-001.json).

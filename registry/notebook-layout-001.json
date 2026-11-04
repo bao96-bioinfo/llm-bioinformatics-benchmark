@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "base_commit": "a745994dadfd4a707f8d702c2c4c82412677212a",
+  "scope": "Markdown formatting only; preserve all explanatory content, saved execution outputs and existing user display settings.",
+  "notebooks": {
+    "01_agent_analysis.ipynb": {
+      "markdown_cells_reformatted": 13,
+      "all_original_words_and_numbers_preserved": true,
+      "code_outputs_and_user_metadata_identical": true,
+      "before_sha256": "caed2ede9c829461b2542623403f4f1df6cbb1cb28c411b9c64bb13ee316a1cb",
+      "after_sha256": "af5a19e15cbb645fcfdb7007e7d2145fe8befa9e6dd876fa5e54a840e2142d3f"
+    },
+    "02_published_studies.ipynb": {
+      "markdown_cells_reformatted": 32,
+      "all_original_words_and_numbers_preserved": true,
+      "code_outputs_and_user_metadata_identical": true,
+      "before_sha256": "258e3b1b9106c047fc6938f8113173c2a360bbb93e275e5979b575d95eadd503",
+      "after_sha256": "37c67705d380c99467be97e09b4be67427e6aeba2b5e51b62382a41a769f2e52"
+    }
+  },
+  "render_checks": {
+    "01_agent_analysis.ipynb": {
+      "rendered_lists": 24,
+      "list_items": 107,
+      "nested_levels": 2,
+      "accidental_code_blocks": 0
+    },
+    "02_published_studies.ipynb": {
+      "rendered_lists": 99,
+      "list_items": 302,
+      "nested_levels": 2,
+      "accidental_code_blocks": 0
+    }
+  },
+  "review": {
+    "reviewer": "notebook_layout_review",
+    "verdict": "No consequential issues; ready to merge.",
+    "regenerated_markdown_matches": true
+  },
+  "portable_execution_record": "registry/readable-notebooks-verification-001.json"
+}

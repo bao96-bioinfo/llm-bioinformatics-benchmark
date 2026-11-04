@@ -1,5 +1,6 @@
 import textwrap
 import nbformat as nbf
+from .layout import format_markdown
 
 
 class Notebook:
@@ -8,7 +9,7 @@ class Notebook:
         self.title = title
 
     def md(self, text):
-        self.cells.append(nbf.v4.new_markdown_cell(textwrap.dedent(text).strip()))
+        self.cells.append(nbf.v4.new_markdown_cell(format_markdown(textwrap.dedent(text).strip())))
 
     def code(self, text, visible=False):
         self.cells.append(nbf.v4.new_code_cell(textwrap.dedent(text).strip(),
