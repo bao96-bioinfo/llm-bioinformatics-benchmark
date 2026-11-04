@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "study_id": "GSE194273",
+  "checked_at": "2026-11-04T22:14:04.091252+00:00",
+  "paper": {
+    "title": "Aberrant engagement of P-selectin drives hematopoietic stem cell aging",
+    "doi": "10.1038/s43587-025-00880-8",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13271200/",
+    "publisher_url": "https://www.nature.com/articles/s43587-025-00880-8",
+    "pmid": "40410559",
+    "pmcid": "PMC13271200"
+  },
+  "target_contrast": {
+    "samples": [
+      {
+        "sample_id": "GSM5832052",
+        "condition": "selp_low",
+        "biological_unit": "M1",
+        "pair": "M1",
+        "original_title": "Pre-transplant Selp low LT-HSCs from aged donor rep1"
+      },
+      {
+        "sample_id": "GSM5832053",
+        "condition": "selp_low",
+        "biological_unit": "M2",
+        "pair": "M2",
+        "original_title": "Pre-transplant Selp low LT-HSCs from aged donor rep2"
+      },
+      {
+        "sample_id": "GSM5832054",
+        "condition": "selp_low",
+        "biological_unit": "M3",
+        "pair": "M3",
+        "original_title": "Pre-transplant Selp low LT-HSCs from aged donor rep3"
+      },
+      {
+        "sample_id": "GSM5832055",
+        "condition": "selp_low",
+        "biological_unit": "M4",
+        "pair": "M4",
+        "original_title": "Pre-transplant Selp low LT-HSCs from aged donor rep4"
+      },
+      {
+        "sample_id": "GSM5832056",
+        "condition": "selp_high",
+        "biological_unit": "M1",
+        "pair": "M1",
+        "original_title": "Pre-transplant Selp high LT-HSCs from aged donor rep1"
+      },
+      {
+        "sample_id": "GSM5832057",
+        "condition": "selp_high",
+        "biological_unit": "M2",
+        "pair": "M2",
+        "original_title": "Pre-transplant Selp high LT-HSCs from aged donor rep2"
+      },
+      {
+        "sample_id": "GSM5832058",
+        "condition": "selp_high",
+        "biological_unit": "M3",
+        "pair": "M3",
+        "original_title": "Pre-transplant Selp high LT-HSCs from aged donor rep3"
+      },
+      {
+        "sample_id": "GSM5832059",
+        "condition": "selp_high",
+        "biological_unit": "M4",
+        "pair": "M4",
+        "original_title": "Pre-transplant Selp high LT-HSCs from aged donor rep4"
+      }
+    ],
+    "numerator": "selp_high",
+    "denominator": "selp_low",
+    "biological_units": "Four old female mice, each contributing pre-transplant Selp-low and Selp-high LT-HSC libraries; post-transplant libraries excluded.",
+    "compatibility": "Matched cohort, cell population and high-minus-low contrast in the published full table and frozen eight-sample task. Original edgeR workflow differs from standardized DESeq2.",
+    "pairing_evidence": [
+      "GEO overall design: four old mice",
+      "Manuscript RNA-sequencing methods: low/high sorted from the same aged mouse",
+      "Author code mouse=c(M1,M2,M3,M4,M1,M2,M3,M4), with four O_L then four O_H samples"
+    ],
+    "age_discrepancy": "GEO says >24 months; manuscript says >22 months. Both preserved; no alternative age assignment inferred."
+  },
+  "status": "matched_numerical_table_verified",
+  "source_table": {
+    "local_path": "data/manuscript_audit/GSE194273/43587_2025_880_MOESM3_ESM.xlsx",
+    "source_url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs43587-025-00880-8/MediaObjects/43587_2025_880_MOESM3_ESM.xlsx",
+    "format": "xlsx",
+    "sheet": "DEGs Selp_hi vs Selp_lo",
+    "id_column": "Row.names",
+    "effect_column": "logFC",
+    "p_column": "PValue",
+    "q_column": "FDR",
+    "direction": "Positive logFC means higher expression in Selp-high than Selp-low.",
+    "comparison_compatibility": "matched_cohort_and_contrast_method_differs",
+    "comparable_to_benchmark": true,
+    "coverage": "complete_published_tested_family",
+    "n_rows": 22286,
+    "n_significant_FDR_lt_0_01": 162,
+    "analysis_ready_path": "data/manuscript_audit/GSE194273/published_selp_high_vs_low.tsv",
+    "analysis_ready_sha256": "12d906c39accfa4ec425283ce3b8a8fc79ab887ac586fbd3794bb7d1b728c134",
+    "analysis_ready_columns": {
+      "id": "feature_id",
+      "effect": "log2_fold_change",
+      "p": "p_value",
+      "q": "adjusted_p_value"
+    },
+    "mapping_notes": "Each versionless source Row.names value maps to exactly one original versioned frozen count feature_id. All 22,286 map uniquely, with no absent or ambiguous bases. Original source_feature_id and gene_name are retained; four source symbols are blank. No symbol alias or alternative GTF remapping.",
+    "mapping_path": "data/manuscript_audit/GSE194273/published_id_mapping.tsv",
+    "reference_overlap": {
+      "shared_rows": 15533,
+      "reference_only_rows": 94,
+      "published_only_rows": 6753
+    }
+  },
+  "source_value_verification": {
+    "study_id": "GSE194273",
+    "source_url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs43587-025-00880-8/MediaObjects/43587_2025_880_MOESM3_ESM.xlsx",
+    "original_path": "data/manuscript_audit/GSE194273/43587_2025_880_MOESM3_ESM.xlsx",
+    "original_sha256": "2a84b27fa3c5ecad4f360d4e20ef46bf1cff7b8a2f7c16f859b34bf0be820e48",
+    "extraction_path": "data/manuscript_audit/GSE194273/published_selp_high_vs_low.tsv",
+    "extraction_sha256": "12d906c39accfa4ec425283ce3b8a8fc79ab887ac586fbd3794bb7d1b728c134",
+    "rows": 22286,
+    "verified_fields": [
+      "log2_fold_change",
+      "p_value",
+      "adjusted_p_value"
+    ],
+    "available": {
+      "log2_fold_change": 22286,
+      "p_value": 22286,
+      "adjusted_p_value": 22286
+    },
+    "effect_multiplier": 1,
+    "original_columns": {
+      "effect_column": "logFC",
+      "p_column": "PValue",
+      "q_column": "FDR"
+    },
+    "numerical_mismatches": 0,
+    "sheet_or_section": "DEGs Selp_hi vs Selp_lo"
+  },
+  "download_attempts": [
+    {
+      "study_id": "GSE194273",
+      "url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs43587-025-00880-8/MediaObjects/43587_2025_880_MOESM3_ESM.xlsx",
+      "existing_file": "data/manuscript_audit/GSE194273/43587_2025_880_MOESM3_ESM.xlsx",
+      "existing_sha256": "2a84b27fa3c5ecad4f360d4e20ef46bf1cff7b8a2f7c16f859b34bf0be820e48",
+      "http_status": 200,
+      "final_url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs43587-025-00880-8/MediaObjects/43587_2025_880_MOESM3_ESM.xlsx",
+      "content_type": "application/octet-stream",
+      "bytes": 2051718,
+      "sha256": "2a84b27fa3c5ecad4f360d4e20ef46bf1cff7b8a2f7c16f859b34bf0be820e48",
+      "download_path": "data/publication_results/GSE194273/incoming/43587_2025_880_MOESM3_ESM.xlsx",
+      "same_bytes_as_existing": true,
+      "valid_file_signature": true
+    }
+  ],
+  "local_original": "data/publication_results/GSE194273/incoming/43587_2025_880_MOESM3_ESM.xlsx",
+  "original_origin": "Preserved original download; fresh download attempt recorded separately.",
+  "raw_p_available": true,
+  "known_matched_table_download_blocked": false,
+  "required_user_download_files": [],
+  "authors_contacted": false,
+  "new_fits": false,
+  "new_model_calls": false
+}

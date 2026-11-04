@@ -21,11 +21,11 @@ FINDINGS = {
 'GSE190384': ('All 60 agents recover all five published decreases.',
  'TFF3 decreases in every agent run but does not pass the task DEG rule. The other four named decreases do.',
  'Direction and statistical significance are separate checks. Fitting the same contrast within 10, 15 or 45 samples preserves the directions but changes adjusted values. There is no full published RNA table with which to compare every DEG.'),
-'GSE200616': ('Clu increases in the publication and in all 60 agent results. The numerical panels also show closely aligned effects for many reported genes.',
+'GSE200616': ('Clu increases in the publication and in all 60 agent results. For Postn, the published effect is 1.36325 and raw p is 0.00554651; the general-request medians are 1.36325 and 0.00554647. These original and agent numbers agree closely.',
  'Some published positives do not pass the agents’ adjusted-value rule, and count filtering leaves some source genes unassessed. Postn is a concrete example: its published adjusted value is about 0.0366, but adjusting its comparison alone gives about 0.141.',
  'Our later calculation reproduces the source adjusted values by adjusting three comparisons together. A stricter selection rule reproduces exactly the published 1,320-gene list; the looser written rule gives 4,171. The agents were asked for one comparison with a different rule. The source list also does not follow the thresholds described in the paper.'),
 'GSE239853': ('TRIM9 and the source’s prominent decreases have the same direction in the agent results. The comparison table below shows the source and agent effect sizes directly.',
- 'TRIM9 has a published adjusted value near 0.031, but the agent analyses do not call it a DEG. Several published effects also fall below the agent task’s twofold requirement.',
+ 'TRIM9 has a published adjusted value of 0.0302091, but the agent analyses do not call it a DEG. Several published effects also fall below the agent task’s twofold requirement.',
  'The controlled investigation finds that first removing patient differences and then treating samples as independent produces p-values close to the source. Carrying patient matching into the test gives more uncertainty. This supports a specific statistical explanation; the original bulk-analysis code was not available to establish its exact implementation. Also, 399 of 467 source rows fall below the paper’s stated effect cutoff.'),
 'GSE184233': ('All 60 agents recover the published increase in Cldn4, with adjusted p < 0.05.',
  'None calls Cldn4 a DEG under the task rule because its increase is less than twofold.',
@@ -37,7 +37,7 @@ FINDINGS = {
  'The adjusted values and resulting DEG lists differ, even where the estimated changes are similar.',
  'The paper fits all nine mice, including the intermediate-age group. Using those same samples and gene list in our separate investigation reproduces the complete source table and all 5,640 genes with adjusted p < 0.05. The evaluated agents received only the six mice needed for the requested contrast.'),
 'GSE218522': ('All 60 agents recover the positive direction for Myh6, and many genome-wide effect estimates remain similar.',
- 'Myh6’s published adjusted value is about 0.0261; agent values are larger. Its effect is also below the separate twofold condition, so the task does not label it a DEG.',
+ 'Myh6 has a published raw p-value of 0.00250 and adjusted value of 0.0261. The detailed-instruction medians are 0.0328 and 0.217, despite very similar effects (0.363 published; 0.362 agent). The difference therefore begins in the statistical test, before adjustment. Its effect is also below the separate twofold condition.',
  'Adding the original sham groups changes the information used to estimate variation. Our 24-mouse reconstruction, with the source-compatible low-count adjustment setting, recovers all 2,226 source genes below adjusted p = 0.05. Reusing sample-scaling factors alone does not explain the difference.'),
 'GSE254695': ('The publication and every agent agree that CPT1A increases.',
  'Effect sizes, adjusted values and DEG labels differ for parts of the selected source list. Of its 1,170 genes, 1,045 have effects smaller than twofold, so the task’s stricter magnitude rule excludes many published positives.',
@@ -66,29 +66,33 @@ def figure_text(record):
     if kind=='numerical':
         design=f'''{coverage}
 
-1. We read the original published numerical table and align gene identifiers and group order with the agent task. We do not substitute our reconstructed analysis for the original publication.
-2. We read all 60 saved agent result tables: 30 general-request analyses and 30 with detailed instructions.
-3. We place the published values beside each agent group’s median values, using only genes listed in the publication. Each gene’s median uses available values; missing values are not replaced by zero.
-4. To compare gene calls under one rule, we apply adjusted p < 0.05 and absolute log2 fold change ≥ 1 to the published numbers and to **each actual agent result separately**. We count recovered, uncalled, unavailable and opposite-direction source DEGs. The bars average these counts across 30 runs; they are not calculated from the median-value panels.'''
-        explanation='''**Panels A–C: the original published results beside the two agent groups.**
+1. We read the authors’ original gene table and preserve its effect sizes, raw p-values and adjusted p-values. We match gene identifiers and align the group order with the agent task. The original file, sheet and columns are listed above.
+2. We read all 60 saved agent results: 30 general requests and 30 detailed-instruction requests. For each published gene, we calculate each group’s median available effect, raw p-value and adjusted p-value. Missing values stay missing.
+3. We plot each published number against the corresponding agent median. This tests numerical agreement directly. A median describes the group of agents; it is not a new statistical fit or a combined p-value.
+4. Separately, we apply adjusted p < 0.05 and absolute log2 fold change ≥ 1 to the publication and to **each actual agent result**. The bottom bars average the recovery counts across 30 runs. They are not computed from the medians.'''
+        explanation='''**Panels A–F: do the original and agent numbers agree?**
 
-- **x-axis:** Log2 fold change. Positive values mean increased expression in the stated first group; negative values mean decreased expression. The three panels use the same horizontal limits.
-- **y-axis:** −log10 of the adjusted p-value. A height of 2 means 0.01; a height of 3 means 0.001. Higher points have smaller adjusted values. Values below 10⁻⁵⁰ are drawn at height 50 so extreme values do not compress the rest of the figure.
-- **Each point:** One gene listed in the publication. Panel A uses its original published numbers. Panels B and C use the median available effect and adjusted value across 30 runs. These two medians summarize the group; they are not a newly fitted analysis.
-- **Colors:** Green means increased and meeting the common DEG rule; purple means decreased and meeting it; gray means the displayed numbers fail that rule. These colors apply the same rule to every panel, rather than copying each paper’s original selection. Dotted vertical lines mark the twofold boundary. The dashed horizontal line marks adjusted p = 0.05.
-- **Coverage:** A point requires a finite effect and an adjusted value. Missing and infinite values are omitted from these numerical panels, while genuine infinite effects remain in the DEG classification. Genes absent from the publication are not plotted. Unavailable source DEGs remain in panel D.
+- **Rows:** The top row summarizes 30 general-request analyses. The second row summarizes 30 analyses given detailed instructions. Each group contains six model/effort settings × five repeats.
+- **x-axis:** The number from the original publication, for the stated group comparison.
+- **y-axis:** The median corresponding number from the agents. Orange points represent general requests; blue points represent detailed instructions.
+- **Each point:** One gene with both numbers available. The label states how many genes are shown and how many runs contributed to each median.
+- **Left column, effect size:** Both axes show log2 fold change. For example, a point at x = 1 and y = 1 means both estimates indicate a twofold increase. A point at x = 1 and y = −1 means opposite directions.
+- **Middle column, raw p-value:** Both axes show −log10 of the raw p-value. A value of 2 means p = 0.01; 3 means p = 0.001. A point above the diagonal means the agent median p-value is smaller than the published p-value.
+- **Right column, adjusted p-value:** The same display uses values adjusted for testing many genes. Raw and adjusted p-values remain separate. Agreement in the middle column but disagreement in the right column can arise from a different set of tested genes or a different adjustment procedure.
+- **Dashed diagonal:** Equal published and agent values. Points near the line agree closely; points far away differ more. Such differences need investigation rather than an automatic error label.
+- **Display limits:** P-values below 10⁻⁵⁰, including reported zeros, are drawn at 50 on both axes. The exported tables retain the actual values. Infinite effects and missing values are omitted only from these numerical plots. If the publication does not report raw p-values, the middle panels say so instead of estimating them.
 
-**Panel D: which published DEGs were recovered by actual agents?**
+**Panel G: which published DEGs did actual agents recover?**
 
-- **x-axis:** The mean number of genes per analysis, across 30 actual analyses. Decimal counts are averages; each individual analysis has whole-gene counts.
+- **x-axis:** The mean number of genes per actual analysis, across 30 analyses. Decimal counts are averages.
 - **y-axis:** General requests and detailed instructions.
 - **Green:** The agent calls the published DEG in the same direction under the common rule.
-- **Gold:** The agent’s available values fail at least one required condition, so it does not call that source gene a DEG.
-- **Gray:** The gene is absent or the necessary result is unavailable. It is not counted as an analytical disagreement.
-- **Red:** Both analyses call the gene a DEG, but their directions disagree.
-- **Denominator:** Every source gene meeting the common rule, including genes unavailable to agents. This may differ from the paper’s own originally reported DEG count.
+- **Gold:** The available agent values fail at least one required condition.
+- **Gray:** The gene or a necessary result is unavailable. This is not counted as numerical disagreement.
+- **Red:** Both call the gene a DEG but their directions disagree.
+- **Denominator:** Every published gene meeting the common rule, including genes unavailable to agents. This can differ from the paper’s original DEG count.
 
-The table following this explanation gives the means and observed ranges, also counting agent DEGs absent from the source list. An unreported source result is not a negative result.'''
+The tables below give the original and agent numbers for named examples and the recovery counts for every run. The downloadable table above includes every published row. Genes absent from a selected publication table are not treated as negative results.'''
     elif kind=='named':
         design=f'''{coverage}
 

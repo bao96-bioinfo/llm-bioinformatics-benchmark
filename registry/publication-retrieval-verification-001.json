@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "base_commit": "7062f7bb394c44e8a6f32818c95fde454c0d2418",
+  "studies": 13,
+  "original_numerical_studies": 7,
+  "original_numerical_rows": 76388,
+  "original_sources_with_raw_p": 6,
+  "original_source_value_discrepancies": 0,
+  "agent_analyses": 780,
+  "unit_tests_passed": 218,
+  "notebook_01_byte_unchanged": true,
+  "notebook_02_cells": 211,
+  "notebook_02_figures": 28,
+  "frozen_evidence_unchanged": true,
+  "portable_replay": {
+    "01_agent_analysis.ipynb": "All cells replayed without raw inputs or run files",
+    "02_published_studies.ipynb": "All cells replayed without raw inputs or run files"
+  },
+  "pending_user_access_checks": 0,
+  "user_supplied_publication_files_verified": 5,
+  "review": {
+    "reviewer": "original_publication_review",
+    "critical_issues": 0,
+    "important_issues": 0,
+    "independently_recomputed_median_and_count_cells": 1101132,
+    "minor_issues_resolved": [
+      "Corrected portable receipt links; removed obsolete pending-download text."
+    ],
+    "limitations": [
+      "Historical explanatory refits not rerun.",
+      "Public searches not independently repeated by code reviewer.",
+      "Wenric review checked canonical extraction; original XLS separately checked by source investigator."
+    ]
+  },
+  "source_hashes": {
+    "registry/publication-retrieval-001.json": "959e6e30ff530d91b5306c6805e678b54769630bf4df339050b8ca8baedd0bd2",
+    "registry/publication-source-verification-001.json": "44ed46d093d0548193f42d45e47471f0c5293cc3659669b879909dcbd030ae2b",
+    "registry/paper-agent-comparison-001.json": "1f0a253d14b80dc9250d3f9b0b1cbbd0752988f10867692dae00402b1619b2b0",
+    "notebooks/02_published_studies.ipynb": "1ccd5d31274da0cabf262cfbaf287afc54eae73bfa25e3c0f81b560881c56330"
+  }
+}

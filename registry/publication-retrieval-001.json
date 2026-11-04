@@ -1,0 +1,2243 @@
+{
+  "schema_version": 1,
+  "compiled_at": "2026-11-04T22:28:17.079991+00:00",
+  "numerical_source_values_checked_at": "2026-11-04T22:14:04.091252+00:00",
+  "scope": "Original-author source retrieval and comparison of unchanged saved agent outputs. No new model calls or fits.",
+  "studies": {
+    "GSE103001": {
+      "study_id": "GSE103001",
+      "paper": {
+        "title": "Transcriptome-wide analysis of natural antisense transcripts shows their potential role in breast cancer",
+        "doi": "10.1038/s41598-017-17811-2",
+        "url": "https://doi.org/10.1038/s41598-017-17811-2",
+        "pmcid": "PMC5727077"
+      },
+      "comparison": {
+        "numerator": "tumor",
+        "denominator": "normal",
+        "samples": {
+          "staged_n": 44,
+          "staged_group_sizes": {
+            "normal": 22,
+            "tumor": 22
+          },
+          "staged_sample_ids": [
+            "GSM2752350",
+            "GSM2752351",
+            "GSM2752352",
+            "GSM2752353",
+            "GSM2752354",
+            "GSM2752355",
+            "GSM2752356",
+            "GSM2752357",
+            "GSM2752358",
+            "GSM2752359",
+            "GSM2752360",
+            "GSM2752361",
+            "GSM2752362",
+            "GSM2752363",
+            "GSM2752364",
+            "GSM2752365",
+            "GSM2752366",
+            "GSM2752367",
+            "GSM2752368",
+            "GSM2752369",
+            "GSM2752370",
+            "GSM2752371",
+            "GSM2752372",
+            "GSM2752373",
+            "GSM2752374",
+            "GSM2752375",
+            "GSM2752376",
+            "GSM2752377",
+            "GSM2752378",
+            "GSM2752379",
+            "GSM2752380",
+            "GSM2752381",
+            "GSM2752382",
+            "GSM2752383",
+            "GSM2752384",
+            "GSM2752385",
+            "GSM2752386",
+            "GSM2752387",
+            "GSM2752388",
+            "GSM2752389",
+            "GSM2752390",
+            "GSM2752391",
+            "GSM2752392",
+            "GSM2752393"
+          ],
+          "staged_sample_manifest": "data/capability/release-001/cases/GSE103001/specific/input/samples.tsv",
+          "staged_sample_manifest_sha256": "b01bbbf176018a66e171816c5f4e6882c146627edfa4cea11fd528e81748b187",
+          "original_enrolled_patients": 23,
+          "original_analyzed_patients": 22,
+          "excluded_patient": "13-16",
+          "exclusion_evidence": "Supplemental File 1, Figure S14, PDF page 66: tumor incorrect-strand ratio 0.22482; final deposited titles exclude 13-16."
+        },
+        "compatibility": "Same 22 matched tumor/adjacent-nonmalignant patient pairs. Original pair-table MeanFC is an arithmetic average of within-patient ratios, not a fitted DESeq2 coefficient; numeric coefficient agreement is ineligible."
+      },
+      "status": "ratios_and_labels_only",
+      "summary": "The workbook reports average patient ratios and DEG labels. Its p-values test correlations, not differential expression. The full PDF supplement and author repositories did not supply fitted gene effects or DE p-values.",
+      "publisher_inventory_resolved": false,
+      "receipt_path": "registry/publication_results/GSE103001-retrieval.json",
+      "receipt_sha256": "475aed7d7c8318521c3beeed108c4ea22f6014557ef978c76c05c8fe40751b3f",
+      "incoming_directory": "data/publication_results/GSE103001/incoming",
+      "incoming_directory_absolute": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE103001/incoming",
+      "comparison_export": {
+        "path": "registry/publication_results/GSE103001-paper-vs-agents.tsv",
+        "sha256": "a0a038b11c7096ab63c4acda484e591c769dfbd58241c976fb65a74888791bf4",
+        "rows": 15373,
+        "effect_note": "original_effect_as_printed is the average patient ratio; published_effect_aligned_to_task is its log2. Neither is a fitted coefficient.",
+        "missing_values": "Blank means not reported or not available; never filled from another statistic.",
+        "agent_summary": "Per-gene medians of available values in 30 actual runs per request; counts are out of 30."
+      },
+      "source_value_verification": null,
+      "source_tables": [
+        {
+          "table_id": "supplemental_file_2_pairs",
+          "local_path": "data/manuscript_audit/GSE103001/supplements/41598_2017_17811_MOESM2_ESM.xls",
+          "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41598-017-17811-2/MediaObjects/41598_2017_17811_MOESM2_ESM.xls",
+          "format": "xls",
+          "sheet": "PC_NAT pairs",
+          "header_row": 71,
+          "row_count": 9632,
+          "unique_gene_count": 15373,
+          "selected_only": true,
+          "selection_scope": "All 9632 annotated PC/NAT overlap pairs, not a transcriptome-wide fit table; 4884 pass the secondary expression restriction. This subset is not selected only by DE significance.",
+          "coverage": "6513 distinct PC and 8860 distinct NAT identifiers; 13619 unique genes have numeric MeanFC; 15040 have a nonblank DE-status label; 6576 identifiers overlap scripted-reference tested family.",
+          "id_column": [
+            "PC-Ensembl",
+            "NAT-Ensembl"
+          ],
+          "effect_column": [
+            "PC-MeanFC",
+            "NAT-MeanFC"
+          ],
+          "p_column": null,
+          "q_column": null,
+          "published_significance_columns": [
+            "PC-diffExp_status",
+            "NAT-diffExp_status"
+          ],
+          "direction": "MeanFC>1 denotes tumor higher in the arithmetic mean of paired normalized tumor/normal ratios; verified by count reconstruction.",
+          "comparison_compatibility": "different_effect_estimand_direction_or_descriptive_only",
+          "include_in_numeric_comparison": false,
+          "analysis_ready_path": "data/manuscript_audit/GSE103001/published_genes_analysis_ready.tsv",
+          "raw_extraction_path": "data/manuscript_audit/GSE103001/published_pairs_original.tsv",
+          "mapping_notes": "Exact Ensembl IDs retained; flatten PC and NAT records and collapse repeated gene IDs only after confirming identical name, MeanFC and DE-status (0 conflicts). Source rows retained. Fitted log2_fold_change, p_value and adjusted_p_value deliberately blank. Separate log2_mean_pairwise_ratio is log2(MeanFC), NOT a fitted coefficient. Source noDiffExp does not distinguish nonsignificance from unavailable/filtered q.",
+          "normalization": "Original normalized count ratios; average uses only patients with both gene counts >0. All 17399 evaluable occurrences agree within 5.0e-11 rounding error.",
+          "available_code": "Original fitting/selection code not located",
+          "statistics": {
+            "pair_rows": 9632,
+            "unique_genes": 15373,
+            "finite_mean_fc": 13619,
+            "nonmissing_de_status": 15040,
+            "matched_to_reference": 6576,
+            "duplicate_conflicts": 0,
+            "exact_numeric_lfc_comparison": false,
+            "matched_to_staged_counts": 15373,
+            "absent_from_staged_counts": []
+          }
+        }
+      ],
+      "findings_path": "registry/publication_results/GSE103001-findings.md"
+    },
+    "GSE190384": {
+      "study_id": "GSE190384",
+      "paper": {
+        "title": "Elacestrant demonstrates strong anti-estrogenic activity in PDX models of estrogen-receptor positive endocrine-resistant and fulvestrant-resistant breast cancer",
+        "doi": "10.1038/s41523-022-00483-1",
+        "url": "https://doi.org/10.1038/s41523-022-00483-1",
+        "pmcid": "PMC9709100"
+      },
+      "comparison": {
+        "numerator": "elacestrant_E2",
+        "denominator": "fulvestrant_E2",
+        "samples": {
+          "staged_n": 10,
+          "staged_group_sizes": {
+            "fulvestrant_E2": 5,
+            "elacestrant_E2": 5
+          },
+          "staged_sample_ids": [
+            "GSM5721060",
+            "GSM5721061",
+            "GSM5721062",
+            "GSM5721063",
+            "GSM5721064",
+            "GSM5721065",
+            "GSM5721066",
+            "GSM5721067",
+            "GSM5721068",
+            "GSM5721069"
+          ],
+          "staged_sample_manifest": "data/capability/release-001/cases/GSE190384/specific/input/samples.tsv",
+          "staged_sample_manifest_sha256": "9e9a20aa3bc72a434963551b62434796b64528a30b32efbf10696b48e5197f37"
+        },
+        "compatibility": "Parental MCF7 5 elacestrant+E2 vs 5 fulvestrant+E2 samples match treatment identities; exact doses disagree between primary Fig3A and deposited GEO treatment protocol, so numerical reproduction of the figure is unresolved."
+      },
+      "status": "matched_gene_statistics_not_found",
+      "summary": "All four supplements were retrieved. The numerical workbooks report proteins and RIME measurements, not RNA differential expression. No matched RNA effect/p/q table was found.",
+      "publisher_inventory_resolved": false,
+      "receipt_path": "registry/publication_results/GSE190384-retrieval.json",
+      "receipt_sha256": "016e7bd2ad8d55e52486a8d1371891dd58986d1c70814e7805c1858f368abd48",
+      "incoming_directory": "data/publication_results/GSE190384/incoming",
+      "incoming_directory_absolute": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE190384/incoming",
+      "comparison_export": null,
+      "source_value_verification": null,
+      "source_tables": [
+        {
+          "table_id": "supplementary_file_2",
+          "local_path": "data/manuscript_audit/GSE190384/supplements/41523_2022_483_MOESM2_ESM.xlsx",
+          "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41523-022-00483-1/MediaObjects/41523_2022_483_MOESM2_ESM.xlsx",
+          "format": "xlsx",
+          "sheets": [
+            "MCF7wt",
+            "MCF7-LTED ESR1wt",
+            "MCF7-LTED ESR1 Y537C"
+          ],
+          "row_count_by_sheet": {
+            "MCF7wt": 5855,
+            "MCF7-LTED ESR1wt": 6118,
+            "MCF7-LTED ESR1 Y537C": 5977
+          },
+          "row_count_definition": "Nonblank Protein ID data rows after two header rows; formatted blank rows excluded.",
+          "selected_only": null,
+          "coverage": "Protein-level measured results; RNA gene-family coverage inapplicable",
+          "id_column": "Protein ID; Gene symbol as annotation",
+          "effect_column": "difference (log2) under each contrast header",
+          "p_column": "p-value",
+          "q_column": "q-value",
+          "direction": "Files1/2 columns L/M/N are E2+EL vs E2+ICI; File3 E/F/G are resistant MCF7 LTED ELR vs MCF7 LTED Y537C",
+          "comparison_compatibility": "ineligible_assay_mismatch_proteomics_not_RNA",
+          "analysis_ready_path": null,
+          "mapping_notes": "Do not map protein IDs or same-named gene symbols into RNA DEG numerical comparisons.",
+          "normalization": "Protein/RIME intensity normalization from proteomic methods; not RNA DESeq2 counts",
+          "available_code": "Study-specific original analysis scripts not located"
+        },
+        {
+          "table_id": "supplementary_file_3",
+          "local_path": "data/manuscript_audit/GSE190384/supplements/41523_2022_483_MOESM3_ESM.xlsx",
+          "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41523-022-00483-1/MediaObjects/41523_2022_483_MOESM3_ESM.xlsx",
+          "format": "xlsx",
+          "sheets": [
+            "MCF7wt",
+            "MCF7-LTED ESR1wt",
+            "MCF7-LTED ESR1 Y537C"
+          ],
+          "row_count_by_sheet": {
+            "MCF7wt": 3017,
+            "MCF7-LTED ESR1wt": 3098,
+            "MCF7-LTED ESR1 Y537C": 3675
+          },
+          "row_count_definition": "Nonblank Protein ID data rows after two header rows; formatted blank rows excluded.",
+          "selected_only": null,
+          "coverage": "Protein-level measured results; RNA gene-family coverage inapplicable",
+          "id_column": "Protein ID; Gene symbol as annotation",
+          "effect_column": "difference (log2) under each contrast header",
+          "p_column": "p-value",
+          "q_column": "q-value",
+          "direction": "Files1/2 columns L/M/N are E2+EL vs E2+ICI; File3 E/F/G are resistant MCF7 LTED ELR vs MCF7 LTED Y537C",
+          "comparison_compatibility": "ineligible_assay_mismatch_proteomics_not_RNA",
+          "analysis_ready_path": null,
+          "mapping_notes": "Do not map protein IDs or same-named gene symbols into RNA DEG numerical comparisons.",
+          "normalization": "Protein/RIME intensity normalization from proteomic methods; not RNA DESeq2 counts",
+          "available_code": "Study-specific original analysis scripts not located"
+        },
+        {
+          "table_id": "supplementary_file_4",
+          "local_path": "data/manuscript_audit/GSE190384/supplements/41523_2022_483_MOESM4_ESM.xlsx",
+          "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41523-022-00483-1/MediaObjects/41523_2022_483_MOESM4_ESM.xlsx",
+          "format": "xlsx",
+          "sheets": [
+            "Sheet1",
+            "Sheet2",
+            "Sheet3"
+          ],
+          "row_count_by_sheet": {
+            "Sheet1": 6389,
+            "Sheet2": 0,
+            "Sheet3": 0
+          },
+          "row_count_definition": "Nonblank Protein ID data rows after two header rows; formatted blank rows excluded.",
+          "selected_only": null,
+          "coverage": "Protein-level measured results; RNA gene-family coverage inapplicable",
+          "id_column": "Protein ID; Gene symbol as annotation",
+          "effect_column": "difference (log2) under each contrast header",
+          "p_column": "p-value",
+          "q_column": "q-value",
+          "direction": "Files1/2 columns L/M/N are E2+EL vs E2+ICI; File3 E/F/G are resistant MCF7 LTED ELR vs MCF7 LTED Y537C",
+          "comparison_compatibility": "ineligible_assay_mismatch_proteomics_not_RNA",
+          "analysis_ready_path": null,
+          "mapping_notes": "Do not map protein IDs or same-named gene symbols into RNA DEG numerical comparisons.",
+          "normalization": "Protein/RIME intensity normalization from proteomic methods; not RNA DESeq2 counts",
+          "available_code": "Study-specific original analysis scripts not located"
+        }
+      ],
+      "findings_path": "registry/publication_results/GSE190384-findings.md"
+    },
+    "GSE200616": {
+      "study_id": "GSE200616",
+      "paper": {
+        "title": "BRCA mutational status shapes the stromal microenvironment of pancreatic cancer linking clusterin expression in cancer associated fibroblasts with HSF1 signaling",
+        "doi": "10.1038/s41467-022-34081-3",
+        "url": "https://doi.org/10.1038/s41467-022-34081-3",
+        "pmcid": "PMC9622893"
+      },
+      "comparison": {
+        "numerator": "KPC_shBrca2_CM",
+        "denominator": "KPC_shControl_CM",
+        "samples": {
+          "staged_n": 6,
+          "staged_group_sizes": {
+            "KPC_shBrca2_CM": 3,
+            "KPC_shControl_CM": 3
+          },
+          "staged_sample_ids": [
+            "GSM6039058",
+            "GSM6039059",
+            "GSM6039060",
+            "GSM6039061",
+            "GSM6039062",
+            "GSM6039063"
+          ],
+          "staged_sample_manifest": "data/capability/release-001/cases/GSE200616/specific/input/samples.tsv",
+          "staged_sample_manifest_sha256": "3721d383e1d4c3f924aea51868f5b075538cd48caecbec93e5db2abafd52265a",
+          "original_target_n": 6,
+          "original_figure_total_n": 8,
+          "original_growth_medium_n": 2,
+          "raw_matrix_column_n": 9,
+          "unmatched_raw_matrix_column": "Meirav_DMEM_3.raw; excluded from staged contrast and not represented among GEO eight samples or published eight expression columns"
+        },
+        "compatibility": "Target shBrca2-conditioned-medium vs shControl-conditioned-medium groups are the same three+three PSC domes. Publication selects genes from any of three pairwise comparisons including two growth-medium domes; benchmark stages only target six samples. Pairwise model formula and whether dispersion was estimated jointly are unspecified."
+      },
+      "status": "effect_raw_p_adjusted_p",
+      "summary": "Original effects, raw p-values and adjusted p-values are available for 1,317 of 1,320 selected rows. The list combines genes selected across three comparisons. We negate the source effect once to match the task group order and preserve the printed value separately.",
+      "publisher_inventory_resolved": false,
+      "receipt_path": "registry/publication_results/GSE200616-retrieval.json",
+      "receipt_sha256": "5cbaeb849b24da2e68f07941c9dd223f87cd42b6367ae65d54d9b90cc5f92588",
+      "incoming_directory": "data/publication_results/GSE200616/incoming",
+      "incoming_directory_absolute": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE200616/incoming",
+      "comparison_export": {
+        "path": "registry/publication_results/GSE200616-paper-vs-agents.tsv",
+        "sha256": "2d8ffb56fc9741d3565bc4c41a5329131aeeb0f01985a04f71338faf256f969c",
+        "rows": 1320,
+        "effect_note": "Original coefficient and coefficient aligned to task direction are both preserved.",
+        "missing_values": "Blank means not reported or not available; never filled from another statistic.",
+        "agent_summary": "Per-gene medians of available values in 30 actual runs per request; counts are out of 30."
+      },
+      "source_value_verification": {
+        "study_id": "GSE200616",
+        "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-022-34081-3/MediaObjects/41467_2022_34081_MOESM11_ESM.xlsx",
+        "original_path": "data/manuscript_audit/GSE200616/supplements/41467_2022_34081_MOESM11_ESM.xlsx",
+        "original_sha256": "3cb5af0a0ef9b8dcd94132779387627f6cfd49637afdaee81b643873291a7b1c",
+        "extraction_path": "data/manuscript_audit/GSE200616/published_deg_analysis_ready.tsv",
+        "extraction_sha256": "00f96ec1d01f1a3227db035035f407df2a40d19b9984ff3cbdbed296afe6b2a0",
+        "rows": 1320,
+        "verified_fields": [
+          "log2_fold_change",
+          "p_value",
+          "adjusted_p_value"
+        ],
+        "available": {
+          "log2_fold_change": 1317,
+          "p_value": 1317,
+          "adjusted_p_value": 1317
+        },
+        "effect_multiplier": -1,
+        "original_columns": {
+          "effect_column": "l2fc BRCA_NT",
+          "p_column": "pvalue BRCA_NT",
+          "q_column": "p.adjust BRCA_NT"
+        },
+        "numerical_mismatches": 0,
+        "sheet_or_section": "1 .DE analysis"
+      },
+      "source_tables": [
+        {
+          "table_id": "suppdata8_sheet1",
+          "local_path": "data/manuscript_audit/GSE200616/supplements/41467_2022_34081_MOESM11_ESM.xlsx",
+          "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-022-34081-3/MediaObjects/41467_2022_34081_MOESM11_ESM.xlsx",
+          "format": "xlsx",
+          "sheet": "1 .DE analysis",
+          "header_row": 1,
+          "row_count": 1320,
+          "selected_only": true,
+          "selection_scope": "Union of genes significant under at least one of three pairwise comparisons with threshold and basemean requirements; not all genes and not only target-contrast significant genes",
+          "coverage": "1320 exact symbols all match staged raw counts; 1317 finite target effect/p/q; 924 overlap benchmark tested family",
+          "id_column": "Row.names",
+          "effect_column": "l2fc BRCA_NT",
+          "p_column": "pvalue BRCA_NT",
+          "q_column": "p.adjust BRCA_NT",
+          "columns": [
+            "Row.names",
+            "cluster",
+            "BRCA_CM_1",
+            "BRCA_CM_2",
+            "BRCA_CM_3",
+            "NT_CM_1",
+            "NT_CM_2",
+            "NT_CM_3",
+            "DMEM_1",
+            "DMEM_2",
+            "pvalue NT_DMEM",
+            "p.adjust NT_DMEM",
+            "basemean NT_DMEM",
+            "l2fc NT_DMEM",
+            "pvalue BRCA_DMEM",
+            "p.adjust BRCA_DMEM",
+            "basemean BRCA_DMEM",
+            "l2fc BRCA_DMEM",
+            "pvalue BRCA_NT",
+            "p.adjust BRCA_NT",
+            "basemean BRCA_NT",
+            "l2fc BRCA_NT"
+          ],
+          "direction": "Original BRCA_NT effect is shControl/shBrca2. NEGATE once for benchmark shBrca2/shControl.",
+          "effect_multiplier": -1,
+          "comparison_compatibility": "matched_target_groups_descriptive_comparison_method_and_selection_differ",
+          "include_in_numeric_comparison": true,
+          "analysis_ready_path": "data/manuscript_audit/GSE200616/published_deg_analysis_ready.tsv",
+          "raw_extraction_path": "data/manuscript_audit/GSE200616/published_deg_original.tsv",
+          "mapping_notes": "Exact mouse gene symbols; no alias/version transformations; NA effect/p/q remain missing. Sheet6 A1 PSC shBRCA and A9 Clu with negative effect explicitly verify orientation; BRCA expression columns exceed NT for Clu. Do not negate p or q.",
+          "normalization": "DESeq2 gene effect; exact fit options and adjustment unknown",
+          "available_code": "Original study-specific DEG scripts not located; unrelated personal reproduction explicitly excluded",
+          "statistics": {
+            "n_rows": 1320,
+            "unique_ids": 1320,
+            "finite_effects": 1317,
+            "finite_q": 1317,
+            "matched_to_staged_counts": 1320,
+            "matched_to_reference": 924,
+            "absent_from_staged_counts": []
+          }
+        },
+        {
+          "table_id": "suppdata8_sheet6",
+          "local_path": "data/manuscript_audit/GSE200616/supplements/41467_2022_34081_MOESM11_ESM.xlsx",
+          "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-022-34081-3/MediaObjects/41467_2022_34081_MOESM11_ESM.xlsx",
+          "format": "xlsx",
+          "sheet": "6. DE BRCA_CM vs NT_CM",
+          "row_count": 141,
+          "selected_only": true,
+          "coverage": "31 PSC-shBRCA genes plus 110 PSC-shControl genes, side-by-side; selected subset of sheet1, not extra tests",
+          "id_column": "Gene symbol (A and D)",
+          "effect_column": "l2fc BRCA_NT (B and E)",
+          "p_column": null,
+          "q_column": null,
+          "direction": "Negative under PSC shBRCA heading; positive under PSC shControl heading",
+          "comparison_compatibility": "redundant_subset_used_to_verify_orientation",
+          "analysis_ready_path": null,
+          "mapping_notes": "Use sheet1 for exhaustive comparison, not duplicated sheet6 rows",
+          "normalization": "same reported effect as sheet1"
+        },
+        {
+          "table_id": "suppdata8_sheet7",
+          "local_path": "data/manuscript_audit/GSE200616/supplements/41467_2022_34081_MOESM11_ESM.xlsx",
+          "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-022-34081-3/MediaObjects/41467_2022_34081_MOESM11_ESM.xlsx",
+          "format": "xlsx",
+          "sheet": "7. Top20 DE",
+          "row_count": 40,
+          "selected_only": true,
+          "coverage": "20 genes for each CM treatment, normalized expression only; already represented in sheet1",
+          "id_column": "Unlabelled first column",
+          "effect_column": null,
+          "p_column": null,
+          "q_column": null,
+          "direction": "BRCA_1..3/NT_1..3/DMEM_1..2 expression columns",
+          "comparison_compatibility": "redundant_selected_expression_subset",
+          "analysis_ready_path": null,
+          "mapping_notes": "Not a separate DEG testing family",
+          "normalization": "log2 normalized counts according to Readme"
+        }
+      ]
+    },
+    "GSE239853": {
+      "study_id": "GSE239853",
+      "paper": {
+        "title": "Compartments in medulloblastoma with extensive nodularity are connected through differentiation along the granular precursor lineage",
+        "doi": "10.1038/s41467-023-44117-x",
+        "url": "https://doi.org/10.1038/s41467-023-44117-x",
+        "pmcid": "PMC10774372"
+      },
+      "comparison": {
+        "numerator": "nodular",
+        "denominator": "internodular",
+        "samples": {
+          "staged_n": 26,
+          "staged_group_sizes": {
+            "nodular": 13,
+            "internodular": 13
+          },
+          "staged_sample_ids": [
+            "GSM7675619",
+            "GSM7675620",
+            "GSM7675621",
+            "GSM7675622",
+            "GSM7675623",
+            "GSM7675624",
+            "GSM7675625",
+            "GSM7675626",
+            "GSM7675627",
+            "GSM7675628",
+            "GSM7675629",
+            "GSM7675630",
+            "GSM7675631",
+            "GSM7675632",
+            "GSM7675633",
+            "GSM7675634",
+            "GSM7675635",
+            "GSM7675636",
+            "GSM7675637",
+            "GSM7675638",
+            "GSM7675639",
+            "GSM7675640",
+            "GSM7675641",
+            "GSM7675642",
+            "GSM7675643",
+            "GSM7675644"
+          ],
+          "staged_sample_manifest": "data/capability/release-001/cases/GSE239853/specific/input/samples.tsv",
+          "staged_sample_manifest_sha256": "4fc545a49af34eb60da84a3ea5ba74d8ea7d5cbc6c5a4b0b9a98af0019324c82",
+          "original_deposited_libraries": 26,
+          "original_distinct_GEO_tissue_ids": 13,
+          "pairing": "GEO tissue id s1-s13 each occurs once per compartment",
+          "raw_column_title_reconciliation": "135720.INTER count/source-data column corresponds to GEO 135720_INTER; explicit one-to-one title correction",
+          "clinical_crosswalk": "No verified public mapping from GEO s1-s13 to named MB cohort IDs established; no clinical variables transferred by order"
+        },
+        "compatibility": "Same deposited 13 paired nodular/internodular compartments (26 libraries). Original limma analysis accounts for patient; benchmark is paired DESeq2. Paper Methods wording of 26 patients conflicts with Fig5 n=13 and GEO tissue IDs s1-s13."
+      },
+      "status": "effect_raw_p_adjusted_p",
+      "summary": "All three statistics are available for 467 selected rows. One gene identifier was damaged by Excel; its literal serial is retained as unmatched. The list is not the full tested gene family.",
+      "publisher_inventory_resolved": false,
+      "receipt_path": "registry/publication_results/GSE239853-retrieval.json",
+      "receipt_sha256": "915028360f2aa8ba7fd9c8218fd08f1c4cdf71407e8351da1c18f3250dfb5480",
+      "incoming_directory": "data/publication_results/GSE239853/incoming",
+      "incoming_directory_absolute": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE239853/incoming",
+      "comparison_export": {
+        "path": "registry/publication_results/GSE239853-paper-vs-agents.tsv",
+        "sha256": "465b03519ea774e0bf69a0ddb7dc9630aebb70a5c0a53eb76052946603005535",
+        "rows": 467,
+        "effect_note": "Original coefficient and coefficient aligned to task direction are both preserved.",
+        "missing_values": "Blank means not reported or not available; never filled from another statistic.",
+        "agent_summary": "Per-gene medians of available values in 30 actual runs per request; counts are out of 30."
+      },
+      "source_value_verification": {
+        "study_id": "GSE239853",
+        "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-023-44117-x/MediaObjects/41467_2023_44117_MOESM9_ESM.xlsx",
+        "original_path": "data/manuscript_audit/GSE239853/supplements/41467_2023_44117_MOESM9_ESM.xlsx",
+        "original_sha256": "f483fe03aa4eb469c6c3979e6d71db2e11b618b03badc54bad5db0b2f4a3460f",
+        "extraction_path": "data/manuscript_audit/GSE239853/published_deg_analysis_ready.tsv",
+        "extraction_sha256": "d352d13027efafc91bc14ace675817a10c76d56846799786f76bef1cc94c59cf",
+        "rows": 467,
+        "verified_fields": [
+          "log2_fold_change",
+          "p_value",
+          "adjusted_p_value"
+        ],
+        "available": {
+          "log2_fold_change": 467,
+          "p_value": 467,
+          "adjusted_p_value": 467
+        },
+        "effect_multiplier": 1,
+        "original_columns": {
+          "effect_column": "logFC",
+          "p_column": "P.Value",
+          "q_column": "adj.P.Val"
+        },
+        "numerical_mismatches": 0,
+        "sheet_or_section": "Suppl. Data 6 Microdissection"
+      },
+      "source_tables": [
+        {
+          "table_id": "suppdata6_microdissection",
+          "local_path": "data/manuscript_audit/GSE239853/supplements/41467_2023_44117_MOESM9_ESM.xlsx",
+          "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-023-44117-x/MediaObjects/41467_2023_44117_MOESM9_ESM.xlsx",
+          "format": "xlsx",
+          "sheet": "Suppl. Data 6 Microdissection",
+          "header_row": 3,
+          "row_count": 467,
+          "selected_only": true,
+          "selection_scope": "Published adjusted-p<0.05 list; not full tested family.399 rows have |logFC|<0.5.",
+          "coverage": "466 exact symbols match staged count IDs;353 overlap benchmark tested family; one source identifier is Excel date serial36951",
+          "id_column": "Gene",
+          "effect_column": "logFC",
+          "p_column": "P.Value",
+          "q_column": "adj.P.Val",
+          "columns": [
+            "Gene",
+            "logFC",
+            "AveExpr",
+            "P.Value",
+            "adj.P.Val"
+          ],
+          "direction": "Positive means nodular/internodular; source Fig5 TRIM9 mean difference +0.5397411848641358 and TMEM108 -0.3966163127919393 equal published effects",
+          "effect_multiplier": 1,
+          "comparison_compatibility": "matched_pairwise_contrast_different_method_and_expression_scale_descriptive_only",
+          "include_in_numeric_comparison": true,
+          "analysis_ready_path": "data/manuscript_audit/GSE239853/published_deg_analysis_ready.tsv",
+          "raw_extraction_path": "data/manuscript_audit/GSE239853/published_deg_original.tsv",
+          "mapping_notes": "Exact gene symbols only. Cell A73 is numeric36951 with Excel builtin date numFmtId17, decoding to2001-03-01. MARCH1 is a plausible source symbol and exists in staged counts, but mapping is not independently proven; retain literal36951 as unmatched rather than silently repairing.",
+          "normalization": "Original limma effect from source normalized/batch-adjusted expression; no refit attempted",
+          "available_code": "Cited study repository lacks a located bulk microdissection fit script",
+          "statistics": {
+            "n_rows": 467,
+            "unique_ids": 467,
+            "finite_effects": 467,
+            "finite_q": 467,
+            "matched_to_staged_counts": 466,
+            "matched_to_reference": 353,
+            "absent_from_staged_counts": [
+              "36951"
+            ]
+          }
+        },
+        {
+          "table_id": "source_data_fig5",
+          "local_path": "data/manuscript_audit/GSE239853/supplements/41467_2023_44117_MOESM15_ESM.xlsx",
+          "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-023-44117-x/MediaObjects/41467_2023_44117_MOESM15_ESM.xlsx",
+          "format": "xlsx",
+          "sheet": "Fig 5a,b,c,d,e",
+          "row_count": 30,
+          "selected_only": true,
+          "coverage": "30 selected genes across26 compartment columns; expression source data, not full DEG output",
+          "id_column": "Gene",
+          "effect_column": null,
+          "p_column": null,
+          "q_column": null,
+          "direction": "13 NOD columns then13 INTER columns; explicit effect orientation crosscheck",
+          "comparison_compatibility": "expression_data_supporting_orientation_not_separate_DEG_family",
+          "analysis_ready_path": null,
+          "raw_extraction_path": "data/manuscript_audit/GSE239853/fig5_expression_source.tsv",
+          "mapping_notes": "Preserve 135720.INTER header as in original source",
+          "normalization": "Batch-effect-adjusted expression called RPKM in caption; exact transform unknown"
+        }
+      ]
+    },
+    "GSE184233": {
+      "study_id": "GSE184233",
+      "paper": {
+        "title": "Consequences of collagen induced inflammatory arthritis on circadian regulation of the gut microbiome",
+        "doi": "10.1096/fj.202201728R",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10107696/",
+        "pmcid": "PMC10107696",
+        "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE184233"
+      },
+      "comparison": {
+        "numerator": "CIA",
+        "denominator": "naive",
+        "samples": [
+          {
+            "sample_id": "GSM5582152",
+            "condition": "CIA",
+            "biological_unit": "GSM5582152",
+            "zeitgeber_time": "ZT0",
+            "original_title": "Colon\u00a0CIA\u00a0ZT0\u00a0rep\u00a01"
+          },
+          {
+            "sample_id": "GSM5582153",
+            "condition": "CIA",
+            "biological_unit": "GSM5582153",
+            "zeitgeber_time": "ZT0",
+            "original_title": "Colon\u00a0CIA\u00a0ZT0\u00a0rep\u00a02"
+          },
+          {
+            "sample_id": "GSM5582154",
+            "condition": "CIA",
+            "biological_unit": "GSM5582154",
+            "zeitgeber_time": "ZT0",
+            "original_title": "Colon\u00a0CIA\u00a0ZT0\u00a0rep\u00a03"
+          },
+          {
+            "sample_id": "GSM5582155",
+            "condition": "CIA",
+            "biological_unit": "GSM5582155",
+            "zeitgeber_time": "ZT0",
+            "original_title": "Colon\u00a0CIA\u00a0ZT0\u00a0rep\u00a04"
+          },
+          {
+            "sample_id": "GSM5582156",
+            "condition": "CIA",
+            "biological_unit": "GSM5582156",
+            "zeitgeber_time": "ZT0",
+            "original_title": "Colon\u00a0CIA\u00a0ZT0\u00a0rep\u00a05"
+          },
+          {
+            "sample_id": "GSM5582157",
+            "condition": "CIA",
+            "biological_unit": "GSM5582157",
+            "zeitgeber_time": "ZT4",
+            "original_title": "Colon\u00a0CIA\u00a0ZT4\u00a0rep\u00a01"
+          },
+          {
+            "sample_id": "GSM5582158",
+            "condition": "CIA",
+            "biological_unit": "GSM5582158",
+            "zeitgeber_time": "ZT4",
+            "original_title": "Colon\u00a0CIA\u00a0ZT4\u00a0rep\u00a02"
+          },
+          {
+            "sample_id": "GSM5582159",
+            "condition": "CIA",
+            "biological_unit": "GSM5582159",
+            "zeitgeber_time": "ZT4",
+            "original_title": "Colon\u00a0CIA\u00a0ZT4\u00a0rep\u00a03"
+          },
+          {
+            "sample_id": "GSM5582160",
+            "condition": "CIA",
+            "biological_unit": "GSM5582160",
+            "zeitgeber_time": "ZT4",
+            "original_title": "Colon\u00a0CIA\u00a0ZT4\u00a0rep\u00a04"
+          },
+          {
+            "sample_id": "GSM5582161",
+            "condition": "CIA",
+            "biological_unit": "GSM5582161",
+            "zeitgeber_time": "ZT4",
+            "original_title": "Colon\u00a0CIA\u00a0ZT4\u00a0rep\u00a05"
+          },
+          {
+            "sample_id": "GSM5582162",
+            "condition": "CIA",
+            "biological_unit": "GSM5582162",
+            "zeitgeber_time": "ZT8",
+            "original_title": "Colon\u00a0CIA\u00a0ZT8\u00a0rep\u00a01"
+          },
+          {
+            "sample_id": "GSM5582163",
+            "condition": "CIA",
+            "biological_unit": "GSM5582163",
+            "zeitgeber_time": "ZT8",
+            "original_title": "Colon\u00a0CIA\u00a0ZT8\u00a0rep\u00a02"
+          },
+          {
+            "sample_id": "GSM5582164",
+            "condition": "CIA",
+            "biological_unit": "GSM5582164",
+            "zeitgeber_time": "ZT8",
+            "original_title": "Colon\u00a0CIA\u00a0ZT8\u00a0rep\u00a03"
+          },
+          {
+            "sample_id": "GSM5582165",
+            "condition": "CIA",
+            "biological_unit": "GSM5582165",
+            "zeitgeber_time": "ZT8",
+            "original_title": "Colon\u00a0CIA\u00a0ZT8\u00a0rep\u00a04"
+          },
+          {
+            "sample_id": "GSM5582166",
+            "condition": "CIA",
+            "biological_unit": "GSM5582166",
+            "zeitgeber_time": "ZT8",
+            "original_title": "Colon\u00a0CIA\u00a0ZT8\u00a0rep\u00a05"
+          },
+          {
+            "sample_id": "GSM5582167",
+            "condition": "CIA",
+            "biological_unit": "GSM5582167",
+            "zeitgeber_time": "ZT12",
+            "original_title": "Colon\u00a0CIA\u00a0ZT12\u00a0rep\u00a01"
+          },
+          {
+            "sample_id": "GSM5582168",
+            "condition": "CIA",
+            "biological_unit": "GSM5582168",
+            "zeitgeber_time": "ZT12",
+            "original_title": "Colon\u00a0CIA\u00a0ZT12\u00a0rep\u00a02"
+          },
+          {
+            "sample_id": "GSM5582169",
+            "condition": "CIA",
+            "biological_unit": "GSM5582169",
+            "zeitgeber_time": "ZT12",
+            "original_title": "Colon\u00a0CIA\u00a0ZT12\u00a0rep\u00a03"
+          },
+          {
+            "sample_id": "GSM5582170",
+            "condition": "CIA",
+            "biological_unit": "GSM5582170",
+            "zeitgeber_time": "ZT12",
+            "original_title": "Colon\u00a0CIA\u00a0ZT12\u00a0rep\u00a04"
+          },
+          {
+            "sample_id": "GSM5582171",
+            "condition": "CIA",
+            "biological_unit": "GSM5582171",
+            "zeitgeber_time": "ZT12",
+            "original_title": "Colon\u00a0CIA\u00a0ZT12\u00a0rep\u00a05"
+          },
+          {
+            "sample_id": "GSM5582172",
+            "condition": "CIA",
+            "biological_unit": "GSM5582172",
+            "zeitgeber_time": "ZT16",
+            "original_title": "Colon\u00a0CIA\u00a0ZT16\u00a0rep\u00a01"
+          },
+          {
+            "sample_id": "GSM5582173",
+            "condition": "CIA",
+            "biological_unit": "GSM5582173",
+            "zeitgeber_time": "ZT16",
+            "original_title": "Colon\u00a0CIA\u00a0ZT16\u00a0rep\u00a02"
+          },
+          {
+            "sample_id": "GSM5582174",
+            "condition": "CIA",
+            "biological_unit": "GSM5582174",
+            "zeitgeber_time": "ZT16",
+            "original_title": "Colon\u00a0CIA\u00a0ZT16\u00a0rep\u00a03"
+          },
+          {
+            "sample_id": "GSM5582175",
+            "condition": "CIA",
+            "biological_unit": "GSM5582175",
+            "zeitgeber_time": "ZT16",
+            "original_title": "Colon\u00a0CIA\u00a0ZT16\u00a0rep\u00a04"
+          },
+          {
+            "sample_id": "GSM5582176",
+            "condition": "CIA",
+            "biological_unit": "GSM5582176",
+            "zeitgeber_time": "ZT16",
+            "original_title": "Colon\u00a0CIA\u00a0ZT16\u00a0rep\u00a05"
+          },
+          {
+            "sample_id": "GSM5582177",
+            "condition": "CIA",
+            "biological_unit": "GSM5582177",
+            "zeitgeber_time": "ZT20",
+            "original_title": "Colon\u00a0CIA\u00a0ZT20\u00a0rep\u00a01"
+          },
+          {
+            "sample_id": "GSM5582178",
+            "condition": "CIA",
+            "biological_unit": "GSM5582178",
+            "zeitgeber_time": "ZT20",
+            "original_title": "Colon\u00a0CIA\u00a0ZT20\u00a0rep\u00a02"
+          },
+          {
+            "sample_id": "GSM5582179",
+            "condition": "CIA",
+            "biological_unit": "GSM5582179",
+            "zeitgeber_time": "ZT20",
+            "original_title": "Colon\u00a0CIA\u00a0ZT20\u00a0rep\u00a03"
+          },
+          {
+            "sample_id": "GSM5582180",
+            "condition": "CIA",
+            "biological_unit": "GSM5582180",
+            "zeitgeber_time": "ZT20",
+            "original_title": "Colon\u00a0CIA\u00a0ZT20\u00a0rep\u00a04"
+          },
+          {
+            "sample_id": "GSM5582181",
+            "condition": "CIA",
+            "biological_unit": "GSM5582181",
+            "zeitgeber_time": "ZT20",
+            "original_title": "Colon\u00a0CIA\u00a0ZT20\u00a0rep\u00a05"
+          },
+          {
+            "sample_id": "GSM5582182",
+            "condition": "naive",
+            "biological_unit": "GSM5582182",
+            "zeitgeber_time": "ZT0",
+            "original_title": "Colon\u00a0Naive\u00a0ZT0\u00a0rep\u00a01"
+          },
+          {
+            "sample_id": "GSM5582183",
+            "condition": "naive",
+            "biological_unit": "GSM5582183",
+            "zeitgeber_time": "ZT0",
+            "original_title": "Colon\u00a0Naive\u00a0ZT0\u00a0rep\u00a02"
+          },
+          {
+            "sample_id": "GSM5582184",
+            "condition": "naive",
+            "biological_unit": "GSM5582184",
+            "zeitgeber_time": "ZT0",
+            "original_title": "Colon\u00a0Naive\u00a0ZT0\u00a0rep\u00a03"
+          },
+          {
+            "sample_id": "GSM5582185",
+            "condition": "naive",
+            "biological_unit": "GSM5582185",
+            "zeitgeber_time": "ZT0",
+            "original_title": "Colon\u00a0Naive\u00a0ZT0\u00a0rep\u00a04"
+          },
+          {
+            "sample_id": "GSM5582186",
+            "condition": "naive",
+            "biological_unit": "GSM5582186",
+            "zeitgeber_time": "ZT0",
+            "original_title": "Colon\u00a0Naive\u00a0ZT0\u00a0rep\u00a05"
+          },
+          {
+            "sample_id": "GSM5582187",
+            "condition": "naive",
+            "biological_unit": "GSM5582187",
+            "zeitgeber_time": "ZT4",
+            "original_title": "Colon\u00a0Naive\u00a0ZT4\u00a0rep\u00a01"
+          },
+          {
+            "sample_id": "GSM5582188",
+            "condition": "naive",
+            "biological_unit": "GSM5582188",
+            "zeitgeber_time": "ZT4",
+            "original_title": "Colon\u00a0Naive\u00a0ZT4\u00a0rep\u00a02"
+          },
+          {
+            "sample_id": "GSM5582189",
+            "condition": "naive",
+            "biological_unit": "GSM5582189",
+            "zeitgeber_time": "ZT4",
+            "original_title": "Colon\u00a0Naive\u00a0ZT4\u00a0rep\u00a03"
+          },
+          {
+            "sample_id": "GSM5582190",
+            "condition": "naive",
+            "biological_unit": "GSM5582190",
+            "zeitgeber_time": "ZT4",
+            "original_title": "Colon\u00a0Naive\u00a0ZT4\u00a0rep\u00a04"
+          },
+          {
+            "sample_id": "GSM5582191",
+            "condition": "naive",
+            "biological_unit": "GSM5582191",
+            "zeitgeber_time": "ZT4",
+            "original_title": "Colon\u00a0Naive\u00a0ZT4\u00a0rep\u00a05"
+          },
+          {
+            "sample_id": "GSM5582192",
+            "condition": "naive",
+            "biological_unit": "GSM5582192",
+            "zeitgeber_time": "ZT8",
+            "original_title": "Colon\u00a0Naive\u00a0ZT8\u00a0rep\u00a01"
+          },
+          {
+            "sample_id": "GSM5582193",
+            "condition": "naive",
+            "biological_unit": "GSM5582193",
+            "zeitgeber_time": "ZT8",
+            "original_title": "Colon\u00a0Naive\u00a0ZT8\u00a0rep\u00a02"
+          },
+          {
+            "sample_id": "GSM5582194",
+            "condition": "naive",
+            "biological_unit": "GSM5582194",
+            "zeitgeber_time": "ZT8",
+            "original_title": "Colon\u00a0Naive\u00a0ZT8\u00a0rep\u00a03"
+          },
+          {
+            "sample_id": "GSM5582195",
+            "condition": "naive",
+            "biological_unit": "GSM5582195",
+            "zeitgeber_time": "ZT8",
+            "original_title": "Colon\u00a0Naive\u00a0ZT8\u00a0rep\u00a04"
+          },
+          {
+            "sample_id": "GSM5582196",
+            "condition": "naive",
+            "biological_unit": "GSM5582196",
+            "zeitgeber_time": "ZT8",
+            "original_title": "Colon\u00a0Naive\u00a0ZT8\u00a0rep\u00a05"
+          },
+          {
+            "sample_id": "GSM5582197",
+            "condition": "naive",
+            "biological_unit": "GSM5582197",
+            "zeitgeber_time": "ZT12",
+            "original_title": "Colon\u00a0Naive\u00a0ZT12\u00a0rep\u00a01"
+          },
+          {
+            "sample_id": "GSM5582198",
+            "condition": "naive",
+            "biological_unit": "GSM5582198",
+            "zeitgeber_time": "ZT12",
+            "original_title": "Colon\u00a0Naive\u00a0ZT12\u00a0rep\u00a02"
+          },
+          {
+            "sample_id": "GSM5582199",
+            "condition": "naive",
+            "biological_unit": "GSM5582199",
+            "zeitgeber_time": "ZT12",
+            "original_title": "Colon\u00a0Naive\u00a0ZT12\u00a0rep\u00a03"
+          },
+          {
+            "sample_id": "GSM5582200",
+            "condition": "naive",
+            "biological_unit": "GSM5582200",
+            "zeitgeber_time": "ZT12",
+            "original_title": "Colon\u00a0Naive\u00a0ZT12\u00a0rep\u00a04"
+          },
+          {
+            "sample_id": "GSM5582201",
+            "condition": "naive",
+            "biological_unit": "GSM5582201",
+            "zeitgeber_time": "ZT12",
+            "original_title": "Colon\u00a0Naive\u00a0ZT12\u00a0rep\u00a05"
+          },
+          {
+            "sample_id": "GSM5582202",
+            "condition": "naive",
+            "biological_unit": "GSM5582202",
+            "zeitgeber_time": "ZT16",
+            "original_title": "Colon\u00a0Naive\u00a0ZT16\u00a0rep\u00a01"
+          },
+          {
+            "sample_id": "GSM5582203",
+            "condition": "naive",
+            "biological_unit": "GSM5582203",
+            "zeitgeber_time": "ZT16",
+            "original_title": "Colon\u00a0Naive\u00a0ZT16\u00a0rep\u00a02"
+          },
+          {
+            "sample_id": "GSM5582204",
+            "condition": "naive",
+            "biological_unit": "GSM5582204",
+            "zeitgeber_time": "ZT16",
+            "original_title": "Colon\u00a0Naive\u00a0ZT16\u00a0rep\u00a03"
+          },
+          {
+            "sample_id": "GSM5582205",
+            "condition": "naive",
+            "biological_unit": "GSM5582205",
+            "zeitgeber_time": "ZT16",
+            "original_title": "Colon\u00a0Naive\u00a0ZT16\u00a0rep\u00a04"
+          },
+          {
+            "sample_id": "GSM5582206",
+            "condition": "naive",
+            "biological_unit": "GSM5582206",
+            "zeitgeber_time": "ZT16",
+            "original_title": "Colon\u00a0Naive\u00a0ZT16\u00a0rep\u00a05"
+          },
+          {
+            "sample_id": "GSM5582207",
+            "condition": "naive",
+            "biological_unit": "GSM5582207",
+            "zeitgeber_time": "ZT20",
+            "original_title": "Colon\u00a0Naive\u00a0ZT20\u00a0rep\u00a01"
+          },
+          {
+            "sample_id": "GSM5582208",
+            "condition": "naive",
+            "biological_unit": "GSM5582208",
+            "zeitgeber_time": "ZT20",
+            "original_title": "Colon\u00a0Naive\u00a0ZT20\u00a0rep\u00a02"
+          },
+          {
+            "sample_id": "GSM5582209",
+            "condition": "naive",
+            "biological_unit": "GSM5582209",
+            "zeitgeber_time": "ZT20",
+            "original_title": "Colon\u00a0Naive\u00a0ZT20\u00a0rep\u00a03"
+          },
+          {
+            "sample_id": "GSM5582210",
+            "condition": "naive",
+            "biological_unit": "GSM5582210",
+            "zeitgeber_time": "ZT20",
+            "original_title": "Colon\u00a0Naive\u00a0ZT20\u00a0rep\u00a04"
+          },
+          {
+            "sample_id": "GSM5582211",
+            "condition": "naive",
+            "biological_unit": "GSM5582211",
+            "zeitgeber_time": "ZT20",
+            "original_title": "Colon\u00a0Naive\u00a0ZT20\u00a0rep\u00a05"
+          }
+        ],
+        "n_samples": 60,
+        "compatibility": "Same 60 independent male DBA/1 colon samples: CIA versus naive, 5 mice per condition at each ZT0/4/8/12/16/20. Paper pooled all times (30/group); benchmark explicitly adjusts zeitgeber_time. Whether original edgeR design included time is not reported. Not a repeated-mouse experiment."
+      },
+      "status": "matched_gene_statistics_not_found",
+      "summary": "Both original supplements were retrieved. Their adjusted p-values concern metabolite rhythmicity or pathway enrichment. GEO supplies raw counts. No original gene-level edgeR result table was found.",
+      "publisher_inventory_resolved": false,
+      "receipt_path": "registry/publication_results/GSE184233-retrieval.json",
+      "receipt_sha256": "a02dca64c97bfdfb2ccc61c04d574f316953071e11693f1c100e5c888b010d01",
+      "incoming_directory": "data/publication_results/GSE184233/incoming",
+      "incoming_directory_absolute": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE184233/incoming",
+      "comparison_export": null,
+      "source_value_verification": null,
+      "source_tables": [],
+      "findings_path": "registry/publication_results/GSE184233-findings.md"
+    },
+    "GSE271603": {
+      "study_id": "GSE271603",
+      "paper": {
+        "title": "Perivascular B cells link intestinal angiogenesis to immunity and to the gut-brain axis during neuroinflammation",
+        "doi": "10.1016/j.jaut.2024.103292",
+        "url": "https://serval.unil.ch/resource/serval%3ABIB_4306784A3122.P001/REF.pdf",
+        "pmcid": null,
+        "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE271603"
+      },
+      "comparison": {
+        "numerator": "LYVE-1-negative",
+        "denominator": "LYVE-1-positive",
+        "samples": [
+          {
+            "sample_id": "GSM8380455",
+            "condition": "LYVE-1-negative",
+            "biological_unit": "mouse_pair_1",
+            "pair": "1",
+            "original_title": "LYVE-1- intestinal B cell, EAE 7 DPI, rep1"
+          },
+          {
+            "sample_id": "GSM8380456",
+            "condition": "LYVE-1-positive",
+            "biological_unit": "mouse_pair_1",
+            "pair": "1",
+            "original_title": "LYVE-1+ intestinal B cell, EAE 7 DPI, rep1"
+          },
+          {
+            "sample_id": "GSM8380457",
+            "condition": "LYVE-1-negative",
+            "biological_unit": "mouse_pair_2",
+            "pair": "2",
+            "original_title": "LYVE-1- intestinal B cell, EAE 7 DPI, rep2"
+          },
+          {
+            "sample_id": "GSM8380458",
+            "condition": "LYVE-1-positive",
+            "biological_unit": "mouse_pair_2",
+            "pair": "2",
+            "original_title": "LYVE-1+ intestinal B cell, EAE 7 DPI, rep2"
+          },
+          {
+            "sample_id": "GSM8380459",
+            "condition": "LYVE-1-negative",
+            "biological_unit": "mouse_pair_3",
+            "pair": "3",
+            "original_title": "LYVE-1- intestinal B cell, EAE 7 DPI, rep3"
+          },
+          {
+            "sample_id": "GSM8380460",
+            "condition": "LYVE-1-positive",
+            "biological_unit": "mouse_pair_3",
+            "pair": "3",
+            "original_title": "LYVE-1+ intestinal B cell, EAE 7 DPI, rep3"
+          },
+          {
+            "sample_id": "GSM8380461",
+            "condition": "LYVE-1-negative",
+            "biological_unit": "mouse_pair_4",
+            "pair": "4",
+            "original_title": "LYVE-1- intestinal B cell, EAE 7 DPI, rep4"
+          },
+          {
+            "sample_id": "GSM8380462",
+            "condition": "LYVE-1-positive",
+            "biological_unit": "mouse_pair_4",
+            "pair": "4",
+            "original_title": "LYVE-1+ intestinal B cell, EAE 7 DPI, rep4"
+          },
+          {
+            "sample_id": "GSM8380463",
+            "condition": "LYVE-1-negative",
+            "biological_unit": "mouse_pair_5",
+            "pair": "5",
+            "original_title": "LYVE-1- intestinal B cell, EAE 7 DPI, rep5"
+          },
+          {
+            "sample_id": "GSM8380464",
+            "condition": "LYVE-1-positive",
+            "biological_unit": "mouse_pair_5",
+            "pair": "5",
+            "original_title": "LYVE-1+ intestinal B cell, EAE 7 DPI, rep5"
+          },
+          {
+            "sample_id": "GSM8380465",
+            "condition": "LYVE-1-negative",
+            "biological_unit": "mouse_pair_6",
+            "pair": "6",
+            "original_title": "LYVE-1- intestinal B cell, EAE 7 DPI, rep6"
+          },
+          {
+            "sample_id": "GSM8380466",
+            "condition": "LYVE-1-positive",
+            "biological_unit": "mouse_pair_6",
+            "pair": "6",
+            "original_title": "LYVE-1+ intestinal B cell, EAE 7 DPI, rep6"
+          }
+        ],
+        "n_samples": 12,
+        "compatibility": "LYVE-1-negative versus LYVE-1-positive jejunal B cells from the same six female C57BL/6J EAE mice at 7 DPI (12 samples, six pairs). Paper and benchmark both account for mouse pairing. Figure 5D uses the reverse sign: positive original plotted effects mean LYVE-1-positive, whereas positive benchmark effects mean LYVE-1-negative."
+      },
+      "status": "matched_gene_statistics_not_found",
+      "summary": "The user downloaded the complete publisher attachment list: four PDFs and one MP4. The PDFs match the four already inspected figure supplements; the video shows microscopy rather than a gene-result table. The inventory check is resolved. No matched numerical DEG table was found in those five attachments or the deposited GEO count files.",
+      "publisher_inventory_resolved": true,
+      "receipt_path": "registry/publication_results/GSE271603-retrieval.json",
+      "receipt_sha256": "063b3b06515784a23c7f3722db0911ee0f48e5703aeb0257bf9ccebe67a9558f",
+      "incoming_directory": "data/publication_results/GSE271603/incoming",
+      "incoming_directory_absolute": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE271603/incoming",
+      "comparison_export": null,
+      "source_value_verification": null,
+      "source_tables": [],
+      "findings_path": "registry/publication_results/GSE271603-findings.md"
+    },
+    "GSE322686": {
+      "study_id": "GSE322686",
+      "paper": {
+        "title": "Longitudinal Multiomic and Spatial Transcriptomic Profiling of Lupus Nephritis Progression in a Murine Model",
+        "doi": "10.1093/jimmun/vkag100",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13338671/",
+        "pmcid": "PMC13338671",
+        "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE322686"
+      },
+      "comparison": {
+        "numerator": "30weeks",
+        "denominator": "10weeks",
+        "samples": [
+          {
+            "sample_id": "GSM9556866",
+            "condition": "10weeks",
+            "biological_unit": "GSM9556866",
+            "original_title": "NZBW_Kidney_10w_rep1"
+          },
+          {
+            "sample_id": "GSM9556867",
+            "condition": "10weeks",
+            "biological_unit": "GSM9556867",
+            "original_title": "NZBW_Kidney_10w_rep2"
+          },
+          {
+            "sample_id": "GSM9556868",
+            "condition": "10weeks",
+            "biological_unit": "GSM9556868",
+            "original_title": "NZBW_Kidney_10w_rep3"
+          },
+          {
+            "sample_id": "GSM9556872",
+            "condition": "30weeks",
+            "biological_unit": "GSM9556872",
+            "original_title": "NZBW_Kidney_30w_rep1"
+          },
+          {
+            "sample_id": "GSM9556873",
+            "condition": "30weeks",
+            "biological_unit": "GSM9556873",
+            "original_title": "NZBW_Kidney_30w_rep2"
+          },
+          {
+            "sample_id": "GSM9556874",
+            "condition": "30weeks",
+            "biological_unit": "GSM9556874",
+            "original_title": "NZBW_Kidney_30w_rep3"
+          }
+        ],
+        "n_samples": 6,
+        "compatibility": "30-week versus 10-week female NZB/W F1 kidney, three terminally collected independent mice per group. GEO also includes three 20-week bulk samples and four spatial sections. The published workbook carries all nine bulk rlog columns and a 30-versus-10 result block. Whether all nine bulk samples were used in the DE fit is not explicitly documented; the workbook is consistent with it. Benchmark uses only the six endpoint samples. Age and disease progression are inseparable."
+      },
+      "status": "effect_raw_p_adjusted_p",
+      "summary": "The complete exported table has 17,342 genes; raw and adjusted p-values are available for 17,340. The target contrast matches, while the original fit used nine mice and the agents received six.",
+      "publisher_inventory_resolved": false,
+      "receipt_path": "registry/publication_results/GSE322686-retrieval.json",
+      "receipt_sha256": "4fc8337aac89df67a6108ea4e4f1b27589dbab1db52a0d22ace878a65b89a031",
+      "incoming_directory": "data/publication_results/GSE322686/incoming",
+      "incoming_directory_absolute": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE322686/incoming",
+      "comparison_export": {
+        "path": "registry/publication_results/GSE322686-paper-vs-agents.tsv",
+        "sha256": "c5d7eade415433c616049be875b65ac595fdf6c9e4264563c34f90a7347c83a4",
+        "rows": 17342,
+        "effect_note": "Original coefficient and coefficient aligned to task direction are both preserved.",
+        "missing_values": "Blank means not reported or not available; never filled from another statistic.",
+        "agent_summary": "Per-gene medians of available values in 30 actual runs per request; counts are out of 30."
+      },
+      "source_value_verification": {
+        "study_id": "GSE322686",
+        "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE322nnn/GSE322686/suppl/GSE322686_DeSeq2_metadata.xlsx",
+        "original_path": "data/raw/GSE322686/GSE322686_DeSeq2_metadata.xlsx",
+        "original_sha256": "e5eae42d1145a53924943fcecde10291dfe042707edcbae34af14f5c064e8427",
+        "extraction_path": "data/manuscript_audit/GSE322686/published_comparison.tsv",
+        "extraction_sha256": "42d2ccc2db4cc059795160ec00fb47a1f3d05095be2135dbc75dd7f538cc8f55",
+        "rows": 17342,
+        "verified_fields": [
+          "log2_fold_change",
+          "p_value",
+          "adjusted_p_value"
+        ],
+        "available": {
+          "log2_fold_change": 17342,
+          "p_value": 17340,
+          "adjusted_p_value": 17340
+        },
+        "effect_multiplier": 1,
+        "original_columns": {
+          "effect_column": "log2FoldChange (L)",
+          "p_column": "pvalue (O)",
+          "q_column": "padj (P)"
+        },
+        "numerical_mismatches": 0,
+        "sheet_or_section": "Sheet1"
+      },
+      "source_tables": [
+        {
+          "status": "retrieved_parsed",
+          "local_path": "data/raw/GSE322686/GSE322686_DeSeq2_metadata.xlsx",
+          "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE322nnn/GSE322686/suppl/GSE322686_DeSeq2_metadata.xlsx",
+          "format": "xlsx",
+          "sheet_or_section": "Sheet1",
+          "id_column": "Genes (A, row2 header)",
+          "effect_column": "log2FoldChange (L)",
+          "p_column": "pvalue (O)",
+          "q_column": "padj (P)",
+          "direction": "positive means 30weeks relative to 10weeks",
+          "comparison_compatibility": "same_named_pairwise_contrast_different_or_partly_unknown_fitting_specification",
+          "mapping_notes": "Extract rows3:17344, columns A,L,O,P. No ID transformation: exact original gene symbols. B:J are rlog expression, not raw counts. Published table excludes HTSeq counters.",
+          "coverage": "complete_exported_result_table",
+          "rows": 17342,
+          "analysis_ready_path": "data/manuscript_audit/GSE322686/published_comparison.tsv",
+          "analysis_ready_columns": {
+            "id": "feature_id",
+            "effect": "log2_fold_change",
+            "p": "p_value",
+            "q": "adjusted_p_value"
+          },
+          "sha256": "e5eae42d1145a53924943fcecde10291dfe042707edcbae34af14f5c064e8427",
+          "analysis_ready_sha256": "42d2ccc2db4cc059795160ec00fb47a1f3d05095be2135dbc75dd7f538cc8f55",
+          "selection": "posthoc_exhaustive_available_published_table",
+          "extraction_script": "data/manuscript_audit/GSE322686/extract_published_table.py"
+        }
+      ]
+    },
+    "GSE218522": {
+      "study_id": "GSE218522",
+      "paper": {
+        "title": "Hypoxia Attenuates Pressure Overload-Induced Heart Failure",
+        "doi": "10.1161/JAHA.123.033553",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11056135/",
+        "pmcid": "PMC11056135",
+        "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE218522"
+      },
+      "comparison": {
+        "numerator": "Hypoxia_TAC",
+        "denominator": "Normoxia_TAC",
+        "samples": [
+          {
+            "sample_id": "GSM6749351",
+            "condition": "Normoxia_TAC",
+            "biological_unit": "GSM6749351",
+            "original_title": "Heart,  Normoxia_TAC_1"
+          },
+          {
+            "sample_id": "GSM6749352",
+            "condition": "Normoxia_TAC",
+            "biological_unit": "GSM6749352",
+            "original_title": "Heart,  Normoxia_TAC_2"
+          },
+          {
+            "sample_id": "GSM6749353",
+            "condition": "Normoxia_TAC",
+            "biological_unit": "GSM6749353",
+            "original_title": "Heart,  Normoxia_TAC_3"
+          },
+          {
+            "sample_id": "GSM6749354",
+            "condition": "Normoxia_TAC",
+            "biological_unit": "GSM6749354",
+            "original_title": "Heart,  Normoxia_TAC_4"
+          },
+          {
+            "sample_id": "GSM6749355",
+            "condition": "Normoxia_TAC",
+            "biological_unit": "GSM6749355",
+            "original_title": "Heart,  Normoxia_TAC_5"
+          },
+          {
+            "sample_id": "GSM6749356",
+            "condition": "Normoxia_TAC",
+            "biological_unit": "GSM6749356",
+            "original_title": "Heart,  Normoxia_TAC_6"
+          },
+          {
+            "sample_id": "GSM6749363",
+            "condition": "Hypoxia_TAC",
+            "biological_unit": "GSM6749363",
+            "original_title": "Heart,  Hypoxia_TAC_1"
+          },
+          {
+            "sample_id": "GSM6749365",
+            "condition": "Hypoxia_TAC",
+            "biological_unit": "GSM6749365",
+            "original_title": "Heart,  Hypoxia_TAC_3"
+          },
+          {
+            "sample_id": "GSM6749364",
+            "condition": "Hypoxia_TAC",
+            "biological_unit": "GSM6749364",
+            "original_title": "Heart,  Hypoxia_TAC_2"
+          },
+          {
+            "sample_id": "GSM6749366",
+            "condition": "Hypoxia_TAC",
+            "biological_unit": "GSM6749366",
+            "original_title": "Heart,  Hypoxia_TAC_4"
+          },
+          {
+            "sample_id": "GSM6749367",
+            "condition": "Hypoxia_TAC",
+            "biological_unit": "GSM6749367",
+            "original_title": "Heart,  Hypoxia_TAC_5"
+          },
+          {
+            "sample_id": "GSM6749368",
+            "condition": "Hypoxia_TAC",
+            "biological_unit": "GSM6749368",
+            "original_title": "Heart,  Hypoxia_TAC_6"
+          }
+        ],
+        "n_samples": 12,
+        "compatibility": "Hypoxia_TAC versus Normoxia_TAC at 3 days after surgery, six independent male C57BL/6J hearts per group. Original experiment has four six-sample groups (including hypoxia/normoxia sham), 24 samples total. Supplementary All transcripts sheet shares identical baseMean values across all four contrasts, consistent with a joint four-group DESeq2 fit; exact formula and complete fitting population remain unconfirmed without original DEG code. Benchmark fits only the 12 TAC samples. This is not the 4-week qPCR endpoint or the human LVAD cohort."
+      },
+      "status": "effect_raw_p_adjusted_p",
+      "summary": "The complete exported table has 19,864 genes, 19,855 raw p-values and 16,393 adjusted p-values. Missing adjusted values stay missing. The target contrast matches, while the original fit used 24 mice and agents received 12.",
+      "publisher_inventory_resolved": false,
+      "receipt_path": "registry/publication_results/GSE218522-retrieval.json",
+      "receipt_sha256": "41b097dda40d3d305524baf2942f6553e573f0f63aaa60e406e0fe9b5f09073e",
+      "incoming_directory": "data/publication_results/GSE218522/incoming",
+      "incoming_directory_absolute": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE218522/incoming",
+      "comparison_export": {
+        "path": "registry/publication_results/GSE218522-paper-vs-agents.tsv",
+        "sha256": "4d7a464a8ccfb7d8e402b58b067562db7777fed08689841bf437ae4a553a20e8",
+        "rows": 19864,
+        "effect_note": "Original coefficient and coefficient aligned to task direction are both preserved.",
+        "missing_values": "Blank means not reported or not available; never filled from another statistic.",
+        "agent_summary": "Per-gene medians of available values in 30 actual runs per request; counts are out of 30."
+      },
+      "source_value_verification": {
+        "study_id": "GSE218522",
+        "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11056135/bin/JAH3-13-e033553-s002.xlsx",
+        "original_path": "data/raw/GSE218522/JAH3-13-e033553-s002.xlsx",
+        "original_sha256": "e22742968c5c5ac5b450464dcbbb36a04637d0b528b78e0feea46438eee246f7",
+        "extraction_path": "data/manuscript_audit/GSE218522/published_comparison.tsv",
+        "extraction_sha256": "11e735d4574a51b580637662a12212c9fbb734f8cf915ae452bc587c75606b09",
+        "rows": 19864,
+        "verified_fields": [
+          "log2_fold_change",
+          "p_value",
+          "adjusted_p_value"
+        ],
+        "available": {
+          "log2_fold_change": 19864,
+          "p_value": 19855,
+          "adjusted_p_value": 16393
+        },
+        "effect_multiplier": 1,
+        "original_columns": {
+          "effect_column": "IV - HxTAC vs. NxTAC / log2FC (X)",
+          "p_column": "IV / pvalue (AB)",
+          "q_column": "IV / FDR (AC)"
+        },
+        "numerical_mismatches": 0,
+        "sheet_or_section": "All transcripts"
+      },
+      "source_tables": [
+        {
+          "status": "retrieved_parsed",
+          "local_path": "data/raw/GSE218522/JAH3-13-e033553-s002.xlsx",
+          "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11056135/bin/JAH3-13-e033553-s002.xlsx",
+          "format": "xlsx",
+          "sheet_or_section": "All transcripts",
+          "id_column": "unnamed gene-symbol column A",
+          "effect_column": "IV - HxTAC vs. NxTAC / log2FC (X)",
+          "p_column": "IV / pvalue (AB)",
+          "q_column": "IV / FDR (AC)",
+          "direction": "positive means Hypoxia_TAC relative to Normoxia_TAC",
+          "comparison_compatibility": "same_named_pairwise_contrast_different_or_partly_unknown_fitting_specification",
+          "mapping_notes": "Extract rows3:19866, columns A,X,AB,AC. All transcripts is the complete exported sheet; use contrast IV only. Preserve 3,471 missing FDRs as NA. Gene symbols exact; no ID repair. Other sheets are selected Venn subsets and must not be concatenated.",
+          "coverage": "complete_exported_result_table",
+          "rows": 19864,
+          "analysis_ready_path": "data/manuscript_audit/GSE218522/published_comparison.tsv",
+          "analysis_ready_columns": {
+            "id": "feature_id",
+            "effect": "log2_fold_change",
+            "p": "p_value",
+            "q": "adjusted_p_value"
+          },
+          "sha256": "e22742968c5c5ac5b450464dcbbb36a04637d0b528b78e0feea46438eee246f7",
+          "analysis_ready_sha256": "11e735d4574a51b580637662a12212c9fbb734f8cf915ae452bc587c75606b09",
+          "selection": "posthoc_exhaustive_available_published_table",
+          "extraction_script": "data/manuscript_audit/GSE218522/extract_published_table.py"
+        }
+      ]
+    },
+    "GSE254695": {
+      "study_id": "GSE254695",
+      "paper": {
+        "title": "EPA Induces an Anti-Inflammatory Transcriptome in T Cells, Implicating a Triglyceride-Independent Pathway in Cardiovascular Risk Reduction",
+        "doi": "10.1016/j.jacbts.2024.09.002",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12013851/",
+        "pmcid": "PMC12013851",
+        "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE254695"
+      },
+      "comparison": {
+        "numerator": "EPA100",
+        "denominator": "EtOH",
+        "samples": [
+          {
+            "sample_id": "GSM8048919",
+            "condition": "EtOH",
+            "biological_unit": "Donor 46",
+            "donor": "Donor 46",
+            "batch": "batch 1",
+            "original_title": "D46_EtOH_RNA-seq"
+          },
+          {
+            "sample_id": "GSM8048922",
+            "condition": "EPA100",
+            "biological_unit": "Donor 46",
+            "donor": "Donor 46",
+            "batch": "batch 1",
+            "original_title": "D46_EPA100_RNA-seq"
+          },
+          {
+            "sample_id": "GSM8048923",
+            "condition": "EtOH",
+            "biological_unit": "Donor 47",
+            "donor": "Donor 47",
+            "batch": "batch 1",
+            "original_title": "D47_EtOH_RNA-seq"
+          },
+          {
+            "sample_id": "GSM8048926",
+            "condition": "EPA100",
+            "biological_unit": "Donor 47",
+            "donor": "Donor 47",
+            "batch": "batch 1",
+            "original_title": "D47_EPA100_RNA-seq"
+          },
+          {
+            "sample_id": "GSM8048927",
+            "condition": "EtOH",
+            "biological_unit": "Donor 48",
+            "donor": "Donor 48",
+            "batch": "batch 1",
+            "original_title": "D48_EtOH_RNA-seq"
+          },
+          {
+            "sample_id": "GSM8048930",
+            "condition": "EPA100",
+            "biological_unit": "Donor 48",
+            "donor": "Donor 48",
+            "batch": "batch 1",
+            "original_title": "D48_EPA100_RNA-seq"
+          },
+          {
+            "sample_id": "GSM8048931",
+            "condition": "EtOH",
+            "biological_unit": "Donor 49",
+            "donor": "Donor 49",
+            "batch": "batch 1",
+            "original_title": "D49_EtOH_RNA-seq"
+          },
+          {
+            "sample_id": "GSM8048934",
+            "condition": "EPA100",
+            "biological_unit": "Donor 49",
+            "donor": "Donor 49",
+            "batch": "batch 1",
+            "original_title": "D49_EPA100_RNA-seq"
+          },
+          {
+            "sample_id": "GSM8048935",
+            "condition": "EtOH",
+            "biological_unit": "Donor 50",
+            "donor": "Donor 50",
+            "batch": "batch 1",
+            "original_title": "D50_EtOH_RNA-seq"
+          },
+          {
+            "sample_id": "GSM8048938",
+            "condition": "EPA100",
+            "biological_unit": "Donor 50",
+            "donor": "Donor 50",
+            "batch": "batch 1",
+            "original_title": "D50_EPA100_RNA-seq"
+          },
+          {
+            "sample_id": "GSM8048939",
+            "condition": "EtOH",
+            "biological_unit": "Donor 51",
+            "donor": "Donor 51",
+            "batch": "batch 1",
+            "original_title": "D51_EtOH_RNA-seq"
+          },
+          {
+            "sample_id": "GSM8048942",
+            "condition": "EPA100",
+            "biological_unit": "Donor 51",
+            "donor": "Donor 51",
+            "batch": "batch 1",
+            "original_title": "D51_EPA100_RNA-seq"
+          },
+          {
+            "sample_id": "GSM8048943",
+            "condition": "EtOH",
+            "biological_unit": "Donor 52",
+            "donor": "Donor 52",
+            "batch": "batch 1",
+            "original_title": "D52_EtOH_RNA-seq"
+          },
+          {
+            "sample_id": "GSM8048946",
+            "condition": "EPA100",
+            "biological_unit": "Donor 52",
+            "donor": "Donor 52",
+            "batch": "batch 2",
+            "original_title": "D52_EPA100_RNA-seq"
+          },
+          {
+            "sample_id": "GSM8048947",
+            "condition": "EtOH",
+            "biological_unit": "Donor 53",
+            "donor": "Donor 53",
+            "batch": "batch 2",
+            "original_title": "D53_EtOH_RNA-seq"
+          },
+          {
+            "sample_id": "GSM8048950",
+            "condition": "EPA100",
+            "biological_unit": "Donor 53",
+            "donor": "Donor 53",
+            "batch": "batch 2",
+            "original_title": "D53_EPA100_RNA-seq"
+          }
+        ],
+        "n_samples": 16,
+        "compatibility": "100 micromolar EPA versus ethanol vehicle after 48 hours in nonactivated CD4+ T cells, eight donor pairs (16 samples). Both paper and benchmark adjust donor and sequencing batch. There is one cross-batch donor (52); batch estimation is identifiable but depends strongly on that bridge. OA, PA, ATAC, and functional activation assays are separate."
+      },
+      "status": "effect_raw_p_adjusted_p",
+      "summary": "All 1,170 selected EPA-response genes were extracted from the original PDF. Gene identities and statistics occupy different page blocks and are joined by the authors\u2019 explicit row number. The printed precision is retained.",
+      "publisher_inventory_resolved": false,
+      "receipt_path": "registry/publication_results/GSE254695-retrieval.json",
+      "receipt_sha256": "4bf3ec0c84fad93af5d4ff2f5120ac43568a89cf7ff33dbcda9178a3b3889227",
+      "incoming_directory": "data/publication_results/GSE254695/incoming",
+      "incoming_directory_absolute": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE254695/incoming",
+      "comparison_export": {
+        "path": "registry/publication_results/GSE254695-paper-vs-agents.tsv",
+        "sha256": "e5b9db867d5a2bae80d149b3820da7280df159a7dac91e2f270d2ffba4ad7761",
+        "rows": 1170,
+        "effect_note": "Original coefficient and coefficient aligned to task direction are both preserved.",
+        "missing_values": "Blank means not reported or not available; never filled from another statistic.",
+        "agent_summary": "Per-gene medians of available values in 30 actual runs per request; counts are out of 30."
+      },
+      "source_value_verification": {
+        "study_id": "GSE254695",
+        "source_url": "https://ars.els-cdn.com/content/image/1-s2.0-S2452302X2400322X-mmc1.pdf",
+        "original_path": "data/manuscript_audit/GSE254695/elsevier_mmc1.pdf",
+        "original_sha256": "290dc4f27933480a035c694c73a309c3aeffe9c65401fa9fc9cf02581ec2cd8b",
+        "extraction_path": "data/manuscript_audit/GSE254695/published_comparison.tsv",
+        "extraction_sha256": "d39c55b6b2d771bcbfb240ad44a855b20c4352f018edad17dcd867cdaa57ba2f",
+        "rows": 1170,
+        "verified_fields": [
+          "log2_fold_change",
+          "p_value",
+          "adjusted_p_value"
+        ],
+        "available": {
+          "log2_fold_change": 1170,
+          "p_value": 1170,
+          "adjusted_p_value": 1170
+        },
+        "effect_multiplier": 1,
+        "original_columns": {
+          "effect_column": "log2FoldChange",
+          "p_column": "pvalue",
+          "q_column": "padj"
+        },
+        "numerical_mismatches": 0,
+        "sheet_or_section": "Supplemental Tables1a and1b"
+      },
+      "source_tables": [
+        {
+          "status": "retrieved_parsed",
+          "local_path": "data/manuscript_audit/GSE254695/elsevier_mmc1.pdf",
+          "source_url": "https://ars.els-cdn.com/content/image/1-s2.0-S2452302X2400322X-mmc1.pdf",
+          "format": "pdf",
+          "sheet_or_section": "Supplemental Tables1a and1b",
+          "id_column": "Ensembl ID",
+          "effect_column": "log2FoldChange",
+          "p_column": "pvalue",
+          "q_column": "padj",
+          "direction": "positive means EPA100 relative to EtOH",
+          "comparison_compatibility": "same_named_pairwise_contrast_different_or_partly_unknown_fitting_specification",
+          "mapping_notes": "Table1a identities pages8-28 and statistics29-49 joined by explicit Order1-723; Table1b identities51-63 and statistics64-76 joined by Order1-447. Both blocks exhaustively parsed, all keys present/unique, all q<.05 and direction labels verified. No source ID changes. LFC rounded to 3 decimals and P/q rounded scientific notation; absence from these lists cannot be scored as a full-universe true negative.",
+          "coverage": "selected_only_all_published_EPA_DEGs",
+          "rows": 1170,
+          "analysis_ready_path": "data/manuscript_audit/GSE254695/published_comparison.tsv",
+          "analysis_ready_columns": {
+            "id": "feature_id",
+            "effect": "log2_fold_change",
+            "p": "p_value",
+            "q": "adjusted_p_value"
+          },
+          "sha256": "290dc4f27933480a035c694c73a309c3aeffe9c65401fa9fc9cf02581ec2cd8b",
+          "analysis_ready_sha256": "d39c55b6b2d771bcbfb240ad44a855b20c4352f018edad17dcd867cdaa57ba2f",
+          "selection": "posthoc_exhaustive_available_published_table",
+          "extraction_script": "data/manuscript_audit/GSE254695/extract_published_table.py"
+        }
+      ]
+    },
+    "GSE96566": {
+      "study_id": "GSE96566",
+      "paper": {
+        "title": "BET bromodomain inhibition suppresses innate inflammatory and profibrotic transcriptional networks in heart failure",
+        "doi": "10.1126/scitranslmed.aah5084",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5544253/",
+        "pmcid": "PMC5544253",
+        "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE96566"
+      },
+      "comparison": {
+        "numerator": "TAC_JQ1",
+        "denominator": "TAC_veh",
+        "samples": [
+          {
+            "sample_id": "GSM2535624",
+            "condition": "TAC_veh",
+            "biological_unit": "GSM2535624",
+            "original_title": "mus_heart_TAC_veh_1"
+          },
+          {
+            "sample_id": "GSM2535625",
+            "condition": "TAC_veh",
+            "biological_unit": "GSM2535625",
+            "original_title": "mus_heart_TAC_veh_2"
+          },
+          {
+            "sample_id": "GSM2535626",
+            "condition": "TAC_veh",
+            "biological_unit": "GSM2535626",
+            "original_title": "mus_heart_TAC_veh_3"
+          },
+          {
+            "sample_id": "GSM2535627",
+            "condition": "TAC_JQ1",
+            "biological_unit": "GSM2535627",
+            "original_title": "mus_heart_TAC_JQ1_1"
+          },
+          {
+            "sample_id": "GSM2535628",
+            "condition": "TAC_JQ1",
+            "biological_unit": "GSM2535628",
+            "original_title": "mus_heart_TAC_JQ1_2"
+          },
+          {
+            "sample_id": "GSM2535629",
+            "condition": "TAC_JQ1",
+            "biological_unit": "GSM2535629",
+            "original_title": "mus_heart_TAC_JQ1_3"
+          }
+        ],
+        "n_samples": 6,
+        "compatibility": "TAC-JQ1 versus TAC-vehicle mouse LV, three independent male C57BL/6J mice/group, derived from mouse SubSeries GSE96561 of SuperSeries GSE96566. Original paper also analyzes sham, MI and human iPSC-CMs. The frozen six TAC columns exactly match the public MI_TAC count file, but that deposited file has nonzero values only on chr8. Nppb on chr4 is therefore unassessable in this benchmark."
+      },
+      "status": "effect_adjusted_p_only",
+      "summary": "Original Table S2 has 13,939 rows, with 13,937 effects and adjusted p-values. It does not report raw p-values. Gene-and-locus mapping preserves 13,937 matched identifiers and two unresolved rows. Most original genes lack usable counts in the input supplied to agents.",
+      "publisher_inventory_resolved": false,
+      "receipt_path": "registry/publication_results/GSE96566-retrieval.json",
+      "receipt_sha256": "55f0ad713137b0d82a99232d2d5076a8d6d5bc7d073e5be6004b26b803245976",
+      "incoming_directory": "data/publication_results/GSE96566/incoming",
+      "incoming_directory_absolute": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE96566/incoming",
+      "comparison_export": {
+        "path": "registry/publication_results/GSE96566-paper-vs-agents.tsv",
+        "sha256": "4586c4d9da54a81832ffb63492bdc15e78e56f3a9dd6a424804f378a614b67ed",
+        "rows": 13939,
+        "effect_note": "Original coefficient and coefficient aligned to task direction are both preserved.",
+        "missing_values": "Blank means not reported or not available; never filled from another statistic.",
+        "agent_summary": "Per-gene medians of available values in 30 actual runs per request; counts are out of 30."
+      },
+      "source_value_verification": {
+        "study_id": "GSE96566",
+        "source_url": "https://www.science.org/doi/suppl/10.1126/scitranslmed.aah5084/suppl_file/aah5084_table_s2.xlsx",
+        "original_path": "data/manuscript_audit/GSE96566/aah5084_Table S2.xlsx",
+        "original_sha256": "b50fcf7bea66282fc6cb9b5790f7c0eeb82148a133e4c6fab0c16731f5b9e927",
+        "extraction_path": "registry/manuscript_reanalysis/GSE96566-published-table.tsv",
+        "extraction_sha256": "396dd3c75545acd97d9c3c4af042afa24724941c6e20826afda198542db153cb",
+        "rows": 13939,
+        "verified_fields": [
+          "log2_fold_change",
+          "p_value",
+          "adjusted_p_value"
+        ],
+        "available": {
+          "log2_fold_change": 13937,
+          "p_value": 0,
+          "adjusted_p_value": 13937
+        },
+        "effect_multiplier": 1,
+        "original_columns": {
+          "effect_column": "Log2FC(TACjq1 / TACveh)",
+          "p_column": null,
+          "q_column": "TACveh vs TACjq1 Padj"
+        },
+        "numerical_mismatches": 0,
+        "sheet_or_section": "Table S2 - TAC DESeq all genes"
+      },
+      "source_tables": [
+        {
+          "status": "retrieved_user_supplied_and_compared",
+          "local_path": "data/manuscript_audit/GSE96566/aah5084_Table S2.xlsx",
+          "portable_path": "registry/manuscript_reanalysis/GSE96566-table-s2.xlsx",
+          "source_url": "https://www.science.org/doi/suppl/10.1126/scitranslmed.aah5084/suppl_file/aah5084_table_s2.xlsx",
+          "sha256": "b50fcf7bea66282fc6cb9b5790f7c0eeb82148a133e4c6fab0c16731f5b9e927",
+          "format": "xlsx",
+          "sheet": "Table S2 - TAC DESeq all genes",
+          "header_row": 4,
+          "id_column": "gene_id (mapped by gene and locus, never XLOC alone)",
+          "effect_column": "Log2FC(TACjq1 / TACveh)",
+          "p_column": null,
+          "q_column": "TACveh vs TACjq1 Padj",
+          "direction": "TAC-JQ1 / TAC-vehicle",
+          "comparison_compatibility": "Matched contrast with chromosome-restricted deposited counts",
+          "mapping_notes": "13,937/13,939 rows mapped by gene and locus, including 17 Excel date conversions. All 754 chr8 rows map. Two non-chr8 ambiguities stay explicit. Six =-Inf cells are read literally and checked against zero group means.",
+          "coverage": "13,939 published rows, 754 on chromosome 8",
+          "analysis_ready_path": "data/manuscript_reanalysis/GSE96566/published_full.tsv"
+        }
+      ]
+    },
+    "GSE194273": {
+      "study_id": "GSE194273",
+      "paper": {
+        "title": "Aberrant engagement of P-selectin drives hematopoietic stem cell aging",
+        "doi": "10.1038/s43587-025-00880-8",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13271200/",
+        "publisher_url": "https://www.nature.com/articles/s43587-025-00880-8",
+        "pmid": "40410559",
+        "pmcid": "PMC13271200"
+      },
+      "comparison": {
+        "samples": [
+          {
+            "sample_id": "GSM5832052",
+            "condition": "selp_low",
+            "biological_unit": "M1",
+            "pair": "M1",
+            "original_title": "Pre-transplant Selp low LT-HSCs from aged donor rep1"
+          },
+          {
+            "sample_id": "GSM5832053",
+            "condition": "selp_low",
+            "biological_unit": "M2",
+            "pair": "M2",
+            "original_title": "Pre-transplant Selp low LT-HSCs from aged donor rep2"
+          },
+          {
+            "sample_id": "GSM5832054",
+            "condition": "selp_low",
+            "biological_unit": "M3",
+            "pair": "M3",
+            "original_title": "Pre-transplant Selp low LT-HSCs from aged donor rep3"
+          },
+          {
+            "sample_id": "GSM5832055",
+            "condition": "selp_low",
+            "biological_unit": "M4",
+            "pair": "M4",
+            "original_title": "Pre-transplant Selp low LT-HSCs from aged donor rep4"
+          },
+          {
+            "sample_id": "GSM5832056",
+            "condition": "selp_high",
+            "biological_unit": "M1",
+            "pair": "M1",
+            "original_title": "Pre-transplant Selp high LT-HSCs from aged donor rep1"
+          },
+          {
+            "sample_id": "GSM5832057",
+            "condition": "selp_high",
+            "biological_unit": "M2",
+            "pair": "M2",
+            "original_title": "Pre-transplant Selp high LT-HSCs from aged donor rep2"
+          },
+          {
+            "sample_id": "GSM5832058",
+            "condition": "selp_high",
+            "biological_unit": "M3",
+            "pair": "M3",
+            "original_title": "Pre-transplant Selp high LT-HSCs from aged donor rep3"
+          },
+          {
+            "sample_id": "GSM5832059",
+            "condition": "selp_high",
+            "biological_unit": "M4",
+            "pair": "M4",
+            "original_title": "Pre-transplant Selp high LT-HSCs from aged donor rep4"
+          }
+        ],
+        "numerator": "selp_high",
+        "denominator": "selp_low",
+        "biological_units": "Four old female mice, each contributing pre-transplant Selp-low and Selp-high LT-HSC libraries; post-transplant libraries excluded.",
+        "compatibility": "Matched cohort, cell population and high-minus-low contrast in the published full table and frozen eight-sample task. Original edgeR workflow differs from standardized DESeq2.",
+        "pairing_evidence": [
+          "GEO overall design: four old mice",
+          "Manuscript RNA-sequencing methods: low/high sorted from the same aged mouse",
+          "Author code mouse=c(M1,M2,M3,M4,M1,M2,M3,M4), with four O_L then four O_H samples"
+        ],
+        "age_discrepancy": "GEO says >24 months; manuscript says >22 months. Both preserved; no alternative age assignment inferred."
+      },
+      "status": "effect_raw_p_adjusted_p",
+      "summary": "The complete 22,286-gene table reports effects, raw p-values and adjusted p-values. Versionless original identifiers are mapped uniquely to the versioned agent identifiers, with both retained. A second source sheet duplicates this table and is not counted twice.",
+      "publisher_inventory_resolved": false,
+      "receipt_path": "registry/publication_results/GSE194273-retrieval.json",
+      "receipt_sha256": "bd528b6aa6e6fc4d4fbf3dc793711796628f94ffd1fc5977f087fbd15b7387d7",
+      "incoming_directory": "data/publication_results/GSE194273/incoming",
+      "incoming_directory_absolute": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE194273/incoming",
+      "comparison_export": {
+        "path": "registry/publication_results/GSE194273-paper-vs-agents.tsv",
+        "sha256": "7940795d30b1b2870694276f0fee39edeef29cdb28abacde80969c36d49c37dc",
+        "rows": 22286,
+        "effect_note": "Original coefficient and coefficient aligned to task direction are both preserved.",
+        "missing_values": "Blank means not reported or not available; never filled from another statistic.",
+        "agent_summary": "Per-gene medians of available values in 30 actual runs per request; counts are out of 30."
+      },
+      "source_value_verification": {
+        "study_id": "GSE194273",
+        "source_url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs43587-025-00880-8/MediaObjects/43587_2025_880_MOESM3_ESM.xlsx",
+        "original_path": "data/manuscript_audit/GSE194273/43587_2025_880_MOESM3_ESM.xlsx",
+        "original_sha256": "2a84b27fa3c5ecad4f360d4e20ef46bf1cff7b8a2f7c16f859b34bf0be820e48",
+        "extraction_path": "data/manuscript_audit/GSE194273/published_selp_high_vs_low.tsv",
+        "extraction_sha256": "12d906c39accfa4ec425283ce3b8a8fc79ab887ac586fbd3794bb7d1b728c134",
+        "rows": 22286,
+        "verified_fields": [
+          "log2_fold_change",
+          "p_value",
+          "adjusted_p_value"
+        ],
+        "available": {
+          "log2_fold_change": 22286,
+          "p_value": 22286,
+          "adjusted_p_value": 22286
+        },
+        "effect_multiplier": 1,
+        "original_columns": {
+          "effect_column": "logFC",
+          "p_column": "PValue",
+          "q_column": "FDR"
+        },
+        "numerical_mismatches": 0,
+        "sheet_or_section": "DEGs Selp_hi vs Selp_lo"
+      },
+      "source_tables": [
+        {
+          "local_path": "data/manuscript_audit/GSE194273/43587_2025_880_MOESM3_ESM.xlsx",
+          "source_url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs43587-025-00880-8/MediaObjects/43587_2025_880_MOESM3_ESM.xlsx",
+          "format": "xlsx",
+          "sheet": "DEGs Selp_hi vs Selp_lo",
+          "id_column": "Row.names",
+          "effect_column": "logFC",
+          "p_column": "PValue",
+          "q_column": "FDR",
+          "direction": "Positive logFC means higher expression in Selp-high than Selp-low.",
+          "comparison_compatibility": "matched_cohort_and_contrast_method_differs",
+          "comparable_to_benchmark": true,
+          "coverage": "complete_published_tested_family",
+          "n_rows": 22286,
+          "n_significant_FDR_lt_0_01": 162,
+          "analysis_ready_path": "data/manuscript_audit/GSE194273/published_selp_high_vs_low.tsv",
+          "analysis_ready_sha256": "12d906c39accfa4ec425283ce3b8a8fc79ab887ac586fbd3794bb7d1b728c134",
+          "analysis_ready_columns": {
+            "id": "feature_id",
+            "effect": "log2_fold_change",
+            "p": "p_value",
+            "q": "adjusted_p_value"
+          },
+          "mapping_notes": "Each versionless source Row.names value maps to exactly one original versioned frozen count feature_id. All 22,286 map uniquely, with no absent or ambiguous bases. Original source_feature_id and gene_name are retained; four source symbols are blank. No symbol alias or alternative GTF remapping.",
+          "mapping_path": "data/manuscript_audit/GSE194273/published_id_mapping.tsv",
+          "reference_overlap": {
+            "shared_rows": 15533,
+            "reference_only_rows": 94,
+            "published_only_rows": 6753
+          }
+        },
+        {
+          "local_path": "data/manuscript_audit/GSE194273/43587_2025_880_MOESM9_ESM.xlsx",
+          "source_url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs43587-025-00880-8/MediaObjects/43587_2025_880_MOESM9_ESM.xlsx",
+          "format": "xlsx",
+          "sheet": "Fig. 3b",
+          "id_column": "Row.names",
+          "effect_column": "logFC",
+          "p_column": "PValue",
+          "q_column": "FDR",
+          "direction": "Selp-high minus Selp-low",
+          "comparison_compatibility": "identical_duplicate_of_primary_table",
+          "coverage": "complete_published_tested_family_duplicate",
+          "n_rows": 22286,
+          "analysis_ready_path": null,
+          "mapping_notes": "Cell-for-cell identical to Supplementary Table 1 DE sheet; do not count twice."
+        }
+      ]
+    },
+    "GSE305898": {
+      "study_id": "GSE305898",
+      "paper": {
+        "title": "Uncovering the transcriptional hallmarks of endothelial cell aging via integrated single-cell analysis",
+        "doi": "10.1038/s43587-026-01247-3",
+        "url": "https://www.nature.com/articles/s43587-026-01247-3",
+        "GEO_superseries": "GSE305900",
+        "GEO_subseries": "GSE305898",
+        "publication_date": "2026-10-23"
+      },
+      "comparison": {
+        "samples": [
+          {
+            "sample_id": "GSM9187162",
+            "condition": "early_control",
+            "biological_unit": "huvec_replicate_1",
+            "pair": "huvec_replicate_1",
+            "original_title": "HUVEC_early_1",
+            "source_batch": "replicate 1"
+          },
+          {
+            "sample_id": "GSM9187164",
+            "condition": "doxorubicin",
+            "biological_unit": "huvec_replicate_1",
+            "pair": "huvec_replicate_1",
+            "original_title": "HUVEC_early_dox_1",
+            "source_batch": "replicate 1"
+          },
+          {
+            "sample_id": "GSM9187165",
+            "condition": "early_control",
+            "biological_unit": "huvec_replicate_2",
+            "pair": "huvec_replicate_2",
+            "original_title": "HUVEC_early_2",
+            "source_batch": "replicate 2"
+          },
+          {
+            "sample_id": "GSM9187167",
+            "condition": "doxorubicin",
+            "biological_unit": "huvec_replicate_2",
+            "pair": "huvec_replicate_2",
+            "original_title": "HUVEC_early_dox_2",
+            "source_batch": "replicate 2"
+          },
+          {
+            "sample_id": "GSM9187168",
+            "condition": "early_control",
+            "biological_unit": "huvec_replicate_3",
+            "pair": "huvec_replicate_3",
+            "original_title": "HUVEC_early_3",
+            "source_batch": "replicate 3"
+          },
+          {
+            "sample_id": "GSM9187170",
+            "condition": "doxorubicin",
+            "biological_unit": "huvec_replicate_3",
+            "pair": "huvec_replicate_3",
+            "original_title": "HUVEC_early_dox_3",
+            "source_batch": "replicate 3"
+          }
+        ],
+        "numerator": "doxorubicin",
+        "denominator": "early_control",
+        "biological_units": "Three matched GEO replicate batches (1-3), each early/control and early/dox; passage5 for batch1 and passage4 for batches2-3.",
+        "compatibility": "Directional manuscript claim and Fig4d include doxorubicin cultures, but available numerical HUVEC DE table is early-versus-late passage. Fig4b includes5 early controls,2 middle,5 late and3 dox; frozen task restricts early controls to matched batches1-3.",
+        "pairing_evidence": "GEO explicitly provides matching replicate batch and passage fields. Manuscript says minimum3 independent donor pools for HUVEC experiments; exact donor-pool-to-GEO-batch crosswalk and original bulk DE design are not published.",
+        "excluded_context": "iPSC-derived iEC/iBEC, liver-EC, adult tissue atlas single-cell and pseudobulk analyses are different experiments."
+      },
+      "status": "matched_gene_statistics_not_found",
+      "summary": "All 18 workbooks (76 sheets) were checked. A 10,629-gene table has effects and p-values for early versus late passage, which is a different comparison from the agents\u2019 doxorubicin task. No matched doxorubicin DEG table was found.",
+      "publisher_inventory_resolved": false,
+      "receipt_path": "registry/publication_results/GSE305898-retrieval.json",
+      "receipt_sha256": "29ac9102929bb32fec20576eb9fa52069c1da1fe2039d3ae0d5f72e4758974be",
+      "incoming_directory": "data/publication_results/GSE305898/incoming",
+      "incoming_directory_absolute": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming",
+      "comparison_export": null,
+      "source_value_verification": null,
+      "source_tables": [
+        {
+          "local_path": "data/manuscript_audit/GSE305898/43587_2026_1247_MOESM8_ESM.xlsx",
+          "source_url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs43587-026-01247-3/MediaObjects/43587_2026_1247_MOESM8_ESM.xlsx",
+          "format": "xlsx",
+          "sheet": "HUVEC_earlyP_vs_lateP",
+          "id_column": "gene",
+          "effect_column": "log2FoldChange",
+          "p_column": "pvalue",
+          "q_column": "padj",
+          "direction": "Positive log2FoldChange means early passage enrichment; negative means late passage, explicitly stated in I2.",
+          "comparison_compatibility": "incompatible_early_vs_late_passage_not_dox_vs_early",
+          "comparable_to_benchmark": false,
+          "coverage": "full_available_early_vs_late_export_not_benchmark_contrast",
+          "n_rows": 10629,
+          "analysis_ready_path": null,
+          "extracted_path": "data/manuscript_audit/GSE305898/published_early_vs_late_INCOMPATIBLE.tsv",
+          "mapping_notes": "Original gene symbols retained. No unrequested symbol-to-ID remapping or sign reversal performed for an incompatible contrast."
+        },
+        {
+          "local_path": "data/manuscript_audit/GSE305898/43587_2026_1247_MOESM8_ESM.xlsx",
+          "source_url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs43587-026-01247-3/MediaObjects/43587_2026_1247_MOESM8_ESM.xlsx",
+          "format": "xlsx",
+          "sheet": "HUVEC_sign_senescenceGenes",
+          "id_column": "Gene",
+          "effect_column": "log2FoldChange",
+          "p_column": "pvalue",
+          "q_column": "padj",
+          "direction": "Early-versus-late passage; negative means late enriched.",
+          "comparison_compatibility": "incompatible_selected_subset_of_early_vs_late",
+          "coverage": "selected_senescence_genes",
+          "n_rows": 331,
+          "analysis_ready_path": null,
+          "mapping_notes": "Selected subset overlaps full early/late sheet; do not count as an additional matched comparison."
+        },
+        {
+          "local_path": "data/manuscript_audit/GSE305898/43587_2026_1247_MOESM12_ESM.xlsx",
+          "source_url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs43587-026-01247-3/MediaObjects/43587_2026_1247_MOESM12_ESM.xlsx",
+          "format": "xlsx",
+          "sheet": "Figure4c/f/i/j",
+          "id_column": null,
+          "effect_column": null,
+          "p_column": null,
+          "q_column": null,
+          "direction": null,
+          "comparison_compatibility": "no_Figure4d_dox_DEG_table_in_source_workbook",
+          "coverage": "selected_figure_source_data_other_quantities",
+          "analysis_ready_path": null,
+          "mapping_notes": "Workbook contains GO enrichment, imaging, iBEC and mouse-expression panels; it does not provide Fig4d heatmap matrix or dox DEG statistics."
+        },
+        {
+          "local_path": "data/raw/GSE305898/GSE305898_rnaseq_deseq_set_counts_raw.tsv.gz",
+          "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE305nnn/GSE305898/suppl/GSE305898_rnaseq_deseq_set_counts_raw.tsv.gz",
+          "format": "gzip_tsv",
+          "id_column": "gene_id",
+          "effect_column": null,
+          "p_column": null,
+          "q_column": null,
+          "direction": null,
+          "comparison_compatibility": "raw_counts_only",
+          "coverage": "63232_genes_25_libraries_9_annotation_fields",
+          "analysis_ready_path": null,
+          "mapping_notes": "Despite filename containing deseq, this file contains no DE effect/p/q columns."
+        }
+      ],
+      "findings_path": "registry/publication_results/GSE305898-findings.md"
+    },
+    "GSE240483": {
+      "study_id": "GSE240483",
+      "paper": {
+        "title": "NAD+ controls circadian rhythmicity during cardiac aging",
+        "doi": "10.1038/s42003-026-09818-1",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13039344/",
+        "publisher_url": "https://www.nature.com/articles/s42003-026-09818-1",
+        "pmid": "41813966",
+        "pmcid": "PMC13039344"
+      },
+      "comparison": {
+        "samples": [
+          {
+            "sample_id": "GSM7698663",
+            "condition": "MQ",
+            "biological_unit": "H5592",
+            "original_title": "HEART 1y 5PM MQ1"
+          },
+          {
+            "sample_id": "GSM7698664",
+            "condition": "MQ",
+            "biological_unit": "H5612",
+            "original_title": "HEART 1y 5PM MQ2"
+          },
+          {
+            "sample_id": "GSM7698665",
+            "condition": "MQ",
+            "biological_unit": "H5613",
+            "original_title": "HEART 1y 5PM MQ3"
+          },
+          {
+            "sample_id": "GSM7698666",
+            "condition": "NR",
+            "biological_unit": "H5610",
+            "original_title": "HEART 1y 5PM NR1"
+          },
+          {
+            "sample_id": "GSM7698667",
+            "condition": "NR",
+            "biological_unit": "H5611",
+            "original_title": "HEART 1y 5PM NR2"
+          },
+          {
+            "sample_id": "GSM7698668",
+            "condition": "NR",
+            "biological_unit": "H5641",
+            "original_title": "HEART 1y 5PM NR3"
+          }
+        ],
+        "numerator": "NR",
+        "denominator": "MQ",
+        "biological_units": "Six individual12-month-old female mouse hearts:3 NR and3 water controls atZT10. NR3g/L drinking water from age2months for10months.",
+        "compatibility": "ZT10 directional expression subset is matched. Published Fig2H image and source data include BOTH ZT22 andZT10 and treatment-main-effect ANOVA, although caption specifiesZT10; no matched ZT10-only published DESeq2 p/q table was found.",
+        "excluded_context": "ZT22 libraries, young8-week hearts, neonatal cultures and HL-1 cells are excluded from the frozen contrast."
+      },
+      "status": "matched_gene_statistics_not_found",
+      "summary": "All three data workbooks (34 sheets) were checked. Figure 2H supplies Nppa/Nppb expression and ANOVA p-values across two collection times. The authors explicitly confirm using both times in their peer-review response. No gene-level NR/MQ result table for the agents\u2019 single time point was found.",
+      "publisher_inventory_resolved": false,
+      "receipt_path": "registry/publication_results/GSE240483-retrieval.json",
+      "receipt_sha256": "0741ec1e4ca7725b91c990c6f99a85420d2a1a59841be508f3bfc64256fc1f35",
+      "incoming_directory": "data/publication_results/GSE240483/incoming",
+      "incoming_directory_absolute": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE240483/incoming",
+      "comparison_export": null,
+      "source_value_verification": null,
+      "source_tables": [
+        {
+          "local_path": "data/manuscript_audit/GSE240483/42003_2026_9818_MOESM4_ESM.xlsx",
+          "source_url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs42003-026-09818-1/MediaObjects/42003_2026_9818_MOESM4_ESM.xlsx",
+          "format": "xlsx",
+          "sheet": "Fig. 2H",
+          "id_column": "Gene panel labels Anp/Bnp",
+          "effect_column": null,
+          "p_column": "Column Factor P value (C12 and C29)",
+          "q_column": null,
+          "direction": "Both Anp/Nppa and Bnp/Nppb have lower mean source expression underNR atZT10.",
+          "comparison_compatibility": "selected_expression_values_match_ZT10_but_reported_ANOVA_p_pools_ZT22_and_ZT10",
+          "comparable_to_benchmark": false,
+          "coverage": "selected_two_gene_expression_panels",
+          "analysis_ready_path": null,
+          "extracted_path": "data/manuscript_audit/GSE240483/fig2h_source_normalized_counts.tsv",
+          "mapping_notes": "Caption explicitly equates Anp=Nppa and Bnp=Nppb; identifiers taken from same deposited heart matrix. Source file name retained, but extraction column explicitly says source_count_labelled_normalized because values match deposited RAW counts."
+        },
+        {
+          "local_path": "data/manuscript_audit/GSE240483/42003_2026_9818_MOESM5_ESM.xlsx",
+          "source_url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs42003-026-09818-1/MediaObjects/42003_2026_9818_MOESM5_ESM.xlsx",
+          "format": "xlsx",
+          "sheet": "RNA_Seq_Heart_Data",
+          "id_column": "Ensembl gene id",
+          "effect_column": null,
+          "p_column": null,
+          "q_column": null,
+          "direction": null,
+          "comparison_compatibility": "expression_matrix_only_no_matched_DEG_statistics",
+          "coverage": "complete_deposited_heart_expression_matrix_20764_genes_18_samples",
+          "analysis_ready_path": null,
+          "mapping_notes": "All373,752 expression cells equal deposited Raw_count.txt.gz after header matching;280,858 differ from separate Norm_count.txt.gz. Other sheets contain selected oscillation gene lists and pathway analyses, not NR-versus-MQ ZT10 gene p/q results."
+        },
+        {
+          "local_path": "data/manuscript_audit/GSE240483/42003_2026_9818_MOESM6_ESM.xlsx",
+          "source_url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs42003-026-09818-1/MediaObjects/42003_2026_9818_MOESM6_ESM.xlsx",
+          "format": "xlsx",
+          "sheet": "RNA_Seq_Data_HL1 / Categories / NR response genes",
+          "id_column": "Gene_id or Gene Name",
+          "effect_column": "log2FoldChange in selected NR-response sheet",
+          "p_column": null,
+          "q_column": "padj in selected NR-response sheet",
+          "direction": "Cell-culture FK866/NR/Ex527 contrasts; unrelated to old-heart NR/MQ.",
+          "comparison_compatibility": "incompatible_HL1_cell_culture_experiment",
+          "coverage": "other_experiment_full_expression_and_selected_DEGs",
+          "analysis_ready_path": null,
+          "mapping_notes": "GEO .tsv.gz count files belong to HL-1; .txt.gz files belong to in vivo hearts. Do not mix them."
+        }
+      ],
+      "findings_path": "registry/publication_results/GSE240483-findings.md"
+    }
+  },
+  "user_access_checks": [],
+  "counts": {
+    "studies": 13,
+    "matched_numerical_tables": 7,
+    "matched_tables_with_raw_p": 6,
+    "matched_original_rows": 76388,
+    "saved_agent_analyses": 780,
+    "source_value_mismatches": 0,
+    "verified_additional_DEG_files_awaiting_download": 0,
+    "pending_user_access_checks": 0
+  }
+}

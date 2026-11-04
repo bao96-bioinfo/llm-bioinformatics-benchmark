@@ -1,0 +1,227 @@
+{
+  "schema_version": 1,
+  "study_id": "GSE254695",
+  "checked_at": "2026-11-04T22:14:04.091252+00:00",
+  "paper": {
+    "title": "EPA Induces an Anti-Inflammatory Transcriptome in T Cells, Implicating a Triglyceride-Independent Pathway in Cardiovascular Risk Reduction",
+    "doi": "10.1016/j.jacbts.2024.09.002",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12013851/",
+    "pmcid": "PMC12013851",
+    "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE254695"
+  },
+  "target_contrast": {
+    "numerator": "EPA100",
+    "denominator": "EtOH",
+    "samples": [
+      {
+        "sample_id": "GSM8048919",
+        "condition": "EtOH",
+        "biological_unit": "Donor 46",
+        "donor": "Donor 46",
+        "batch": "batch 1",
+        "original_title": "D46_EtOH_RNA-seq"
+      },
+      {
+        "sample_id": "GSM8048922",
+        "condition": "EPA100",
+        "biological_unit": "Donor 46",
+        "donor": "Donor 46",
+        "batch": "batch 1",
+        "original_title": "D46_EPA100_RNA-seq"
+      },
+      {
+        "sample_id": "GSM8048923",
+        "condition": "EtOH",
+        "biological_unit": "Donor 47",
+        "donor": "Donor 47",
+        "batch": "batch 1",
+        "original_title": "D47_EtOH_RNA-seq"
+      },
+      {
+        "sample_id": "GSM8048926",
+        "condition": "EPA100",
+        "biological_unit": "Donor 47",
+        "donor": "Donor 47",
+        "batch": "batch 1",
+        "original_title": "D47_EPA100_RNA-seq"
+      },
+      {
+        "sample_id": "GSM8048927",
+        "condition": "EtOH",
+        "biological_unit": "Donor 48",
+        "donor": "Donor 48",
+        "batch": "batch 1",
+        "original_title": "D48_EtOH_RNA-seq"
+      },
+      {
+        "sample_id": "GSM8048930",
+        "condition": "EPA100",
+        "biological_unit": "Donor 48",
+        "donor": "Donor 48",
+        "batch": "batch 1",
+        "original_title": "D48_EPA100_RNA-seq"
+      },
+      {
+        "sample_id": "GSM8048931",
+        "condition": "EtOH",
+        "biological_unit": "Donor 49",
+        "donor": "Donor 49",
+        "batch": "batch 1",
+        "original_title": "D49_EtOH_RNA-seq"
+      },
+      {
+        "sample_id": "GSM8048934",
+        "condition": "EPA100",
+        "biological_unit": "Donor 49",
+        "donor": "Donor 49",
+        "batch": "batch 1",
+        "original_title": "D49_EPA100_RNA-seq"
+      },
+      {
+        "sample_id": "GSM8048935",
+        "condition": "EtOH",
+        "biological_unit": "Donor 50",
+        "donor": "Donor 50",
+        "batch": "batch 1",
+        "original_title": "D50_EtOH_RNA-seq"
+      },
+      {
+        "sample_id": "GSM8048938",
+        "condition": "EPA100",
+        "biological_unit": "Donor 50",
+        "donor": "Donor 50",
+        "batch": "batch 1",
+        "original_title": "D50_EPA100_RNA-seq"
+      },
+      {
+        "sample_id": "GSM8048939",
+        "condition": "EtOH",
+        "biological_unit": "Donor 51",
+        "donor": "Donor 51",
+        "batch": "batch 1",
+        "original_title": "D51_EtOH_RNA-seq"
+      },
+      {
+        "sample_id": "GSM8048942",
+        "condition": "EPA100",
+        "biological_unit": "Donor 51",
+        "donor": "Donor 51",
+        "batch": "batch 1",
+        "original_title": "D51_EPA100_RNA-seq"
+      },
+      {
+        "sample_id": "GSM8048943",
+        "condition": "EtOH",
+        "biological_unit": "Donor 52",
+        "donor": "Donor 52",
+        "batch": "batch 1",
+        "original_title": "D52_EtOH_RNA-seq"
+      },
+      {
+        "sample_id": "GSM8048946",
+        "condition": "EPA100",
+        "biological_unit": "Donor 52",
+        "donor": "Donor 52",
+        "batch": "batch 2",
+        "original_title": "D52_EPA100_RNA-seq"
+      },
+      {
+        "sample_id": "GSM8048947",
+        "condition": "EtOH",
+        "biological_unit": "Donor 53",
+        "donor": "Donor 53",
+        "batch": "batch 2",
+        "original_title": "D53_EtOH_RNA-seq"
+      },
+      {
+        "sample_id": "GSM8048950",
+        "condition": "EPA100",
+        "biological_unit": "Donor 53",
+        "donor": "Donor 53",
+        "batch": "batch 2",
+        "original_title": "D53_EPA100_RNA-seq"
+      }
+    ],
+    "n_samples": 16,
+    "compatibility": "100 micromolar EPA versus ethanol vehicle after 48 hours in nonactivated CD4+ T cells, eight donor pairs (16 samples). Both paper and benchmark adjust donor and sequencing batch. There is one cross-batch donor (52); batch estimation is identifiable but depends strongly on that bridge. OA, PA, ATAC, and functional activation assays are separate."
+  },
+  "status": "matched_numerical_table_verified",
+  "source_table": {
+    "status": "retrieved_parsed",
+    "local_path": "data/manuscript_audit/GSE254695/elsevier_mmc1.pdf",
+    "source_url": "https://ars.els-cdn.com/content/image/1-s2.0-S2452302X2400322X-mmc1.pdf",
+    "format": "pdf",
+    "sheet_or_section": "Supplemental Tables1a and1b",
+    "id_column": "Ensembl ID",
+    "effect_column": "log2FoldChange",
+    "p_column": "pvalue",
+    "q_column": "padj",
+    "direction": "positive means EPA100 relative to EtOH",
+    "comparison_compatibility": "same_named_pairwise_contrast_different_or_partly_unknown_fitting_specification",
+    "mapping_notes": "Table1a identities pages8-28 and statistics29-49 joined by explicit Order1-723; Table1b identities51-63 and statistics64-76 joined by Order1-447. Both blocks exhaustively parsed, all keys present/unique, all q<.05 and direction labels verified. No source ID changes. LFC rounded to 3 decimals and P/q rounded scientific notation; absence from these lists cannot be scored as a full-universe true negative.",
+    "coverage": "selected_only_all_published_EPA_DEGs",
+    "rows": 1170,
+    "analysis_ready_path": "data/manuscript_audit/GSE254695/published_comparison.tsv",
+    "analysis_ready_columns": {
+      "id": "feature_id",
+      "effect": "log2_fold_change",
+      "p": "p_value",
+      "q": "adjusted_p_value"
+    },
+    "sha256": "290dc4f27933480a035c694c73a309c3aeffe9c65401fa9fc9cf02581ec2cd8b",
+    "analysis_ready_sha256": "d39c55b6b2d771bcbfb240ad44a855b20c4352f018edad17dcd867cdaa57ba2f",
+    "selection": "posthoc_exhaustive_available_published_table",
+    "extraction_script": "data/manuscript_audit/GSE254695/extract_published_table.py"
+  },
+  "source_value_verification": {
+    "study_id": "GSE254695",
+    "source_url": "https://ars.els-cdn.com/content/image/1-s2.0-S2452302X2400322X-mmc1.pdf",
+    "original_path": "data/manuscript_audit/GSE254695/elsevier_mmc1.pdf",
+    "original_sha256": "290dc4f27933480a035c694c73a309c3aeffe9c65401fa9fc9cf02581ec2cd8b",
+    "extraction_path": "data/manuscript_audit/GSE254695/published_comparison.tsv",
+    "extraction_sha256": "d39c55b6b2d771bcbfb240ad44a855b20c4352f018edad17dcd867cdaa57ba2f",
+    "rows": 1170,
+    "verified_fields": [
+      "log2_fold_change",
+      "p_value",
+      "adjusted_p_value"
+    ],
+    "available": {
+      "log2_fold_change": 1170,
+      "p_value": 1170,
+      "adjusted_p_value": 1170
+    },
+    "effect_multiplier": 1,
+    "original_columns": {
+      "effect_column": "log2FoldChange",
+      "p_column": "pvalue",
+      "q_column": "padj"
+    },
+    "numerical_mismatches": 0,
+    "sheet_or_section": "Supplemental Tables1a and1b"
+  },
+  "download_attempts": [
+    {
+      "study_id": "GSE254695",
+      "url": "https://ars.els-cdn.com/content/image/1-s2.0-S2452302X2400322X-mmc1.pdf",
+      "existing_file": "data/manuscript_audit/GSE254695/elsevier_mmc1.pdf",
+      "existing_sha256": "290dc4f27933480a035c694c73a309c3aeffe9c65401fa9fc9cf02581ec2cd8b",
+      "http_status": 200,
+      "final_url": "https://ars.els-cdn.com/content/image/1-s2.0-S2452302X2400322X-mmc1.pdf",
+      "content_type": "application/pdf",
+      "bytes": 7181435,
+      "sha256": "290dc4f27933480a035c694c73a309c3aeffe9c65401fa9fc9cf02581ec2cd8b",
+      "download_path": "data/publication_results/GSE254695/incoming/elsevier_mmc1.pdf",
+      "same_bytes_as_existing": true,
+      "valid_file_signature": true
+    }
+  ],
+  "local_original": "data/publication_results/GSE254695/incoming/elsevier_mmc1.pdf",
+  "original_origin": "Preserved original download; fresh download attempt recorded separately.",
+  "raw_p_available": true,
+  "known_matched_table_download_blocked": false,
+  "required_user_download_files": [],
+  "authors_contacted": false,
+  "new_fits": false,
+  "new_model_calls": false
+}

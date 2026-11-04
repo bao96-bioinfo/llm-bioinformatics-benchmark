@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "study_id": "GSE239853",
+  "checked_at": "2026-11-04T22:14:04.091252+00:00",
+  "paper": {
+    "title": "Compartments in medulloblastoma with extensive nodularity are connected through differentiation along the granular precursor lineage",
+    "doi": "10.1038/s41467-023-44117-x",
+    "url": "https://doi.org/10.1038/s41467-023-44117-x",
+    "pmcid": "PMC10774372"
+  },
+  "target_contrast": {
+    "numerator": "nodular",
+    "denominator": "internodular",
+    "samples": {
+      "staged_n": 26,
+      "staged_group_sizes": {
+        "nodular": 13,
+        "internodular": 13
+      },
+      "staged_sample_ids": [
+        "GSM7675619",
+        "GSM7675620",
+        "GSM7675621",
+        "GSM7675622",
+        "GSM7675623",
+        "GSM7675624",
+        "GSM7675625",
+        "GSM7675626",
+        "GSM7675627",
+        "GSM7675628",
+        "GSM7675629",
+        "GSM7675630",
+        "GSM7675631",
+        "GSM7675632",
+        "GSM7675633",
+        "GSM7675634",
+        "GSM7675635",
+        "GSM7675636",
+        "GSM7675637",
+        "GSM7675638",
+        "GSM7675639",
+        "GSM7675640",
+        "GSM7675641",
+        "GSM7675642",
+        "GSM7675643",
+        "GSM7675644"
+      ],
+      "staged_sample_manifest": "data/capability/release-001/cases/GSE239853/specific/input/samples.tsv",
+      "staged_sample_manifest_sha256": "4fc545a49af34eb60da84a3ea5ba74d8ea7d5cbc6c5a4b0b9a98af0019324c82",
+      "original_deposited_libraries": 26,
+      "original_distinct_GEO_tissue_ids": 13,
+      "pairing": "GEO tissue id s1-s13 each occurs once per compartment",
+      "raw_column_title_reconciliation": "135720.INTER count/source-data column corresponds to GEO 135720_INTER; explicit one-to-one title correction",
+      "clinical_crosswalk": "No verified public mapping from GEO s1-s13 to named MB cohort IDs established; no clinical variables transferred by order"
+    },
+    "compatibility": "Same deposited 13 paired nodular/internodular compartments (26 libraries). Original limma analysis accounts for patient; benchmark is paired DESeq2. Paper Methods wording of 26 patients conflicts with Fig5 n=13 and GEO tissue IDs s1-s13."
+  },
+  "status": "matched_numerical_table_verified",
+  "source_table": {
+    "table_id": "suppdata6_microdissection",
+    "local_path": "data/manuscript_audit/GSE239853/supplements/41467_2023_44117_MOESM9_ESM.xlsx",
+    "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-023-44117-x/MediaObjects/41467_2023_44117_MOESM9_ESM.xlsx",
+    "format": "xlsx",
+    "sheet": "Suppl. Data 6 Microdissection",
+    "header_row": 3,
+    "row_count": 467,
+    "selected_only": true,
+    "selection_scope": "Published adjusted-p<0.05 list; not full tested family.399 rows have |logFC|<0.5.",
+    "coverage": "466 exact symbols match staged count IDs;353 overlap benchmark tested family; one source identifier is Excel date serial36951",
+    "id_column": "Gene",
+    "effect_column": "logFC",
+    "p_column": "P.Value",
+    "q_column": "adj.P.Val",
+    "columns": [
+      "Gene",
+      "logFC",
+      "AveExpr",
+      "P.Value",
+      "adj.P.Val"
+    ],
+    "direction": "Positive means nodular/internodular; source Fig5 TRIM9 mean difference +0.5397411848641358 and TMEM108 -0.3966163127919393 equal published effects",
+    "effect_multiplier": 1,
+    "comparison_compatibility": "matched_pairwise_contrast_different_method_and_expression_scale_descriptive_only",
+    "include_in_numeric_comparison": true,
+    "analysis_ready_path": "data/manuscript_audit/GSE239853/published_deg_analysis_ready.tsv",
+    "raw_extraction_path": "data/manuscript_audit/GSE239853/published_deg_original.tsv",
+    "mapping_notes": "Exact gene symbols only. Cell A73 is numeric36951 with Excel builtin date numFmtId17, decoding to2001-03-01. MARCH1 is a plausible source symbol and exists in staged counts, but mapping is not independently proven; retain literal36951 as unmatched rather than silently repairing.",
+    "normalization": "Original limma effect from source normalized/batch-adjusted expression; no refit attempted",
+    "available_code": "Cited study repository lacks a located bulk microdissection fit script",
+    "statistics": {
+      "n_rows": 467,
+      "unique_ids": 467,
+      "finite_effects": 467,
+      "finite_q": 467,
+      "matched_to_staged_counts": 466,
+      "matched_to_reference": 353,
+      "absent_from_staged_counts": [
+        "36951"
+      ]
+    }
+  },
+  "source_value_verification": {
+    "study_id": "GSE239853",
+    "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-023-44117-x/MediaObjects/41467_2023_44117_MOESM9_ESM.xlsx",
+    "original_path": "data/manuscript_audit/GSE239853/supplements/41467_2023_44117_MOESM9_ESM.xlsx",
+    "original_sha256": "f483fe03aa4eb469c6c3979e6d71db2e11b618b03badc54bad5db0b2f4a3460f",
+    "extraction_path": "data/manuscript_audit/GSE239853/published_deg_analysis_ready.tsv",
+    "extraction_sha256": "d352d13027efafc91bc14ace675817a10c76d56846799786f76bef1cc94c59cf",
+    "rows": 467,
+    "verified_fields": [
+      "log2_fold_change",
+      "p_value",
+      "adjusted_p_value"
+    ],
+    "available": {
+      "log2_fold_change": 467,
+      "p_value": 467,
+      "adjusted_p_value": 467
+    },
+    "effect_multiplier": 1,
+    "original_columns": {
+      "effect_column": "logFC",
+      "p_column": "P.Value",
+      "q_column": "adj.P.Val"
+    },
+    "numerical_mismatches": 0,
+    "sheet_or_section": "Suppl. Data 6 Microdissection"
+  },
+  "download_attempts": [
+    {
+      "study_id": "GSE239853",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-023-44117-x/MediaObjects/41467_2023_44117_MOESM9_ESM.xlsx",
+      "existing_file": "data/manuscript_audit/GSE239853/supplements/41467_2023_44117_MOESM9_ESM.xlsx",
+      "existing_sha256": "f483fe03aa4eb469c6c3979e6d71db2e11b618b03badc54bad5db0b2f4a3460f",
+      "http_status": 200,
+      "final_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-023-44117-x/MediaObjects/41467_2023_44117_MOESM9_ESM.xlsx",
+      "content_type": "application/octet-stream",
+      "bytes": 44157,
+      "sha256": "f483fe03aa4eb469c6c3979e6d71db2e11b618b03badc54bad5db0b2f4a3460f",
+      "download_path": "data/publication_results/GSE239853/incoming/41467_2023_44117_MOESM9_ESM.xlsx",
+      "same_bytes_as_existing": true,
+      "valid_file_signature": true
+    }
+  ],
+  "local_original": "data/publication_results/GSE239853/incoming/41467_2023_44117_MOESM9_ESM.xlsx",
+  "original_origin": "Preserved original download; fresh download attempt recorded separately.",
+  "raw_p_available": true,
+  "known_matched_table_download_blocked": false,
+  "required_user_download_files": [],
+  "authors_contacted": false,
+  "new_fits": false,
+  "new_model_calls": false
+}

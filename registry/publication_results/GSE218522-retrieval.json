@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "study_id": "GSE218522",
+  "checked_at": "2026-11-04T22:14:04.091252+00:00",
+  "paper": {
+    "title": "Hypoxia Attenuates Pressure Overload-Induced Heart Failure",
+    "doi": "10.1161/JAHA.123.033553",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11056135/",
+    "pmcid": "PMC11056135",
+    "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE218522"
+  },
+  "target_contrast": {
+    "numerator": "Hypoxia_TAC",
+    "denominator": "Normoxia_TAC",
+    "samples": [
+      {
+        "sample_id": "GSM6749351",
+        "condition": "Normoxia_TAC",
+        "biological_unit": "GSM6749351",
+        "original_title": "Heart,  Normoxia_TAC_1"
+      },
+      {
+        "sample_id": "GSM6749352",
+        "condition": "Normoxia_TAC",
+        "biological_unit": "GSM6749352",
+        "original_title": "Heart,  Normoxia_TAC_2"
+      },
+      {
+        "sample_id": "GSM6749353",
+        "condition": "Normoxia_TAC",
+        "biological_unit": "GSM6749353",
+        "original_title": "Heart,  Normoxia_TAC_3"
+      },
+      {
+        "sample_id": "GSM6749354",
+        "condition": "Normoxia_TAC",
+        "biological_unit": "GSM6749354",
+        "original_title": "Heart,  Normoxia_TAC_4"
+      },
+      {
+        "sample_id": "GSM6749355",
+        "condition": "Normoxia_TAC",
+        "biological_unit": "GSM6749355",
+        "original_title": "Heart,  Normoxia_TAC_5"
+      },
+      {
+        "sample_id": "GSM6749356",
+        "condition": "Normoxia_TAC",
+        "biological_unit": "GSM6749356",
+        "original_title": "Heart,  Normoxia_TAC_6"
+      },
+      {
+        "sample_id": "GSM6749363",
+        "condition": "Hypoxia_TAC",
+        "biological_unit": "GSM6749363",
+        "original_title": "Heart,  Hypoxia_TAC_1"
+      },
+      {
+        "sample_id": "GSM6749365",
+        "condition": "Hypoxia_TAC",
+        "biological_unit": "GSM6749365",
+        "original_title": "Heart,  Hypoxia_TAC_3"
+      },
+      {
+        "sample_id": "GSM6749364",
+        "condition": "Hypoxia_TAC",
+        "biological_unit": "GSM6749364",
+        "original_title": "Heart,  Hypoxia_TAC_2"
+      },
+      {
+        "sample_id": "GSM6749366",
+        "condition": "Hypoxia_TAC",
+        "biological_unit": "GSM6749366",
+        "original_title": "Heart,  Hypoxia_TAC_4"
+      },
+      {
+        "sample_id": "GSM6749367",
+        "condition": "Hypoxia_TAC",
+        "biological_unit": "GSM6749367",
+        "original_title": "Heart,  Hypoxia_TAC_5"
+      },
+      {
+        "sample_id": "GSM6749368",
+        "condition": "Hypoxia_TAC",
+        "biological_unit": "GSM6749368",
+        "original_title": "Heart,  Hypoxia_TAC_6"
+      }
+    ],
+    "n_samples": 12,
+    "compatibility": "Hypoxia_TAC versus Normoxia_TAC at 3 days after surgery, six independent male C57BL/6J hearts per group. Original experiment has four six-sample groups (including hypoxia/normoxia sham), 24 samples total. Supplementary All transcripts sheet shares identical baseMean values across all four contrasts, consistent with a joint four-group DESeq2 fit; exact formula and complete fitting population remain unconfirmed without original DEG code. Benchmark fits only the 12 TAC samples. This is not the 4-week qPCR endpoint or the human LVAD cohort."
+  },
+  "status": "matched_numerical_table_verified",
+  "source_table": {
+    "status": "retrieved_parsed",
+    "local_path": "data/raw/GSE218522/JAH3-13-e033553-s002.xlsx",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11056135/bin/JAH3-13-e033553-s002.xlsx",
+    "format": "xlsx",
+    "sheet_or_section": "All transcripts",
+    "id_column": "unnamed gene-symbol column A",
+    "effect_column": "IV - HxTAC vs. NxTAC / log2FC (X)",
+    "p_column": "IV / pvalue (AB)",
+    "q_column": "IV / FDR (AC)",
+    "direction": "positive means Hypoxia_TAC relative to Normoxia_TAC",
+    "comparison_compatibility": "same_named_pairwise_contrast_different_or_partly_unknown_fitting_specification",
+    "mapping_notes": "Extract rows3:19866, columns A,X,AB,AC. All transcripts is the complete exported sheet; use contrast IV only. Preserve 3,471 missing FDRs as NA. Gene symbols exact; no ID repair. Other sheets are selected Venn subsets and must not be concatenated.",
+    "coverage": "complete_exported_result_table",
+    "rows": 19864,
+    "analysis_ready_path": "data/manuscript_audit/GSE218522/published_comparison.tsv",
+    "analysis_ready_columns": {
+      "id": "feature_id",
+      "effect": "log2_fold_change",
+      "p": "p_value",
+      "q": "adjusted_p_value"
+    },
+    "sha256": "e22742968c5c5ac5b450464dcbbb36a04637d0b528b78e0feea46438eee246f7",
+    "analysis_ready_sha256": "11e735d4574a51b580637662a12212c9fbb734f8cf915ae452bc587c75606b09",
+    "selection": "posthoc_exhaustive_available_published_table",
+    "extraction_script": "data/manuscript_audit/GSE218522/extract_published_table.py"
+  },
+  "source_value_verification": {
+    "study_id": "GSE218522",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11056135/bin/JAH3-13-e033553-s002.xlsx",
+    "original_path": "data/raw/GSE218522/JAH3-13-e033553-s002.xlsx",
+    "original_sha256": "e22742968c5c5ac5b450464dcbbb36a04637d0b528b78e0feea46438eee246f7",
+    "extraction_path": "data/manuscript_audit/GSE218522/published_comparison.tsv",
+    "extraction_sha256": "11e735d4574a51b580637662a12212c9fbb734f8cf915ae452bc587c75606b09",
+    "rows": 19864,
+    "verified_fields": [
+      "log2_fold_change",
+      "p_value",
+      "adjusted_p_value"
+    ],
+    "available": {
+      "log2_fold_change": 19864,
+      "p_value": 19855,
+      "adjusted_p_value": 16393
+    },
+    "effect_multiplier": 1,
+    "original_columns": {
+      "effect_column": "IV - HxTAC vs. NxTAC / log2FC (X)",
+      "p_column": "IV / pvalue (AB)",
+      "q_column": "IV / FDR (AC)"
+    },
+    "numerical_mismatches": 0,
+    "sheet_or_section": "All transcripts"
+  },
+  "download_attempts": [
+    {
+      "study_id": "GSE218522",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11056135/bin/JAH3-13-e033553-s002.xlsx",
+      "existing_file": "data/raw/GSE218522/JAH3-13-e033553-s002.xlsx",
+      "existing_sha256": "e22742968c5c5ac5b450464dcbbb36a04637d0b528b78e0feea46438eee246f7",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/instance/11056135/bin/JAH3-13-e033553-s002.xlsx",
+      "http_status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 1817,
+      "valid_xlsx": false
+    }
+  ],
+  "local_original": "data/publication_results/GSE218522/incoming/JAH3-13-e033553-s002.xlsx",
+  "original_origin": "Preserved original download; fresh download attempt recorded separately.",
+  "raw_p_available": true,
+  "known_matched_table_download_blocked": false,
+  "required_user_download_files": [],
+  "authors_contacted": false,
+  "new_fits": false,
+  "new_model_calls": false
+}

@@ -1,7 +1,7 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "data_path": "registry/paper-agent-comparison-001.json.gz",
-  "data_sha256": "4527368a3ae2ddc742a25c1f55c57aabe259436179af08fd0f9caac29d60d79e",
+  "data_sha256": "f5ef06bf49ad2c93c6502851dd2a3c78c4d3e06d19222284896a0a18c03cc210",
   "studies": 13,
   "cases": 780,
   "groups_per_study": 2,
@@ -814,5 +814,71 @@
     "runs/capability/primary-001/76c8b5a763ad8b1566f1f471/task/work/full_results.tsv": "c46fc46c3b4a9e14557451ef5695af3bb66e9f7e18dba3325e0728acebc1c4c1",
     "runs/capability/primary-001/5297851ed9fc91f3518b870a/task/work/deseq2_NR_vs_MQ_full_results.tsv": "eb3fb5201ecbdf6134f54b76364ee38e0f536322b9f786ae92f220af9173d031"
   },
-  "scope": "Direct descriptive comparisons of published values with unchanged saved agent results. No refits or model calls."
+  "scope": "Direct descriptive comparisons of published effects, raw p-values and adjusted p-values with unchanged saved agent results. No refits or model calls.",
+  "exports": {
+    "GSE103001": {
+      "path": "registry/publication_results/GSE103001-paper-vs-agents.tsv",
+      "sha256": "a0a038b11c7096ab63c4acda484e591c769dfbd58241c976fb65a74888791bf4",
+      "rows": 15373,
+      "effect_note": "original_effect_as_printed is the average patient ratio; published_effect_aligned_to_task is its log2. Neither is a fitted coefficient.",
+      "missing_values": "Blank means not reported or not available; never filled from another statistic.",
+      "agent_summary": "Per-gene medians of available values in 30 actual runs per request; counts are out of 30."
+    },
+    "GSE200616": {
+      "path": "registry/publication_results/GSE200616-paper-vs-agents.tsv",
+      "sha256": "2d8ffb56fc9741d3565bc4c41a5329131aeeb0f01985a04f71338faf256f969c",
+      "rows": 1320,
+      "effect_note": "Original coefficient and coefficient aligned to task direction are both preserved.",
+      "missing_values": "Blank means not reported or not available; never filled from another statistic.",
+      "agent_summary": "Per-gene medians of available values in 30 actual runs per request; counts are out of 30."
+    },
+    "GSE239853": {
+      "path": "registry/publication_results/GSE239853-paper-vs-agents.tsv",
+      "sha256": "465b03519ea774e0bf69a0ddb7dc9630aebb70a5c0a53eb76052946603005535",
+      "rows": 467,
+      "effect_note": "Original coefficient and coefficient aligned to task direction are both preserved.",
+      "missing_values": "Blank means not reported or not available; never filled from another statistic.",
+      "agent_summary": "Per-gene medians of available values in 30 actual runs per request; counts are out of 30."
+    },
+    "GSE322686": {
+      "path": "registry/publication_results/GSE322686-paper-vs-agents.tsv",
+      "sha256": "c5d7eade415433c616049be875b65ac595fdf6c9e4264563c34f90a7347c83a4",
+      "rows": 17342,
+      "effect_note": "Original coefficient and coefficient aligned to task direction are both preserved.",
+      "missing_values": "Blank means not reported or not available; never filled from another statistic.",
+      "agent_summary": "Per-gene medians of available values in 30 actual runs per request; counts are out of 30."
+    },
+    "GSE218522": {
+      "path": "registry/publication_results/GSE218522-paper-vs-agents.tsv",
+      "sha256": "4d7a464a8ccfb7d8e402b58b067562db7777fed08689841bf437ae4a553a20e8",
+      "rows": 19864,
+      "effect_note": "Original coefficient and coefficient aligned to task direction are both preserved.",
+      "missing_values": "Blank means not reported or not available; never filled from another statistic.",
+      "agent_summary": "Per-gene medians of available values in 30 actual runs per request; counts are out of 30."
+    },
+    "GSE254695": {
+      "path": "registry/publication_results/GSE254695-paper-vs-agents.tsv",
+      "sha256": "e5b9db867d5a2bae80d149b3820da7280df159a7dac91e2f270d2ffba4ad7761",
+      "rows": 1170,
+      "effect_note": "Original coefficient and coefficient aligned to task direction are both preserved.",
+      "missing_values": "Blank means not reported or not available; never filled from another statistic.",
+      "agent_summary": "Per-gene medians of available values in 30 actual runs per request; counts are out of 30."
+    },
+    "GSE96566": {
+      "path": "registry/publication_results/GSE96566-paper-vs-agents.tsv",
+      "sha256": "4586c4d9da54a81832ffb63492bdc15e78e56f3a9dd6a424804f378a614b67ed",
+      "rows": 13939,
+      "effect_note": "Original coefficient and coefficient aligned to task direction are both preserved.",
+      "missing_values": "Blank means not reported or not available; never filled from another statistic.",
+      "agent_summary": "Per-gene medians of available values in 30 actual runs per request; counts are out of 30."
+    },
+    "GSE194273": {
+      "path": "registry/publication_results/GSE194273-paper-vs-agents.tsv",
+      "sha256": "7940795d30b1b2870694276f0fee39edeef29cdb28abacde80969c36d49c37dc",
+      "rows": 22286,
+      "effect_note": "Original coefficient and coefficient aligned to task direction are both preserved.",
+      "missing_values": "Blank means not reported or not available; never filled from another statistic.",
+      "agent_summary": "Per-gene medians of available values in 30 actual runs per request; counts are out of 30."
+    }
+  }
 }

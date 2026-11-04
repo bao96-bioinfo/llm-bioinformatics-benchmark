@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "study_id": "GSE96566",
+  "checked_at": "2026-11-04T22:14:04.091252+00:00",
+  "paper": {
+    "title": "BET bromodomain inhibition suppresses innate inflammatory and profibrotic transcriptional networks in heart failure",
+    "doi": "10.1126/scitranslmed.aah5084",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5544253/",
+    "pmcid": "PMC5544253",
+    "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE96566"
+  },
+  "target_contrast": {
+    "numerator": "TAC_JQ1",
+    "denominator": "TAC_veh",
+    "samples": [
+      {
+        "sample_id": "GSM2535624",
+        "condition": "TAC_veh",
+        "biological_unit": "GSM2535624",
+        "original_title": "mus_heart_TAC_veh_1"
+      },
+      {
+        "sample_id": "GSM2535625",
+        "condition": "TAC_veh",
+        "biological_unit": "GSM2535625",
+        "original_title": "mus_heart_TAC_veh_2"
+      },
+      {
+        "sample_id": "GSM2535626",
+        "condition": "TAC_veh",
+        "biological_unit": "GSM2535626",
+        "original_title": "mus_heart_TAC_veh_3"
+      },
+      {
+        "sample_id": "GSM2535627",
+        "condition": "TAC_JQ1",
+        "biological_unit": "GSM2535627",
+        "original_title": "mus_heart_TAC_JQ1_1"
+      },
+      {
+        "sample_id": "GSM2535628",
+        "condition": "TAC_JQ1",
+        "biological_unit": "GSM2535628",
+        "original_title": "mus_heart_TAC_JQ1_2"
+      },
+      {
+        "sample_id": "GSM2535629",
+        "condition": "TAC_JQ1",
+        "biological_unit": "GSM2535629",
+        "original_title": "mus_heart_TAC_JQ1_3"
+      }
+    ],
+    "n_samples": 6,
+    "compatibility": "TAC-JQ1 versus TAC-vehicle mouse LV, three independent male C57BL/6J mice/group, derived from mouse SubSeries GSE96561 of SuperSeries GSE96566. Original paper also analyzes sham, MI and human iPSC-CMs. The frozen six TAC columns exactly match the public MI_TAC count file, but that deposited file has nonzero values only on chr8. Nppb on chr4 is therefore unassessable in this benchmark."
+  },
+  "status": "matched_numerical_table_verified",
+  "source_table": {
+    "status": "retrieved_user_supplied_and_compared",
+    "local_path": "data/manuscript_audit/GSE96566/aah5084_Table S2.xlsx",
+    "portable_path": "registry/manuscript_reanalysis/GSE96566-table-s2.xlsx",
+    "source_url": "https://www.science.org/doi/suppl/10.1126/scitranslmed.aah5084/suppl_file/aah5084_table_s2.xlsx",
+    "sha256": "b50fcf7bea66282fc6cb9b5790f7c0eeb82148a133e4c6fab0c16731f5b9e927",
+    "format": "xlsx",
+    "sheet": "Table S2 - TAC DESeq all genes",
+    "header_row": 4,
+    "id_column": "gene_id (mapped by gene and locus, never XLOC alone)",
+    "effect_column": "Log2FC(TACjq1 / TACveh)",
+    "p_column": null,
+    "q_column": "TACveh vs TACjq1 Padj",
+    "direction": "TAC-JQ1 / TAC-vehicle",
+    "comparison_compatibility": "Matched contrast with chromosome-restricted deposited counts",
+    "mapping_notes": "13,937/13,939 rows mapped by gene and locus, including 17 Excel date conversions. All 754 chr8 rows map. Two non-chr8 ambiguities stay explicit. Six =-Inf cells are read literally and checked against zero group means.",
+    "coverage": "13,939 published rows, 754 on chromosome 8",
+    "analysis_ready_path": "data/manuscript_reanalysis/GSE96566/published_full.tsv"
+  },
+  "source_value_verification": {
+    "study_id": "GSE96566",
+    "source_url": "https://www.science.org/doi/suppl/10.1126/scitranslmed.aah5084/suppl_file/aah5084_table_s2.xlsx",
+    "original_path": "data/manuscript_audit/GSE96566/aah5084_Table S2.xlsx",
+    "original_sha256": "b50fcf7bea66282fc6cb9b5790f7c0eeb82148a133e4c6fab0c16731f5b9e927",
+    "extraction_path": "registry/manuscript_reanalysis/GSE96566-published-table.tsv",
+    "extraction_sha256": "396dd3c75545acd97d9c3c4af042afa24724941c6e20826afda198542db153cb",
+    "rows": 13939,
+    "verified_fields": [
+      "log2_fold_change",
+      "p_value",
+      "adjusted_p_value"
+    ],
+    "available": {
+      "log2_fold_change": 13937,
+      "p_value": 0,
+      "adjusted_p_value": 13937
+    },
+    "effect_multiplier": 1,
+    "original_columns": {
+      "effect_column": "Log2FC(TACjq1 / TACveh)",
+      "p_column": null,
+      "q_column": "TACveh vs TACjq1 Padj"
+    },
+    "numerical_mismatches": 0,
+    "sheet_or_section": "Table S2 - TAC DESeq all genes"
+  },
+  "download_attempts": [],
+  "local_original": "data/publication_results/GSE96566/incoming/aah5084_Table S2.xlsx",
+  "original_origin": "Previously user-supplied original workbook; copied without alteration.",
+  "raw_p_available": false,
+  "known_matched_table_download_blocked": false,
+  "required_user_download_files": [],
+  "authors_contacted": false,
+  "new_fits": false,
+  "new_model_calls": false,
+  "source_inventory_check": {
+    "paper_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5544253/",
+    "matched_table": "Table S2. All 12 source columns inspected; TAC-JQ1/TAC-vehicle effect and adjusted p present, raw p absent.",
+    "other_tables": "S1: sham/JQ1; S3: myocardial infarction; S4: 193-gene overlap list; S5: human cardiomyocytes; S6: primers. They do not supply missing raw p-values for the matched TAC contrast.",
+    "raw_p_decision": "Do not reconstruct a raw p-value from an adjusted value or label our refit as original."
+  }
+}

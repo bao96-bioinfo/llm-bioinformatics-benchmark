@@ -91,6 +91,7 @@ def evidence_boxes(paper):
 def build(root):
     bundle=json.loads((root/'registry/published-reanalysis-notebook-001.json').read_text())
     comparisons=json.loads(gzip.decompress((root/'registry/paper-agent-comparison-001.json.gz').read_bytes()))['studies']
+    sources=json.loads((root/'registry/publication-retrieval-001.json').read_text())
     records={p['study_id']:p for p in bundle['studies']}
     order=[p['study_id'] for p in bundle['studies'] if p['study_id']!='GSE103001']+['GSE103001']
     n=Notebook('How do the agents compare with published studies?')
@@ -103,7 +104,7 @@ def build(root):
 
     **There are three sources of results.** The original authors produced the published results. The evaluated agents analyzed prepared counts and sample descriptions without receiving the published answers. After the agent runs were complete, we performed additional calculations to explain disagreements. Those later calculations are our investigations, not work performed autonomously by the evaluated agents. Each section identifies which results its figures show.
 
-    **Start with figure A in each study section.** It places the original publication beside the actual agent results. Where numerical tables exist, the three neighboring panels show the published numbers, general-request agents and agents given detailed instructions. Where only named findings exist, a comparison grid shows the published direction beside both agent groups. Every comparison is followed by **what matches, what does not match, and why**. The following figures explain the differences using our separate investigations.
+    **Start with the source check and figure A in each study section.** The source check identifies the actual original file and available statistics. Where numerical tables exist, the figure plots the original effect size, raw p-value and adjusted p-value against the corresponding agent results in separate columns. Where only named findings exist, a comparison grid shows the published direction beside both agent groups. Every comparison is followed by **what matches, what does not match, and why**. The following figures explain the differences using our separate investigations.
 
     Read the experiment design before each figure and its explanation afterward. The explanation defines the axes, points, bars and number of analyses. Numerical tables give the actual comparisons and their observed ranges. Expandable boxes retain the full study account, exact prompts, actual code, all saved comparisons and reproduction commands. The figures and results are already saved. Running this notebook displays the evidence and makes no model calls.
     ''')
@@ -125,10 +126,38 @@ paper_figures=read(ROOT/'registry/readable-paper-figures-001.json')
 assert len(paper_figures)==15
 ''')
     n.md('## Studies\n\n'+'\n'.join(f'{i}. [{TEXT[sid]["title"]} ({sid})](#study-{sid.lower()})' for i,sid in enumerate(order,1)))
+    source_lines=['## Which original numbers are available?', '',
+        'We investigated each of the 13 publications, its supplements and relevant repositories. Seven supply a numerical gene table for the requested comparison; six include raw p-values. We checked every extracted statistic against the original source file: **76,388 rows, zero extraction discrepancies**. This checks our copying of source values; it does not establish that the original computation was correct.', '',
+        '| Study | Original effect | Original raw p | Original adjusted p |',
+        '| --- | ---: | ---: | ---: |']
+    for sid in order:
+        check=sources['studies'][sid]['source_value_verification']
+        a=check['available'] if check else {}
+        fields=[f"{a[key]:,} genes" if check else ('Ratios only' if sid=='GSE103001' and key=='log2_fold_change' else 'Not located for this comparison') for key in ['log2_fold_change','p_value','adjusted_p_value']]
+        source_lines.append(f"| [{sid}](#study-{sid.lower()}) | {' | '.join(fields)} |")
+    source_lines += ['', 'The [complete retrieval report](../docs/research/original-publication-results.md) lists what was checked and any remaining access requests. Some available spreadsheets contain protein statistics, correlation p-values, or results for different groups. We keep those separate rather than assigning their numbers to the agent task.', '']
+    if sources['user_access_checks']:
+        source_lines += ['For GSE271603, the full [ScienceDirect attachment list](https://www.sciencedirect.com/science/article/pii/S0896841124001264) could not be opened here. Four known PDFs were retrieved and contain no numerical DEG table. If the site lists an additional numerical file, save it under `data/publication_results/GSE271603/incoming/` with its original filename and URL. A further table has not yet been verified.']
+    else:
+        source_lines += ['The user supplied the complete [ScienceDirect attachment list](https://www.sciencedirect.com/science/article/pii/S0896841124001264) for GSE271603: four PDFs and one microscopy video. The files were inspected and contain no numerical DEG table. That access question is resolved; no further user download is currently needed.']
+    n.md('\n'.join(source_lines))
     for i,sid in enumerate(order,1):
         t=TEXT[sid];p=records[sid];source=p['source']['paper']
         n.md(f'<a id="study-{sid.lower()}"></a>\n\n## {i}. {t["title"]} — {sid}\n\n'
              f'[Original paper]({source["url"]}).', structured=True)
+        receipt=sources['studies'][sid];check=receipt['source_value_verification']
+        source_text=['### Original result file and available numbers', '', receipt['summary'], '']
+        if check:
+            source_text += [f"- **Original file:** [{check['original_path'].split('/')[-1]}]({check['source_url']}). The downloaded original is stored at `{check['original_path']}`.",
+                f"- **Sheet or PDF section:** `{check['sheet_or_section']}`.",
+                f"- **Original columns:** effect `{check['original_columns']['effect_column']}`; raw p `{check['original_columns']['p_column'] or 'not reported'}`; adjusted p `{check['original_columns']['q_column']}`.",
+                f"- **Verification:** Every effect and available p-value in all {check['rows']:,} extracted rows matches its original source value. Missing values also match."]
+        export=receipt.get('comparison_export')
+        if export:
+            source_text += [f"- **All original rows beside both agent groups:** [Open the gene-by-gene TSV](../{export['path']}). It contains the original effect, raw p-value and adjusted p-value, agent medians, and the number of runs contributing each value. Blank means unavailable."]
+        source_text += [f"- **Full source-search record:** [Files, links, inspection results and access limits](../{receipt['receipt_path']}).", '',
+            'The numerical example table after the figure has separate original-publication and agent rows. Agent entries are medians across 30 runs per request; they are not new combined tests.']
+        n.md('\n'.join(source_text))
         direct=figure_text(comparisons[sid])
         n.figure('direct-'+sid, f'Figure {i}A. Original publication beside actual agent results',
                  direct['design'], f'direct_figure({sid!r})', direct['explanation'],

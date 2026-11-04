@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "study_id": "GSE200616",
+  "checked_at": "2026-11-04T22:14:04.091252+00:00",
+  "paper": {
+    "title": "BRCA mutational status shapes the stromal microenvironment of pancreatic cancer linking clusterin expression in cancer associated fibroblasts with HSF1 signaling",
+    "doi": "10.1038/s41467-022-34081-3",
+    "url": "https://doi.org/10.1038/s41467-022-34081-3",
+    "pmcid": "PMC9622893"
+  },
+  "target_contrast": {
+    "numerator": "KPC_shBrca2_CM",
+    "denominator": "KPC_shControl_CM",
+    "samples": {
+      "staged_n": 6,
+      "staged_group_sizes": {
+        "KPC_shBrca2_CM": 3,
+        "KPC_shControl_CM": 3
+      },
+      "staged_sample_ids": [
+        "GSM6039058",
+        "GSM6039059",
+        "GSM6039060",
+        "GSM6039061",
+        "GSM6039062",
+        "GSM6039063"
+      ],
+      "staged_sample_manifest": "data/capability/release-001/cases/GSE200616/specific/input/samples.tsv",
+      "staged_sample_manifest_sha256": "3721d383e1d4c3f924aea51868f5b075538cd48caecbec93e5db2abafd52265a",
+      "original_target_n": 6,
+      "original_figure_total_n": 8,
+      "original_growth_medium_n": 2,
+      "raw_matrix_column_n": 9,
+      "unmatched_raw_matrix_column": "Meirav_DMEM_3.raw; excluded from staged contrast and not represented among GEO eight samples or published eight expression columns"
+    },
+    "compatibility": "Target shBrca2-conditioned-medium vs shControl-conditioned-medium groups are the same three+three PSC domes. Publication selects genes from any of three pairwise comparisons including two growth-medium domes; benchmark stages only target six samples. Pairwise model formula and whether dispersion was estimated jointly are unspecified."
+  },
+  "status": "matched_numerical_table_verified",
+  "source_table": {
+    "table_id": "suppdata8_sheet1",
+    "local_path": "data/manuscript_audit/GSE200616/supplements/41467_2022_34081_MOESM11_ESM.xlsx",
+    "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-022-34081-3/MediaObjects/41467_2022_34081_MOESM11_ESM.xlsx",
+    "format": "xlsx",
+    "sheet": "1 .DE analysis",
+    "header_row": 1,
+    "row_count": 1320,
+    "selected_only": true,
+    "selection_scope": "Union of genes significant under at least one of three pairwise comparisons with threshold and basemean requirements; not all genes and not only target-contrast significant genes",
+    "coverage": "1320 exact symbols all match staged raw counts; 1317 finite target effect/p/q; 924 overlap benchmark tested family",
+    "id_column": "Row.names",
+    "effect_column": "l2fc BRCA_NT",
+    "p_column": "pvalue BRCA_NT",
+    "q_column": "p.adjust BRCA_NT",
+    "columns": [
+      "Row.names",
+      "cluster",
+      "BRCA_CM_1",
+      "BRCA_CM_2",
+      "BRCA_CM_3",
+      "NT_CM_1",
+      "NT_CM_2",
+      "NT_CM_3",
+      "DMEM_1",
+      "DMEM_2",
+      "pvalue NT_DMEM",
+      "p.adjust NT_DMEM",
+      "basemean NT_DMEM",
+      "l2fc NT_DMEM",
+      "pvalue BRCA_DMEM",
+      "p.adjust BRCA_DMEM",
+      "basemean BRCA_DMEM",
+      "l2fc BRCA_DMEM",
+      "pvalue BRCA_NT",
+      "p.adjust BRCA_NT",
+      "basemean BRCA_NT",
+      "l2fc BRCA_NT"
+    ],
+    "direction": "Original BRCA_NT effect is shControl/shBrca2. NEGATE once for benchmark shBrca2/shControl.",
+    "effect_multiplier": -1,
+    "comparison_compatibility": "matched_target_groups_descriptive_comparison_method_and_selection_differ",
+    "include_in_numeric_comparison": true,
+    "analysis_ready_path": "data/manuscript_audit/GSE200616/published_deg_analysis_ready.tsv",
+    "raw_extraction_path": "data/manuscript_audit/GSE200616/published_deg_original.tsv",
+    "mapping_notes": "Exact mouse gene symbols; no alias/version transformations; NA effect/p/q remain missing. Sheet6 A1 PSC shBRCA and A9 Clu with negative effect explicitly verify orientation; BRCA expression columns exceed NT for Clu. Do not negate p or q.",
+    "normalization": "DESeq2 gene effect; exact fit options and adjustment unknown",
+    "available_code": "Original study-specific DEG scripts not located; unrelated personal reproduction explicitly excluded",
+    "statistics": {
+      "n_rows": 1320,
+      "unique_ids": 1320,
+      "finite_effects": 1317,
+      "finite_q": 1317,
+      "matched_to_staged_counts": 1320,
+      "matched_to_reference": 924,
+      "absent_from_staged_counts": []
+    }
+  },
+  "source_value_verification": {
+    "study_id": "GSE200616",
+    "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-022-34081-3/MediaObjects/41467_2022_34081_MOESM11_ESM.xlsx",
+    "original_path": "data/manuscript_audit/GSE200616/supplements/41467_2022_34081_MOESM11_ESM.xlsx",
+    "original_sha256": "3cb5af0a0ef9b8dcd94132779387627f6cfd49637afdaee81b643873291a7b1c",
+    "extraction_path": "data/manuscript_audit/GSE200616/published_deg_analysis_ready.tsv",
+    "extraction_sha256": "00f96ec1d01f1a3227db035035f407df2a40d19b9984ff3cbdbed296afe6b2a0",
+    "rows": 1320,
+    "verified_fields": [
+      "log2_fold_change",
+      "p_value",
+      "adjusted_p_value"
+    ],
+    "available": {
+      "log2_fold_change": 1317,
+      "p_value": 1317,
+      "adjusted_p_value": 1317
+    },
+    "effect_multiplier": -1,
+    "original_columns": {
+      "effect_column": "l2fc BRCA_NT",
+      "p_column": "pvalue BRCA_NT",
+      "q_column": "p.adjust BRCA_NT"
+    },
+    "numerical_mismatches": 0,
+    "sheet_or_section": "1 .DE analysis"
+  },
+  "download_attempts": [
+    {
+      "study_id": "GSE200616",
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-022-34081-3/MediaObjects/41467_2022_34081_MOESM11_ESM.xlsx",
+      "existing_file": "data/manuscript_audit/GSE200616/supplements/41467_2022_34081_MOESM11_ESM.xlsx",
+      "existing_sha256": "3cb5af0a0ef9b8dcd94132779387627f6cfd49637afdaee81b643873291a7b1c",
+      "http_status": 200,
+      "final_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-022-34081-3/MediaObjects/41467_2022_34081_MOESM11_ESM.xlsx",
+      "content_type": "application/octet-stream",
+      "bytes": 608801,
+      "sha256": "3cb5af0a0ef9b8dcd94132779387627f6cfd49637afdaee81b643873291a7b1c",
+      "download_path": "data/publication_results/GSE200616/incoming/41467_2022_34081_MOESM11_ESM.xlsx",
+      "same_bytes_as_existing": true,
+      "valid_file_signature": true
+    }
+  ],
+  "local_original": "data/publication_results/GSE200616/incoming/41467_2022_34081_MOESM11_ESM.xlsx",
+  "original_origin": "Preserved original download; fresh download attempt recorded separately.",
+  "raw_p_available": true,
+  "known_matched_table_download_blocked": false,
+  "required_user_download_files": [],
+  "authors_contacted": false,
+  "new_fits": false,
+  "new_model_calls": false
+}

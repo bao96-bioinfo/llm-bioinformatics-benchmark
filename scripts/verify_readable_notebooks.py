@@ -71,6 +71,9 @@ def portable_replay(notebooks, bundle, figures):
               'registry/reliability-assessment-001.json',
               'registry/readable-paper-figures-001.json'}
     assets.update({'registry/paper-agent-comparison-001.json', 'registry/paper-agent-comparison-001.json.gz'})
+    assets.add('registry/publication-retrieval-001.json')
+    direct=read(ROOT/'registry/paper-agent-comparison-001.json')
+    assets.update(v['path'] for v in direct['exports'].values())
     for paper in bundle['studies']:
         assets.update(x['path'] for x in paper['dossier']['provenance'].get('portable_tables', []))
     assets.update(p for figure in figures.values() for p in figure['paths'] if p.endswith('.png'))
@@ -127,6 +130,14 @@ def main():
     direct_path=ROOT/direct_manifest['data_path']
     assert sha(direct_path)==direct_manifest['data_sha256']
     direct=json.loads(gzip.decompress(direct_path.read_bytes()))
+    sources=read(ROOT/'registry/publication-retrieval-001.json')
+    assert len(sources['studies'])==13
+    assert sources['counts']['matched_original_rows']==76388
+    for r in sources['studies'].values():
+        assert sha(ROOT/r['receipt_path'])==r['receipt_sha256']
+    for sid, export in direct_manifest['exports'].items():
+        assert sha(ROOT/export['path'])==export['sha256']
+        assert export['rows']==len(direct['studies'][sid]['rows'])
     assert len(direct['studies'])==13
     assert {i for p in direct['studies'].values() for i in p['agent_ids']}==expected
     for p in direct['studies'].values():
@@ -134,6 +145,12 @@ def main():
         if p['kind']!='named':
             assert Counter(r['condition_id'] for r in p['run_metrics'])=={'ordinary':30,'specific':30}
         if p['kind']=='numerical':
+            for i, source in enumerate(p['rows']):
+                assert 'p' in source
+            for group in p['groups'].values():
+                assert len(group['median_p'])==len(group['n_p'])==len(p['rows'])
+            if p['study_id']=='GSE96566':
+                assert p['source_available']['p']==0
             for r in p['run_metrics']:
                 assert sum(r[k] for k in ['recovered','not_called','unassessed','opposite'])==r['paper_degs']
         if p['kind']=='ratios':

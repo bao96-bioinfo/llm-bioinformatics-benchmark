@@ -78,8 +78,11 @@ def read_table(path, wenric=False):
             if not fid or fid in result:
                 raise ValueError(f'Empty or repeated identifier in {path}: {fid}')
             result[fid] = dict(lfc=number(r['log2_mean_pairwise_ratio'] if wenric else r['log2_fold_change']),
+                               p=number(r.get('p_value')),
                                q=number(r['adjusted_p_value']),
                                gene=r.get('gene') or r.get('gene_name') or fid,
+                               original_feature_id=r.get('original_feature_id') or r.get('source_feature_id') or r.get('published_id') or fid,
+                               original_effect=number(r.get('original_effect', r['original_mean_fc'] if wenric else r['log2_fold_change'])),
                                published_status=r.get('published_de_status'))
     return result
 
@@ -132,7 +135,7 @@ def build(root=ROOT):
     bundle = json.loads(bundle_path.read_text())
     runs = json.loads(assessment_path.read_text())['runs']
     hashes = {str(p.relative_to(root)): sha(p) for p in [bundle_path, assessment_path]}
-    output = dict(schema_version=1, scope='Direct descriptive comparisons of published values with unchanged saved agent results. No refits or model calls.',
+    output = dict(schema_version=2, scope='Direct descriptive comparisons of published effects, raw p-values and adjusted p-values with unchanged saved agent results. No refits or model calls.',
                   common_rule='adjusted p < 0.05 and absolute log2 fold change >= 1',
                   source_hashes=hashes, studies={})
     for paper in bundle['studies']:
@@ -160,19 +163,22 @@ def build(root=ROOT):
             record['source_path'] = path
             record['source_rows'] = len(publication)
             record['rows'] = [dict(feature_id=f, **r) for f, r in publication.items()]
+            record['source_available'] = {key: sum(row[key] is not None for row in publication.values()) for key in ['lfc', 'p', 'q']}
             ids = list(publication)
             for condition in ['ordinary', 'specific']:
                 group = [r for r in selected if r['condition_id'] == condition]
                 assert len(group) == 30
                 lfc = np.array([[tables[r['episode_id']].get(f, {}).get('lfc') for f in ids] for r in group], dtype=float)
+                p = np.array([[tables[r['episode_id']].get(f, {}).get('p') for f in ids] for r in group], dtype=float)
                 q = np.array([[tables[r['episode_id']].get(f, {}).get('q') for f in ids] for r in group], dtype=float)
                 with warnings.catch_warnings():
                     warnings.simplefilter('ignore', RuntimeWarning)
-                    lm, qm = np.nanmedian(lfc, axis=0), np.nanmedian(q, axis=0)
+                    lm, pm, qm = (np.nanmedian(x, axis=0) for x in [lfc, p, q])
                 record['groups'][condition] = dict(n_runs=30,
                     median_lfc=[None if math.isnan(x) else float(x) for x in lm],
+                    median_p=[None if math.isnan(x) else float(x) for x in pm],
                     median_q=[None if math.isnan(x) else float(x) for x in qm],
-                    n_lfc=np.sum(~np.isnan(lfc), axis=0).tolist(), n_q=np.sum(~np.isnan(q), axis=0).tolist(),
+                    n_lfc=np.sum(~np.isnan(lfc), axis=0).tolist(), n_p=np.sum(~np.isnan(p), axis=0).tolist(), n_q=np.sum(~np.isnan(q), axis=0).tolist(),
                     n_common_de=np.sum((q < .05) & (np.abs(lfc) >= 1), axis=0).tolist(),
                     n_same_direction=np.sum(np.sign(lfc) == np.sign(np.array([publication[f]['lfc'] for f in ids],dtype=float)), axis=0).tolist())
             for r in selected:
@@ -209,6 +215,7 @@ def build(root=ROOT):
                     task_rule_same_direction=sum(call(r) == direction for r in rows),
                     q05_same_direction=sum(r is not None and sign(r['lfc']) == direction and r['q'] is not None and r['q'] < .05 for r in rows),
                     lfc=finite_summary([r['lfc'] for r in rows if r]),
+                    p=finite_summary([r['p'] for r in rows if r]),
                     q=finite_summary([r['q'] for r in rows if r]))
             record['claims'].append(c)
         if sid == 'GSE305898':
@@ -225,9 +232,46 @@ def save(root=ROOT):
     data = build(root)
     path = root/'registry/paper-agent-comparison-001.json.gz'
     path.write_bytes(gzip.compress(json.dumps(data, allow_nan=False, separators=(',', ':')).encode(), mtime=0))
-    manifest = dict(schema_version=1, data_path=str(path.relative_to(root)), data_sha256=sha(path),
+    exports = export_comparisons(data, root)
+    manifest = dict(schema_version=2, data_path=str(path.relative_to(root)), data_sha256=sha(path),
                     studies=13, cases=780, groups_per_study=2, runs_per_group=30,
                     figure_types={sid: d['kind'] for sid, d in data['studies'].items()},
-                    source_hashes=data['source_hashes'], scope=data['scope'])
+                    source_hashes=data['source_hashes'], scope=data['scope'], exports=exports)
     (root/'registry/paper-agent-comparison-001.json').write_text(json.dumps(manifest, indent=2)+'\n')
     return data
+
+
+def export_comparisons(data, root):
+    """Make every reported source row available beside both saved agent groups."""
+    dest = root/'registry/publication_results'
+    dest.mkdir(parents=True, exist_ok=True)
+    exports = {}
+    for sid, d in data['studies'].items():
+        if d['kind'] == 'named':
+            continue
+        path = dest/f'{sid}-paper-vs-agents.tsv'
+        fields = ['gene', 'feature_id', 'original_feature_id', 'original_effect_as_printed',
+                  'published_effect_aligned_to_task', 'published_raw_p', 'published_adjusted_p', 'published_DEG_label']
+        for c in ['ordinary', 'specific']:
+            fields += [f'{c}_{k}' for k in ['median_effect', 'median_raw_p', 'median_adjusted_p',
+                       'available_effects', 'available_raw_p', 'available_adjusted_p', 'same_direction', 'task_DEG_calls']]
+        with path.open('w', newline='') as stream:
+            writer = csv.DictWriter(stream, fieldnames=fields, delimiter='\t', lineterminator='\n')
+            writer.writeheader()
+            for i, row in enumerate(d['rows']):
+                out = dict(gene=row['gene'], feature_id=row['feature_id'], original_feature_id=row['original_feature_id'],
+                    original_effect_as_printed=row['original_effect'], published_effect_aligned_to_task=row['lfc'],
+                    published_raw_p=row['p'], published_adjusted_p=row['q'], published_DEG_label=row['published_status'])
+                for c in ['ordinary', 'specific']:
+                    g = d['groups'][c]
+                    for target, source in [('median_effect', 'median_lfc'), ('median_raw_p', 'median_p'), ('median_adjusted_p', 'median_q'),
+                                           ('available_effects', 'n_lfc'), ('available_raw_p', 'n_p'), ('available_adjusted_p', 'n_q'),
+                                           ('same_direction', 'n_same_direction'), ('task_DEG_calls', 'n_common_de')]:
+                        out[f'{c}_{target}'] = g[source][i]
+                writer.writerow(out)
+        exports[sid] = dict(path=str(path.relative_to(root)), sha256=sha(path), rows=len(d['rows']),
+            effect_note=('original_effect_as_printed is the average patient ratio; published_effect_aligned_to_task is its log2. Neither is a fitted coefficient.' if d['kind']=='ratios'
+                         else 'Original coefficient and coefficient aligned to task direction are both preserved.'),
+            missing_values='Blank means not reported or not available; never filled from another statistic.',
+            agent_summary='Per-gene medians of available values in 30 actual runs per request; counts are out of 30.')
+    return exports

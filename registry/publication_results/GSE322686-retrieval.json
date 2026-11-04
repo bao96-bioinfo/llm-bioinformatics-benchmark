@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "study_id": "GSE322686",
+  "checked_at": "2026-11-04T22:14:04.091252+00:00",
+  "paper": {
+    "title": "Longitudinal Multiomic and Spatial Transcriptomic Profiling of Lupus Nephritis Progression in a Murine Model",
+    "doi": "10.1093/jimmun/vkag100",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13338671/",
+    "pmcid": "PMC13338671",
+    "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE322686"
+  },
+  "target_contrast": {
+    "numerator": "30weeks",
+    "denominator": "10weeks",
+    "samples": [
+      {
+        "sample_id": "GSM9556866",
+        "condition": "10weeks",
+        "biological_unit": "GSM9556866",
+        "original_title": "NZBW_Kidney_10w_rep1"
+      },
+      {
+        "sample_id": "GSM9556867",
+        "condition": "10weeks",
+        "biological_unit": "GSM9556867",
+        "original_title": "NZBW_Kidney_10w_rep2"
+      },
+      {
+        "sample_id": "GSM9556868",
+        "condition": "10weeks",
+        "biological_unit": "GSM9556868",
+        "original_title": "NZBW_Kidney_10w_rep3"
+      },
+      {
+        "sample_id": "GSM9556872",
+        "condition": "30weeks",
+        "biological_unit": "GSM9556872",
+        "original_title": "NZBW_Kidney_30w_rep1"
+      },
+      {
+        "sample_id": "GSM9556873",
+        "condition": "30weeks",
+        "biological_unit": "GSM9556873",
+        "original_title": "NZBW_Kidney_30w_rep2"
+      },
+      {
+        "sample_id": "GSM9556874",
+        "condition": "30weeks",
+        "biological_unit": "GSM9556874",
+        "original_title": "NZBW_Kidney_30w_rep3"
+      }
+    ],
+    "n_samples": 6,
+    "compatibility": "30-week versus 10-week female NZB/W F1 kidney, three terminally collected independent mice per group. GEO also includes three 20-week bulk samples and four spatial sections. The published workbook carries all nine bulk rlog columns and a 30-versus-10 result block. Whether all nine bulk samples were used in the DE fit is not explicitly documented; the workbook is consistent with it. Benchmark uses only the six endpoint samples. Age and disease progression are inseparable."
+  },
+  "status": "matched_numerical_table_verified",
+  "source_table": {
+    "status": "retrieved_parsed",
+    "local_path": "data/raw/GSE322686/GSE322686_DeSeq2_metadata.xlsx",
+    "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE322nnn/GSE322686/suppl/GSE322686_DeSeq2_metadata.xlsx",
+    "format": "xlsx",
+    "sheet_or_section": "Sheet1",
+    "id_column": "Genes (A, row2 header)",
+    "effect_column": "log2FoldChange (L)",
+    "p_column": "pvalue (O)",
+    "q_column": "padj (P)",
+    "direction": "positive means 30weeks relative to 10weeks",
+    "comparison_compatibility": "same_named_pairwise_contrast_different_or_partly_unknown_fitting_specification",
+    "mapping_notes": "Extract rows3:17344, columns A,L,O,P. No ID transformation: exact original gene symbols. B:J are rlog expression, not raw counts. Published table excludes HTSeq counters.",
+    "coverage": "complete_exported_result_table",
+    "rows": 17342,
+    "analysis_ready_path": "data/manuscript_audit/GSE322686/published_comparison.tsv",
+    "analysis_ready_columns": {
+      "id": "feature_id",
+      "effect": "log2_fold_change",
+      "p": "p_value",
+      "q": "adjusted_p_value"
+    },
+    "sha256": "e5eae42d1145a53924943fcecde10291dfe042707edcbae34af14f5c064e8427",
+    "analysis_ready_sha256": "42d2ccc2db4cc059795160ec00fb47a1f3d05095be2135dbc75dd7f538cc8f55",
+    "selection": "posthoc_exhaustive_available_published_table",
+    "extraction_script": "data/manuscript_audit/GSE322686/extract_published_table.py"
+  },
+  "source_value_verification": {
+    "study_id": "GSE322686",
+    "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE322nnn/GSE322686/suppl/GSE322686_DeSeq2_metadata.xlsx",
+    "original_path": "data/raw/GSE322686/GSE322686_DeSeq2_metadata.xlsx",
+    "original_sha256": "e5eae42d1145a53924943fcecde10291dfe042707edcbae34af14f5c064e8427",
+    "extraction_path": "data/manuscript_audit/GSE322686/published_comparison.tsv",
+    "extraction_sha256": "42d2ccc2db4cc059795160ec00fb47a1f3d05095be2135dbc75dd7f538cc8f55",
+    "rows": 17342,
+    "verified_fields": [
+      "log2_fold_change",
+      "p_value",
+      "adjusted_p_value"
+    ],
+    "available": {
+      "log2_fold_change": 17342,
+      "p_value": 17340,
+      "adjusted_p_value": 17340
+    },
+    "effect_multiplier": 1,
+    "original_columns": {
+      "effect_column": "log2FoldChange (L)",
+      "p_column": "pvalue (O)",
+      "q_column": "padj (P)"
+    },
+    "numerical_mismatches": 0,
+    "sheet_or_section": "Sheet1"
+  },
+  "download_attempts": [
+    {
+      "study_id": "GSE322686",
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE322nnn/GSE322686/suppl/GSE322686_DeSeq2_metadata.xlsx",
+      "existing_file": "data/raw/GSE322686/GSE322686_DeSeq2_metadata.xlsx",
+      "existing_sha256": "e5eae42d1145a53924943fcecde10291dfe042707edcbae34af14f5c064e8427",
+      "http_status": 200,
+      "final_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE322nnn/GSE322686/suppl/GSE322686_DeSeq2_metadata.xlsx",
+      "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "bytes": 3889103,
+      "sha256": "e5eae42d1145a53924943fcecde10291dfe042707edcbae34af14f5c064e8427",
+      "download_path": "data/publication_results/GSE322686/incoming/GSE322686_DeSeq2_metadata.xlsx",
+      "same_bytes_as_existing": true,
+      "valid_file_signature": true
+    }
+  ],
+  "local_original": "data/publication_results/GSE322686/incoming/GSE322686_DeSeq2_metadata.xlsx",
+  "original_origin": "Preserved original download; fresh download attempt recorded separately.",
+  "raw_p_available": true,
+  "known_matched_table_download_blocked": false,
+  "required_user_download_files": [],
+  "authors_contacted": false,
+  "new_fits": false,
+  "new_model_calls": false
+}

@@ -1,0 +1,499 @@
+{
+  "schema_version": 1,
+  "study_id": "GSE184233",
+  "investigated_at_utc": "2026-11-04T22:15:17.628750+00:00",
+  "paper": {
+    "title": "Consequences of collagen induced inflammatory arthritis on circadian regulation of the gut microbiome",
+    "doi": "10.1096/fj.202201728R",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10107696/",
+    "pmcid": "PMC10107696",
+    "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE184233"
+  },
+  "target_contrast": {
+    "numerator": "collagen-induced arthritis (CIA)",
+    "denominator": "naive",
+    "tissue": "mouse colon",
+    "assay": "bulk RNA-seq",
+    "n_per_group": 30,
+    "time_points": [
+      "ZT0",
+      "ZT4",
+      "ZT8",
+      "ZT12",
+      "ZT16",
+      "ZT20"
+    ],
+    "replicates_per_group_per_time": 5
+  },
+  "scope": "Fresh original-author result retrieval only; no model fits or reconstructed results produced. Frozen evidence only read.",
+  "prior_records_read": [
+    "registry/published-reanalysis-notebook-001.json",
+    "registry/manuscript_reanalysis/GSE184233.json",
+    "registry/manuscript_audit/GSE184233.json",
+    "data/manuscript_audit/GSE184233/paper_supplement_links.json",
+    "data/manuscript_audit/GSE184233/Table_S1.txt",
+    "data/manuscript_audit/GSE184233/github_accession_search_complete.json"
+  ],
+  "downloads": [
+    {
+      "url": "https://faseb.onlinelibrary.wiley.com/doi/10.1096/fj.202201728R",
+      "intended_path": "data/publication_results/GSE184233/incoming/publisher.html",
+      "retrieved_at_utc": "2026-11-04T22:10:54.369160+00:00",
+      "status": "http_error",
+      "http_status": 403,
+      "error": "HTTP Error 403: Forbidden",
+      "content_type": "text/html; charset=UTF-8",
+      "failure_response_path": "data/publication_results/GSE184233/incoming/publisher.html.http-error.html",
+      "bytes": 5547,
+      "sha256": "91e26e186b68bd6d17813b851a2bb149722a7b6c4e5a3f6edc3a2c690945f223"
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10107696/",
+      "intended_path": "data/publication_results/GSE184233/incoming/pmc.html",
+      "retrieved_at_utc": "2026-11-04T22:10:54.369484+00:00",
+      "http_status": 200,
+      "final_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10107696/",
+      "content_type": "text/html; charset=utf-8",
+      "status": "downloaded",
+      "path": "data/publication_results/GSE184233/incoming/pmc.html",
+      "bytes": 244574,
+      "sha256": "6d154794b8012327c7fa1053253f48d062dd6ae48346e02825376f42d6bb1b26",
+      "magic_hex": "0a3c21444f43545950452068746d6c3e"
+    },
+    {
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10107696/fullTextXML",
+      "intended_path": "data/publication_results/GSE184233/incoming/paper.xml",
+      "retrieved_at_utc": "2026-11-04T22:10:54.369562+00:00",
+      "http_status": 200,
+      "final_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10107696/fullTextXML",
+      "content_type": "application/xml",
+      "status": "downloaded",
+      "path": "data/publication_results/GSE184233/incoming/paper.xml",
+      "bytes": 145673,
+      "sha256": "ff5d5b178aa200f15a4e988db33c3008a087fb89dc44078eeab4dcf1fb29457e",
+      "magic_hex": "3c3f786d6c2076657273696f6e3d2231"
+    },
+    {
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10107696/supplementaryFiles",
+      "intended_path": "data/publication_results/GSE184233/incoming/supplementary-files.zip",
+      "retrieved_at_utc": "2026-11-04T22:10:54.369631+00:00",
+      "http_status": 200,
+      "final_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10107696/supplementaryFiles",
+      "content_type": "application/zip",
+      "status": "downloaded",
+      "path": "data/publication_results/GSE184233/incoming/supplementary-files.zip",
+      "bytes": 18694852,
+      "sha256": "e8292d8117299475127e44d3337861552966f675108062f1eb0066b4b21cad49",
+      "magic_hex": "504b03041400080808005bb1645d0000"
+    },
+    {
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE184233&targ=self&form=text&view=full",
+      "intended_path": "data/publication_results/GSE184233/incoming/geo_series.txt",
+      "retrieved_at_utc": "2026-11-04T22:10:54.369683+00:00",
+      "http_status": 200,
+      "final_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE184233&targ=self&form=text&view=full",
+      "content_type": "geo/text",
+      "status": "downloaded",
+      "path": "data/publication_results/GSE184233/incoming/geo_series.txt",
+      "bytes": 4074,
+      "sha256": "784bcae62e0159e386dc60653a30738ac44c63eb1912875ce72738ef9245e4d6",
+      "magic_hex": "5e534552494553203d20475345313834"
+    },
+    {
+      "url": "https://faseb.onlinelibrary.wiley.com/doi/full/10.1096/fj.202201728R",
+      "intended_path": "data/publication_results/GSE184233/incoming/publisher-full.html",
+      "retrieved_at_utc": "2026-11-04T22:12:50.803383+00:00",
+      "status": "http_error",
+      "http_status": 403,
+      "error": "HTTP Error 403: Forbidden",
+      "content_type": "text/html; charset=UTF-8",
+      "failure_response_path": "data/publication_results/GSE184233/incoming/publisher-full.html.http-error.html",
+      "bytes": 5562,
+      "sha256": "e9f00f55d7e27542b3fe27664443ca8dd2b76e102f57af0e81310ec8b001807a"
+    },
+    {
+      "url": "https://personalpages.manchester.ac.uk/staff/robert.maidstone/Code.html",
+      "intended_path": "data/publication_results/GSE184233/incoming/author-code.html",
+      "retrieved_at_utc": "2026-11-04T22:12:50.803721+00:00",
+      "status": "failed",
+      "error": "URLError(TimeoutError('_ssl.c:1063: The handshake operation timed out'))"
+    },
+    {
+      "url": "https://personalpages.manchester.ac.uk/staff/robert.maidstone/Publications.html",
+      "intended_path": "data/publication_results/GSE184233/incoming/author-publications.html",
+      "retrieved_at_utc": "2026-11-04T22:12:50.803819+00:00",
+      "status": "failed",
+      "error": "URLError(TimeoutError('_ssl.c:1063: The handshake operation timed out'))"
+    }
+  ],
+  "verified_supplement_hrefs": [
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/instance/10107696/bin/FSB2-37-e22704-s001.docx",
+      "verified_in": "data/publication_results/GSE184233/incoming/pmc.html",
+      "retrieval_status": "retrieved_via_original_Europe_PMC_deposit_archive"
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/instance/10107696/bin/FSB2-37-e22704-s002.pdf",
+      "verified_in": "data/publication_results/GSE184233/incoming/pmc.html",
+      "retrieval_status": "retrieved_via_original_Europe_PMC_deposit_archive"
+    },
+    {
+      "url": "https://faseb.onlinelibrary.wiley.com/action/downloadSupplement?doi=10.1096%2Ffj.202201728R&file=fsb222704-sup-0001-Tables.docx",
+      "verified_in": "https://faseb.onlinelibrary.wiley.com/doi/full/10.1096/fj.202201728R Supporting Information hyperlinks (web tool)",
+      "intended_filename": "fsb222704-sup-0001-Tables.docx",
+      "expected_content": "Supplemental Tables S1-S4: software, antibodies, metabolite rhythmicity",
+      "retrieval_status": "publisher_download_403_but_PMC_counterpart_retrieved_and_inspected",
+      "failure": "web click returned HTTP 403 Forbidden",
+      "evidence": "data/publication_results/GSE184233/publisher_supplement_link_checks.json",
+      "counterpart_local_path": "data/publication_results/GSE184233/incoming/FSB2-37-e22704-s001.docx",
+      "expected_rna_deg_table": false
+    },
+    {
+      "url": "https://faseb.onlinelibrary.wiley.com/action/downloadSupplement?doi=10.1096%2Ffj.202201728R&file=fsb222704-sup-0002-Figures.pdf",
+      "verified_in": "https://faseb.onlinelibrary.wiley.com/doi/full/10.1096/fj.202201728R Supporting Information hyperlinks (web tool)",
+      "intended_filename": "fsb222704-sup-0002-Figures.pdf",
+      "expected_content": "Supplemental Figures S1-S8 and microbiota species legends",
+      "retrieval_status": "publisher_download_403_but_PMC_counterpart_retrieved_and_inspected",
+      "failure": "web click returned HTTP 403 Forbidden",
+      "evidence": "data/publication_results/GSE184233/publisher_supplement_link_checks.json",
+      "counterpart_local_path": "data/publication_results/GSE184233/incoming/FSB2-37-e22704-s002.pdf",
+      "expected_rna_deg_table": false
+    }
+  ],
+  "files": [
+    {
+      "path": "data/publication_results/GSE184233/incoming/FSB2-37-e22704-s001.docx",
+      "bytes": 24476,
+      "sha256": "38c75558b84ae1c91d1738e652c45df78ce2735010e966eedde8c2684051c40c",
+      "magic_hex": "504b030414000600080000002100dfa4",
+      "original_supplement": true,
+      "extracted_from": "data/publication_results/GSE184233/incoming/supplementary-files.zip",
+      "identical_to_prior_download": true
+    },
+    {
+      "path": "data/publication_results/GSE184233/incoming/FSB2-37-e22704-s002.pdf",
+      "bytes": 18075631,
+      "sha256": "f7f3c0c952b975fe53ccf5553ec5051ad1f794b84b4aa010c112ee5d0cee129a",
+      "magic_hex": "255044462d312e330a25c4e5f2e5eba7",
+      "original_supplement": true,
+      "extracted_from": "data/publication_results/GSE184233/incoming/supplementary-files.zip",
+      "identical_to_prior_download": true
+    },
+    {
+      "path": "data/publication_results/GSE184233/incoming/geo_series.txt",
+      "bytes": 4074,
+      "sha256": "784bcae62e0159e386dc60653a30738ac44c63eb1912875ce72738ef9245e4d6",
+      "magic_hex": "5e534552494553203d20475345313834",
+      "original_supplement": false
+    },
+    {
+      "path": "data/publication_results/GSE184233/incoming/paper.xml",
+      "bytes": 145673,
+      "sha256": "ff5d5b178aa200f15a4e988db33c3008a087fb89dc44078eeab4dcf1fb29457e",
+      "magic_hex": "3c3f786d6c2076657273696f6e3d2231",
+      "original_supplement": false
+    },
+    {
+      "path": "data/publication_results/GSE184233/incoming/pmc.html",
+      "bytes": 244574,
+      "sha256": "6d154794b8012327c7fa1053253f48d062dd6ae48346e02825376f42d6bb1b26",
+      "magic_hex": "0a3c21444f43545950452068746d6c3e",
+      "original_supplement": false
+    },
+    {
+      "path": "data/publication_results/GSE184233/incoming/publisher-full.html.http-error.html",
+      "bytes": 5562,
+      "sha256": "e9f00f55d7e27542b3fe27664443ca8dd2b76e102f57af0e81310ec8b001807a",
+      "magic_hex": "3c21444f43545950452068746d6c3e3c",
+      "original_supplement": false
+    },
+    {
+      "path": "data/publication_results/GSE184233/incoming/publisher.html.http-error.html",
+      "bytes": 5547,
+      "sha256": "91e26e186b68bd6d17813b851a2bb149722a7b6c4e5a3f6edc3a2c690945f223",
+      "magic_hex": "3c21444f43545950452068746d6c3e3c",
+      "original_supplement": false
+    },
+    {
+      "path": "data/publication_results/GSE184233/incoming/supplementary-files.zip",
+      "bytes": 18694852,
+      "sha256": "e8292d8117299475127e44d3337861552966f675108062f1eb0066b4b21cad49",
+      "magic_hex": "504b03041400080808005bb1645d0000",
+      "original_supplement": false
+    }
+  ],
+  "table_inspection": {
+    "path": "data/publication_results/GSE184233/incoming/FSB2-37-e22704-s001.docx",
+    "all_document_tables_inspected": true,
+    "number_of_tables": 4,
+    "embedded_workbooks": false,
+    "inspection_details": "data/publication_results/GSE184233/docx_inventory.json",
+    "tables": [
+      {
+        "name": "Supplementary Table 1",
+        "columns": [
+          "Method",
+          "Package name",
+          "Ref",
+          "URL"
+        ],
+        "content": "R package references, including compareRhythms; 17 packages plus one URL continuation row",
+        "rna_deg_eligible": false
+      },
+      {
+        "name": "Supplementary Table 2",
+        "columns": [
+          "Antibody",
+          "Clone",
+          "Fluorophore",
+          "Supplier"
+        ],
+        "content": "11 flow-cytometry antibody reagents",
+        "rna_deg_eligible": false
+      },
+      {
+        "name": "Supplementary Table 3",
+        "columns": [
+          "SCFA",
+          "Naive Adj P",
+          "Naive Lag",
+          "CIA Adj P",
+          "CIA Lag"
+        ],
+        "content": "8 caecal short-chain-fatty-acid rhythmicity results (JTK_Cycle)",
+        "rna_deg_eligible": false
+      },
+      {
+        "name": "Supplementary Table 4",
+        "columns": [
+          "Tryptophan metabolite / Bile acids",
+          "Naive Adj P",
+          "Naive Lag",
+          "CIA Adj P",
+          "CIA Lag"
+        ],
+        "content": "25 serum microbial metabolite rhythmicity results (JTK_Cycle)",
+        "rna_deg_eligible": false
+      }
+    ]
+  },
+  "pdf_inspection": {
+    "path": "data/publication_results/GSE184233/incoming/FSB2-37-e22704-s002.pdf",
+    "pages": 12,
+    "all_pages_text_extracted": true,
+    "all_pages_visually_checked": true,
+    "inspection_details": "data/publication_results/GSE184233/pdf_inventory.json",
+    "render_contact_sheet": "data/publication_results/GSE184233/rendered/contact.png",
+    "content": "Supplementary Figures S1-S8: KEGG enrichment bar plot, permeability, xCell enrichment, flow cytometry, histology, microbiome abundance/diversity/heatmap, four pages of microbial species legends. No gene-level RNA DE table.",
+    "p_q_interpretation": "Figure S1 adjusted p is pathway enrichment; not per-gene DE. Main figures show selected gene expression and a volcano plot, not exact RNA effect/raw p/q records."
+  },
+  "geo_count_inspection": {
+    "path": "data/raw/GSE184233/GSE184233_Colon_fc.txt.gz",
+    "retrieval_mode": "existing_original_file_reinspected_read_only_after_fresh_GEO_inventory_check",
+    "sha256": "e38e0e72c9cbd06ae819e0dc49ac43b7d7b7db0fef45c6839bf9ba026bcb59ad",
+    "row_count": 27179,
+    "sample_columns": 60,
+    "column_names": [
+      "JG1_S1_R1_001Aligned.out.bam",
+      "JG2_S2_R1_001Aligned.out.bam",
+      "JG3_S3_R1_001Aligned.out.bam",
+      "JG4_S4_R1_001Aligned.out.bam",
+      "JG5_S5_R1_001Aligned.out.bam",
+      "JG6_S6_R1_001Aligned.out.bam",
+      "JG7_S7_R1_001Aligned.out.bam",
+      "JG8_S8_R1_001Aligned.out.bam",
+      "JG9_S9_R1_001Aligned.out.bam",
+      "JG10_S10_R1_001Aligned.out.bam",
+      "JG11_S11_R1_001Aligned.out.bam",
+      "JG12_S12_R1_001Aligned.out.bam",
+      "JG13_S13_R1_001Aligned.out.bam",
+      "JG14_S14_R1_001Aligned.out.bam",
+      "JG15_S15_R1_001Aligned.out.bam",
+      "JG16_S16_R1_001Aligned.out.bam",
+      "JG17_S17_R1_001Aligned.out.bam",
+      "JG18_S18_R1_001Aligned.out.bam",
+      "JG19_S19_R1_001Aligned.out.bam",
+      "JG20_S20_R1_001Aligned.out.bam",
+      "JG21_S21_R1_001Aligned.out.bam",
+      "JG22_S22_R1_001Aligned.out.bam",
+      "JG23_S23_R1_001Aligned.out.bam",
+      "JG24_S24_R1_001Aligned.out.bam",
+      "JG25_S25_R1_001Aligned.out.bam",
+      "JG26_S26_R1_001Aligned.out.bam",
+      "JG27_S27_R1_001Aligned.out.bam",
+      "JG28_S28_R1_001Aligned.out.bam",
+      "JG29_S29_R1_001Aligned.out.bam",
+      "JG30_S30_R1_001Aligned.out.bam",
+      "JG31_S31_R1_001Aligned.out.bam",
+      "JG32_S32_R1_001Aligned.out.bam",
+      "JG33_S33_R1_001Aligned.out.bam",
+      "JG34_S34_R1_001Aligned.out.bam",
+      "JG35_S35_R1_001Aligned.out.bam",
+      "JG36_S36_R1_001Aligned.out.bam",
+      "JG37_S37_R1_001Aligned.out.bam",
+      "JG38_S38_R1_001Aligned.out.bam",
+      "JG39_S39_R1_001Aligned.out.bam",
+      "JG40_S40_R1_001Aligned.out.bam",
+      "JG41_S41_R1_001Aligned.out.bam",
+      "JG42_S42_R1_001Aligned.out.bam",
+      "JG43_S43_R1_001Aligned.out.bam",
+      "JG44_S44_R1_001Aligned.out.bam",
+      "JG45_S45_R1_001Aligned.out.bam",
+      "JG46_S46_R1_001Aligned.out.bam",
+      "JG47_S47_R1_001Aligned.out.bam",
+      "JG48_S48_R1_001Aligned.out.bam",
+      "JG49_S49_R1_001Aligned.out.bam",
+      "JG50_S50_R1_001Aligned.out.bam",
+      "JG51_S51_R1_001Aligned.out.bam",
+      "JG52_S52_R1_001Aligned.out.bam",
+      "JG53_S53_R1_001Aligned.out.bam",
+      "JG54_S54_R1_001Aligned.out.bam",
+      "JG55_S55_R1_001Aligned.out.bam",
+      "JG56_S56_R1_001Aligned.out.bam",
+      "JG57_S57_R1_001Aligned.out.bam",
+      "JG58_S58_R1_001Aligned.out.bam",
+      "JG59_S59_R1_001Aligned.out.bam",
+      "JG60_S60_R1_001Aligned.out.bam"
+    ],
+    "source_href": "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE184nnn/GSE184233/suppl/GSE184233_Colon_fc.txt.gz",
+    "source_href_verified_in": "data/publication_results/GSE184233/incoming/geo_series.txt",
+    "classification": "raw_gene_counts",
+    "gene_effects_available": false,
+    "raw_p_values_available": false,
+    "adjusted_p_values_available": false,
+    "note": "fc filename is not evidence of fold-change results. Header has 60 BAM sample columns; cells are integer gene counts."
+  },
+  "sources_checked": [
+    {
+      "url": "https://faseb.onlinelibrary.wiley.com/doi/10.1096/fj.202201728R",
+      "status": "direct_http_403",
+      "finding": "Article page direct retrieval denied; full text and supporting information accessible through web tool and PMC.",
+      "checked_at_utc": "2026-11-04T22:15:17.628750+00:00"
+    },
+    {
+      "url": "https://faseb.onlinelibrary.wiley.com/doi/full/10.1096/fj.202201728R",
+      "status": "web_tool_retrieved_and_inspected_direct_http_403",
+      "finding": "Verified two actual publisher supplement links: Tables.docx and Figures.pdf. No extra RNA DEG or code file listed.",
+      "checked_at_utc": "2026-11-04T22:15:17.628750+00:00"
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10107696/",
+      "status": "retrieved_and_inspected",
+      "finding": "Two matching original-deposited supplements; article data availability points to GSE184233.",
+      "checked_at_utc": "2026-11-04T22:15:17.628750+00:00"
+    },
+    {
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10107696/supplementaryFiles",
+      "status": "retrieved_and_inspected",
+      "finding": "Fresh archive yields original DOCX and PDF; bytes match prior original files.",
+      "checked_at_utc": "2026-11-04T22:15:17.628750+00:00"
+    },
+    {
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE184233",
+      "status": "series_metadata_retrieved_and_inspected",
+      "finding": "Single supplementary file GSE184233_Colon_fc.txt.gz; reinspection confirms raw counts, not fold changes or significance.",
+      "checked_at_utc": "2026-11-04T22:15:17.628750+00:00"
+    },
+    {
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM5582185",
+      "status": "web_primary_sample_record_inspected",
+      "finding": "Sample explicitly describes matrix with raw gene counts for every gene/sample.",
+      "checked_at_utc": "2026-11-04T22:15:17.628750+00:00"
+    },
+    {
+      "url": "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA763625",
+      "status": "web_primary_record_inspected",
+      "finding": "60 RNA samples, GEO/SRA/PMC links; no additional result-table deposit.",
+      "checked_at_utc": "2026-11-04T22:15:17.628750+00:00"
+    },
+    {
+      "url": "https://personalpages.manchester.ac.uk/staff/robert.maidstone/Publications.html",
+      "status": "web_primary_author_page_inspected_direct_download_timeout",
+      "finding": "Lists this publication with DOI link; no original table link found in the publication entry.",
+      "checked_at_utc": "2026-11-04T22:15:17.628750+00:00"
+    },
+    {
+      "url": "https://personalpages.manchester.ac.uk/staff/robert.maidstone/Code.html",
+      "status": "verified_link_but_content_fetch_timeout",
+      "finding": "Could not fully inspect author code index. It is not a verified DEG file URL and does not establish an expected downloadable DEG table.",
+      "checked_at_utc": "2026-11-04T22:15:17.628750+00:00"
+    },
+    {
+      "url": "https://github.com/bharathananth/compareRhythms",
+      "status": "linked_package_repository_inspected",
+      "finding": "Supplement Table S1 links a general software package. README and root inventory checked; scoped GSE184233 code search returned no hits. Not an original study-result archive.",
+      "evidence": [
+        "data/publication_results/GSE184233/code_search_0.json",
+        "data/publication_results/GSE184233/code_search_1.json",
+        "data/publication_results/GSE184233/compareRhythms_readme.json"
+      ],
+      "checked_at_utc": "2026-11-04T22:15:17.628750+00:00"
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12355569/",
+      "status": "related_same_lab_paper_checked_as_repository_lead",
+      "finding": "2025 colitis study explicitly reports no original code and deposits different ArrayExpress datasets. No GSE184233 table/code link; excluded as another study.",
+      "checked_at_utc": "2026-11-04T22:15:17.628750+00:00"
+    }
+  ],
+  "searches": [
+    {
+      "provider": "GitHub connector code search",
+      "query": "GSE184233",
+      "topn": 40,
+      "status": "completed",
+      "evidence": "data/publication_results/GSE184233/search_0.json",
+      "finding": "33 returned files from benchmark, luziyi123448-gif/geo-rnaseq-review and aliparslan/pep_evaluator; none identified as original-author study code.",
+      "checked_at_utc": "2026-11-04T22:15:17.628750+00:00",
+      "returned_count": 33
+    },
+    {
+      "provider": "GitHub connector repository search",
+      "query": "collagen arthritis circadian",
+      "status": "completed",
+      "evidence": "data/publication_results/GSE184233/search_1.json",
+      "finding": "No repositories returned.",
+      "checked_at_utc": "2026-11-04T22:15:17.628750+00:00"
+    },
+    {
+      "provider": "web",
+      "queries": [
+        "\"fj.202201728R\" supplementary data",
+        "\"GSE184233\" github",
+        "\"Consequences of collagen induced inflammatory arthritis\" data code",
+        "\"fj.202201728R\" \"data\" \"manchester\"",
+        "\"GSE184233\" \"DEG\"",
+        "\"Simpkins\" \"Gibbs\" \"github\"",
+        "\"Devin Amanda Simpkins\" github",
+        "\"Robert Maidstone\" github circadian",
+        "\"GSE184233\" figshare OR zenodo OR osf",
+        "\"fj.202201728R\" \"github.com\""
+      ],
+      "status": "completed",
+      "finding": "No original-author RNA DEG table or study-specific code archive identified. Bounded search, not universal absence.",
+      "checked_at_utc": "2026-11-04T22:15:17.628750+00:00"
+    }
+  ],
+  "original_rna_statistics": {
+    "gene_effects_available": false,
+    "raw_p_values_available": false,
+    "adjusted_p_values_available": false,
+    "full_table_available": false,
+    "matched_contrast_table_available": false,
+    "note": "Metabolite rhythmicity adjusted p and KEGG enrichment adjusted p are different endpoints. Original narrative/figures give selected directional claims, not numerical RNA DE records."
+  },
+  "final_status": "original_rna_deg_table_not_located_in_checked_sources",
+  "blocked_expected_deg_download": false,
+  "outstanding_user_download_request": null,
+  "reason_no_user_download_request": "Publisher downloads returned 403, but the actual two supplementary artifacts were recovered intact from the original PMC deposit and inspected. Their contents do not include RNA DEG statistics. No verified expected RNA DEG file URL is available to ask the user to download. The inaccessible author code index is only an unresolved search lead.",
+  "remaining_input": "Original edgeR CIA-versus-naive gene result table (gene identifier, effect, raw p, adjusted p); no public direct file URL verified.",
+  "authors_contacted": false,
+  "models_or_fits_run": false,
+  "verification": {
+    "verified_at_utc": "2026-11-04T22:15:40.918398+00:00",
+    "all_incoming_file_hashes_match": true,
+    "original_file_magic_validated": true,
+    "pdf_pages_inspected": 12,
+    "expected_result_status_consistent": true
+  }
+}

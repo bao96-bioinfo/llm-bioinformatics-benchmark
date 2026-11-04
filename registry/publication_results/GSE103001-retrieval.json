@@ -1,0 +1,459 @@
+{
+  "schema_version": 1,
+  "study_id": "GSE103001",
+  "retrieval_date_utc": "2026-11-04T22:15:08.191470+00:00",
+  "objective": "Retrieve original author-produced gene-level differential-expression effects, raw p values and adjusted p values. No fits or reconstructions were run.",
+  "status": "no_gene_level_DEG_statistics_in_verified_deposits",
+  "original_full_DEG_table_retrieved": false,
+  "original_DEG_code_retrieved": false,
+  "conclusion": "No additional original fitted DEG table was located. Both publisher supplements were fully inventoried and inspected. The workbook has descriptive MeanFC and DE status, while its p-value columns are correlation statistics. The supplemental DiffExp list has identifiers and copy-number categories only.",
+  "scope_caveat": "This is a scoped public-source finding, not proof that an unpublished or unindexed author output does not exist.",
+  "publication": {
+    "doi": "10.1038/s41598-017-17811-2",
+    "pmcid": "PMC5727077",
+    "title": "Transcriptome-wide analysis of natural antisense transcripts shows their potential role in breast cancer",
+    "url": "https://www.nature.com/articles/s41598-017-17811-2"
+  },
+  "contrast": {
+    "numerator": "tumor",
+    "denominator": "adjacent non-malignant",
+    "design": "22 paired patients; 44 libraries"
+  },
+  "original_fields_and_coverage": {
+    "n_sheets": 1,
+    "sheet": "PC_NAT pairs",
+    "n_data_rows": 9632,
+    "n_columns": 148,
+    "header_row_one_based": 71,
+    "unique_genes": 15373,
+    "numeric_mean_fc_genes": 13619,
+    "nonblank_de_status_genes": 15040,
+    "de_status_counts": {
+      "noDiffExp": 11621,
+      "diffExp": 3419,
+      "": 333
+    },
+    "all_headers": [
+      "PC-Ensembl",
+      "PC-Name",
+      "PC-Chr",
+      "PC-Start",
+      "PC-Stop",
+      "PC-diffExp_status",
+      "PC-biotype",
+      "PC-MeanFC",
+      "PC-N12-02",
+      "PC-N12-03",
+      "PC-N13-02",
+      "PC-N13-03",
+      "PC-N13-05",
+      "PC-N13-07",
+      "PC-N13-10",
+      "PC-N13-11",
+      "PC-N13-13",
+      "PC-N13-17",
+      "PC-N14-25",
+      "PC-N14-31",
+      "PC-N14-33",
+      "PC-N14-34",
+      "PC-N14-35",
+      "PC-N14-36",
+      "PC-N14-38",
+      "PC-N14-41",
+      "PC-N15-01",
+      "PC-N15-02",
+      "PC-N15-03",
+      "PC-N15-04",
+      "Sum-PC-N",
+      "PC-T12-02",
+      "PC-T12-03",
+      "PC-T13-02",
+      "PC-T13-03",
+      "PC-T13-05",
+      "PC-T13-07",
+      "PC-T13-10",
+      "PC-T13-11",
+      "PC-T13-13",
+      "PC-T13-17",
+      "PC-T14-25",
+      "PC-T14-31",
+      "PC-T14-33",
+      "PC-T14-34",
+      "PC-T14-35",
+      "PC-T14-36",
+      "PC-T14-38",
+      "PC-T14-41",
+      "PC-T15-01",
+      "PC-T15-02",
+      "PC-T15-03",
+      "PC-T15-04",
+      "Sum-PC-T",
+      "NAT-Ensembl",
+      "NAT-Name",
+      "NAT-Biotype",
+      "NAT-Chr",
+      "NAT-Sart",
+      "NAT-Stop",
+      "NAT-diffExp_status",
+      "NAT-MeanFC",
+      "NAT-N12-02",
+      "NAT-N12-03",
+      "NAT-N13-02",
+      "NAT-N13-03",
+      "NAT-N13-05",
+      "NAT-N13-07",
+      "NAT-N13-10",
+      "NAT-N13-11",
+      "NAT-N13-13",
+      "NAT-N13-17",
+      "NAT-N14-25",
+      "NAT-N14-31",
+      "NAT-N14-33",
+      "NAT-N14-34",
+      "NAT-N14-35",
+      "NAT-N14-36",
+      "NAT-N14-38",
+      "NAT-N14-41",
+      "NAT-N15-01",
+      "NAT-N15-02",
+      "NAT-N15-03",
+      "NAT-N15-04",
+      "Sum NAT-N",
+      "NAT-T12-02",
+      "NAT-T12-03",
+      "NAT-T13-02",
+      "NAT-T13-03",
+      "NAT-T13-05",
+      "NAT-T13-07",
+      "NAT-T13-10",
+      "NAT-T13-11",
+      "NAT-T13-13",
+      "NAT-T13-17",
+      "NAT-T14-25",
+      "NAT-T14-31",
+      "NAT-T14-33",
+      "NAT-T14-34",
+      "NAT-T14-35",
+      "NAT-T14-36",
+      "NAT-T14-38",
+      "NAT-T14-41",
+      "NAT-T15-01",
+      "NAT-T15-02",
+      "NAT-T15-03",
+      "NAT-T15-04",
+      "Sum NAT-T",
+      "Ratio__PC/NAT Norm",
+      "Ratio PC/NAT Tum",
+      "Varatio PC/NAT",
+      "PC N exp > 7 patients",
+      "PC T exp > 7 patients",
+      "NAT N exp > 7 patients",
+      "NAT T exp > 7 patients",
+      "Sum Cond",
+      "Paire_ID",
+      "SpearCor_PC/NAT_norm",
+      "pVal_SpearCor_PC/NAT_norm",
+      "SpearCor_PC/NAT_tum",
+      "pVal_SpearCor_PC/NAT_tum",
+      "zScore_DiffCor_PC/NAT",
+      "pVal_DiffCor_PC/NAT",
+      "Classes_DiffCor",
+      "Mean PC-N",
+      "Mean PC-T",
+      "Mean NAT-N",
+      "Mean NAT-T",
+      "Median PC-N",
+      "Median PC-T",
+      "Median NAT-N",
+      "Median NAT-T",
+      "SD PC-N",
+      "SD PC-T",
+      "SD NAT-N",
+      "SD NAT-T",
+      "95% CI PC-N",
+      "95% CI PC-T",
+      "95% CI NAT-N",
+      "95% CI NAT-T",
+      "CV PC-N",
+      "CV PC-T",
+      "CV NAT-N",
+      "CV NAT-T",
+      "DiffCorr_List_PC/NAT",
+      "DiffExpNAT_List",
+      "varRatio_Left_List",
+      "varRatio_Right_List"
+    ],
+    "has_gene_level_raw_p": false,
+    "has_gene_level_adjusted_p": false,
+    "has_fitted_log2_fold_change": false,
+    "descriptive_effect_fields": [
+      "PC-MeanFC",
+      "NAT-MeanFC"
+    ],
+    "correlation_p_fields": [
+      "pVal_SpearCor_PC/NAT_norm",
+      "pVal_SpearCor_PC/NAT_tum",
+      "pVal_DiffCor_PC/NAT"
+    ],
+    "pdf_gene_lists": {
+      "S6_DiffCor": {
+        "pages": [
+          8,
+          15
+        ],
+        "rows": 441,
+        "unique_ids": 441,
+        "fields": [
+          "Ensembl",
+          "Gene",
+          "Nb patients AMP",
+          "Nb patients DEL",
+          "Nb patients NEUTRAL",
+          "Majority"
+        ],
+        "DE_statistics": false
+      },
+      "S7_VarRatioRight": {
+        "pages": [
+          16,
+          25
+        ],
+        "rows": 540,
+        "unique_ids": 540,
+        "fields": [
+          "Ensembl",
+          "Gene",
+          "Nb patients AMP",
+          "Nb patients DEL",
+          "Nb patients NEUTRAL",
+          "Majority"
+        ],
+        "DE_statistics": false
+      },
+      "S8_VarRatioLeft": {
+        "pages": [
+          26,
+          37
+        ],
+        "rows": 610,
+        "unique_ids": 610,
+        "fields": [
+          "Ensembl",
+          "Gene",
+          "Nb patients AMP",
+          "Nb patients DEL",
+          "Nb patients NEUTRAL",
+          "Majority"
+        ],
+        "DE_statistics": false
+      },
+      "S9_DiffExpNAT": {
+        "pages": [
+          38,
+          52
+        ],
+        "rows": 738,
+        "unique_ids": 738,
+        "fields": [
+          "Ensembl",
+          "Gene",
+          "Nb patients AMP",
+          "Nb patients DEL",
+          "Nb patients NEUTRAL",
+          "Majority"
+        ],
+        "DE_statistics": false
+      }
+    }
+  },
+  "table_assessment": [
+    {
+      "file": "41598_2017_17811_MOESM2_ESM.xls",
+      "sheet": "PC_NAT pairs",
+      "header_row": 71,
+      "row_count": 9632,
+      "column_count": 148,
+      "hidden_sheets": 0,
+      "unique_genes": 15373,
+      "effect": [
+        "PC-MeanFC",
+        "NAT-MeanFC"
+      ],
+      "effect_meaning": "Arithmetic mean of within-patient normalized tumor/normal expression ratios; not fitted DESeq2 log2FoldChange. Interpretation was established in the prior source audit and no new ratios or fits were calculated.",
+      "raw_DE_p": null,
+      "adjusted_DE_p": null,
+      "categorical_significance": [
+        "PC-diffExp_status",
+        "NAT-diffExp_status"
+      ],
+      "non_DE_p_columns": [
+        "pVal_SpearCor_PC/NAT_norm",
+        "pVal_SpearCor_PC/NAT_tum",
+        "pVal_DiffCor_PC/NAT"
+      ]
+    },
+    {
+      "file": "41598_2017_17811_MOESM1_ESM.pdf",
+      "pages": 72,
+      "embedded_files": 0,
+      "contents": {
+        "S2_pages_3_4": "Pathway GSEA ES/NES, nominal p and FDR q; these are gene-set enrichment values, not individual-gene DEG statistics.",
+        "S6_pages_8_15": "441-gene DiffCor list with copy-number categories.",
+        "S7_pages_16_25": "540-gene VarRatio-right list with copy-number categories.",
+        "S8_pages_26_37": "610-gene VarRatio-left list with copy-number categories.",
+        "S9_pages_38_52": "738 coding genes whose paired NAT met the differential-expression selection; IDs, gene symbols and numbers of AMP/DEL/NEUTRAL patients only. No fitted effect/p/q.",
+        "S10_page_53": "Associations with clinical prognostic factors.",
+        "S11_pages_54_62": "Cancer Gene Census annotations.",
+        "S12_and_figures_pages_63_70": "QC and filtering; no fitted numerical table.",
+        "pages_71_72": "Additional methods and qPCR primers."
+      },
+      "inspection": "Every page text extracted; relevant distinct table layouts rendered, with S9 and S11 visually inspected."
+    }
+  ],
+  "sources_checked": [
+    {
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5727077/fullTextXML",
+      "status": "retrieved_and_inspected",
+      "finding": "Two unique supplemental media entries (PDF and XLS). Main Tables 1\u20134 are clinical characteristics, expression-distribution summaries, differential correlations and survival associations; no full DEG table or study code link.",
+      "path": "data/publication_results/GSE103001/incoming/paper.xml",
+      "bytes": 122971,
+      "sha256": "611c3e858991ad1b50baf6768419f3b63f1c14dbf35b0c3d09c8e16884dcf9ac",
+      "http_status": 200
+    },
+    {
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC5727077/supplementaryFiles",
+      "status": "retrieved_and_inspected",
+      "finding": "Archive has the PDF and XLS plus seven figure/equation image files. No additional data workbook or code archive.",
+      "path": "data/publication_results/GSE103001/incoming/supplementary-files.zip",
+      "bytes": 13644289,
+      "sha256": "e81f844891be393280691fcfa74d53531edaf069e4a0ce46b9854955b4788e0b",
+      "http_status": 200
+    },
+    {
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41598-017-17811-2/MediaObjects/41598_2017_17811_MOESM2_ESM.xls",
+      "status": "exact_member_retrieved_via_Europe_PMC_archive",
+      "finding": "One sheet, all 148 headers and all 9632 data rows inspected; hash agrees with preserved original.",
+      "path": "data/publication_results/GSE103001/incoming/41598_2017_17811_MOESM2_ESM.xls",
+      "bytes": 22625792,
+      "sha256": "17538b477f31b81f07f94d545cd973cc36c284140f8a6288cc9253e759f94be9"
+    },
+    {
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41598-017-17811-2/MediaObjects/41598_2017_17811_MOESM1_ESM.pdf",
+      "status": "exact_member_retrieved_via_Europe_PMC_archive",
+      "finding": "72-page supplement inspected; no gene-level effect/raw-p/adjusted-p DEG result table.",
+      "path": "data/publication_results/GSE103001/incoming/41598_2017_17811_MOESM1_ESM.pdf",
+      "bytes": 4181847,
+      "sha256": "74c1f8ba2e88c9225af04819a3cd7d1cccface65e270d7e960ccd0e195204bf4"
+    },
+    {
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE103001&targ=all&form=text&view=full",
+      "status": "retrieved_and_inspected",
+      "finding": "Series points to sample-count tar archive and BioProject, not an analysis-output deposit.",
+      "path": "data/publication_results/GSE103001/incoming/geo_family.txt",
+      "bytes": 7141996,
+      "sha256": "f191a3dc01ef587140191c9a2920c98a995a1379363a2f133b3d7f4c92564b80",
+      "http_status": 200
+    },
+    {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE103nnn/GSE103001/suppl/filelist.txt",
+      "status": "retrieved_and_inspected",
+      "finding": "GEO supplementary directory/filelist contains GSE103001_RAW.tar and 44 sample HTSeq-count files, not a DEG table.",
+      "path": "data/publication_results/GSE103001/incoming/geo_filelist.txt",
+      "bytes": 4668,
+      "sha256": "b9dad44ae93cf49ff1de431b587a74dc7eeb62937bff7cf2ee8cfd4009fe3c96",
+      "http_status": 200
+    },
+    {
+      "url": "https://orbi.uliege.be/handle/2268/218724",
+      "status": "retrieved_and_inspected",
+      "finding": "Institutional record lists only Scient Reports Josse 2017.pdf, a publisher postprint; no supplemental data/code deposit.",
+      "path": "data/publication_results/GSE103001/incoming/orbi_record.html",
+      "bytes": 45248,
+      "sha256": "2754c55e90df83ba5d913d8c4d9aaf4fe2a1116798edaeb09a038db0ca94b99b",
+      "http_status": 200
+    },
+    {
+      "url": "https://www.stephanewenric.com/data.js",
+      "status": "retrieved_and_inspected",
+      "finding": "Author publication listing includes the 2017 paper without a linked analysis-output archive.",
+      "path": "data/publication_results/GSE103001/incoming/author_site_data.js",
+      "bytes": 11470,
+      "sha256": "f9f980c501915ebb5eb81acbf58e0f73c9941f19e46a17c51534ab1a0c5622e9",
+      "http_status": 200
+    },
+    {
+      "url": "https://github.com/stephwen/ML_RNA-Seq",
+      "status": "author_repository_inspected_excluded_different_study",
+      "tree_ref": "87462c3db7ca9707eb19581be5e2aff3547746cd",
+      "local_tree": "data/publication_results/GSE103001/incoming/ML_RNA-Seq.tree.json",
+      "finding": "README identifies DOI10.3389/fgene.2018.00297. Part1/2 operate on 12 TCGA cohorts with design ~cond. Five repository files, only R scripts and README; no deposited numerical output and no GSE103001/ncNAT analysis. All five files read via connector; README and Part2 retained. Nothing executed."
+    },
+    {
+      "url": "https://github.com/stephwen/bioinformatics-snippets",
+      "status": "default_branch_tree_inspected",
+      "tree_ref": "0311e2585ea05086d0718c9a90b0b5bf69bd8ea0",
+      "local_tree": "data/publication_results/GSE103001/incoming/bioinformatics-snippets.tree.json",
+      "finding": "Generic annotation/variant/count utility files; no ncNAT DEG output."
+    },
+    {
+      "url": "https://github.com/stephwen/stephwen.github.io",
+      "status": "default_branch_tree_inspected",
+      "tree_ref": "ee53053308cb0332b9c4e8bb945800f98ea8cce7",
+      "local_tree": "data/publication_results/GSE103001/incoming/stephwen.github.io.tree.json",
+      "finding": "Personal-site files; no original gene-level numerical result table."
+    }
+  ],
+  "searches": [
+    {
+      "source": "public web",
+      "queries": [
+        "GSE103001 Wenric supplementary data",
+        "Transcriptome-wide analysis of natural antisense transcripts code",
+        "Wenric ncNAT github",
+        "10.1038/s41598-017-17811-2 data repository",
+        "site:orbi.uliege.be Transcriptome-wide analysis of natural antisense",
+        "10.1038/s41598-017-17811-2 zenodo OR figshare OR data.mendeley",
+        "ncNATDiffExp"
+      ],
+      "result": "Primary article, institutional postprint, author website and later reuses; no additional original numerical DEG deposit found."
+    },
+    {
+      "source": "GitHub connector",
+      "queries": [
+        "GSE103001",
+        "ncNATDiffExp",
+        "user:stephwen",
+        "user:stephwen archived:true"
+      ],
+      "evidence_files": [
+        "github_accession_search.json",
+        "github_ncNATDiffExp_search.json",
+        "github_author_repositories.json",
+        "github_author_archived_repositories.json"
+      ],
+      "result": "Accession hits include the current benchmark, VitoBarra/BSBProject four-pair Salmon reanalysis, RNAEditingIndexer test resources, TEffectR reused counts, and catalog metadata. These were excluded from original-author evidence. Eight public author repositories returned and zero archived matches; relevant default-branch trees inspected."
+    }
+  ],
+  "unresolved_verified_DEG_downloads": [],
+  "access_limitations": [
+    {
+      "url": "https://www.nature.com/articles/s41598-017-17811-2",
+      "reason": "Web open redirected to idp.nature.com and failed; original full XML and complete supplemental archive retrieved through Europe PMC instead.",
+      "blocks_scientific_assessment": false
+    }
+  ],
+  "needed_author_output": {
+    "description": "Original DESeq2 1.10.1 full result export or fit object for paired tumor versus adjacent non-malignant samples, including fitted log2FoldChange, pvalue and padj.",
+    "verified_filename": null,
+    "verified_download_url": null,
+    "user_download_destination": "data/publication_results/GSE103001/incoming",
+    "note": "No known blocked DEG-file URL can be supplied. Downloading the already retrieved two supplements does not add the missing statistics."
+  },
+  "artifact_manifest": "data/publication_results/GSE103001/artifact_manifest.json",
+  "actions": {
+    "fits_run": 0,
+    "analysis_model_calls": 0,
+    "authors_contacted": false,
+    "frozen_records_modified": false
+  }
+}

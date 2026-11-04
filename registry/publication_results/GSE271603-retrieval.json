@@ -1,0 +1,538 @@
+{
+  "schema_version": 1,
+  "study_id": "GSE271603",
+  "retrieval_date_utc": "2026-11-04T22:16:41.410508+00:00",
+  "objective": "Retrieve the original authors' gene-level numerical DEG output underlying Figure 5D, including effect, raw p and adjusted p. No fits or reconstructed statistics were run.",
+  "status": "no_original_DEG_table_in_verified_complete_publisher_package",
+  "original_full_DEG_table_retrieved": false,
+  "original_DEG_code_retrieved": false,
+  "conclusion": "The user confirmed and supplied the complete publisher supplement package: four PDFs and one MP4. The PDFs exactly match the four already inspected figure supplements and have no embedded files; the MP4 is Movie S1, a 17.04-second 3D microscopy reconstruction. None of the five files contains a numerical DEG table. No original numerical DEG output or study-specific analysis script was found in the checked sources.",
+  "publication": {
+    "doi": "10.1016/j.jaut.2024.103292",
+    "pii": "S0896841124001264",
+    "pmid": "39067313",
+    "title": "Perivascular B cells link intestinal angiogenesis to immunity and to the gut-brain axis during neuroinflammation",
+    "url": "https://www.sciencedirect.com/science/article/pii/S0896841124001264"
+  },
+  "contrast": {
+    "requested_numerator": "LYVE-1-negative intestinal B cells",
+    "requested_denominator": "LYVE-1-positive intestinal B cells",
+    "design": "6 paired mice at EAE 7 DPI; 12 libraries",
+    "published_figure_orientation": "Figure 5D positive plotted effects mean higher in LYVE-1-positive cells, the reverse of the requested negative/positive contrast."
+  },
+  "original_fields_and_coverage": {
+    "gene_level_numeric_result_rows_retrieved": 0,
+    "original_fitted_effect_values": false,
+    "original_raw_p_values": false,
+    "original_adjusted_p_values": false,
+    "named_volcano_genes_count": 10,
+    "named_genes": [
+      "Ccl5",
+      "Tnfrsf9 (4-1BB)",
+      "Il17f",
+      "Ifng",
+      "Csf2",
+      "Aicda",
+      "Nt5e (CD73)",
+      "Igha",
+      "Lyve1",
+      "Il10"
+    ],
+    "directions_in_requested_contrast": {
+      "positive": [
+        "Ccl5",
+        "Tnfrsf9",
+        "Il17f",
+        "Ifng",
+        "Csf2"
+      ],
+      "negative": [
+        "Aicda",
+        "Nt5e",
+        "Igha",
+        "Lyve1",
+        "Il10"
+      ]
+    },
+    "scope": "Only qualitative labeled gene directions from Figure 5D; exact plot coordinates were not digitized and no table was reconstructed. Figure 5E and S3C add selected expression heatmaps without gene-level testing statistics.",
+    "method_reported": "Paired limma-trend; BH adjustment in methods. Figure 5D p-value labeling does not explicitly distinguish raw versus adjusted.",
+    "genome_wide_coverage": false
+  },
+  "supplement_assessment": [
+    {
+      "file": "mmc1.retry.pdf",
+      "source_url": "https://ars.els-cdn.com/content/image/1-s2.0-S0896841124001264-mmc1.pdf",
+      "pages": 1,
+      "embedded_files": 0,
+      "content": "Figure S1: flow-cytometry gating and vascular-permeability assays.",
+      "has_numeric_gene_DE_effect_raw_p_adjusted_p": false,
+      "inspection": "Fresh download, PDF signature/hash, complete text extraction and whole-page visual inspection.",
+      "path": "data/publication_results/GSE271603/incoming/mmc1.retry.pdf",
+      "bytes": 6483220,
+      "sha256": "42b0bfd93bbce1eeae1dda2db24c820fb27cc88c722fc7fc39ebc77c6d8a0535"
+    },
+    {
+      "file": "mmc2.pdf",
+      "source_url": "https://ars.els-cdn.com/content/image/1-s2.0-S0896841124001264-mmc2.pdf",
+      "pages": 1,
+      "embedded_files": 0,
+      "content": "Figure S2: capillary diameter, endothelial-cell abundance, permeability and immune-cell frequency plots.",
+      "has_numeric_gene_DE_effect_raw_p_adjusted_p": false,
+      "inspection": "Fresh download, PDF signature/hash, complete text extraction and whole-page visual inspection.",
+      "path": "data/publication_results/GSE271603/incoming/mmc2.pdf",
+      "bytes": 1617641,
+      "sha256": "cb56e7e27e12f7657bb943e189118659a8b64110e6c64fdf8ece310ba2c90be7"
+    },
+    {
+      "file": "mmc3.pdf",
+      "source_url": "https://ars.els-cdn.com/content/image/1-s2.0-S0896841124001264-mmc3.pdf",
+      "pages": 1,
+      "embedded_files": 0,
+      "content": "Figure S3: CD27/IgA protein assays and a selected marker-expression heatmap. Heatmap colors are not a numerical DEG table.",
+      "has_numeric_gene_DE_effect_raw_p_adjusted_p": false,
+      "inspection": "Fresh download, PDF signature/hash, complete text extraction and whole-page visual inspection.",
+      "path": "data/publication_results/GSE271603/incoming/mmc3.pdf",
+      "bytes": 1588787,
+      "sha256": "0e3b874cffbf367e28d459ea01cc0023ec955f76c842735aec345344df69c2cf"
+    },
+    {
+      "file": "mmc4.pdf",
+      "source_url": "https://ars.els-cdn.com/content/image/1-s2.0-S0896841124001264-mmc4.pdf",
+      "pages": 1,
+      "embedded_files": 0,
+      "content": "Figure S4: anti-CD20 depletion and intestinal B-cell abundance.",
+      "has_numeric_gene_DE_effect_raw_p_adjusted_p": false,
+      "inspection": "Fresh download, PDF signature/hash, complete text extraction and whole-page visual inspection.",
+      "path": "data/publication_results/GSE271603/incoming/mmc4.pdf",
+      "bytes": 1710238,
+      "sha256": "5b156df6f4d3b630d7c984b7b947c1061e6dd827a0cd5b78d36eda20eba06483"
+    },
+    {
+      "file": "1-s2.0-S0896841124001264-mmc5.mp4",
+      "source_url": null,
+      "publisher_article_url": "https://www.sciencedirect.com/science/article/pii/S0896841124001264",
+      "source_mode": "user_supplied_publisher_download",
+      "media_type": "video/mp4",
+      "has_numeric_gene_DE_effect_raw_p_adjusted_p": false,
+      "inspection": "MP4 signature; byte-identical local copy; AVFoundation video metadata; five representative frames spanning the duration visually inspected; article Movie S1/Figure 3B description cross-checked.",
+      "source_path": "/Users/jingxuan.bao/Downloads/ScienceDirect_files_04Nov2026_22-21-45.188/1-s2.0-S0896841124001264-mmc5.mp4",
+      "local_path": "data/publication_results/GSE271603/incoming/user_supplied_2026-11-04/1-s2.0-S0896841124001264-mmc5.mp4",
+      "filename": "1-s2.0-S0896841124001264-mmc5.mp4",
+      "bytes": 3130227,
+      "sha256": "72b362e7ac31be53542205cbbd996e7a45c27c581b380bd000e10611d557e637",
+      "source_equals_copy": true,
+      "magic_hex": "00000020667479706d7034320000020069736f6d69736f32617663316d703431",
+      "duration_seconds": 17.04,
+      "width": 786,
+      "height": 524,
+      "nominal_frame_rate": 7.042253017425537,
+      "audio_tracks": 0,
+      "content": "Rotating three-dimensional whole-mount fluorescence reconstruction of intestinal microvasculature with nonvascular LYVE-1-positive cells adjacent to or contacting blood capillaries. This is Movie S1, associated with Figure 3B, not a gene-expression result table.",
+      "caption_evidence": {
+        "source": "data/publication_results/GSE271603/incoming/Peter_2024_fulltext.previously_retrieved.pdf",
+        "article_page_7": "Section 3.3 connects Movie S1 to a three-dimensional reconstruction showing nonvascular LYVE-1-positive cells close to or touching intestinal microvasculature.",
+        "article_page_8": "Figure 3B caption: jejunal whole-mount staining from EAE mice at 7 DPI; VEGFR2 green, LYVE-1 red; rotation around Y axis."
+      },
+      "representative_frames_visually_inspected": [
+        {
+          "path": "data/publication_results/GSE271603/inspection/movie_s1_frame_0.png",
+          "actual_seconds": 0
+        },
+        {
+          "path": "data/publication_results/GSE271603/inspection/movie_s1_frame_1.png",
+          "actual_seconds": 4.26
+        },
+        {
+          "path": "data/publication_results/GSE271603/inspection/movie_s1_frame_2.png",
+          "actual_seconds": 8.52
+        },
+        {
+          "path": "data/publication_results/GSE271603/inspection/movie_s1_frame_3.png",
+          "actual_seconds": 12.78
+        },
+        {
+          "path": "data/publication_results/GSE271603/inspection/movie_s1_frame_4.png",
+          "actual_seconds": 16.614
+        }
+      ],
+      "no_table_visible_in_inspected_frames": true,
+      "metadata_path": "data/publication_results/GSE271603/inspection/movie_s1_metadata.json"
+    }
+  ],
+  "sources_checked": [
+    {
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE271603&targ=all&form=text&view=full",
+      "status": "retrieved_and_inspected",
+      "finding": "12 sample records; series supplementary link is GSE271603_RAW.tar. No study analysis repository or full DEG output link.",
+      "path": "data/publication_results/GSE271603/incoming/geo_family.txt",
+      "bytes": 31982061,
+      "sha256": "5804e078c49588552d8dc5938f07e8a128e3f259f7951e2839b91682b5ca2574",
+      "http_status": 200
+    },
+    {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE271nnn/GSE271603/suppl/",
+      "status": "retrieved_and_inspected",
+      "finding": "Directory contains GSE271603_RAW.tar and filelist.txt only.",
+      "path": "data/publication_results/GSE271603/incoming/geo_suppl_index.html",
+      "bytes": 673,
+      "sha256": "0a3d2a3b9759b4bd05dec1c402609d2dd5d75acab657efd2a042c92c21756958",
+      "http_status": 200
+    },
+    {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE271nnn/GSE271603/suppl/filelist.txt",
+      "status": "retrieved_and_inspected",
+      "finding": "Tar filelist enumerates 12 per-sample processed_counts.txt.gz files; count data are not fitted differential-expression results.",
+      "path": "data/publication_results/GSE271603/incoming/geo_filelist.txt",
+      "bytes": 1064,
+      "sha256": "3f0d36a6fd69863a906f5c5551253a378d60068fb6b309a6d7a7dff05ecdeb76",
+      "http_status": 200
+    },
+    {
+      "url": "https://serval.unil.ch/resource/serval%3ABIB_4306784A3122.P001/REF.pdf",
+      "status": "preserved_primary_original_reinspected",
+      "finding": "20-page original PDF copied from the previously retrieved data/raw/GSE271603/Peter_2024_fulltext.pdf and hash-verified. Re-read methods, Figure 5, data availability and supplementary-data link. No numerical gene-level DEG table or repository URL. General availability statement and GEO accession only.",
+      "path": "data/publication_results/GSE271603/incoming/Peter_2024_fulltext.previously_retrieved.pdf",
+      "bytes": 7873107,
+      "sha256": "be1379fd02516d5273f5c1ce1095ea47b27370b4c3aca5d1d2a94b8be39ae2f9"
+    },
+    {
+      "url": "https://www.sciencedirect.com/science/article/pii/S0896841124001264",
+      "status": "blocked_article_inventory",
+      "finding": "HTTP403 HTML challenge/denial rather than article content. Search-engine extract contains abstract/metadata, not a complete attachment list.",
+      "path": "data/publication_results/GSE271603/incoming/publisher.html",
+      "bytes": 832980,
+      "sha256": "36cbb16590b8c033452507baae276897544224d6101e83a95bb32240c24eafe4",
+      "http_status": 403,
+      "historical_access_failure_retained": true,
+      "publisher_inventory_question_resolved_by_user_package": true
+    },
+    {
+      "url": "https://api.elsevier.com/content/article/pii/S0896841124001264?view=FULL&httpAccept=text/xml",
+      "status": "blocked_fulltext_API",
+      "finding": "HTTP401 service error: AUTHENTICATION_ERROR; Invalid API Key.",
+      "path": "data/publication_results/GSE271603/incoming/elsevier_full.xml",
+      "bytes": 133,
+      "sha256": "a199c5505f5d84ca6206475b3a116d509aa4528f154f0d3cdbc57669ec400bb5",
+      "http_status": 401,
+      "historical_access_failure_retained": true,
+      "publisher_inventory_question_resolved_by_user_package": true
+    },
+    {
+      "url": "https://serval.unil.ch/notice/serval:BIB_4306784A3122",
+      "status": "soft_blocked_after_redirect",
+      "finding": "Redirects to IRIS and returns an HTML challenge rather than the repository item inventory.",
+      "path": "data/publication_results/GSE271603/incoming/serval_record.html",
+      "bytes": 50092,
+      "sha256": "233fabe6d570d21d9f5fb1472956a097d31f9b7af19bcfe7fff8a2b4b95bb431",
+      "http_status": 200,
+      "historical_access_failure_retained": true,
+      "publisher_inventory_question_resolved_by_user_package": true
+    },
+    {
+      "url": "https://serval.unil.ch/resource/serval%3ABIB_4306784A3122.P001/REF.pdf",
+      "status": "soft_blocked_after_redirect",
+      "finding": "HTTP200 text/html after redirect to IRIS; bytes are not PDF. Saved with .redirect.html so this cannot be mistaken for a successful paper download.",
+      "path": "data/publication_results/GSE271603/incoming/Peter_2024_fulltext.redirect.html",
+      "bytes": 44169,
+      "sha256": "2fc0bb61ad409a60c5c2eee22177c99f9e74fe6cd806b861b07c1f7c9284b0b7",
+      "http_status": 200,
+      "historical_access_failure_retained": true,
+      "publisher_inventory_question_resolved_by_user_package": true
+    },
+    {
+      "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0896841124001264-mmc1.pdf",
+      "status": "retrieved_and_inspected",
+      "finding": "Figure S1: flow-cytometry gating and vascular-permeability assays.",
+      "path": "data/publication_results/GSE271603/incoming/mmc1.retry.pdf",
+      "bytes": 6483220,
+      "sha256": "42b0bfd93bbce1eeae1dda2db24c820fb27cc88c722fc7fc39ebc77c6d8a0535",
+      "http_status": 200
+    },
+    {
+      "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0896841124001264-mmc2.pdf",
+      "status": "retrieved_and_inspected",
+      "finding": "Figure S2: capillary diameter, endothelial-cell abundance, permeability and immune-cell frequency plots.",
+      "path": "data/publication_results/GSE271603/incoming/mmc2.pdf",
+      "bytes": 1617641,
+      "sha256": "cb56e7e27e12f7657bb943e189118659a8b64110e6c64fdf8ece310ba2c90be7",
+      "http_status": 200
+    },
+    {
+      "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0896841124001264-mmc3.pdf",
+      "status": "retrieved_and_inspected",
+      "finding": "Figure S3: CD27/IgA protein assays and a selected marker-expression heatmap. Heatmap colors are not a numerical DEG table.",
+      "path": "data/publication_results/GSE271603/incoming/mmc3.pdf",
+      "bytes": 1588787,
+      "sha256": "0e3b874cffbf367e28d459ea01cc0023ec955f76c842735aec345344df69c2cf",
+      "http_status": 200
+    },
+    {
+      "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0896841124001264-mmc4.pdf",
+      "status": "retrieved_and_inspected",
+      "finding": "Figure S4: anti-CD20 depletion and intestinal B-cell abundance.",
+      "path": "data/publication_results/GSE271603/incoming/mmc4.pdf",
+      "bytes": 1710238,
+      "sha256": "5b156df6f4d3b630d7c984b7b947c1061e6dd827a0cd5b78d36eda20eba06483",
+      "http_status": 200
+    },
+    {
+      "url": "https://www.sciencedirect.com/science/article/pii/S0896841124001264",
+      "status": "complete_publisher_inventory_resolved_by_user_supplied_package",
+      "source_directory": "/Users/jingxuan.bao/Downloads/ScienceDirect_files_04Nov2026_22-21-45.188",
+      "local_directory": "data/publication_results/GSE271603/incoming/user_supplied_2026-11-04",
+      "finding": "Exactly four PDF figures and one microscopy MP4. All four PDF SHA-256 values match earlier publisher originals. PDF /Names /EmbeddedFiles, catalog /AF and FileAttachment annotation checks are empty. Video is Movie S1; no numeric DEG table is included.",
+      "evidence_file": "data/publication_results/GSE271603/inspection/user_supplied_inventory.json"
+    }
+  ],
+  "searches": [
+    {
+      "source": "public web",
+      "queries": [
+        "Perivascular B cells link intestinal angiogenesis supplementary",
+        "GSE271603 data code",
+        "GSE271603 github OR zenodo OR figshare OR mendeley",
+        "S0896841124001264 mmc",
+        "S0896841124001264 supplementary data",
+        "10.1016/j.jaut.2024.103292 Download",
+        "Perivascular B cells link intestinal angiogenesis data.mendeley",
+        "Caroline Pot github",
+        "Benjamin Peter intestinal github"
+      ],
+      "result": "Primary paper, SERVAL/IRIS and GEO found; no additional originating numerical DEG dataset or code archive identified."
+    },
+    {
+      "source": "GitHub connector",
+      "queries": [
+        "GSE271603",
+        "Perivascular B cells"
+      ],
+      "topn": 30,
+      "evidence_files": [
+        "github_accession_search.json",
+        "github_title_search.json"
+      ],
+      "result": "Accession results were the current benchmark. Title results include unrelated medical corpora and benchmark files, not original study scripts/results. Search is bounded, not proof of universal absence."
+    },
+    {
+      "source": "browser fallback",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0896841124001264",
+      "result": "Computer-use in-app browser unavailable: browser access host is unavailable."
+    }
+  ],
+  "unresolved_verified_DEG_downloads": [],
+  "unresolved_inventory_access": {
+    "status": "resolved_by_user_supplied_complete_inventory",
+    "resolved_at_utc": "2026-11-04T22:27:44.494646+00:00",
+    "resolution_evidence": "data/publication_results/GSE271603/inspection/user_supplied_inventory.json",
+    "publisher_article_url": "https://www.sciencedirect.com/science/article/pii/S0896841124001264",
+    "remaining_user_action": null,
+    "prior_automated_access_attempts": [
+      {
+        "url": "https://www.sciencedirect.com/science/article/pii/S0896841124001264",
+        "resource_type": "publisher_article_and_complete_supplement_list",
+        "expected_content": "Article HTML and attachment links, not itself a numerical DEG table. The manuscript also mentions a supplementary video.",
+        "http_status": 403,
+        "reason": "Forbidden/HTML challenge response",
+        "verified_DEG_filename": null,
+        "user_action_if_needed": "Open Appendix A / Supplementary data in a normal browser and inspect the complete attachment list. If a spreadsheet/CSV or author analysis archive is actually listed, save it with its original filename; record its exact download URL. The existence of such a file is not verified.",
+        "save_directory": "data/publication_results/GSE271603/incoming"
+      },
+      {
+        "url": "https://api.elsevier.com/content/article/pii/S0896841124001264?view=FULL&httpAccept=text/xml",
+        "resource_type": "full_article_XML_with_potential_attachment_metadata",
+        "http_status": 401,
+        "reason": "Invalid API Key",
+        "verified_DEG_filename": null
+      },
+      {
+        "url": "https://serval.unil.ch/notice/serval:BIB_4306784A3122",
+        "final_url": "https://iris.unil.ch/lucky-search?index=pid&value=serval:BIB_4306784A3122",
+        "resource_type": "institutional_repository_item_inventory",
+        "http_status": 200,
+        "reason": "HTML challenge page after redirect; item inventory not available",
+        "verified_DEG_filename": null
+      }
+    ],
+    "note": "The publisher inventory question is closed by user confirmation plus inspection of all five supplied files. Historical HTTP403/401/IRIS challenge responses are retained; this does not claim those automated endpoints became accessible."
+  },
+  "resolved_failures": [
+    {
+      "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0896841124001264-mmc1.pdf",
+      "first_result": "IncompleteRead(1973680 bytes read, 4509540 more expected)",
+      "resolution": "Retry retrieved complete 6483220-byte PDF with original SHA-256."
+    }
+  ],
+  "prior_unverified_guesses_not_treated_as_evidence": [
+    {
+      "url": "https://ars.els-cdn.com/content/image/1-s2.0-S0896841124001264-mmc5.pdf",
+      "status": "Earlier audit guessed this URL and got 404. Not a verified attachment link and not a verified missing DEG table. It was not used to infer absence of other attachment formats.",
+      "update_after_user_package": "The supplied complete inventory identifies the actual fifth supplement as 1-s2.0-S0896841124001264-mmc5.mp4. The earlier guessed mmc5.pdf was the wrong extension and never evidence of a missing DEG table."
+    }
+  ],
+  "needed_author_output": {
+    "description": "Original Figure 5D limma numerical export with gene identifiers, fitted logFC, raw P.Value and adjusted adj.P.Val (or equivalent clearly documented fields), plus exact contrast orientation and tested gene coverage.",
+    "verified_filename": null,
+    "verified_download_url": null,
+    "user_download_destination": "data/publication_results/GSE271603/incoming",
+    "note": "The verified complete publisher supplement package contains no such numerical DEG table. No further user download from this package is requested. An original numerical author export remains scientifically unavailable, with no verified deposited filename or URL."
+  },
+  "artifact_manifest": "data/publication_results/GSE271603/artifact_manifest.json",
+  "actions": {
+    "fits_run": 0,
+    "analysis_model_calls": 0,
+    "authors_contacted": false,
+    "frozen_records_modified": false
+  },
+  "updated_at_utc": "2026-11-04T22:27:44.494646+00:00",
+  "publisher_inventory_resolved": true,
+  "user_supplied_inventory": {
+    "source_directory": "/Users/jingxuan.bao/Downloads/ScienceDirect_files_04Nov2026_22-21-45.188",
+    "local_directory": "data/publication_results/GSE271603/incoming/user_supplied_2026-11-04",
+    "copied_at_utc": "2026-11-04T22:25:34.786255+00:00",
+    "user_confirmed_complete_inventory": true,
+    "user_confirmation": "It contains 4 pdfs and 1 mp4",
+    "actual_file_count": 5,
+    "files": [
+      {
+        "source_path": "/Users/jingxuan.bao/Downloads/ScienceDirect_files_04Nov2026_22-21-45.188/1-s2.0-S0896841124001264-mmc1.pdf",
+        "local_path": "data/publication_results/GSE271603/incoming/user_supplied_2026-11-04/1-s2.0-S0896841124001264-mmc1.pdf",
+        "filename": "1-s2.0-S0896841124001264-mmc1.pdf",
+        "bytes": 6483220,
+        "sha256": "42b0bfd93bbce1eeae1dda2db24c820fb27cc88c722fc7fc39ebc77c6d8a0535",
+        "source_equals_copy": true,
+        "previous_primary_file": "data/publication_results/GSE271603/incoming/mmc1.retry.pdf",
+        "matches_previous_primary_sha256": true
+      },
+      {
+        "source_path": "/Users/jingxuan.bao/Downloads/ScienceDirect_files_04Nov2026_22-21-45.188/1-s2.0-S0896841124001264-mmc2.pdf",
+        "local_path": "data/publication_results/GSE271603/incoming/user_supplied_2026-11-04/1-s2.0-S0896841124001264-mmc2.pdf",
+        "filename": "1-s2.0-S0896841124001264-mmc2.pdf",
+        "bytes": 1617641,
+        "sha256": "cb56e7e27e12f7657bb943e189118659a8b64110e6c64fdf8ece310ba2c90be7",
+        "source_equals_copy": true,
+        "previous_primary_file": "data/publication_results/GSE271603/incoming/mmc2.pdf",
+        "matches_previous_primary_sha256": true
+      },
+      {
+        "source_path": "/Users/jingxuan.bao/Downloads/ScienceDirect_files_04Nov2026_22-21-45.188/1-s2.0-S0896841124001264-mmc3.pdf",
+        "local_path": "data/publication_results/GSE271603/incoming/user_supplied_2026-11-04/1-s2.0-S0896841124001264-mmc3.pdf",
+        "filename": "1-s2.0-S0896841124001264-mmc3.pdf",
+        "bytes": 1588787,
+        "sha256": "0e3b874cffbf367e28d459ea01cc0023ec955f76c842735aec345344df69c2cf",
+        "source_equals_copy": true,
+        "previous_primary_file": "data/publication_results/GSE271603/incoming/mmc3.pdf",
+        "matches_previous_primary_sha256": true
+      },
+      {
+        "source_path": "/Users/jingxuan.bao/Downloads/ScienceDirect_files_04Nov2026_22-21-45.188/1-s2.0-S0896841124001264-mmc4.pdf",
+        "local_path": "data/publication_results/GSE271603/incoming/user_supplied_2026-11-04/1-s2.0-S0896841124001264-mmc4.pdf",
+        "filename": "1-s2.0-S0896841124001264-mmc4.pdf",
+        "bytes": 1710238,
+        "sha256": "5b156df6f4d3b630d7c984b7b947c1061e6dd827a0cd5b78d36eda20eba06483",
+        "source_equals_copy": true,
+        "previous_primary_file": "data/publication_results/GSE271603/incoming/mmc4.pdf",
+        "matches_previous_primary_sha256": true
+      },
+      {
+        "source_path": "/Users/jingxuan.bao/Downloads/ScienceDirect_files_04Nov2026_22-21-45.188/1-s2.0-S0896841124001264-mmc5.mp4",
+        "local_path": "data/publication_results/GSE271603/incoming/user_supplied_2026-11-04/1-s2.0-S0896841124001264-mmc5.mp4",
+        "filename": "1-s2.0-S0896841124001264-mmc5.mp4",
+        "bytes": 3130227,
+        "sha256": "72b362e7ac31be53542205cbbd996e7a45c27c581b380bd000e10611d557e637",
+        "source_equals_copy": true,
+        "magic_hex": "00000020667479706d7034320000020069736f6d69736f32617663316d703431"
+      }
+    ],
+    "status": "verified_complete_publisher_package_supplied_by_user",
+    "verified_at_utc": "2026-11-04T22:27:44.494646+00:00",
+    "file_type_counts": {
+      "pdf": 4,
+      "mp4": 1
+    },
+    "all_four_pdf_hashes_match_previous_primary_downloads": true,
+    "pdf_embedded_files_check": [
+      {
+        "file": "1-s2.0-S0896841124001264-mmc1.pdf",
+        "pages": 1,
+        "attachment_names": [],
+        "catalog_names_keys": [],
+        "has_names_embeddedfiles": false,
+        "catalog_associated_files_count": 0,
+        "file_attachment_annotations": []
+      },
+      {
+        "file": "1-s2.0-S0896841124001264-mmc2.pdf",
+        "pages": 1,
+        "attachment_names": [],
+        "catalog_names_keys": [],
+        "has_names_embeddedfiles": false,
+        "catalog_associated_files_count": 0,
+        "file_attachment_annotations": []
+      },
+      {
+        "file": "1-s2.0-S0896841124001264-mmc3.pdf",
+        "pages": 1,
+        "attachment_names": [],
+        "catalog_names_keys": [],
+        "has_names_embeddedfiles": false,
+        "catalog_associated_files_count": 0,
+        "file_attachment_annotations": []
+      },
+      {
+        "file": "1-s2.0-S0896841124001264-mmc4.pdf",
+        "pages": 1,
+        "attachment_names": [],
+        "catalog_names_keys": [],
+        "has_names_embeddedfiles": false,
+        "catalog_associated_files_count": 0,
+        "file_attachment_annotations": []
+      }
+    ],
+    "video": {
+      "source_path": "/Users/jingxuan.bao/Downloads/ScienceDirect_files_04Nov2026_22-21-45.188/1-s2.0-S0896841124001264-mmc5.mp4",
+      "local_path": "data/publication_results/GSE271603/incoming/user_supplied_2026-11-04/1-s2.0-S0896841124001264-mmc5.mp4",
+      "filename": "1-s2.0-S0896841124001264-mmc5.mp4",
+      "bytes": 3130227,
+      "sha256": "72b362e7ac31be53542205cbbd996e7a45c27c581b380bd000e10611d557e637",
+      "source_equals_copy": true,
+      "magic_hex": "00000020667479706d7034320000020069736f6d69736f32617663316d703431",
+      "duration_seconds": 17.04,
+      "width": 786,
+      "height": 524,
+      "nominal_frame_rate": 7.042253017425537,
+      "audio_tracks": 0,
+      "content": "Rotating three-dimensional whole-mount fluorescence reconstruction of intestinal microvasculature with nonvascular LYVE-1-positive cells adjacent to or contacting blood capillaries. This is Movie S1, associated with Figure 3B, not a gene-expression result table.",
+      "caption_evidence": {
+        "source": "data/publication_results/GSE271603/incoming/Peter_2024_fulltext.previously_retrieved.pdf",
+        "article_page_7": "Section 3.3 connects Movie S1 to a three-dimensional reconstruction showing nonvascular LYVE-1-positive cells close to or touching intestinal microvasculature.",
+        "article_page_8": "Figure 3B caption: jejunal whole-mount staining from EAE mice at 7 DPI; VEGFR2 green, LYVE-1 red; rotation around Y axis."
+      },
+      "representative_frames_visually_inspected": [
+        {
+          "path": "data/publication_results/GSE271603/inspection/movie_s1_frame_0.png",
+          "actual_seconds": 0
+        },
+        {
+          "path": "data/publication_results/GSE271603/inspection/movie_s1_frame_1.png",
+          "actual_seconds": 4.26
+        },
+        {
+          "path": "data/publication_results/GSE271603/inspection/movie_s1_frame_2.png",
+          "actual_seconds": 8.52
+        },
+        {
+          "path": "data/publication_results/GSE271603/inspection/movie_s1_frame_3.png",
+          "actual_seconds": 12.78
+        },
+        {
+          "path": "data/publication_results/GSE271603/inspection/movie_s1_frame_4.png",
+          "actual_seconds": 16.614
+        }
+      ],
+      "no_table_visible_in_inspected_frames": true,
+      "metadata_path": "data/publication_results/GSE271603/inspection/movie_s1_metadata.json"
+    },
+    "no_gene_level_DEG_table_in_package": true,
+    "completeness_basis": "User explicitly confirmed that the publisher inventory contains four PDFs and one MP4; actual supplied directory has exactly those five files. File contents and original hashes were independently inspected."
+  }
+}

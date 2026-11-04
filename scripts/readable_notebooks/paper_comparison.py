@@ -15,29 +15,36 @@ def direct_array(values):
 def direct_figure(sid):
     d=direct_comparisons[sid]
     if d['kind']=='numerical':
-        fig=plt.figure(figsize=(15,8.3));grid=fig.add_gridspec(2,3,height_ratios=[1,.7],hspace=.55)
-        axes=[fig.add_subplot(grid[0,j]) for j in range(3)]
-        values=[(direct_array([r['lfc'] for r in d['rows']]),direct_array([r['q'] for r in d['rows']]))]
-        values += [(direct_array(d['groups'][c]['median_lfc']),direct_array(d['groups'][c]['median_q'])) for c in ['ordinary','specific']]
-        finite_effects=np.concatenate([x[np.isfinite(x)] for x,q in values])
-        xmax=max(1.5,float(np.max(np.abs(finite_effects)))*1.05)
-        ymax=min(50,max(2,float(max(np.max(-np.log10(np.maximum(q[np.isfinite(q)&np.isfinite(x)],1e-300))) for x,q in values))))*1.05
-        for ax,(x,q),title in zip(axes,values,['A. Original publication','B. Agents: general request','C. Agents: detailed instructions']):
-            good=np.isfinite(x)&np.isfinite(q)
-            y=-np.log10(np.maximum(q[good],1e-300));xx=x[good]
-            positive=(q[good]<.05)&(np.abs(xx)>=1)
-            colors=np.where(positive,np.where(xx>0,'#368467','#8C65A8'),'#BAC2C7')
-            ax.scatter(xx,np.minimum(y,50),c=colors,s=6,alpha=.5,linewidths=0,rasterized=True)
-            ax.axhline(-np.log10(.05),color='#717D86',ls='--',lw=.8)
-            for edge in [-1,1]:ax.axvline(edge,color='#717D86',ls=':',lw=.8)
-            ax.set(title=title,xlabel='Log2 fold change',ylabel='−log10 adjusted p-value',xlim=(-xmax,xmax),ylim=(-ymax*.01,ymax))
-            ax.text(.03,.97,f'{int(good.sum()):,} genes plotted',transform=ax.transAxes,va='top',fontsize=9)
-            if ax is not axes[0]:
-                condition='ordinary' if ax is axes[1] else 'specific'
-                g=d['groups'][condition]
-                available=np.concatenate([np.array(g['n_lfc'])[good],np.array(g['n_q'])[good]])
-                ax.text(.03,.91,f'Medians; {int(available.min())}–{int(available.max())} runs/value',transform=ax.transAxes,va='top',fontsize=8)
-        ax=fig.add_subplot(grid[1,:]);labels=['Recovered, same direction','Not called a DEG','Unassessed','Opposite DEG direction']
+        fig=plt.figure(figsize=(15,12.8));grid=fig.add_gridspec(3,3,height_ratios=[1,1,.65],hspace=.55,wspace=.32)
+        for column,(field,title) in enumerate([('lfc','Effect size'),('p','Raw p-value'),('q','Adjusted p-value')]):
+            source=direct_array([r[field] for r in d['rows']])
+            plotted=[]
+            for condition in ['ordinary','specific']:
+                agent=direct_array(d['groups'][condition]['median_'+field]);good=np.isfinite(source)&np.isfinite(agent)
+                x,y=source[good],agent[good]
+                if field!='lfc':x,y=(-np.log10(np.maximum(v,1e-300)) for v in (x,y));x,y=np.minimum(x,50),np.minimum(y,50)
+                plotted.append((x,y,good))
+            finite=np.concatenate([v for x,y,good in plotted for v in (x,y)])
+            low=min(0,float(finite.min())) if len(finite) else 0
+            high=max(1,float(finite.max())) if len(finite) else 1
+            margin=(high-low)*.04
+            for row,condition in enumerate(['ordinary','specific']):
+                ax=fig.add_subplot(grid[row,column]);x,y,good=plotted[row]
+                letter=chr(ord('A')+row*3+column)
+                ax.set_title(f'{letter}. {title} — {REQUESTS[condition]}',fontsize=11)
+                if not np.any(np.isfinite(source)):
+                    ax.text(.5,.5,'Original table does not report\nraw p-values',ha='center',va='center',transform=ax.transAxes)
+                    ax.set_axis_off();continue
+                ax.scatter(x,y,s=7,color=COLORS[condition],alpha=.45,linewidths=0,rasterized=True)
+                ax.plot([low-margin,high+margin],[low-margin,high+margin],color='#555E64',ls='--',lw=1)
+                quantity={'lfc':'log2 fold change','p':'−log10 raw p','q':'−log10 adjusted p'}[field]
+                ax.set(xlabel='Published '+quantity,ylabel='Agent median '+quantity,
+                       xlim=(low-margin,high+margin),ylim=(low-margin,high+margin))
+                available=np.array(d['groups'][condition]['n_'+field])[good]
+                note=f'{len(x):,} genes with both values'
+                if len(available):note+=f"\nMedians use {int(available.min())}–{int(available.max())} runs/gene"
+                ax.text(.03,.97,note,transform=ax.transAxes,va='top',fontsize=8)
+        ax=fig.add_subplot(grid[2,:]);labels=['Recovered, same direction','Not called a DEG','Unassessed','Opposite DEG direction']
         keys=['recovered','not_called','unassessed','opposite'];colors=['#368467','#DDA252','#BEC5CB','#A44C52']
         total=d['run_metrics'][0]['paper_degs']
         for j,c in enumerate(['ordinary','specific']):
@@ -46,10 +53,10 @@ def direct_figure(sid):
                 count=float(np.mean([r[key] for r in rows]));ax.barh(j,count,left=left,color=color,label=label if j==0 else None,height=.48)
                 if count>max(1,total*.025):ax.text(left+count/2,j,f'{count:,.1f}'.rstrip('0').rstrip('.'),ha='center',va='center',fontsize=10)
                 left+=count
-        ax.set(title=f'D. Recovery of {total:,} DEGs in the published table under the common rule',
+        ax.set(title=f'G. Recovery of {total:,} DEGs in the published table under the common rule',
                yticks=[0,1],yticklabels=['General request','Detailed instructions'],xlabel='Mean number of genes per actual analysis (30 analyses per request)',xlim=(0,max(1,total)*1.015))
         ax.invert_yaxis();ax.legend(ncol=4,frameon=False,loc='upper center',bbox_to_anchor=(.5,-.35),fontsize=10)
-        fig.subplots_adjust(bottom=.17,left=.09,right=.98,top=.94)
+        fig.subplots_adjust(bottom=.1,left=.1,right=.98,top=.96)
     elif d['kind']=='named':
         claims=d['claims'];n=len(claims);fig,(left,right)=plt.subplots(1,2,figsize=(14,max(4.7,.62*n+2.5)),gridspec_kw={'width_ratios':[1.4,1]})
         from matplotlib.patches import Rectangle
@@ -118,13 +125,19 @@ def direct_summary_table(sid):
         rows=[]
         for c in d['claims']:
             p=c.get('paper_values');direction='Increase' if c['direction']=='up' else 'Decrease'
-            original=f"{direction}; log2 change {value(p['lfc'])}; adjusted p {value(p['q'])}" if p else direction+'; no compatible numerical DE table for this claim'
+            note=direction if p else direction+' reported; matched numerical DE table not found'
             if not p and c.get('published_other_statistic'):
-                original=f"{direction}; published treatment p {c['published_other_statistic']['value']} across both times. This is not an adjusted p-value for the agents' one-time comparison."
-            row={'Gene':c.get('gene') or c['feature_id'],'Original publication':original}
+                note=f"{direction}; treatment p {c['published_other_statistic']['value']} across both times is a different test."
+            gene=c.get('gene') or c['feature_id']
+            rows.append({'Gene':gene,'Results from':'Original publication','Log2 fold change':value(p['lfc']) if p else 'Not reported',
+                         'Raw p-value':value(p['p']) if p else 'Not reported','Adjusted p-value':value(p['q']) if p else 'Not reported',
+                         'Reading this row':note})
             for condition in ['ordinary','specific']:
-                g=c['groups'][condition];row[REQUESTS[condition]]=f"Median log2 change {value(g['lfc']['median'])}; median adjusted p {value(g['q']['median'])}; same direction {g['same_direction']}/30; task rule {g['task_rule_same_direction']}/30"
-            rows.append(row)
+                g=c['groups'][condition]
+                rows.append({'Gene':gene,'Results from':REQUESTS[condition]+' (median)',
+                             'Log2 fold change':value(g['lfc']['median']),'Raw p-value':value(g['p']['median']),
+                             'Adjusted p-value':value(g['q']['median']),
+                             'Reading this row':f"Same direction: {g['same_direction']}/30; task rule: {g['task_rule_same_direction']}/30; available effect/p/q: {g['lfc']['n']}/{g['p']['n']}/{g['q']['n']} runs"})
         table(rows)
     if d['run_metrics']:
         details('Every actual run: publication-comparison counts and coverage',d['run_metrics'],as_table=True)
@@ -138,13 +151,14 @@ def direct_gene_rows(sid, query):
         if query.casefold() not in (r['feature_id']+' '+str(r['gene'])).casefold():continue
         item={'Gene':r['gene'],'Identifier':r['feature_id'],
               'Original published effect (average ratio on log2 scale for Wenric)':r['lfc'],
-              'Original adjusted p':r['q']}
+              'Original raw p':r['p'], 'Original adjusted p':r['q']}
         if d['kind']=='ratios':item['Original DEG label']=r['published_status']
         for condition in ['ordinary','specific']:
             g=d['groups'][condition];prefix=REQUESTS[condition]
             item[prefix+' — median effect']=g['median_lfc'][i]
+            item[prefix+' — median raw p']=g['median_p'][i]
             item[prefix+' — median adjusted p']=g['median_q'][i]
-            item[prefix+' — available effect / adjusted p']=f"{g['n_lfc'][i]}/30; {g['n_q'][i]}/30"
+            item[prefix+' — available effect / raw p / adjusted p']=f"{g['n_lfc'][i]}/30; {g['n_p'][i]}/30; {g['n_q'][i]}/30"
             item[prefix+' — same direction as source']=f"{g['n_same_direction'][i]}/30"
             item[prefix+' — task DEG rule']=f"{g['n_common_de'][i]}/30"
         output.append(item)

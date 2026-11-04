@@ -1,0 +1,2049 @@
+{
+  "schema_version": 1,
+  "study_id": "GSE305898",
+  "retrieved_at_utc": "2026-11-04T22:16:34.571605+00:00",
+  "requested_evidence": "Original author-generated numerical DEG results, matched to the agent contrast, with gene ID, effect, raw p-value and adjusted p-value. No reconstructed estimates are publication results.",
+  "paper": {
+    "title": "Uncovering the transcriptional hallmarks of endothelial cell aging via integrated single-cell analysis",
+    "doi": "10.1038/s43587-026-01247-3",
+    "url": "https://www.nature.com/articles/s43587-026-01247-3",
+    "GEO_superseries": "GSE305900",
+    "GEO_subseries": "GSE305898",
+    "publication_date": "2026-10-23"
+  },
+  "task_contrast": {
+    "numerator": "doxorubicin",
+    "denominator": "early_control",
+    "samples": [
+      {
+        "sample_id": "GSM9187162",
+        "condition": "early_control",
+        "biological_unit": "huvec_replicate_1",
+        "pair": "huvec_replicate_1",
+        "original_title": "HUVEC_early_1",
+        "source_batch": "replicate 1"
+      },
+      {
+        "sample_id": "GSM9187164",
+        "condition": "doxorubicin",
+        "biological_unit": "huvec_replicate_1",
+        "pair": "huvec_replicate_1",
+        "original_title": "HUVEC_early_dox_1",
+        "source_batch": "replicate 1"
+      },
+      {
+        "sample_id": "GSM9187165",
+        "condition": "early_control",
+        "biological_unit": "huvec_replicate_2",
+        "pair": "huvec_replicate_2",
+        "original_title": "HUVEC_early_2",
+        "source_batch": "replicate 2"
+      },
+      {
+        "sample_id": "GSM9187167",
+        "condition": "doxorubicin",
+        "biological_unit": "huvec_replicate_2",
+        "pair": "huvec_replicate_2",
+        "original_title": "HUVEC_early_dox_2",
+        "source_batch": "replicate 2"
+      },
+      {
+        "sample_id": "GSM9187168",
+        "condition": "early_control",
+        "biological_unit": "huvec_replicate_3",
+        "pair": "huvec_replicate_3",
+        "original_title": "HUVEC_early_3",
+        "source_batch": "replicate 3"
+      },
+      {
+        "sample_id": "GSM9187170",
+        "condition": "doxorubicin",
+        "biological_unit": "huvec_replicate_3",
+        "pair": "huvec_replicate_3",
+        "original_title": "HUVEC_early_dox_3",
+        "source_batch": "replicate 3"
+      }
+    ]
+  },
+  "scope": {
+    "new_fits_run": false,
+    "new_model_calls_run": false,
+    "authors_contacted": false,
+    "frozen_records_modified": false,
+    "workbook_edits": false,
+    "old_sources_overwritten": false
+  },
+  "prior_records_consulted": [
+    {
+      "path": "registry/published-reanalysis-notebook-001.json",
+      "sha256": "815fdf0a7294ab6fb8d1b423c645e07f6dcec54ab45c0489ab5a4a657b0e3313",
+      "role": "Prior task scope and retrieval history only; reconstructed results are excluded from publication results."
+    },
+    {
+      "path": "registry/manuscript_audit/GSE305898.json",
+      "sha256": "6d191b9a95be20155559ba68aac356c47d60b0c51742a893ec5f295433abd497",
+      "role": "Prior task scope and retrieval history only; reconstructed results are excluded from publication results."
+    },
+    {
+      "path": "registry/manuscript_reanalysis/GSE305898.json",
+      "sha256": "805a0979eef17e2df82d041a11e56c1a98d3de58ede624b84c70de7e1f97c628",
+      "role": "Prior task scope and retrieval history only; reconstructed results are excluded from publication results."
+    }
+  ],
+  "download_attempts": [
+    {
+      "url": "https://www.nature.com/articles/s43587-026-01247-3",
+      "target_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/paper_publisher_20261104.html",
+      "status": "downloaded",
+      "http_status": 200,
+      "bytes": 792991,
+      "sha256": "ae4bbb068500e0627ca6b3fee3cf5e48fd1f719b2e79983ef30867f2b1e1406c",
+      "content_type": "text/html",
+      "date": "2026-11-04",
+      "note": "Fresh urllib download before batch manifest; retained without overwriting older audit files."
+    },
+    {
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43587-026-01247-3/MediaObjects/43587_2026_1247_MOESM1_ESM.pdf",
+      "label": "Supplementary Information (download PDF )",
+      "target_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM1_ESM.pdf",
+      "accessed_at_utc": "2026-11-04T22:07:48.304616+00:00",
+      "http_status": 200,
+      "content_type": "application/pdf",
+      "final_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43587-026-01247-3/MediaObjects/43587_2026_1247_MOESM1_ESM.pdf",
+      "bytes": 483350,
+      "sha256": "0dd88664d7f68300a36fe8ea6b49a94a6dd4fd522712064c9f81b61cea5bd4ad",
+      "status": "downloaded"
+    },
+    {
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43587-026-01247-3/MediaObjects/43587_2026_1247_MOESM2_ESM.pdf",
+      "label": "Reporting Summary (download PDF )",
+      "target_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM2_ESM.pdf",
+      "accessed_at_utc": "2026-11-04T22:07:48.305007+00:00",
+      "http_status": 200,
+      "content_type": "application/pdf",
+      "final_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43587-026-01247-3/MediaObjects/43587_2026_1247_MOESM2_ESM.pdf",
+      "bytes": 6275038,
+      "sha256": "1767e701fb1fa87a5b4359d5ad8fa4c89e294efc10e9d07a5b69cb3e15b728c3",
+      "status": "downloaded"
+    },
+    {
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43587-026-01247-3/MediaObjects/43587_2026_1247_MOESM3_ESM.xlsx",
+      "label": "Supplementary Table 1 (download XLSX )",
+      "target_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM3_ESM.xlsx",
+      "accessed_at_utc": "2026-11-04T22:07:48.305318+00:00",
+      "http_status": 200,
+      "content_type": "application/octet-stream",
+      "final_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43587-026-01247-3/MediaObjects/43587_2026_1247_MOESM3_ESM.xlsx",
+      "bytes": 32938,
+      "sha256": "f9d8d74ba589470008de83f75601dc850e61b24acca7ce1030ed098a70521cd6",
+      "status": "downloaded"
+    },
+    {
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43587-026-01247-3/MediaObjects/43587_2026_1247_MOESM4_ESM.xlsx",
+      "label": "Supplementary Table 2 (download XLSX )",
+      "target_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM4_ESM.xlsx",
+      "accessed_at_utc": "2026-11-04T22:07:48.305361+00:00",
+      "http_status": 200,
+      "content_type": "application/octet-stream",
+      "final_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43587-026-01247-3/MediaObjects/43587_2026_1247_MOESM4_ESM.xlsx",
+      "bytes": 10081614,
+      "sha256": "412c131f13f6fdad3aaeaafe428109fc44703f404cb710ef687c934baa7ec913",
+      "status": "downloaded"
+    },
+    {
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43587-026-01247-3/MediaObjects/43587_2026_1247_MOESM5_ESM.xlsx",
+      "label": "Supplementary Table 3 (download XLSX )",
+      "target_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM5_ESM.xlsx",
+      "accessed_at_utc": "2026-11-04T22:07:48.305403+00:00",
+      "http_status": 200,
+      "content_type": "application/octet-stream",
+      "final_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43587-026-01247-3/MediaObjects/43587_2026_1247_MOESM5_ESM.xlsx",
+      "bytes": 12372539,
+      "sha256": "6f0a869510288972b3eb4d33e394a6b2bf67adf11a2dcc2d80bc11a4b703852e",
+      "status": "downloaded"
+    },
+    {
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43587-026-01247-3/MediaObjects/43587_2026_1247_MOESM6_ESM.xlsx",
+      "label": "Supplementary Table 4 (download XLSX )",
+      "target_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM6_ESM.xlsx",
+      "accessed_at_utc": "2026-11-04T22:07:48.415120+00:00",
+      "http_status": 200,
+      "content_type": "application/octet-stream",
+      "final_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43587-026-01247-3/MediaObjects/43587_2026_1247_MOESM6_ESM.xlsx",
+      "bytes": 1169929,
+      "sha256": "8447aaa76e0ded43fe24d291d91002bc4eef25261e9290586f9d5b84d3dc1a16",
+      "status": "downloaded"
+    },
+    {
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43587-026-01247-3/MediaObjects/43587_2026_1247_MOESM7_ESM.xlsx",
+      "label": "Supplementary Table 5 (download XLSX )",
+      "target_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM7_ESM.xlsx",
+      "accessed_at_utc": "2026-11-04T22:07:48.626122+00:00",
+      "http_status": 200,
+      "content_type": "application/octet-stream",
+      "final_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43587-026-01247-3/MediaObjects/43587_2026_1247_MOESM7_ESM.xlsx",
+      "bytes": 64455,
+      "sha256": "9bcf69457ef4fe138dfb86a8c310a068e68a14460e56f62d00b599f6241693ea",
+      "status": "downloaded"
+    },
+    {
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43587-026-01247-3/MediaObjects/43587_2026_1247_MOESM8_ESM.xlsx",
+      "label": "Supplementary Table 6 (download XLSX )",
+      "target_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM8_ESM.xlsx",
+      "accessed_at_utc": "2026-11-04T22:07:48.657208+00:00",
+      "http_status": 200,
+      "content_type": "application/octet-stream",
+      "final_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43587-026-01247-3/MediaObjects/43587_2026_1247_MOESM8_ESM.xlsx",
+      "bytes": 3084980,
+      "sha256": "bb680b3a7c8a0415cec6e4e39bbf42cd200b67496a845281343e4cecc3d29674",
+      "status": "downloaded"
+    },
+    {
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43587-026-01247-3/MediaObjects/43587_2026_1247_MOESM9_ESM.xlsx",
+      "label": "Source Data Fig. 1 (download XLSX )",
+      "target_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM9_ESM.xlsx",
+      "accessed_at_utc": "2026-11-04T22:07:48.663107+00:00",
+      "http_status": 200,
+      "content_type": "application/octet-stream",
+      "final_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43587-026-01247-3/MediaObjects/43587_2026_1247_MOESM9_ESM.xlsx",
+      "bytes": 137368,
+      "sha256": "1e69a4c6e29a34536b99d2172b82a2a1b7b6941eae61c2ee827e8db30bf54073",
+      "status": "downloaded"
+    },
+    {
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43587-026-01247-3/MediaObjects/43587_2026_1247_MOESM10_ESM.xlsx",
+      "label": "Source Data Fig. 2 (download XLSX )",
+      "target_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM10_ESM.xlsx",
+      "accessed_at_utc": "2026-11-04T22:07:48.739355+00:00",
+      "http_status": 200,
+      "content_type": "application/octet-stream",
+      "final_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43587-026-01247-3/MediaObjects/43587_2026_1247_MOESM10_ESM.xlsx",
+      "bytes": 41455,
+      "sha256": "3f4f7d9926ec43765d1eee5543fd09437aff182aed6e4814522360ab8dcb9728",
+      "status": "downloaded"
+    },
+    {
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43587-026-01247-3/MediaObjects/43587_2026_1247_MOESM11_ESM.xlsx",
+      "label": "Source Data Fig. 3 (download XLSX )",
+      "target_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM11_ESM.xlsx",
+      "accessed_at_utc": "2026-11-04T22:07:48.832017+00:00",
+      "http_status": 200,
+      "content_type": "application/octet-stream",
+      "final_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43587-026-01247-3/MediaObjects/43587_2026_1247_MOESM11_ESM.xlsx",
+      "bytes": 12003,
+      "sha256": "f5a0549ebc6cd78853f849e69bcff077f0160fe0bef28d33ab99c1332cd8091f",
+      "status": "downloaded"
+    },
+    {
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43587-026-01247-3/MediaObjects/43587_2026_1247_MOESM12_ESM.xlsx",
+      "label": "Source Data Fig. 4 (download XLSX )",
+      "target_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM12_ESM.xlsx",
+      "accessed_at_utc": "2026-11-04T22:07:48.849721+00:00",
+      "http_status": 200,
+      "content_type": "application/octet-stream",
+      "final_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43587-026-01247-3/MediaObjects/43587_2026_1247_MOESM12_ESM.xlsx",
+      "bytes": 38823,
+      "sha256": "a4cc410a8537933009fb5e32e2bc1610375356537e5fcadf7f36b2fb07b6e225",
+      "status": "downloaded"
+    },
+    {
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43587-026-01247-3/MediaObjects/43587_2026_1247_MOESM13_ESM.xlsx",
+      "label": "Source Data Extended Data Fig. 1 (download XLSX )",
+      "target_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM13_ESM.xlsx",
+      "accessed_at_utc": "2026-11-04T22:07:48.883965+00:00",
+      "http_status": 200,
+      "content_type": "application/octet-stream",
+      "final_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43587-026-01247-3/MediaObjects/43587_2026_1247_MOESM13_ESM.xlsx",
+      "bytes": 86769,
+      "sha256": "bfa85e96f985316b9c7ab2920545306e013a7b41fb1475cec8fdb00b45115f0e",
+      "status": "downloaded"
+    },
+    {
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43587-026-01247-3/MediaObjects/43587_2026_1247_MOESM14_ESM.xlsx",
+      "label": "Source Data Extended Data Fig. 2 (download XLSX )",
+      "target_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM14_ESM.xlsx",
+      "accessed_at_utc": "2026-11-04T22:07:48.906417+00:00",
+      "http_status": 200,
+      "content_type": "application/octet-stream",
+      "final_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43587-026-01247-3/MediaObjects/43587_2026_1247_MOESM14_ESM.xlsx",
+      "bytes": 38214,
+      "sha256": "61509be3dce01ded51efd9bb62af89f3dcaed7fdad3bd23068ae04b5c132bb75",
+      "status": "downloaded"
+    },
+    {
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43587-026-01247-3/MediaObjects/43587_2026_1247_MOESM15_ESM.xlsx",
+      "label": "Source Data Extended Data Fig. 3 (download XLSX )",
+      "target_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM15_ESM.xlsx",
+      "accessed_at_utc": "2026-11-04T22:07:48.935442+00:00",
+      "http_status": 200,
+      "content_type": "application/octet-stream",
+      "final_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43587-026-01247-3/MediaObjects/43587_2026_1247_MOESM15_ESM.xlsx",
+      "bytes": 15211,
+      "sha256": "3515d347bcd027be088f2efaaf63bfb6b69d171e0acd95679456ca4047256174",
+      "status": "downloaded"
+    },
+    {
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43587-026-01247-3/MediaObjects/43587_2026_1247_MOESM16_ESM.xlsx",
+      "label": "Source Data Extended Data Fig. 4 (download XLSX )",
+      "target_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM16_ESM.xlsx",
+      "accessed_at_utc": "2026-11-04T22:07:48.987277+00:00",
+      "http_status": 200,
+      "content_type": "application/octet-stream",
+      "final_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43587-026-01247-3/MediaObjects/43587_2026_1247_MOESM16_ESM.xlsx",
+      "bytes": 73112,
+      "sha256": "22711c69ce6cbbd17932b848cf54bf5faefa2165f1fe5deb3c101530c05db939",
+      "status": "downloaded"
+    },
+    {
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43587-026-01247-3/MediaObjects/43587_2026_1247_MOESM17_ESM.xlsx",
+      "label": "Source Data Extended Data Fig. 6 (download XLSX )",
+      "target_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM17_ESM.xlsx",
+      "accessed_at_utc": "2026-11-04T22:07:48.988347+00:00",
+      "http_status": 200,
+      "content_type": "application/octet-stream",
+      "final_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43587-026-01247-3/MediaObjects/43587_2026_1247_MOESM17_ESM.xlsx",
+      "bytes": 14988,
+      "sha256": "724f5514c20fd80632c3f9115778c0209732a85b2d51df2d8cff1bc79a423ab6",
+      "status": "downloaded"
+    },
+    {
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43587-026-01247-3/MediaObjects/43587_2026_1247_MOESM18_ESM.xlsx",
+      "label": "Source Data Extended Data Fig. 7 (download XLSX )",
+      "target_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM18_ESM.xlsx",
+      "accessed_at_utc": "2026-11-04T22:07:49.014378+00:00",
+      "http_status": 200,
+      "content_type": "application/octet-stream",
+      "final_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43587-026-01247-3/MediaObjects/43587_2026_1247_MOESM18_ESM.xlsx",
+      "bytes": 30100,
+      "sha256": "252a8cd37fea11dbded39313f1e931bdb09edbccc09ac0cdf5be2a7cd72096c1",
+      "status": "downloaded"
+    },
+    {
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43587-026-01247-3/MediaObjects/43587_2026_1247_MOESM19_ESM.xlsx",
+      "label": "Source Data Extended Data Fig. 8 (download XLSX )",
+      "target_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM19_ESM.xlsx",
+      "accessed_at_utc": "2026-11-04T22:07:49.073705+00:00",
+      "http_status": 200,
+      "content_type": "application/octet-stream",
+      "final_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43587-026-01247-3/MediaObjects/43587_2026_1247_MOESM19_ESM.xlsx",
+      "bytes": 10141,
+      "sha256": "caab5d10ee9bcd3af64860a9a5a8701aa34fe6a8b146921ff3414835781bfe09",
+      "status": "downloaded"
+    },
+    {
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43587-026-01247-3/MediaObjects/43587_2026_1247_MOESM20_ESM.xlsx",
+      "label": "Source Data Extended Data Fig. 9 (download XLSX )",
+      "target_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM20_ESM.xlsx",
+      "accessed_at_utc": "2026-11-04T22:07:49.091436+00:00",
+      "http_status": 200,
+      "content_type": "application/octet-stream",
+      "final_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43587-026-01247-3/MediaObjects/43587_2026_1247_MOESM20_ESM.xlsx",
+      "bytes": 26760,
+      "sha256": "ad35f43cfc05983bd793b9a11d6afc016bcf2f5a8b757011b5cbd362245b2385",
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE305898&targ=self&view=full&form=text",
+      "label": "GSE305898_geo_series.soft.txt",
+      "target_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/GSE305898_geo_series.soft.txt",
+      "accessed_at_utc": "2026-11-04T22:07:49.094783+00:00",
+      "http_status": 200,
+      "content_type": "geo/text",
+      "final_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE305898&targ=self&view=full&form=text",
+      "bytes": 4209,
+      "sha256": "06efbe0ece137d92f2535c913f1f75ed546bf4fd8ec17750085e770fe186fb3e",
+      "status": "downloaded"
+    },
+    {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE305nnn/GSE305898/suppl/",
+      "label": "GSE305898_ftp_listing.html",
+      "target_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/GSE305898_ftp_listing.html",
+      "accessed_at_utc": "2026-11-04T22:07:49.284305+00:00",
+      "http_status": 200,
+      "content_type": "text/html;charset=UTF-8",
+      "final_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE305nnn/GSE305898/suppl/",
+      "bytes": 775,
+      "sha256": "1e1bf534ee8d7acdfb5d28ba142c0e0bc90066a3a265f1eaf62f3f1e03aec31f",
+      "status": "downloaded"
+    },
+    {
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE305900&targ=self&view=full&form=text",
+      "label": "GSE305900_geo_series.soft.txt",
+      "target_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/GSE305900_geo_series.soft.txt",
+      "accessed_at_utc": "2026-11-04T22:07:49.530381+00:00",
+      "http_status": 200,
+      "content_type": "geo/text",
+      "final_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE305900&targ=self&view=full&form=text",
+      "bytes": 2092,
+      "sha256": "337ccd4a0fa5c59ba4e6665a732316e703145c57c8cd57ccbde15eaab917fa29",
+      "status": "downloaded"
+    },
+    {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE305nnn/GSE305900/suppl/",
+      "label": "GSE305900_ftp_listing.html",
+      "target_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/GSE305900_ftp_listing.html",
+      "accessed_at_utc": "2026-11-04T22:07:49.574800+00:00",
+      "status": "download_failed",
+      "reason": "HTTP Error 404: Not Found",
+      "http_status": 404,
+      "saved_response": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/GSE305900_ftp_listing.html.http_error.html",
+      "response_bytes": 990,
+      "response_sha256": "04b10f58e3f1340fc897c7057a0001c82ebd216d8ced1a96a2f05676b5d22494"
+    },
+    {
+      "url": "https://zenodo.org/api/records/16779450",
+      "label": "zenodo_16779450.json",
+      "target_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/zenodo_16779450.json",
+      "accessed_at_utc": "2026-11-04T22:07:52.164248+00:00",
+      "status": "download_failed",
+      "reason": "HTTP Error 403: Forbidden",
+      "http_status": 403,
+      "saved_response": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/zenodo_16779450.json.http_error.html",
+      "response_bytes": 763,
+      "response_sha256": "7f2235a6c9b34375347e82ea2ad56ec421ccf5dd784efa5155f977e6dd81f7c4"
+    },
+    {
+      "url": "https://zenodo.org/records/16779450",
+      "label": "zenodo_16779450.html",
+      "target_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/zenodo_16779450.html",
+      "accessed_at_utc": "2026-11-04T22:07:52.166481+00:00",
+      "status": "download_failed",
+      "reason": "HTTP Error 403: Forbidden",
+      "http_status": 403,
+      "saved_response": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/zenodo_16779450.html.http_error.html",
+      "response_bytes": 763,
+      "response_sha256": "b2c6399eb28c14d69c1e877227457f96b45a305efdade09aa214bbffc88f72a9"
+    },
+    {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE305nnn/GSE305898/suppl/GSE305898_rnaseq_deseq_set_counts_raw.tsv.gz",
+      "target_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/GSE305898_rnaseq_deseq_set_counts_raw.tsv.gz",
+      "accessed_at_utc": "2026-11-04T22:09:11.429315+00:00",
+      "status": "downloaded",
+      "http_status": 200,
+      "bytes": 2229522,
+      "sha256": "593958e728777ffbcca0f726e3a2c6db3947f03a22b4d7cf0c8845b7665515cb",
+      "content_type": "application/x-gzip",
+      "final_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE305nnn/GSE305898/suppl/GSE305898_rnaseq_deseq_set_counts_raw.tsv.gz"
+    },
+    {
+      "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE305nnn/GSE305898/suppl/GSE305898_rnaseq_deseq_set_fpkms.tsv.gz",
+      "target_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/GSE305898_rnaseq_deseq_set_fpkms.tsv.gz",
+      "accessed_at_utc": "2026-11-04T22:09:11.428996+00:00",
+      "status": "downloaded",
+      "http_status": 200,
+      "bytes": 5117772,
+      "sha256": "24e30c1b70e97ae14df1390451eb177c3e11b55772504be086f18ff05aa10ba2",
+      "content_type": "application/x-gzip",
+      "final_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE305nnn/GSE305898/suppl/GSE305898_rnaseq_deseq_set_fpkms.tsv.gz"
+    },
+    {
+      "url": "https://api.datacite.org/dois/10.5281/zenodo.16779450",
+      "target_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/zenodo_datacite_16779450.json",
+      "accessed_at_utc": "2026-11-04T22:09:12.098839+00:00",
+      "status": "downloaded",
+      "http_status": 200,
+      "bytes": 8006,
+      "sha256": "9e8b5c168697099a734308556cc3762943154880705167bc8c249f0750447597",
+      "content_type": "application/json; charset=utf-8",
+      "final_url": "https://api.datacite.org/dois/10.5281/zenodo.16779450"
+    },
+    {
+      "url": "https://doi.org/10.5281/zenodo.16779450",
+      "target_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/zenodo_doi_16779450.html",
+      "accessed_at_utc": "2026-11-04T22:09:12.107023+00:00",
+      "status": "download_failed",
+      "reason": "HTTP Error 403: Forbidden",
+      "http_status": 403,
+      "saved_response": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/zenodo_doi_16779450.html.http_error.html",
+      "response_bytes": 763,
+      "response_sha256": "9a018b25c7483fe7e3f89032b61ff54acd2f3646819a16d322cd99789c39db88"
+    },
+    {
+      "url": "https://zenodo.org/records/16779450/export/json",
+      "target_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/zenodo_export_16779450.json",
+      "accessed_at_utc": "2026-11-04T22:09:12.266042+00:00",
+      "status": "download_failed",
+      "reason": "HTTP Error 403: Forbidden",
+      "http_status": 403,
+      "saved_response": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/zenodo_export_16779450.json.http_error.html",
+      "response_bytes": 763,
+      "response_sha256": "1b1eb65aacc6532788486d09630dd2f26ab4fade04a2d1f476f0dca91b6f77cb"
+    },
+    {
+      "url": "https://haeca.derooijlab.org",
+      "target_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/haeca_webtool.html",
+      "accessed_at_utc": "2026-11-04T22:09:12.413463+00:00",
+      "status": "downloaded",
+      "http_status": 200,
+      "bytes": 1476681,
+      "sha256": "6316734c81ea45b89d5ee9773f673fc575bf53e5826bc78312105306c57ec418",
+      "content_type": "text/html; charset=UTF-8",
+      "final_url": "https://cemm.shinyapps.io/haeca/"
+    },
+    {
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE305897&targ=self&view=full&form=text",
+      "target_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/GSE305897_geo_series.soft.txt",
+      "accessed_at_utc": "2026-11-04T22:09:12.736464+00:00",
+      "status": "downloaded",
+      "http_status": 200,
+      "bytes": 3441,
+      "sha256": "abe37550ce0e1e21a7f34f5a5d8a4d7abd09a9bd6c70f4261bfd12e01b44cada",
+      "content_type": "geo/text",
+      "final_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE305897&targ=self&view=full&form=text"
+    },
+    {
+      "url": "https://api.datacite.org/dois/10.5281/zenodo.16779452",
+      "target_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/zenodo_datacite_16779452.json",
+      "accessed_at_utc": "2026-11-04T22:10:54.769572+00:00",
+      "status": "downloaded",
+      "http_status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "final_url": "https://api.datacite.org/dois/10.5281/zenodo.16779452",
+      "bytes": 8036,
+      "sha256": "8631c60915380970a436baac05bd6d39caa99800e197719c810fbace8cee71de"
+    },
+    {
+      "url": "https://zenodo.org/api/records/16779452",
+      "target_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/zenodo_16779452.json",
+      "accessed_at_utc": "2026-11-04T22:10:54.769137+00:00",
+      "status": "download_failed",
+      "reason": "HTTP Error 403: Forbidden",
+      "http_status": 403,
+      "saved_response": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/zenodo_16779452.json.http_error.html",
+      "response_bytes": 763,
+      "response_sha256": "b27e9214163210d18e490360aafe96186c03ab984b509583b136d9a6c560708a"
+    },
+    {
+      "url": "https://zenodo.org/records/16779452",
+      "target_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/zenodo_16779452.html",
+      "accessed_at_utc": "2026-11-04T22:10:54.769480+00:00",
+      "status": "download_failed",
+      "reason": "HTTP Error 403: Forbidden",
+      "http_status": 403,
+      "saved_response": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/zenodo_16779452.html.http_error.html",
+      "response_bytes": 763,
+      "response_sha256": "1039260a807dfabd71ea7fc83a363234a7c545b74b26b58727492a284031089b"
+    },
+    {
+      "url": "https://api.datacite.org/dois/10.5281/zenodo.16920965",
+      "target_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/zenodo_datacite_16920965.json",
+      "accessed_at_utc": "2026-11-04T22:10:54.769621+00:00",
+      "status": "downloaded",
+      "http_status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "final_url": "https://api.datacite.org/dois/10.5281/zenodo.16920965",
+      "bytes": 8006,
+      "sha256": "d86cb87ece365712e556b9cc613fab2a6a56d3259172c8fe8d1a6e866950d9b3"
+    },
+    {
+      "url": "https://zenodo.org/api/records/16920965",
+      "target_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/zenodo_16920965.json",
+      "accessed_at_utc": "2026-11-04T22:10:55.271486+00:00",
+      "status": "download_failed",
+      "reason": "HTTP Error 403: Forbidden",
+      "http_status": 403,
+      "saved_response": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/zenodo_16920965.json.http_error.html",
+      "response_bytes": 763,
+      "response_sha256": "017cf005d31c8503cbf6f478f3a7874bc58ddcf3185996e4d4f006e311be6e1c"
+    },
+    {
+      "url": "https://zenodo.org/records/16920965",
+      "target_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/zenodo_16920965.html",
+      "accessed_at_utc": "2026-11-04T22:10:55.275392+00:00",
+      "status": "download_failed",
+      "reason": "HTTP Error 403: Forbidden",
+      "http_status": 403,
+      "saved_response": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/zenodo_16920965.html.http_error.html",
+      "response_bytes": 763,
+      "response_sha256": "cf6474f0aa920730bb7640c6353064048d463cd9783cd81586cba9129304d737"
+    }
+  ],
+  "files": [
+    {
+      "path": "data/publication_results/GSE305898/incoming/paper_publisher_20261104.html",
+      "absolute_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/paper_publisher_20261104.html",
+      "source_url": "https://www.nature.com/articles/s43587-026-01247-3",
+      "bytes": 792991,
+      "sha256": "ae4bbb068500e0627ca6b3fee3cf5e48fd1f719b2e79983ef30867f2b1e1406c",
+      "detected_file_type": "HTML document text, Unicode text, UTF-8 text, with very long lines (34450)"
+    },
+    {
+      "path": "data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM1_ESM.pdf",
+      "absolute_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM1_ESM.pdf",
+      "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43587-026-01247-3/MediaObjects/43587_2026_1247_MOESM1_ESM.pdf",
+      "bytes": 483350,
+      "sha256": "0dd88664d7f68300a36fe8ea6b49a94a6dd4fd522712064c9f81b61cea5bd4ad",
+      "detected_file_type": "PDF document, version 1.6, 1 pages",
+      "matches_prior_download_sha256": true,
+      "format_validation": "PDF header; pypdf extraction retained",
+      "inspection_path": "data/publication_results/GSE305898/incoming/pdf_inspection.json",
+      "text_path": "data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM1_ESM.txt"
+    },
+    {
+      "path": "data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM2_ESM.pdf",
+      "absolute_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM2_ESM.pdf",
+      "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43587-026-01247-3/MediaObjects/43587_2026_1247_MOESM2_ESM.pdf",
+      "bytes": 6275038,
+      "sha256": "1767e701fb1fa87a5b4359d5ad8fa4c89e294efc10e9d07a5b69cb3e15b728c3",
+      "detected_file_type": "PDF document, version 1.6 (zip deflate encoded)",
+      "format_validation": "PDF header; pypdf extraction retained",
+      "inspection_path": "data/publication_results/GSE305898/incoming/pdf_inspection.json",
+      "text_path": "data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM2_ESM.txt"
+    },
+    {
+      "path": "data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM3_ESM.xlsx",
+      "absolute_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM3_ESM.xlsx",
+      "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43587-026-01247-3/MediaObjects/43587_2026_1247_MOESM3_ESM.xlsx",
+      "bytes": 32938,
+      "sha256": "f9d8d74ba589470008de83f75601dc850e61b24acca7ce1030ed098a70521cd6",
+      "detected_file_type": "Microsoft Excel 2007+",
+      "format_validation": "ZIP archive with OOXML workbook; all sheets opened and all nonempty cell values scanned using openpyxl, read-only",
+      "inspection_path": "data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM3_ESM.inspection.json",
+      "sheets": [
+        {
+          "name": "Study_list",
+          "state": "visible",
+          "max_row": 36,
+          "max_column": 10,
+          "nonempty_rows": 35,
+          "last_nonempty_row": 36,
+          "keyword_counts": {}
+        },
+        {
+          "name": "Donor_list",
+          "state": "visible",
+          "max_row": 303,
+          "max_column": 9,
+          "nonempty_rows": 302,
+          "last_nonempty_row": 303,
+          "keyword_counts": {}
+        }
+      ]
+    },
+    {
+      "path": "data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM4_ESM.xlsx",
+      "absolute_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM4_ESM.xlsx",
+      "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43587-026-01247-3/MediaObjects/43587_2026_1247_MOESM4_ESM.xlsx",
+      "bytes": 10081614,
+      "sha256": "412c131f13f6fdad3aaeaafe428109fc44703f404cb710ef687c934baa7ec913",
+      "detected_file_type": "Microsoft Excel 2007+",
+      "format_validation": "ZIP archive with OOXML workbook; all sheets opened and all nonempty cell values scanned using openpyxl, read-only",
+      "inspection_path": "data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM4_ESM.inspection.json",
+      "sheets": [
+        {
+          "name": "EC_markers_preprocessing&annot.",
+          "state": "visible",
+          "max_row": 151,
+          "max_column": 11,
+          "nonempty_rows": 150,
+          "last_nonempty_row": 151,
+          "keyword_counts": {}
+        },
+        {
+          "name": "Tissue_cluster_markers",
+          "state": "visible",
+          "max_row": 34989,
+          "max_column": 20,
+          "nonempty_rows": 34988,
+          "last_nonempty_row": 34989,
+          "keyword_counts": {}
+        },
+        {
+          "name": "Markers_per_vascbed_all_tissues",
+          "state": "visible",
+          "max_row": 7039,
+          "max_column": 192,
+          "nonempty_rows": 7038,
+          "last_nonempty_row": 7039,
+          "keyword_counts": {
+            "target_gene": 2
+          }
+        },
+        {
+          "name": "Ranked_artery_genes",
+          "state": "visible",
+          "max_row": 730,
+          "max_column": 27,
+          "nonempty_rows": 729,
+          "last_nonempty_row": 730,
+          "keyword_counts": {
+            "target_gene": 1
+          }
+        },
+        {
+          "name": "Ranked_capillary_genes",
+          "state": "visible",
+          "max_row": 3199,
+          "max_column": 78,
+          "nonempty_rows": 3198,
+          "last_nonempty_row": 3199,
+          "keyword_counts": {
+            "target_gene": 4
+          }
+        },
+        {
+          "name": "Ranked_angiogenic_genes",
+          "state": "visible",
+          "max_row": 519,
+          "max_column": 12,
+          "nonempty_rows": 518,
+          "last_nonempty_row": 519,
+          "keyword_counts": {
+            "target_gene": 1
+          }
+        },
+        {
+          "name": "Ranked_vein_genes",
+          "state": "visible",
+          "max_row": 1598,
+          "max_column": 41,
+          "nonempty_rows": 1597,
+          "last_nonempty_row": 1598,
+          "keyword_counts": {}
+        },
+        {
+          "name": "Ranked_lymphatic_genes",
+          "state": "visible",
+          "max_row": 652,
+          "max_column": 23,
+          "nonempty_rows": 651,
+          "last_nonempty_row": 652,
+          "keyword_counts": {
+            "target_gene": 1
+          }
+        }
+      ]
+    },
+    {
+      "path": "data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM5_ESM.xlsx",
+      "absolute_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM5_ESM.xlsx",
+      "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43587-026-01247-3/MediaObjects/43587_2026_1247_MOESM5_ESM.xlsx",
+      "bytes": 12372539,
+      "sha256": "6f0a869510288972b3eb4d33e394a6b2bf67adf11a2dcc2d80bc11a4b703852e",
+      "detected_file_type": "Microsoft Excel 2007+",
+      "format_validation": "ZIP archive with OOXML workbook; all sheets opened and all nonempty cell values scanned using openpyxl, read-only",
+      "inspection_path": "data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM5_ESM.inspection.json",
+      "sheets": [
+        {
+          "name": "Median-based Age bracket",
+          "state": "visible",
+          "max_row": 303,
+          "max_column": 10,
+          "nonempty_rows": 302,
+          "last_nonempty_row": 303,
+          "keyword_counts": {}
+        },
+        {
+          "name": "DGEA_aged_v_young_all_tissues",
+          "state": "visible",
+          "max_row": 11620,
+          "max_column": 96,
+          "nonempty_rows": 11619,
+          "last_nonempty_row": 11620,
+          "keyword_counts": {
+            "p_or_q_header": 36,
+            "target_gene": 22
+          }
+        },
+        {
+          "name": "GSEA_aged_v_young_all_tissues",
+          "state": "visible",
+          "max_row": 1842,
+          "max_column": 11,
+          "nonempty_rows": 1841,
+          "last_nonempty_row": 1842,
+          "keyword_counts": {
+            "p_or_q_header": 1
+          }
+        },
+        {
+          "name": "Input_genesets_for_GSEA",
+          "state": "visible",
+          "max_row": 179,
+          "max_column": 5,
+          "nonempty_rows": 172,
+          "last_nonempty_row": 179,
+          "keyword_counts": {}
+        },
+        {
+          "name": "TFs_aged_v_young_all_tissues",
+          "state": "visible",
+          "max_row": 7176,
+          "max_column": 8,
+          "nonempty_rows": 7174,
+          "last_nonempty_row": 7176,
+          "keyword_counts": {
+            "p_or_q_header": 2
+          }
+        }
+      ]
+    },
+    {
+      "path": "data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM6_ESM.xlsx",
+      "absolute_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM6_ESM.xlsx",
+      "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43587-026-01247-3/MediaObjects/43587_2026_1247_MOESM6_ESM.xlsx",
+      "bytes": 1169929,
+      "sha256": "8447aaa76e0ded43fe24d291d91002bc4eef25261e9290586f9d5b84d3dc1a16",
+      "detected_file_type": "Microsoft Excel 2007+",
+      "format_validation": "ZIP archive with OOXML workbook; all sheets opened and all nonempty cell values scanned using openpyxl, read-only",
+      "inspection_path": "data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM6_ESM.inspection.json",
+      "sheets": [
+        {
+          "name": "Consensus_median_tissue-level",
+          "state": "visible",
+          "max_row": 2748,
+          "max_column": 12,
+          "nonempty_rows": 2746,
+          "last_nonempty_row": 2748,
+          "keyword_counts": {}
+        },
+        {
+          "name": "Consensus_median_vascbed-level",
+          "state": "visible",
+          "max_row": 10655,
+          "max_column": 13,
+          "nonempty_rows": 10653,
+          "last_nonempty_row": 10655,
+          "keyword_counts": {
+            "target_gene": 1
+          }
+        },
+        {
+          "name": "GOenrichment_median_vascbed",
+          "state": "visible",
+          "max_row": 568,
+          "max_column": 74,
+          "nonempty_rows": 566,
+          "last_nonempty_row": 568,
+          "keyword_counts": {
+            "p_or_q_header": 12,
+            "dox": 1
+          }
+        },
+        {
+          "name": "Consensus_cutoff_tissue-level",
+          "state": "visible",
+          "max_row": 960,
+          "max_column": 12,
+          "nonempty_rows": 958,
+          "last_nonempty_row": 960,
+          "keyword_counts": {}
+        },
+        {
+          "name": "Comparison_congruent_genes",
+          "state": "visible",
+          "max_row": 291,
+          "max_column": 20,
+          "nonempty_rows": 289,
+          "last_nonempty_row": 291,
+          "keyword_counts": {}
+        }
+      ]
+    },
+    {
+      "path": "data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM7_ESM.xlsx",
+      "absolute_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM7_ESM.xlsx",
+      "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43587-026-01247-3/MediaObjects/43587_2026_1247_MOESM7_ESM.xlsx",
+      "bytes": 64455,
+      "sha256": "9bcf69457ef4fe138dfb86a8c310a068e68a14460e56f62d00b599f6241693ea",
+      "detected_file_type": "Microsoft Excel 2007+",
+      "format_validation": "ZIP archive with OOXML workbook; all sheets opened and all nonempty cell values scanned using openpyxl, read-only",
+      "inspection_path": "data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM7_ESM.inspection.json",
+      "sheets": [
+        {
+          "name": "ECM glycocalyx signatures",
+          "state": "visible",
+          "max_row": 212,
+          "max_column": 4,
+          "nonempty_rows": 211,
+          "last_nonempty_row": 212,
+          "keyword_counts": {}
+        },
+        {
+          "name": "Human skin samples for MERFISH",
+          "state": "visible",
+          "max_row": 4,
+          "max_column": 7,
+          "nonempty_rows": 3,
+          "last_nonempty_row": 4,
+          "keyword_counts": {}
+        },
+        {
+          "name": "Human skin samples for IF",
+          "state": "visible",
+          "max_row": 32,
+          "max_column": 10,
+          "nonempty_rows": 31,
+          "last_nonempty_row": 32,
+          "keyword_counts": {}
+        },
+        {
+          "name": "Human lung samples for IF",
+          "state": "visible",
+          "max_row": 11,
+          "max_column": 7,
+          "nonempty_rows": 10,
+          "last_nonempty_row": 11,
+          "keyword_counts": {}
+        },
+        {
+          "name": "Human liver samples (qPCR)",
+          "state": "visible",
+          "max_row": 5,
+          "max_column": 5,
+          "nonempty_rows": 4,
+          "last_nonempty_row": 5,
+          "keyword_counts": {}
+        },
+        {
+          "name": "Primer list",
+          "state": "visible",
+          "max_row": 29,
+          "max_column": 7,
+          "nonempty_rows": 26,
+          "last_nonempty_row": 27,
+          "keyword_counts": {}
+        },
+        {
+          "name": "Ambient RNA gene list",
+          "state": "visible",
+          "max_row": 117,
+          "max_column": 3,
+          "nonempty_rows": 116,
+          "last_nonempty_row": 117,
+          "keyword_counts": {}
+        },
+        {
+          "name": "MERFISH gene panel",
+          "state": "visible",
+          "max_row": 450,
+          "max_column": 18,
+          "nonempty_rows": 449,
+          "last_nonempty_row": 450,
+          "keyword_counts": {
+            "target_gene": 2
+          }
+        }
+      ]
+    },
+    {
+      "path": "data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM8_ESM.xlsx",
+      "absolute_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM8_ESM.xlsx",
+      "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43587-026-01247-3/MediaObjects/43587_2026_1247_MOESM8_ESM.xlsx",
+      "bytes": 3084980,
+      "sha256": "bb680b3a7c8a0415cec6e4e39bbf42cd200b67496a845281343e4cecc3d29674",
+      "detected_file_type": "Microsoft Excel 2007+",
+      "matches_prior_download_sha256": true,
+      "format_validation": "ZIP archive with OOXML workbook; all sheets opened and all nonempty cell values scanned using openpyxl, read-only",
+      "inspection_path": "data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM8_ESM.inspection.json",
+      "sheets": [
+        {
+          "name": "HUVEC_earlyP_vs_lateP",
+          "state": "visible",
+          "max_row": 10631,
+          "max_column": 9,
+          "nonempty_rows": 10630,
+          "last_nonempty_row": 10631,
+          "keyword_counts": {
+            "p_or_q_header": 3,
+            "target_gene": 2
+          }
+        },
+        {
+          "name": "HUVEC_sign_senescenceGenes",
+          "state": "visible",
+          "max_row": 333,
+          "max_column": 7,
+          "nonempty_rows": 332,
+          "last_nonempty_row": 333,
+          "keyword_counts": {
+            "p_or_q_header": 3,
+            "target_gene": 2
+          }
+        },
+        {
+          "name": "HUVEC_GO_lateP_up",
+          "state": "visible",
+          "max_row": 48,
+          "max_column": 10,
+          "nonempty_rows": 47,
+          "last_nonempty_row": 48,
+          "keyword_counts": {
+            "p_or_q_header": 2
+          }
+        },
+        {
+          "name": "HUVEC_GO_lateP_down",
+          "state": "visible",
+          "max_row": 113,
+          "max_column": 10,
+          "nonempty_rows": 112,
+          "last_nonempty_row": 113,
+          "keyword_counts": {
+            "p_or_q_header": 2
+          }
+        },
+        {
+          "name": "iBEC_vs_noniBEC",
+          "state": "visible",
+          "max_row": 10866,
+          "max_column": 10,
+          "nonempty_rows": 10865,
+          "last_nonempty_row": 10866,
+          "keyword_counts": {
+            "p_or_q_header": 3,
+            "huvec": 1,
+            "target_gene": 2
+          }
+        },
+        {
+          "name": "iBEC_lateP_vs_earlyP",
+          "state": "visible",
+          "max_row": 11336,
+          "max_column": 10,
+          "nonempty_rows": 11335,
+          "last_nonempty_row": 11336,
+          "keyword_counts": {
+            "p_or_q_header": 3,
+            "target_gene": 3
+          }
+        },
+        {
+          "name": "CDKN1A+_candidates",
+          "state": "visible",
+          "max_row": 1077,
+          "max_column": 17,
+          "nonempty_rows": 1076,
+          "last_nonempty_row": 1077,
+          "keyword_counts": {}
+        },
+        {
+          "name": "CDKN1A+ or - genes per tissue",
+          "state": "visible",
+          "max_row": 2658,
+          "max_column": 7,
+          "nonempty_rows": 2657,
+          "last_nonempty_row": 2658,
+          "keyword_counts": {}
+        },
+        {
+          "name": "WT vs. Prog-Tg ECs",
+          "state": "visible",
+          "max_row": 39,
+          "max_column": 14,
+          "nonempty_rows": 28,
+          "last_nonempty_row": 39,
+          "keyword_counts": {}
+        }
+      ]
+    },
+    {
+      "path": "data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM9_ESM.xlsx",
+      "absolute_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM9_ESM.xlsx",
+      "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43587-026-01247-3/MediaObjects/43587_2026_1247_MOESM9_ESM.xlsx",
+      "bytes": 137368,
+      "sha256": "1e69a4c6e29a34536b99d2172b82a2a1b7b6941eae61c2ee827e8db30bf54073",
+      "detected_file_type": "Microsoft Excel 2007+",
+      "format_validation": "ZIP archive with OOXML workbook; all sheets opened and all nonempty cell values scanned using openpyxl, read-only",
+      "inspection_path": "data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM9_ESM.inspection.json",
+      "sheets": [
+        {
+          "name": "Fig. 1e",
+          "state": "visible",
+          "max_row": 729,
+          "max_column": 4,
+          "nonempty_rows": 728,
+          "last_nonempty_row": 729,
+          "keyword_counts": {
+            "target_gene": 1
+          }
+        },
+        {
+          "name": "Fig. 1f",
+          "state": "visible",
+          "max_row": 3198,
+          "max_column": 4,
+          "nonempty_rows": 3197,
+          "last_nonempty_row": 3198,
+          "keyword_counts": {
+            "target_gene": 4
+          }
+        },
+        {
+          "name": "Fig. 1g",
+          "state": "visible",
+          "max_row": 1597,
+          "max_column": 4,
+          "nonempty_rows": 1596,
+          "last_nonempty_row": 1597,
+          "keyword_counts": {}
+        }
+      ]
+    },
+    {
+      "path": "data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM10_ESM.xlsx",
+      "absolute_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM10_ESM.xlsx",
+      "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43587-026-01247-3/MediaObjects/43587_2026_1247_MOESM10_ESM.xlsx",
+      "bytes": 41455,
+      "sha256": "3f4f7d9926ec43765d1eee5543fd09437aff182aed6e4814522360ab8dcb9728",
+      "detected_file_type": "Microsoft Excel 2007+",
+      "format_validation": "ZIP archive with OOXML workbook; all sheets opened and all nonempty cell values scanned using openpyxl, read-only",
+      "inspection_path": "data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM10_ESM.inspection.json",
+      "sheets": [
+        {
+          "name": "Fig. 2a",
+          "state": "visible",
+          "max_row": 303,
+          "max_column": 10,
+          "nonempty_rows": 302,
+          "last_nonempty_row": 303,
+          "keyword_counts": {}
+        },
+        {
+          "name": "Fig. 2b",
+          "state": "visible",
+          "max_row": 70,
+          "max_column": 6,
+          "nonempty_rows": 69,
+          "last_nonempty_row": 70,
+          "keyword_counts": {}
+        },
+        {
+          "name": "Fig 2d",
+          "state": "visible",
+          "max_row": 28,
+          "max_column": 5,
+          "nonempty_rows": 27,
+          "last_nonempty_row": 28,
+          "keyword_counts": {}
+        },
+        {
+          "name": "Fig. 2e",
+          "state": "visible",
+          "max_row": 28,
+          "max_column": 5,
+          "nonempty_rows": 27,
+          "last_nonempty_row": 28,
+          "keyword_counts": {}
+        },
+        {
+          "name": "Fig. 2g",
+          "state": "visible",
+          "max_row": 12,
+          "max_column": 3,
+          "nonempty_rows": 11,
+          "last_nonempty_row": 12,
+          "keyword_counts": {}
+        },
+        {
+          "name": "Fig. 2h",
+          "state": "visible",
+          "max_row": 12,
+          "max_column": 3,
+          "nonempty_rows": 11,
+          "last_nonempty_row": 12,
+          "keyword_counts": {}
+        },
+        {
+          "name": "Fig. 2i",
+          "state": "visible",
+          "max_row": 12,
+          "max_column": 3,
+          "nonempty_rows": 11,
+          "last_nonempty_row": 12,
+          "keyword_counts": {}
+        },
+        {
+          "name": "Fig. 2k",
+          "state": "visible",
+          "max_row": 12,
+          "max_column": 3,
+          "nonempty_rows": 11,
+          "last_nonempty_row": 12,
+          "keyword_counts": {}
+        }
+      ]
+    },
+    {
+      "path": "data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM11_ESM.xlsx",
+      "absolute_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM11_ESM.xlsx",
+      "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43587-026-01247-3/MediaObjects/43587_2026_1247_MOESM11_ESM.xlsx",
+      "bytes": 12003,
+      "sha256": "f5a0549ebc6cd78853f849e69bcff077f0160fe0bef28d33ab99c1332cd8091f",
+      "detected_file_type": "Microsoft Excel 2007+",
+      "format_validation": "ZIP archive with OOXML workbook; all sheets opened and all nonempty cell values scanned using openpyxl, read-only",
+      "inspection_path": "data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM11_ESM.inspection.json",
+      "sheets": [
+        {
+          "name": "Fig. 3j",
+          "state": "visible",
+          "max_row": 32,
+          "max_column": 4,
+          "nonempty_rows": 31,
+          "last_nonempty_row": 32,
+          "keyword_counts": {}
+        }
+      ]
+    },
+    {
+      "path": "data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM12_ESM.xlsx",
+      "absolute_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM12_ESM.xlsx",
+      "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43587-026-01247-3/MediaObjects/43587_2026_1247_MOESM12_ESM.xlsx",
+      "bytes": 38823,
+      "sha256": "a4cc410a8537933009fb5e32e2bc1610375356537e5fcadf7f36b2fb07b6e225",
+      "detected_file_type": "Microsoft Excel 2007+",
+      "matches_prior_download_sha256": true,
+      "format_validation": "ZIP archive with OOXML workbook; all sheets opened and all nonempty cell values scanned using openpyxl, read-only",
+      "inspection_path": "data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM12_ESM.inspection.json",
+      "sheets": [
+        {
+          "name": "Figure 4c",
+          "state": "visible",
+          "max_row": 7,
+          "max_column": 6,
+          "nonempty_rows": 6,
+          "last_nonempty_row": 7,
+          "keyword_counts": {}
+        },
+        {
+          "name": "Figure 4f",
+          "state": "visible",
+          "max_row": 811,
+          "max_column": 9,
+          "nonempty_rows": 810,
+          "last_nonempty_row": 811,
+          "keyword_counts": {
+            "huvec": 3,
+            "dox": 2
+          }
+        },
+        {
+          "name": "Figure 4i",
+          "state": "visible",
+          "max_row": 7,
+          "max_column": 10,
+          "nonempty_rows": 5,
+          "last_nonempty_row": 7,
+          "keyword_counts": {}
+        },
+        {
+          "name": "Figure 4j",
+          "state": "visible",
+          "max_row": 38,
+          "max_column": 10,
+          "nonempty_rows": 11,
+          "last_nonempty_row": 13,
+          "keyword_counts": {}
+        }
+      ]
+    },
+    {
+      "path": "data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM13_ESM.xlsx",
+      "absolute_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM13_ESM.xlsx",
+      "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43587-026-01247-3/MediaObjects/43587_2026_1247_MOESM13_ESM.xlsx",
+      "bytes": 86769,
+      "sha256": "bfa85e96f985316b9c7ab2920545306e013a7b41fb1475cec8fdb00b45115f0e",
+      "detected_file_type": "Microsoft Excel 2007+",
+      "format_validation": "ZIP archive with OOXML workbook; all sheets opened and all nonempty cell values scanned using openpyxl, read-only",
+      "inspection_path": "data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM13_ESM.inspection.json",
+      "sheets": [
+        {
+          "name": "Extended Data Fig. 1a",
+          "state": "visible",
+          "max_row": 14,
+          "max_column": 4,
+          "nonempty_rows": 13,
+          "last_nonempty_row": 14,
+          "keyword_counts": {}
+        },
+        {
+          "name": "Extended Data Fig. 1e",
+          "state": "visible",
+          "max_row": 1601,
+          "max_column": 6,
+          "nonempty_rows": 1600,
+          "last_nonempty_row": 1601,
+          "keyword_counts": {}
+        }
+      ]
+    },
+    {
+      "path": "data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM14_ESM.xlsx",
+      "absolute_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM14_ESM.xlsx",
+      "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43587-026-01247-3/MediaObjects/43587_2026_1247_MOESM14_ESM.xlsx",
+      "bytes": 38214,
+      "sha256": "61509be3dce01ded51efd9bb62af89f3dcaed7fdad3bd23068ae04b5c132bb75",
+      "detected_file_type": "Microsoft Excel 2007+",
+      "format_validation": "ZIP archive with OOXML workbook; all sheets opened and all nonempty cell values scanned using openpyxl, read-only",
+      "inspection_path": "data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM14_ESM.inspection.json",
+      "sheets": [
+        {
+          "name": "Extended Data Fig. 2e",
+          "state": "visible",
+          "max_row": 518,
+          "max_column": 4,
+          "nonempty_rows": 517,
+          "last_nonempty_row": 518,
+          "keyword_counts": {
+            "target_gene": 1
+          }
+        },
+        {
+          "name": "Extended Data Fig. 2h",
+          "state": "visible",
+          "max_row": 651,
+          "max_column": 4,
+          "nonempty_rows": 650,
+          "last_nonempty_row": 651,
+          "keyword_counts": {
+            "target_gene": 1
+          }
+        }
+      ]
+    },
+    {
+      "path": "data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM15_ESM.xlsx",
+      "absolute_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM15_ESM.xlsx",
+      "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43587-026-01247-3/MediaObjects/43587_2026_1247_MOESM15_ESM.xlsx",
+      "bytes": 15211,
+      "sha256": "3515d347bcd027be088f2efaaf63bfb6b69d171e0acd95679456ca4047256174",
+      "detected_file_type": "Microsoft Excel 2007+",
+      "format_validation": "ZIP archive with OOXML workbook; all sheets opened and all nonempty cell values scanned using openpyxl, read-only",
+      "inspection_path": "data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM15_ESM.inspection.json",
+      "sheets": [
+        {
+          "name": "Extended Data Fig. 3b",
+          "state": "visible",
+          "max_row": 11,
+          "max_column": 3,
+          "nonempty_rows": 10,
+          "last_nonempty_row": 11,
+          "keyword_counts": {}
+        },
+        {
+          "name": "Extended Data Fig. 3c",
+          "state": "visible",
+          "max_row": 20,
+          "max_column": 8,
+          "nonempty_rows": 19,
+          "last_nonempty_row": 20,
+          "keyword_counts": {}
+        },
+        {
+          "name": "Extended Data Fig. 3d",
+          "state": "visible",
+          "max_row": 20,
+          "max_column": 8,
+          "nonempty_rows": 19,
+          "last_nonempty_row": 20,
+          "keyword_counts": {}
+        }
+      ]
+    },
+    {
+      "path": "data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM16_ESM.xlsx",
+      "absolute_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM16_ESM.xlsx",
+      "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43587-026-01247-3/MediaObjects/43587_2026_1247_MOESM16_ESM.xlsx",
+      "bytes": 73112,
+      "sha256": "22711c69ce6cbbd17932b848cf54bf5faefa2165f1fe5deb3c101530c05db939",
+      "detected_file_type": "Microsoft Excel 2007+",
+      "format_validation": "ZIP archive with OOXML workbook; all sheets opened and all nonempty cell values scanned using openpyxl, read-only",
+      "inspection_path": "data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM16_ESM.inspection.json",
+      "sheets": [
+        {
+          "name": "Extended Data Fig. 4a",
+          "state": "visible",
+          "max_row": 243,
+          "max_column": 5,
+          "nonempty_rows": 242,
+          "last_nonempty_row": 243,
+          "keyword_counts": {}
+        },
+        {
+          "name": "Extended Data Fig. 4b",
+          "state": "visible",
+          "max_row": 70,
+          "max_column": 6,
+          "nonempty_rows": 69,
+          "last_nonempty_row": 70,
+          "keyword_counts": {}
+        },
+        {
+          "name": "Extended Data Fig. 4d",
+          "state": "visible",
+          "max_row": 28,
+          "max_column": 5,
+          "nonempty_rows": 27,
+          "last_nonempty_row": 28,
+          "keyword_counts": {
+            "p_or_q_header": 2
+          }
+        },
+        {
+          "name": "Extended Data Fig. 4e",
+          "state": "visible",
+          "max_row": 28,
+          "max_column": 5,
+          "nonempty_rows": 26,
+          "last_nonempty_row": 28,
+          "keyword_counts": {
+            "p_or_q_header": 2
+          }
+        },
+        {
+          "name": "Exteneded Data Fig. 4f",
+          "state": "visible",
+          "max_row": 289,
+          "max_column": 18,
+          "nonempty_rows": 289,
+          "last_nonempty_row": 289,
+          "keyword_counts": {}
+        },
+        {
+          "name": "Exteneded Data Fig. 4g",
+          "state": "visible",
+          "max_row": 52,
+          "max_column": 14,
+          "nonempty_rows": 51,
+          "last_nonempty_row": 52,
+          "keyword_counts": {}
+        }
+      ]
+    },
+    {
+      "path": "data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM17_ESM.xlsx",
+      "absolute_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM17_ESM.xlsx",
+      "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43587-026-01247-3/MediaObjects/43587_2026_1247_MOESM17_ESM.xlsx",
+      "bytes": 14988,
+      "sha256": "724f5514c20fd80632c3f9115778c0209732a85b2d51df2d8cff1bc79a423ab6",
+      "detected_file_type": "Microsoft Excel 2007+",
+      "format_validation": "ZIP archive with OOXML workbook; all sheets opened and all nonempty cell values scanned using openpyxl, read-only",
+      "inspection_path": "data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM17_ESM.inspection.json",
+      "sheets": [
+        {
+          "name": "Extended Data Fig. 6b",
+          "state": "visible",
+          "max_row": 17,
+          "max_column": 4,
+          "nonempty_rows": 16,
+          "last_nonempty_row": 17,
+          "keyword_counts": {
+            "p_or_q_header": 1
+          }
+        },
+        {
+          "name": "Extended Data Fig. 6c",
+          "state": "visible",
+          "max_row": 22,
+          "max_column": 7,
+          "nonempty_rows": 21,
+          "last_nonempty_row": 22,
+          "keyword_counts": {}
+        }
+      ]
+    },
+    {
+      "path": "data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM18_ESM.xlsx",
+      "absolute_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM18_ESM.xlsx",
+      "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43587-026-01247-3/MediaObjects/43587_2026_1247_MOESM18_ESM.xlsx",
+      "bytes": 30100,
+      "sha256": "252a8cd37fea11dbded39313f1e931bdb09edbccc09ac0cdf5be2a7cd72096c1",
+      "detected_file_type": "Microsoft Excel 2007+",
+      "format_validation": "ZIP archive with OOXML workbook; all sheets opened and all nonempty cell values scanned using openpyxl, read-only",
+      "inspection_path": "data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM18_ESM.inspection.json",
+      "sheets": [
+        {
+          "name": "Extended Data Fig. 7b",
+          "state": "visible",
+          "max_row": 9,
+          "max_column": 6,
+          "nonempty_rows": 7,
+          "last_nonempty_row": 9,
+          "keyword_counts": {}
+        },
+        {
+          "name": "Extended Data Fig. 7e",
+          "state": "visible",
+          "max_row": 787,
+          "max_column": 5,
+          "nonempty_rows": 786,
+          "last_nonempty_row": 787,
+          "keyword_counts": {
+            "huvec": 3,
+            "dox": 1
+          }
+        },
+        {
+          "name": "Extended Data Fig. 7f",
+          "state": "visible",
+          "max_row": 7,
+          "max_column": 19,
+          "nonempty_rows": 4,
+          "last_nonempty_row": 7,
+          "keyword_counts": {
+            "dox": 1
+          }
+        },
+        {
+          "name": "Extended Data Fig. 7h",
+          "state": "visible",
+          "max_row": 19,
+          "max_column": 8,
+          "nonempty_rows": 13,
+          "last_nonempty_row": 19,
+          "keyword_counts": {
+            "dox": 3
+          }
+        },
+        {
+          "name": "Extended Data Fig. 7j",
+          "state": "visible",
+          "max_row": 21,
+          "max_column": 4,
+          "nonempty_rows": 20,
+          "last_nonempty_row": 21,
+          "keyword_counts": {}
+        }
+      ]
+    },
+    {
+      "path": "data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM19_ESM.xlsx",
+      "absolute_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM19_ESM.xlsx",
+      "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43587-026-01247-3/MediaObjects/43587_2026_1247_MOESM19_ESM.xlsx",
+      "bytes": 10141,
+      "sha256": "caab5d10ee9bcd3af64860a9a5a8701aa34fe6a8b146921ff3414835781bfe09",
+      "detected_file_type": "Microsoft Excel 2007+",
+      "format_validation": "ZIP archive with OOXML workbook; all sheets opened and all nonempty cell values scanned using openpyxl, read-only",
+      "inspection_path": "data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM19_ESM.inspection.json",
+      "sheets": [
+        {
+          "name": "Extended Data Fig. 8h",
+          "state": "visible",
+          "max_row": 10,
+          "max_column": 5,
+          "nonempty_rows": 9,
+          "last_nonempty_row": 10,
+          "keyword_counts": {}
+        }
+      ]
+    },
+    {
+      "path": "data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM20_ESM.xlsx",
+      "absolute_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM20_ESM.xlsx",
+      "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs43587-026-01247-3/MediaObjects/43587_2026_1247_MOESM20_ESM.xlsx",
+      "bytes": 26760,
+      "sha256": "ad35f43cfc05983bd793b9a11d6afc016bcf2f5a8b757011b5cbd362245b2385",
+      "detected_file_type": "Microsoft Excel 2007+",
+      "format_validation": "ZIP archive with OOXML workbook; all sheets opened and all nonempty cell values scanned using openpyxl, read-only",
+      "inspection_path": "data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM20_ESM.inspection.json",
+      "sheets": [
+        {
+          "name": "Extended Data Fig. 9b",
+          "state": "visible",
+          "max_row": 10,
+          "max_column": 10,
+          "nonempty_rows": 6,
+          "last_nonempty_row": 7,
+          "keyword_counts": {}
+        },
+        {
+          "name": "Extended Data Fig. 9d",
+          "state": "visible",
+          "max_row": 336,
+          "max_column": 9,
+          "nonempty_rows": 335,
+          "last_nonempty_row": 336,
+          "keyword_counts": {}
+        }
+      ]
+    },
+    {
+      "path": "data/publication_results/GSE305898/incoming/GSE305898_geo_series.soft.txt",
+      "absolute_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/GSE305898_geo_series.soft.txt",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE305898&targ=self&view=full&form=text",
+      "bytes": 4209,
+      "sha256": "06efbe0ece137d92f2535c913f1f75ed546bf4fd8ec17750085e770fe186fb3e",
+      "detected_file_type": "Unicode text, UTF-8 text, with very long lines (1270), with CRLF line terminators"
+    },
+    {
+      "path": "data/publication_results/GSE305898/incoming/GSE305898_ftp_listing.html",
+      "absolute_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/GSE305898_ftp_listing.html",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE305nnn/GSE305898/suppl/",
+      "bytes": 775,
+      "sha256": "1e1bf534ee8d7acdfb5d28ba142c0e0bc90066a3a265f1eaf62f3f1e03aec31f",
+      "detected_file_type": "HTML document text, ASCII text"
+    },
+    {
+      "path": "data/publication_results/GSE305898/incoming/GSE305900_geo_series.soft.txt",
+      "absolute_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/GSE305900_geo_series.soft.txt",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE305900&targ=self&view=full&form=text",
+      "bytes": 2092,
+      "sha256": "337ccd4a0fa5c59ba4e6665a732316e703145c57c8cd57ccbde15eaab917fa29",
+      "detected_file_type": "ASCII text, with CRLF line terminators"
+    },
+    {
+      "path": "data/publication_results/GSE305898/incoming/GSE305898_rnaseq_deseq_set_counts_raw.tsv.gz",
+      "absolute_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/GSE305898_rnaseq_deseq_set_counts_raw.tsv.gz",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE305nnn/GSE305898/suppl/GSE305898_rnaseq_deseq_set_counts_raw.tsv.gz",
+      "bytes": 2229522,
+      "sha256": "593958e728777ffbcca0f726e3a2c6db3947f03a22b4d7cf0c8845b7665515cb",
+      "detected_file_type": "gzip compressed data, was \"rnaseq_deseq_set_counts_raw.tsv\", last modified: Mon Aug 18 20:17:57 2025, max compression, from Unix, original size modulo 2^32 10143782",
+      "format_validation": "gzip decompressed completely; tab-delimited header inspected",
+      "data_rows": 63232,
+      "columns": [
+        "source",
+        "gene_id",
+        "gene_type",
+        "gene_name",
+        "level",
+        "hgnc_id",
+        "havana_gene",
+        "artif_dupl",
+        "location",
+        "LDR_24_01_01",
+        "LDR_24_01_02",
+        "LDR_24_01_03",
+        "LDR_24_01_04",
+        "LDR_24_01_05",
+        "LDR_24_01_06",
+        "LDR_24_01_07",
+        "LDR_24_01_08",
+        "LDR_24_01_09",
+        "LDR_24_01_10",
+        "LDR_24_01_11",
+        "LDR_24_01_12",
+        "LDR_24_01_13",
+        "LDR_24_01_14",
+        "LDR_24_01_15",
+        "LDR_24_01_16",
+        "LDR_24_01_17",
+        "LDR_24_01_18",
+        "LDR_24_01_26",
+        "LDR_24_01_27",
+        "LDR_24_01_28",
+        "LDR_24_01_29",
+        "LDR_24_01_30",
+        "LDR_24_01_31",
+        "LDR_24_01_36"
+      ],
+      "contains_DE_effect_p_q_columns": false
+    },
+    {
+      "path": "data/publication_results/GSE305898/incoming/GSE305898_rnaseq_deseq_set_fpkms.tsv.gz",
+      "absolute_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/GSE305898_rnaseq_deseq_set_fpkms.tsv.gz",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE305nnn/GSE305898/suppl/GSE305898_rnaseq_deseq_set_fpkms.tsv.gz",
+      "bytes": 5117772,
+      "sha256": "24e30c1b70e97ae14df1390451eb177c3e11b55772504be086f18ff05aa10ba2",
+      "detected_file_type": "gzip compressed data, was \"rnaseq_deseq_set_fpkms.tsv\", last modified: Mon Aug 18 20:17:24 2025, max compression, from Unix, original size modulo 2^32 15474086",
+      "format_validation": "gzip decompressed completely; tab-delimited header inspected",
+      "data_rows": 63232,
+      "columns": [
+        "source",
+        "gene_id",
+        "gene_type",
+        "gene_name",
+        "level",
+        "hgnc_id",
+        "havana_gene",
+        "artif_dupl",
+        "location",
+        "LDR_24_01_01",
+        "LDR_24_01_02",
+        "LDR_24_01_03",
+        "LDR_24_01_04",
+        "LDR_24_01_05",
+        "LDR_24_01_06",
+        "LDR_24_01_07",
+        "LDR_24_01_08",
+        "LDR_24_01_09",
+        "LDR_24_01_10",
+        "LDR_24_01_11",
+        "LDR_24_01_12",
+        "LDR_24_01_13",
+        "LDR_24_01_14",
+        "LDR_24_01_15",
+        "LDR_24_01_16",
+        "LDR_24_01_17",
+        "LDR_24_01_18",
+        "LDR_24_01_26",
+        "LDR_24_01_27",
+        "LDR_24_01_28",
+        "LDR_24_01_29",
+        "LDR_24_01_30",
+        "LDR_24_01_31",
+        "LDR_24_01_36"
+      ],
+      "contains_DE_effect_p_q_columns": false
+    },
+    {
+      "path": "data/publication_results/GSE305898/incoming/zenodo_datacite_16779450.json",
+      "absolute_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/zenodo_datacite_16779450.json",
+      "source_url": "https://api.datacite.org/dois/10.5281/zenodo.16779450",
+      "bytes": 8006,
+      "sha256": "9e8b5c168697099a734308556cc3762943154880705167bc8c249f0750447597",
+      "detected_file_type": "JSON data"
+    },
+    {
+      "path": "data/publication_results/GSE305898/incoming/haeca_webtool.html",
+      "absolute_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/haeca_webtool.html",
+      "source_url": "https://haeca.derooijlab.org",
+      "bytes": 1476681,
+      "sha256": "6316734c81ea45b89d5ee9773f673fc575bf53e5826bc78312105306c57ec418",
+      "detected_file_type": "HTML document text, ASCII text, with very long lines (576)"
+    },
+    {
+      "path": "data/publication_results/GSE305898/incoming/GSE305897_geo_series.soft.txt",
+      "absolute_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/GSE305897_geo_series.soft.txt",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE305897&targ=self&view=full&form=text",
+      "bytes": 3441,
+      "sha256": "abe37550ce0e1e21a7f34f5a5d8a4d7abd09a9bd6c70f4261bfd12e01b44cada",
+      "detected_file_type": "ASCII text, with very long lines (1270), with CRLF line terminators"
+    },
+    {
+      "path": "data/publication_results/GSE305898/incoming/zenodo_datacite_16779452.json",
+      "absolute_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/zenodo_datacite_16779452.json",
+      "source_url": "https://api.datacite.org/dois/10.5281/zenodo.16779452",
+      "bytes": 8036,
+      "sha256": "8631c60915380970a436baac05bd6d39caa99800e197719c810fbace8cee71de",
+      "detected_file_type": "JSON data"
+    },
+    {
+      "path": "data/publication_results/GSE305898/incoming/zenodo_datacite_16920965.json",
+      "absolute_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/zenodo_datacite_16920965.json",
+      "source_url": "https://api.datacite.org/dois/10.5281/zenodo.16920965",
+      "bytes": 8006,
+      "sha256": "d86cb87ece365712e556b9cc613fab2a6a56d3259172c8fe8d1a6e866950d9b3",
+      "detected_file_type": "JSON data"
+    }
+  ],
+  "workbook_coverage": {
+    "workbooks": 18,
+    "sheets": 76,
+    "hidden_sheets": 0,
+    "inspection": "All linked XLSX workbooks and every sheet inspected, including complete text-cell scan and column/header review. Supplemental PDFs and deposited expression matrices also checked."
+  },
+  "searches": [
+    {
+      "query": "\"s43587-026-01247-3\" supplementary figshare zenodo",
+      "outcome": "No additional author DEG table or public author analysis repository for the requested contrast identified; search results are discovery only."
+    },
+    {
+      "query": "\"GSE305898\" \"dox\"",
+      "outcome": "No additional author DEG table or public author analysis repository for the requested contrast identified; search results are discovery only."
+    },
+    {
+      "query": "\"16779450\" zenodo",
+      "outcome": "No additional author DEG table or public author analysis repository for the requested contrast identified; search results are discovery only."
+    },
+    {
+      "query": "site:zenodo.org \"HAECA\"",
+      "outcome": "No additional author DEG table or public author analysis repository for the requested contrast identified; search results are discovery only."
+    },
+    {
+      "query": "\"s43587-026-01247-3\" site:figshare.com",
+      "outcome": "No additional author DEG table or public author analysis repository for the requested contrast identified; search results are discovery only."
+    }
+  ],
+  "matched_original_results": {
+    "available": false,
+    "effect_field": null,
+    "raw_p_field": null,
+    "adjusted_p_field": null,
+    "n_genes_with_all_three_fields": 0,
+    "analysis_ready_path": null
+  },
+  "required_user_download_files": [],
+  "unpublished_or_unlocated_original_inputs": [
+    {
+      "needed": "Original author HUVEC doxorubicin-versus-early DEG export or saved author result object, with gene identifiers, contrast orientation, log2FoldChange, pvalue, padj, and exact early-control sample set.",
+      "public_direct_url": null,
+      "observed_original_filename": null,
+      "suggested_target_if_user_has_file": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/author_HUVEC_dox_vs_early_DEG.tsv",
+      "note": "Suggested local filename is not a discovered publication attachment. No manual re-download of SupplementaryTable6 can make its early/late contrast match dox."
+    }
+  ],
+  "limitations": [
+    "This is a bounded source search, not proof that an unpublished author export does not exist.",
+    "Existing investigator reconstructions and benchmark/reference outputs are deliberately excluded.",
+    "Zenodo attachments were not inspected because the public landing/API requests returned403. DataCite metadata alone establishes dataset identity, not attachment contents."
+  ],
+  "status": "matched_original_DEG_table_not_found_with_blocked_zenodo_inventory",
+  "sources_checked": [
+    {
+      "url": "https://www.nature.com/articles/s43587-026-01247-3",
+      "scope": "Current publisher full text, data/code availability, all supplementary links",
+      "outcome": "Six supplementary tables and 12 figure/source-data workbooks (18 XLSX total); code and Zenodo links identified."
+    },
+    {
+      "url": "https://www.nature.com/articles/s43587-026-01247-3",
+      "scope": "All 18 linked workbooks; 76 visible sheets; Supplementary Information table legend",
+      "outcome": "Only cultured-HUVEC gene-level effect/p/q export is early versus late passage. Actual dox mentions in source workbooks are expression or imaging/qPCR measurements."
+    },
+    {
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE305898",
+      "scope": "Series SOFT metadata, complete current FTP listing, both listed processed files",
+      "outcome": "63,232 rows and 25 expression columns in raw count and FPKM matrices. No original DE result columns or R objects."
+    },
+    {
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE305900",
+      "scope": "SuperSeries SOFT metadata",
+      "outcome": "No supplementary files declared; references GSE305897 and GSE305898. Its /suppl/ directory gives404, not a blocked DEG download."
+    },
+    {
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE305897",
+      "scope": "Other linked subseries metadata and declared file names",
+      "outcome": "iBEC experiment; only raw counts and FPKM files declared, not the HUVEC dox experiment."
+    },
+    {
+      "url": "https://github.com/deRooijLab/HAECA",
+      "scope": "Complete recursive main tree at6310ed45f8433c963aa96083569a9e556002260c, sole branch, empty releases, searches for HUVEC and dox, README and HUVEC-linked scripts",
+      "outcome": "No dox search hits. HAECA_CDKN1A_analysis consumes HUVEC_young_vs_aged.csv for early versus late; no such result CSV in tree. Notebook18 consumes precomputed marker lists, no dox DEG export."
+    },
+    {
+      "url": "https://haeca.derooijlab.org",
+      "scope": "Downloaded public Shiny landing-page HTML and labels",
+      "outcome": "Atlas explorer; no HUVEC or doxorubicin labels/links or bulk DEG attachment found in page. Reactive plot downloads not materialized."
+    },
+    {
+      "url": "https://doi.org/10.5281/zenodo.16779450",
+      "scope": "Linked concept DOI, landing/API/export attempts; DataCite metadata; two linked version DOIs16779452 and16920965",
+      "outcome": "DataCite title identifies MERFISH dataset. Zenodo listing and both version listings/APIs returned403; no attachment filenames observed. A matched dox table cannot be asserted absent from this uninspected record."
+    }
+  ],
+  "available_original_evidence": [
+    {
+      "file": "data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM8_ESM.xlsx",
+      "sheet": "HUVEC_earlyP_vs_lateP",
+      "coverage": "10,629 gene rows",
+      "fields": {
+        "gene": "G",
+        "effect": "C log2FoldChange",
+        "raw_p": "E pvalue",
+        "adjusted_p": "F padj"
+      },
+      "source_direction": "I2 explicitly states negative log2FC is enriched in late passage.",
+      "contrast": "early passage versus late passage HUVEC",
+      "matched_to_task": false,
+      "reason": "Treatment/aging contrast differs from doxorubicin versus early controls.",
+      "selected_source_rows": [
+        {
+          "gene": "GDF15",
+          "source_cell": "G52",
+          "baseMean": 1035.2503234073,
+          "log2FoldChange": -1.017342202275,
+          "pvalue": 1.69457166445612e-17,
+          "padj": 3.60062587263637e-15,
+          "matched_to_task": false
+        },
+        {
+          "gene": "CD44",
+          "source_cell": "G65",
+          "baseMean": 142.915727941216,
+          "log2FoldChange": -2.96714351853548,
+          "pvalue": 3.65793484547809e-16,
+          "padj": 6.16855552354908e-14,
+          "matched_to_task": false
+        }
+      ]
+    },
+    {
+      "file": "data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM8_ESM.xlsx",
+      "sheet": "HUVEC_sign_senescenceGenes",
+      "coverage": "331 selected genes",
+      "fields": [
+        "Gene",
+        "baseMean",
+        "log2FoldChange",
+        "lfcSE",
+        "pvalue",
+        "padj"
+      ],
+      "matched_to_task": false,
+      "reason": "Selected early/late senescence subset, not dox."
+    },
+    {
+      "file": "data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM18_ESM.xlsx",
+      "sheet": "Extended Data Fig. 7f",
+      "coverage": "CDKN1A and CDKN2A, five early/two middle/five late/three early-dox expression values",
+      "source_range": "A2:S7",
+      "fields": [
+        "gene",
+        "DESeq2 normalized expression"
+      ],
+      "effect": null,
+      "raw_p": null,
+      "adjusted_p": null,
+      "matched_to_task": "expression context only; early control cohort is larger than the selected agent cohort"
+    },
+    {
+      "file": "data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM12_ESM.xlsx",
+      "sheet": "Figure 4f",
+      "coverage": "P21 and beta-gal fluorescence measurements including doxo",
+      "matched_to_task": false,
+      "reason": "Imaging measurements; no transcript-level DEG statistics. Figure4d source matrix not included."
+    },
+    {
+      "file": "data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM18_ESM.xlsx",
+      "sheet": "Extended Data Fig. 7e / 7h",
+      "coverage": "Nucleus area in HUVECs and STAB1/LYVE1/CDKN1A measurements in separate liver-EC experiment",
+      "matched_to_task": false,
+      "reason": "Morphology / separate qPCR experiment; no genome-wide HUVEC dox DEG statistics."
+    },
+    {
+      "file": "data/publication_results/GSE305898/incoming/43587_2026_1247_MOESM8_ESM.xlsx",
+      "sheet": "iBEC_vs_noniBEC / iBEC_lateP_vs_earlyP",
+      "coverage": "10,864 and 11,334 gene rows with effect/p/q",
+      "matched_to_task": false,
+      "reason": "Different iPSC-derived endothelial experiments."
+    }
+  ],
+  "blocked_downloads": [
+    {
+      "url": "https://zenodo.org/api/records/16779450",
+      "label": "zenodo_16779450.json",
+      "target_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/zenodo_16779450.json",
+      "accessed_at_utc": "2026-11-04T22:07:52.164248+00:00",
+      "status": "download_failed",
+      "reason": "HTTP Error 403: Forbidden",
+      "http_status": 403,
+      "saved_response": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/zenodo_16779450.json.http_error.html",
+      "response_bytes": 763,
+      "response_sha256": "7f2235a6c9b34375347e82ea2ad56ec421ccf5dd784efa5155f977e6dd81f7c4",
+      "expected_content": "Zenodo record metadata / landing-page file listing; paper/DataCite describe MERFISH/atlas data, not an established dox DEG export.",
+      "observed_attachment_filename": null,
+      "file_absence_established": false
+    },
+    {
+      "url": "https://zenodo.org/records/16779450",
+      "label": "zenodo_16779450.html",
+      "target_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/zenodo_16779450.html",
+      "accessed_at_utc": "2026-11-04T22:07:52.166481+00:00",
+      "status": "download_failed",
+      "reason": "HTTP Error 403: Forbidden",
+      "http_status": 403,
+      "saved_response": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/zenodo_16779450.html.http_error.html",
+      "response_bytes": 763,
+      "response_sha256": "b2c6399eb28c14d69c1e877227457f96b45a305efdade09aa214bbffc88f72a9",
+      "expected_content": "Zenodo record metadata / landing-page file listing; paper/DataCite describe MERFISH/atlas data, not an established dox DEG export.",
+      "observed_attachment_filename": null,
+      "file_absence_established": false
+    },
+    {
+      "url": "https://zenodo.org/records/16779450/export/json",
+      "target_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/zenodo_export_16779450.json",
+      "accessed_at_utc": "2026-11-04T22:09:12.266042+00:00",
+      "status": "download_failed",
+      "reason": "HTTP Error 403: Forbidden",
+      "http_status": 403,
+      "saved_response": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/zenodo_export_16779450.json.http_error.html",
+      "response_bytes": 763,
+      "response_sha256": "1b1eb65aacc6532788486d09630dd2f26ab4fade04a2d1f476f0dca91b6f77cb",
+      "expected_content": "Zenodo record metadata / landing-page file listing; paper/DataCite describe MERFISH/atlas data, not an established dox DEG export.",
+      "observed_attachment_filename": null,
+      "file_absence_established": false
+    },
+    {
+      "url": "https://zenodo.org/api/records/16779452",
+      "target_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/zenodo_16779452.json",
+      "accessed_at_utc": "2026-11-04T22:10:54.769137+00:00",
+      "status": "download_failed",
+      "reason": "HTTP Error 403: Forbidden",
+      "http_status": 403,
+      "saved_response": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/zenodo_16779452.json.http_error.html",
+      "response_bytes": 763,
+      "response_sha256": "b27e9214163210d18e490360aafe96186c03ab984b509583b136d9a6c560708a",
+      "expected_content": "Zenodo record metadata / landing-page file listing; paper/DataCite describe MERFISH/atlas data, not an established dox DEG export.",
+      "observed_attachment_filename": null,
+      "file_absence_established": false
+    },
+    {
+      "url": "https://zenodo.org/records/16779452",
+      "target_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/zenodo_16779452.html",
+      "accessed_at_utc": "2026-11-04T22:10:54.769480+00:00",
+      "status": "download_failed",
+      "reason": "HTTP Error 403: Forbidden",
+      "http_status": 403,
+      "saved_response": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/zenodo_16779452.html.http_error.html",
+      "response_bytes": 763,
+      "response_sha256": "1039260a807dfabd71ea7fc83a363234a7c545b74b26b58727492a284031089b",
+      "expected_content": "Zenodo record metadata / landing-page file listing; paper/DataCite describe MERFISH/atlas data, not an established dox DEG export.",
+      "observed_attachment_filename": null,
+      "file_absence_established": false
+    },
+    {
+      "url": "https://zenodo.org/api/records/16920965",
+      "target_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/zenodo_16920965.json",
+      "accessed_at_utc": "2026-11-04T22:10:55.271486+00:00",
+      "status": "download_failed",
+      "reason": "HTTP Error 403: Forbidden",
+      "http_status": 403,
+      "saved_response": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/zenodo_16920965.json.http_error.html",
+      "response_bytes": 763,
+      "response_sha256": "017cf005d31c8503cbf6f478f3a7874bc58ddcf3185996e4d4f006e311be6e1c",
+      "expected_content": "Zenodo record metadata / landing-page file listing; paper/DataCite describe MERFISH/atlas data, not an established dox DEG export.",
+      "observed_attachment_filename": null,
+      "file_absence_established": false
+    },
+    {
+      "url": "https://zenodo.org/records/16920965",
+      "target_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/zenodo_16920965.html",
+      "accessed_at_utc": "2026-11-04T22:10:55.275392+00:00",
+      "status": "download_failed",
+      "reason": "HTTP Error 403: Forbidden",
+      "http_status": 403,
+      "saved_response": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming/zenodo_16920965.html.http_error.html",
+      "response_bytes": 763,
+      "response_sha256": "cf6474f0aa920730bb7640c6353064048d463cd9783cd81586cba9129304d737",
+      "expected_content": "Zenodo record metadata / landing-page file listing; paper/DataCite describe MERFISH/atlas data, not an established dox DEG export.",
+      "observed_attachment_filename": null,
+      "file_absence_established": false
+    }
+  ],
+  "browser_fallback": {
+    "url": "https://zenodo.org/records/16779450",
+    "result": "Browser access host unavailable; no interactive page could be inspected."
+  },
+  "conditional_user_download_requests": [
+    {
+      "purpose": "Close the remaining blocked linked-deposit inspection only; not a known matched DEG table",
+      "observed_url": "https://doi.org/10.5281/zenodo.16779450",
+      "attempted_direct_url": "https://zenodo.org/records/16920965",
+      "metadata_endpoint": "https://zenodo.org/api/records/16920965",
+      "target_directory": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/data/publication_results/GSE305898/incoming",
+      "target_filename": "zenodo_16920965.json",
+      "expected_content": "Record metadata containing the complete Files list, with filenames and download links. An HTML save as zenodo_16920965.html is also usable.",
+      "reason": "HTTP403 on concept and version pages/APIs; browser host unavailable.",
+      "attachment_filename": "Unknown: file listing was blocked. No DEG attachment URL or filename is asserted.",
+      "priority": "Conditional; DataCite describes a MERFISH dataset so do not download large unrelated atlas objects merely for this contrast."
+    }
+  ],
+  "github_original_files": [
+    {
+      "path": "data/publication_results/GSE305898/incoming/github_original/HAECA_CDKN1A_analysis",
+      "source_url": "https://github.com/deRooijLab/HAECA/blob/6310ed45f8433c963aa96083569a9e556002260c/HAECA_CDKN1A_analysis",
+      "git_blob_sha1": "f200ce90089560a8165ba1c2d88e2b959cea8876",
+      "git_blob_verified": true,
+      "sha256": "8c9d104ef5c8aa95917c82925fda17cabaf302f3efd4588a1dc7b9dcb6ac4512",
+      "bytes": 4322,
+      "recovery_note": "GitHub connector returned exact source text. The apply_patch transport added one final newline to the separate initial text snapshot; this byte-identical original is recovered by removing exactly that one added newline and independently verifying the Git blob hash."
+    },
+    {
+      "path": "data/publication_results/GSE305898/incoming/github_original/README.md",
+      "source_url": "https://github.com/deRooijLab/HAECA/blob/6310ed45f8433c963aa96083569a9e556002260c/README.md",
+      "git_blob_sha1": "c50c43152ffeda4ceb7c8a0e5bf5a1825c194846",
+      "git_blob_verified": true,
+      "sha256": "1f577535c794c28ccd47857afdc1a874284ff86c5e13bd05f4d9c8c8d213ccd9",
+      "bytes": 1811,
+      "recovery_note": "GitHub connector returned exact source text. The apply_patch transport added one final newline to the separate initial text snapshot; this byte-identical original is recovered by removing exactly that one added newline and independently verifying the Git blob hash."
+    },
+    {
+      "path": "data/publication_results/GSE305898/incoming/github_original/scripts/18_FigureS7ij_jaccard_UCell.ipynb",
+      "source_url": "https://github.com/deRooijLab/HAECA/blob/6310ed45f8433c963aa96083569a9e556002260c/scripts/18_FigureS7ij_jaccard_UCell.ipynb",
+      "git_blob_sha1": "4da131b02068948c75d3b1f1c7f7bd8029ebce2e",
+      "git_blob_verified": true,
+      "sha256": "a4c9d74fc2e524d0f47d893c0e094213073cdf8ac273a9ec035579328cdddd7c",
+      "bytes": 83230,
+      "recovery_note": "GitHub connector returned exact source text. The apply_patch transport added one final newline to the separate initial text snapshot; this byte-identical original is recovered by removing exactly that one added newline and independently verifying the Git blob hash."
+    }
+  ]
+}

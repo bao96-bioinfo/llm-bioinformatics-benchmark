@@ -1,0 +1,991 @@
+{
+  "schema_version": 1,
+  "study_id": "GSE190384",
+  "investigated_at_utc": "2026-11-04T22:10:13.841240+00:00",
+  "paper": {
+    "title": "Elacestrant demonstrates strong anti-estrogenic activity in PDX models of estrogen-receptor positive endocrine-resistant and fulvestrant-resistant breast cancer",
+    "doi": "10.1038/s41523-022-00483-1",
+    "url": "https://doi.org/10.1038/s41523-022-00483-1",
+    "pmcid": "PMC9709100"
+  },
+  "target_contrast": {
+    "numerator": "parental MCF7 elacestrant + E2",
+    "denominator": "parental MCF7 fulvestrant + E2",
+    "assay": "bulk RNA-seq",
+    "replicates_per_group": 5
+  },
+  "scope": "Fresh original-author result retrieval only; no model fits or reconstructed results produced. Frozen evidence only read.",
+  "prior_records_read": [
+    "registry/published-reanalysis-notebook-001.json",
+    "registry/manuscript_reanalysis/GSE190384.json",
+    "registry/manuscript_audit/GSE190384.json",
+    "data/manuscript_audit/GSE190384/file-manifest.json",
+    "data/manuscript_audit/GSE190384/workbook-inventory.json",
+    "data/manuscript_audit/GSE190384/paper.xml"
+  ],
+  "downloads": [
+    {
+      "url": "https://www.nature.com/articles/s41523-022-00483-1",
+      "intended_path": "data/publication_results/GSE190384/incoming/publisher.html",
+      "retrieved_at_utc": "2026-11-04T22:07:16.275026+00:00",
+      "http_status": 200,
+      "final_url": "https://www.nature.com/articles/s41523-022-00483-1?error=cookies_not_supported&code=c2b4ab72-b0b0-43d7-8a58-403a4b7dd820",
+      "content_type": "text/html; charset=utf-8",
+      "status": "downloaded",
+      "path": "data/publication_results/GSE190384/incoming/publisher.html",
+      "bytes": 499296,
+      "sha256": "e714255b7f4af869aa5126aaf507e718db05eb1d827ab7f6e8335428043dd983",
+      "magic_hex": "0a0a3c21444f43545950452068746d6c"
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9709100/",
+      "intended_path": "data/publication_results/GSE190384/incoming/pmc.html",
+      "retrieved_at_utc": "2026-11-04T22:07:16.276337+00:00",
+      "http_status": 200,
+      "final_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9709100/",
+      "content_type": "text/html; charset=utf-8",
+      "status": "downloaded",
+      "path": "data/publication_results/GSE190384/incoming/pmc.html",
+      "bytes": 237534,
+      "sha256": "f3352a8e92a1b646911f0ceada9fe981e67ff6e5a436cbd15ea1a7a9635f12a3",
+      "magic_hex": "0a3c21444f43545950452068746d6c3e"
+    },
+    {
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9709100/fullTextXML",
+      "intended_path": "data/publication_results/GSE190384/incoming/paper.xml",
+      "retrieved_at_utc": "2026-11-04T22:07:16.276536+00:00",
+      "http_status": 200,
+      "final_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9709100/fullTextXML",
+      "content_type": "application/xml",
+      "status": "downloaded",
+      "path": "data/publication_results/GSE190384/incoming/paper.xml",
+      "bytes": 139982,
+      "sha256": "3892d20c74d4f4cf44f6ee42bedeee983b0471ba99f2e115541632ce26b85851",
+      "magic_hex": "3c3f786d6c2076657273696f6e3d2231"
+    },
+    {
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9709100/supplementaryFiles",
+      "intended_path": "data/publication_results/GSE190384/incoming/supplementary-files.zip",
+      "retrieved_at_utc": "2026-11-04T22:07:16.276705+00:00",
+      "http_status": 200,
+      "final_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9709100/supplementaryFiles",
+      "content_type": "application/zip",
+      "status": "downloaded",
+      "path": "data/publication_results/GSE190384/incoming/supplementary-files.zip",
+      "bytes": 20619493,
+      "sha256": "bb7b1ab64bc493ea1db6dd216790c387e06974c6e6e862861356854fdefa6305",
+      "magic_hex": "504b0304140008080800e8b0645d0000"
+    },
+    {
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE190384&targ=self&form=text&view=full",
+      "intended_path": "data/publication_results/GSE190384/incoming/geo_series.txt",
+      "retrieved_at_utc": "2026-11-04T22:07:16.276858+00:00",
+      "http_status": 200,
+      "final_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE190384&targ=self&form=text&view=full",
+      "content_type": "geo/text",
+      "status": "downloaded",
+      "path": "data/publication_results/GSE190384/incoming/geo_series.txt",
+      "bytes": 3574,
+      "sha256": "4d8d1d608c6fd1baf177e2bb355c55034207cdc723947fd8347e3410bd49e540",
+      "magic_hex": "5e534552494553203d20475345313930"
+    },
+    {
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE190386&targ=self&form=text&view=full",
+      "intended_path": "data/publication_results/GSE190384/incoming/geo_superseries.txt",
+      "retrieved_at_utc": "2026-11-04T22:07:16.276989+00:00",
+      "http_status": 200,
+      "final_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE190386&targ=self&form=text&view=full",
+      "content_type": "geo/text",
+      "status": "downloaded",
+      "path": "data/publication_results/GSE190384/incoming/geo_superseries.txt",
+      "bytes": 3877,
+      "sha256": "fc4345adbd5d4f43fa76f4fb15484b62e3119c7d845261e5a425f3ed10e58274",
+      "magic_hex": "5e534552494553203d20475345313930"
+    }
+  ],
+  "verified_supplement_hrefs": [
+    {
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41523-022-00483-1/MediaObjects/41523_2022_483_MOESM1_ESM.pdf",
+      "verified_in": "data/publication_results/GSE190384/incoming/publisher.html"
+    },
+    {
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41523-022-00483-1/MediaObjects/41523_2022_483_MOESM2_ESM.xlsx",
+      "verified_in": "data/publication_results/GSE190384/incoming/publisher.html"
+    },
+    {
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41523-022-00483-1/MediaObjects/41523_2022_483_MOESM3_ESM.xlsx",
+      "verified_in": "data/publication_results/GSE190384/incoming/publisher.html"
+    },
+    {
+      "url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41523-022-00483-1/MediaObjects/41523_2022_483_MOESM4_ESM.xlsx",
+      "verified_in": "data/publication_results/GSE190384/incoming/publisher.html"
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/instance/9709100/bin/41523_2022_483_MOESM1_ESM.pdf",
+      "verified_in": "data/publication_results/GSE190384/incoming/pmc.html"
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/instance/9709100/bin/41523_2022_483_MOESM2_ESM.xlsx",
+      "verified_in": "data/publication_results/GSE190384/incoming/pmc.html"
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/instance/9709100/bin/41523_2022_483_MOESM3_ESM.xlsx",
+      "verified_in": "data/publication_results/GSE190384/incoming/pmc.html"
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/instance/9709100/bin/41523_2022_483_MOESM4_ESM.xlsx",
+      "verified_in": "data/publication_results/GSE190384/incoming/pmc.html"
+    }
+  ],
+  "files": [
+    {
+      "path": "data/publication_results/GSE190384/incoming/41523_2022_483_MOESM1_ESM.pdf",
+      "bytes": 14532656,
+      "sha256": "be3310e850181cab940eb1ec1b5b61dfdeae9cda99b6deebee89c7587bda10c8",
+      "magic_hex": "255044462d312e330a25c4e5f2e5eba7",
+      "original_supplement": true,
+      "extracted_from": "data/publication_results/GSE190384/incoming/supplementary-files.zip"
+    },
+    {
+      "path": "data/publication_results/GSE190384/incoming/41523_2022_483_MOESM2_ESM.xlsx",
+      "bytes": 3455456,
+      "sha256": "67fc01ec0155b3d80449e1b5c08ec4cd34332f458fd54c009f889c6f8fe70103",
+      "magic_hex": "504b0304140006000800000021007c6c",
+      "original_supplement": true,
+      "extracted_from": "data/publication_results/GSE190384/incoming/supplementary-files.zip"
+    },
+    {
+      "path": "data/publication_results/GSE190384/incoming/41523_2022_483_MOESM3_ESM.xlsx",
+      "bytes": 1669695,
+      "sha256": "09f9a69267059207c9d118c8de228dd7e9ac0d43860272a8bc245c0e747ff768",
+      "magic_hex": "504b0304140006000800000021007c6c",
+      "original_supplement": true,
+      "extracted_from": "data/publication_results/GSE190384/incoming/supplementary-files.zip"
+    },
+    {
+      "path": "data/publication_results/GSE190384/incoming/41523_2022_483_MOESM4_ESM.xlsx",
+      "bytes": 677573,
+      "sha256": "9139ed94ebe1f36938185f7280b8320b4bc7d3a748549ac09af7217e7d0e43d7",
+      "magic_hex": "504b0304140006000800000021007c6c",
+      "original_supplement": true,
+      "extracted_from": "data/publication_results/GSE190384/incoming/supplementary-files.zip"
+    },
+    {
+      "path": "data/publication_results/GSE190384/incoming/geo_series.txt",
+      "bytes": 3574,
+      "sha256": "4d8d1d608c6fd1baf177e2bb355c55034207cdc723947fd8347e3410bd49e540",
+      "magic_hex": "5e534552494553203d20475345313930",
+      "original_supplement": false,
+      "extracted_from": null
+    },
+    {
+      "path": "data/publication_results/GSE190384/incoming/geo_superseries.txt",
+      "bytes": 3877,
+      "sha256": "fc4345adbd5d4f43fa76f4fb15484b62e3119c7d845261e5a425f3ed10e58274",
+      "magic_hex": "5e534552494553203d20475345313930",
+      "original_supplement": false,
+      "extracted_from": null
+    },
+    {
+      "path": "data/publication_results/GSE190384/incoming/paper.xml",
+      "bytes": 139982,
+      "sha256": "3892d20c74d4f4cf44f6ee42bedeee983b0471ba99f2e115541632ce26b85851",
+      "magic_hex": "3c3f786d6c2076657273696f6e3d2231",
+      "original_supplement": false,
+      "extracted_from": null
+    },
+    {
+      "path": "data/publication_results/GSE190384/incoming/pmc.html",
+      "bytes": 237534,
+      "sha256": "f3352a8e92a1b646911f0ceada9fe981e67ff6e5a436cbd15ea1a7a9635f12a3",
+      "magic_hex": "0a3c21444f43545950452068746d6c3e",
+      "original_supplement": false,
+      "extracted_from": null
+    },
+    {
+      "path": "data/publication_results/GSE190384/incoming/publisher.html",
+      "bytes": 499296,
+      "sha256": "e714255b7f4af869aa5126aaf507e718db05eb1d827ab7f6e8335428043dd983",
+      "magic_hex": "0a0a3c21444f43545950452068746d6c",
+      "original_supplement": false,
+      "extracted_from": null
+    },
+    {
+      "path": "data/publication_results/GSE190384/incoming/supplementary-files.zip",
+      "bytes": 20619493,
+      "sha256": "bb7b1ab64bc493ea1db6dd216790c387e06974c6e6e862861356854fdefa6305",
+      "magic_hex": "504b0304140008080800e8b0645d0000",
+      "original_supplement": false,
+      "extracted_from": null
+    }
+  ],
+  "workbook_inspection": [
+    {
+      "path": "data/publication_results/GSE190384/incoming/41523_2022_483_MOESM2_ESM.xlsx",
+      "sha256": "67fc01ec0155b3d80449e1b5c08ec4cd34332f458fd54c009f889c6f8fe70103",
+      "sheets": [
+        {
+          "name": "MCF7wt",
+          "sheet_state": "visible",
+          "max_row": 6266,
+          "max_column": 15,
+          "nonempty_rows": 5857,
+          "headers_and_first_rows": [
+            {
+              "excel_row": 1,
+              "values": [
+                "Protein ID",
+                "Gene symbol",
+                "E2",
+                "E2+ICI",
+                "E2+EL",
+                "E2+ICI vs E2",
+                null,
+                null,
+                "E2+EL vs E2",
+                null,
+                null,
+                "E2+EL vs E2+ICI",
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "excel_row": 2,
+              "values": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                "difference (log2)",
+                "p-value",
+                "q-value",
+                "difference (log2)",
+                "p-value",
+                "q-value",
+                "difference (log2)",
+                "p-value",
+                "q-value",
+                null
+              ]
+            },
+            {
+              "excel_row": 3,
+              "values": [
+                "D6R9D6;A0AV96-2;A0AV96;D6RBS9;B7Z8Z7;D6REZ6;D6R9M7;D6RBP6;D6RA49;D6RFL5;D6RCT1;Q5T0W7;Q9NQ94-5;Q9NQ94-6;Q9NQ94-3;C9JGD3;Q9NQ94-2;F8W9F8;Q9NQ94-4;Q9NQ94",
+                "RBM47",
+                -0.0570662896666667,
+                -0.011774632,
+                -0.00132177,
+                0.0452916576666667,
+                0.729982931191135,
+                0.928974471377924,
+                0.0557445196666667,
+                0.692042973000078,
+                0.853932899244565,
+                0.010452862,
+                0.939504962644868,
+                0.993336424683319,
+                null
+              ]
+            },
+            {
+              "excel_row": 4,
+              "values": [
+                "A0AVT1;A0AVT1-2;H0Y8S8;A0AVT1-3;A0AVT1-4;H0Y9U5",
+                "UBA6",
+                2.96565522666667,
+                2.97140540566667,
+                3.005281753,
+                0.00575017900000008,
+                0.942568288678849,
+                0.981574856213797,
+                0.0396265263333331,
+                0.629756839977804,
+                0.821757588159135,
+                0.033876347333333,
+                0.0855441512363934,
+                0.633202701375961,
+                null
+              ]
+            }
+          ],
+          "last_nonempty_row": 5857,
+          "nonblank_protein_id_rows_after_two_headers": 5855
+        },
+        {
+          "name": "MCF7-LTED ESR1wt",
+          "sheet_state": "visible",
+          "max_row": 6410,
+          "max_column": 15,
+          "nonempty_rows": 6120,
+          "headers_and_first_rows": [
+            {
+              "excel_row": 1,
+              "values": [
+                "Protein ID",
+                "Gene symbol",
+                "E2",
+                "E2+ICI",
+                "E2+EL",
+                "E2+ICI vs E2",
+                null,
+                null,
+                "E2+EL vs E2",
+                null,
+                null,
+                "E2+EL vs E2+ICI",
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "excel_row": 2,
+              "values": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                "difference (log2)",
+                "p-value",
+                "q-value",
+                "difference (log2)",
+                "p-value",
+                "q-value",
+                "difference (log2)",
+                "p-value",
+                "q-value",
+                null
+              ]
+            },
+            {
+              "excel_row": 3,
+              "values": [
+                "D6R9D6;A0AV96-2;A0AV96;D6RBS9;B7Z8Z7;D6REZ6;D6R9M7;D6RFL5;D6RBP6;D6RA49;D6RCT1;Q5T0W7;B3KWU8;B4DZ27;Q9NQ94-5;Q8TBY0;Q9NQ94-6;Q9NQ94-3;C9JGD3;Q9NQ94-2;F8W9F8;Q9NQ94-4;Q9NQ94",
+                "RBM47",
+                0.863513812666667,
+                0.887540271,
+                0.945436318333333,
+                0.0240264583333333,
+                0.130728927997113,
+                0.593323131666424,
+                0.0819225056666666,
+                0.00508924694014592,
+                0.179865461775752,
+                0.0578960473333333,
+                0.0161586239954656,
+                0.623637932758701,
+                null
+              ]
+            },
+            {
+              "excel_row": 4,
+              "values": [
+                "B7Z2T3;B7Z6R6;C9J2N7;E7ET00;F8W724;A0AVF1",
+                "TTC26",
+                -5.444816806,
+                -5.418376059,
+                -5.40997830466667,
+                0.0264407469999997,
+                0.761577119222419,
+                0.911318153792329,
+                0.0348385013333328,
+                0.740840149045965,
+                0.881801562619303,
+                0.00839775433333312,
+                0.929661227676854,
+                0.995629462284203,
+                null
+              ]
+            }
+          ],
+          "last_nonempty_row": 6120,
+          "nonblank_protein_id_rows_after_two_headers": 6118
+        },
+        {
+          "name": "MCF7-LTED ESR1 Y537C",
+          "sheet_state": "visible",
+          "max_row": 6094,
+          "max_column": 14,
+          "nonempty_rows": 5979,
+          "headers_and_first_rows": [
+            {
+              "excel_row": 1,
+              "values": [
+                "Protein ID",
+                "Gene symbol",
+                "E2",
+                "E2+ICI",
+                "E2+EL",
+                "E2+ICI vs E2",
+                null,
+                null,
+                "E2+EL vs E2",
+                null,
+                null,
+                "E2+EL vs E2+ICI",
+                null,
+                null
+              ]
+            },
+            {
+              "excel_row": 2,
+              "values": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                "difference (log2)",
+                "p-value",
+                "q-value",
+                "difference (log2)",
+                "p-value",
+                "q-value",
+                "difference (log2)",
+                "p-value",
+                "q-value"
+              ]
+            },
+            {
+              "excel_row": 3,
+              "values": [
+                "D6RBS9;D6R9D6;A0AV96-2;A0AV96;D6REZ6;B7Z8Z7;D6RBP6;D6RA49;D6RFL5;D6R9M7;D6RCT1;Q5T0W7;B3KWU8;B4DZ27;Q9NQ94-5;Q8TBY0;Q9NQ94-6;Q9NQ94-3;C9JGD3;Q9NQ94-2;F8W9F8;Q9NQ94-4;Q9NQ94",
+                "RBM47",
+                -3.47812851366667,
+                -3.43450174333333,
+                -3.375394763,
+                0.0436267703333337,
+                0.284937003239991,
+                0.96178157618881,
+                0.102733750666667,
+                0.0710053106555426,
+                0.944352036156848,
+                0.0591069803333331,
+                0.247302137768479,
+                0.999908182442942
+              ]
+            },
+            {
+              "excel_row": 4,
+              "values": [
+                "B7Z2T3;B7Z6R6;C9J2N7;E7ET00;F8W724;A0AVF1",
+                "TTC26",
+                -4.42353910533333,
+                -4.33225596766667,
+                -4.25502068166667,
+                0.0912831376666663,
+                0.251295202602988,
+                0.96178157618881,
+                0.168518423666667,
+                0.162884661957037,
+                0.944352036156848,
+                0.0772352860000005,
+                0.427084773529732,
+                0.999908182442942
+              ]
+            }
+          ],
+          "last_nonempty_row": 5979,
+          "nonblank_protein_id_rows_after_two_headers": 5977
+        }
+      ],
+      "classification": "proteomics",
+      "original_rna_deg_eligible": false,
+      "identical_to_prior_download": true,
+      "effect_column": "difference (log2)",
+      "raw_p_column": "p-value",
+      "adjusted_p_column": "q-value",
+      "matched_contrast": "E2+EL vs E2+ICI in MCF7wt protein assay; RNA assay mismatch"
+    },
+    {
+      "path": "data/publication_results/GSE190384/incoming/41523_2022_483_MOESM3_ESM.xlsx",
+      "sha256": "09f9a69267059207c9d118c8de228dd7e9ac0d43860272a8bc245c0e747ff768",
+      "sheets": [
+        {
+          "name": "MCF7wt",
+          "sheet_state": "visible",
+          "max_row": 6266,
+          "max_column": 15,
+          "nonempty_rows": 3019,
+          "headers_and_first_rows": [
+            {
+              "excel_row": 1,
+              "values": [
+                "Protein ID",
+                "Gene symbol",
+                "E2",
+                "E2+ICI",
+                "E2+EL",
+                "E2+ICI vs E2",
+                null,
+                null,
+                "E2+EL vs E2",
+                null,
+                null,
+                "E2+EL vs E2+ICI",
+                null,
+                null,
+                null
+              ]
+            },
+            {
+              "excel_row": 2,
+              "values": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                "difference (log2)",
+                "p-value",
+                "q-value",
+                "difference (log2)",
+                "p-value",
+                "q-value",
+                "difference (log2)",
+                "p-value",
+                "q-value",
+                null
+              ]
+            },
+            {
+              "excel_row": 3,
+              "values": [
+                "Q9BWF3;E9PB51;Q9BQ04;E7EQS3;E9PLB0;E9PM61;D6R9K7;Q9BWF3-3;Q9BWF3-2",
+                "RBM4;RBM4B",
+                3.34251313233333,
+                3.31515252933333,
+                3.604427611,
+                -0.0273606029999995,
+                0.155051127835815,
+                0.999512665023105,
+                0.261914478666667,
+                0.00323932253347363,
+                0.761226784067584,
+                0.289275081666667,
+                0.00127183335650781,
+                0.999521745736006,
+                null
+              ]
+            },
+            {
+              "excel_row": 4,
+              "values": [
+                "O95373",
+                "IPO7",
+                0.273655045333333,
+                0.267084781666667,
+                0.0669288333333333,
+                -0.00657026366666669,
+                0.839927964534564,
+                0.999512665023105,
+                -0.206726212,
+                0.0131748401189258,
+                0.778030941882131,
+                -0.200155948333333,
+                0.00140945718101912,
+                0.999521745736006,
+                null
+              ]
+            }
+          ],
+          "last_nonempty_row": 3019,
+          "nonblank_protein_id_rows_after_two_headers": 3017
+        },
+        {
+          "name": "MCF7-LTED ESR1wt",
+          "sheet_state": "visible",
+          "max_row": 3100,
+          "max_column": 14,
+          "nonempty_rows": 3100,
+          "headers_and_first_rows": [
+            {
+              "excel_row": 1,
+              "values": [
+                "Protein ID",
+                "Gene symbol",
+                "E2",
+                "E2+ICI",
+                "E2+EL",
+                "E2+ICI vs E2",
+                null,
+                null,
+                "E2+EL vs E2",
+                null,
+                null,
+                "E2+EL vs E2+ICI",
+                null,
+                null
+              ]
+            },
+            {
+              "excel_row": 2,
+              "values": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                "difference (log2)",
+                "p-value",
+                "q-value",
+                "difference (log2)",
+                "p-value",
+                "q-value",
+                "difference (log2)",
+                "p-value",
+                "q-value"
+              ]
+            },
+            {
+              "excel_row": 3,
+              "values": [
+                "F8W9Q2;Q8N7H5-2;Q8N7H5;B4DGJ5",
+                "PAF1",
+                0.440895660666667,
+                0.361639875666667,
+                0.523105295,
+                -0.079255785,
+                0.0614664676702204,
+                0.993890201113567,
+                0.0822096343333333,
+                0.053282750060446,
+                0.879942641012644,
+                0.161465419333333,
+                0.00168159627498501,
+                0.931333532084549
+              ]
+            },
+            {
+              "excel_row": 4,
+              "values": [
+                "P13010",
+                "XRCC5",
+                4.41168222166667,
+                4.37160275,
+                4.43900445833333,
+                -0.0400794716666661,
+                0.336355594558344,
+                0.993890201113567,
+                0.0273222366666674,
+                0.484044830882068,
+                0.999341757502067,
+                0.0674017083333336,
+                0.0027874879236666,
+                0.931333532084549
+              ]
+            }
+          ],
+          "last_nonempty_row": 3100,
+          "nonblank_protein_id_rows_after_two_headers": 3098
+        },
+        {
+          "name": "MCF7-LTED ESR1 Y537C",
+          "sheet_state": "visible",
+          "max_row": 3677,
+          "max_column": 14,
+          "nonempty_rows": 3677,
+          "headers_and_first_rows": [
+            {
+              "excel_row": 1,
+              "values": [
+                "Protein ID",
+                "Gene symbol",
+                "E2",
+                "E2+ICI",
+                "E2+EL",
+                "E2+ICI vs E2",
+                null,
+                null,
+                "E2+EL vs E2",
+                null,
+                null,
+                "E2+EL vs E2+ICI",
+                null,
+                null
+              ]
+            },
+            {
+              "excel_row": 2,
+              "values": [
+                null,
+                null,
+                null,
+                null,
+                null,
+                "difference (log2)",
+                "p-value",
+                "q-value",
+                "difference (log2)",
+                "p-value",
+                "q-value",
+                "difference (log2)",
+                "p-value",
+                "q-value"
+              ]
+            },
+            {
+              "excel_row": 3,
+              "values": [
+                "Q00839-2",
+                "HNRNPU",
+                0.649273823666667,
+                0.621828834666667,
+                1.081146264,
+                -0.0274449889999999,
+                0.50804573554529,
+                0.999949055301079,
+                0.431872440333333,
+                0.000666702894334963,
+                0.408355522780165,
+                0.459317429333333,
+                0.000524664274949553,
+                0.999822007702164
+              ]
+            },
+            {
+              "excel_row": 4,
+              "values": [
+                "P22626;P22626-2",
+                "HNRNPA2B1",
+                4.73454374666667,
+                4.72594750266667,
+                5.09943878033333,
+                -0.00859624400000047,
+                0.801313371043905,
+                0.999949055301079,
+                0.364895033666667,
+                0.000232230057724402,
+                0.330107392213392,
+                0.373491277666667,
+                0.00079015227464825,
+                0.999822007702164
+              ]
+            }
+          ],
+          "last_nonempty_row": 3677,
+          "nonblank_protein_id_rows_after_two_headers": 3675
+        }
+      ],
+      "classification": "RIME_proteomics",
+      "original_rna_deg_eligible": false,
+      "identical_to_prior_download": true,
+      "effect_column": "difference (log2)",
+      "raw_p_column": "p-value",
+      "adjusted_p_column": "q-value",
+      "matched_contrast": "E2+EL vs E2+ICI in MCF7wt protein assay; RNA assay mismatch"
+    },
+    {
+      "path": "data/publication_results/GSE190384/incoming/41523_2022_483_MOESM4_ESM.xlsx",
+      "sha256": "9139ed94ebe1f36938185f7280b8320b4bc7d3a748549ac09af7217e7d0e43d7",
+      "sheets": [
+        {
+          "name": "Sheet1",
+          "sheet_state": "visible",
+          "max_row": 6391,
+          "max_column": 7,
+          "nonempty_rows": 6391,
+          "headers_and_first_rows": [
+            {
+              "excel_row": 1,
+              "values": [
+                "Protein ID",
+                "Gene symbol",
+                "MCF7 LTED Y537C (mean; log2)",
+                "MCF7 LTED ELR (mean; log2)",
+                "MCF7 LTED ELR vs MCF7 LTED Y537C",
+                null,
+                null
+              ]
+            },
+            {
+              "excel_row": 2,
+              "values": [
+                null,
+                null,
+                null,
+                null,
+                "difference (log2)",
+                "p-value",
+                "q-value"
+              ]
+            },
+            {
+              "excel_row": 3,
+              "values": [
+                "D6R9D6;A0AV96-2;A0AV96;D6RBS9;B7Z8Z7;D6REZ6",
+                "RBM47",
+                -0.531617651666667,
+                -0.0713470333333333,
+                0.460270618333333,
+                0.00132687506349659,
+                0.00516914925651203
+              ]
+            },
+            {
+              "excel_row": 4,
+              "values": [
+                "A0AVT1;A0AVT1-2",
+                "UBA6",
+                2.646629351,
+                2.73333929133333,
+                0.0867099403333333,
+                0.0448731729856398,
+                0.0667197352118344
+              ]
+            }
+          ],
+          "last_nonempty_row": 6391,
+          "nonblank_protein_id_rows_after_two_headers": 6389
+        },
+        {
+          "name": "Sheet2",
+          "sheet_state": "visible",
+          "max_row": 1,
+          "max_column": 1,
+          "nonempty_rows": 0,
+          "headers_and_first_rows": [],
+          "last_nonempty_row": null,
+          "nonblank_protein_id_rows_after_two_headers": 0
+        },
+        {
+          "name": "Sheet3",
+          "sheet_state": "visible",
+          "max_row": 1,
+          "max_column": 1,
+          "nonempty_rows": 0,
+          "headers_and_first_rows": [],
+          "last_nonempty_row": null,
+          "nonblank_protein_id_rows_after_two_headers": 0
+        }
+      ],
+      "classification": "resistant_cell_proteomics",
+      "original_rna_deg_eligible": false,
+      "identical_to_prior_download": true,
+      "effect_column": "difference (log2)",
+      "raw_p_column": "p-value",
+      "adjusted_p_column": "q-value",
+      "matched_contrast": "MCF7 LTED ELR vs MCF7 LTED Y537C; contrast and assay mismatch"
+    }
+  ],
+  "pdf_inspection": {
+    "path": "data/publication_results/GSE190384/incoming/41523_2022_483_MOESM1_ESM.pdf",
+    "pages": 12,
+    "all_pages_text_extracted": true,
+    "all_pages_visually_checked": true,
+    "inspection_details": "data/publication_results/GSE190384/pdf_inventory.json",
+    "render_contact_sheet": "data/publication_results/GSE190384/rendered/contact.png",
+    "tables": [
+      {
+        "name": "Supplementary Table 1",
+        "page": 1,
+        "columns": [
+          "Cell line",
+          "ESR1",
+          "PIK3CA",
+          "PTEN"
+        ],
+        "content": "Cell-line mutation/genotype metadata; no gene-level effect or p/q"
+      }
+    ],
+    "other_content": "Supplementary Figures 1-7: proliferation, phosphatase, protein GSEA, RNA/ChIP pathway and distribution plots, RIME heatmaps, FOXA1 knockdown, immunoblots. No RNA gene-level effect/p/q table."
+  },
+  "sources_checked": [
+    {
+      "url": "https://www.nature.com/articles/s41523-022-00483-1",
+      "status": "retrieved_and_inspected",
+      "finding": "Four supplementary artifacts linked: one PDF and three XLSX. No separate source-data workbook or code archive linked.",
+      "checked_at_utc": "2026-11-04T22:10:13.841240+00:00"
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9709100/",
+      "status": "retrieved_and_inspected",
+      "finding": "Same four supplements and original article availability text.",
+      "checked_at_utc": "2026-11-04T22:10:13.841240+00:00"
+    },
+    {
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC9709100/supplementaryFiles",
+      "status": "retrieved_and_inspected",
+      "finding": "Original-deposited archive retrieved; all four supplemental artifacts extracted and checked.",
+      "checked_at_utc": "2026-11-04T22:10:13.841240+00:00"
+    },
+    {
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE190384",
+      "status": "series_metadata_retrieved_and_inspected",
+      "finding": "Single series supplement GSE190384_RAW.tar; 45 RNA samples. Per-sample formats are HTSeq raw counts, not DE results.",
+      "checked_at_utc": "2026-11-04T22:10:13.841240+00:00"
+    },
+    {
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE190386",
+      "status": "superseries_metadata_retrieved_and_inspected",
+      "finding": "SuperSeries links GSE190384 RNA and GSE190385 ChIP, plus RAW archive. No separately linked RNA DEG table.",
+      "checked_at_utc": "2026-11-04T22:10:13.841240+00:00"
+    },
+    {
+      "url": "https://repository.icr.ac.uk/bitstreams/f29346d6-726d-4a74-99ac-d0e5d5316bd6/download",
+      "status": "web_search_primary_repository_result_inspected",
+      "finding": "Institutional deposited article PDF repeats GEO deposit; search did not identify a separate result table.",
+      "checked_at_utc": "2026-11-04T22:10:13.841240+00:00"
+    }
+  ],
+  "searches": [
+    {
+      "provider": "GitHub connector code search",
+      "query": "GSE190384",
+      "status": "completed",
+      "evidence": "data/publication_results/GSE190384/search_0.json",
+      "finding": "Returned hits are current benchmark audit/reanalysis, not original author code. Bounded search is not proof of global absence.",
+      "checked_at_utc": "2026-11-04T22:10:13.841240+00:00"
+    },
+    {
+      "provider": "GitHub connector repository search",
+      "query": "elacestrant",
+      "status": "completed",
+      "evidence": "data/publication_results/GSE190384/search_1.json",
+      "finding": "No repositories returned.",
+      "checked_at_utc": "2026-11-04T22:10:13.841240+00:00"
+    },
+    {
+      "provider": "web",
+      "queries": [
+        "\"s41523-022-00483-1\" \"supplementary\"",
+        "\"GSE190384\" RNA differential results",
+        "\"GSE190384\" site:github.com",
+        "\"Elacestrant demonstrates\" site:figshare.com",
+        "\"Elacestrant demonstrates\" site:repository.icr.ac.uk",
+        "\"elacestrant\" \"Schuster\" \"code\"",
+        "\"s41523-022-00483-1\" \"Source data\""
+      ],
+      "status": "completed",
+      "finding": "Primary publisher/PMC/GEO and institutional article deposit found; no original-author RNA DEG or code archive identified.",
+      "checked_at_utc": "2026-11-04T22:10:13.841240+00:00"
+    }
+  ],
+  "original_rna_statistics": {
+    "gene_effects_available": false,
+    "raw_p_values_available": false,
+    "adjusted_p_values_available": false,
+    "full_table_available": false,
+    "matched_contrast_table_available": false,
+    "note": "Gene-annotated protein statistics are present, but cannot be treated as RNA results. Figure 3A gives RNA expression plots for six named genes, not exact gene-level differential effects/raw p/q."
+  },
+  "final_status": "original_rna_deg_table_not_located_in_checked_sources",
+  "blocked_expected_deg_download": false,
+  "outstanding_user_download_request": null,
+  "reason_no_user_download_request": "All actually linked supplementary files were retrieved and inspected. No verified direct URL for an expected RNA DEG table was published in checked sources. Asking the user to download the same protein/PDF supplements would not supply missing RNA DEG values.",
+  "remaining_input": "Original author RNA DEG table for parental MCF7 E2+EL versus E2+ICI, with gene identifiers, effects, raw p and adjusted p; no public file URL verified.",
+  "authors_contacted": false,
+  "models_or_fits_run": false,
+  "verification": {
+    "verified_at_utc": "2026-11-04T22:15:40.918398+00:00",
+    "all_incoming_file_hashes_match": true,
+    "original_file_magic_validated": true,
+    "pdf_pages_inspected": 12,
+    "expected_result_status_consistent": true
+  }
+}

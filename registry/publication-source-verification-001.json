@@ -1,0 +1,195 @@
+{
+  "checked_at": "2026-11-04T22:14:04.091252+00:00",
+  "scope": "Every existing numerical extraction compared with original source cells or PDF rows; no refits.",
+  "studies": {
+    "GSE200616": {
+      "study_id": "GSE200616",
+      "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-022-34081-3/MediaObjects/41467_2022_34081_MOESM11_ESM.xlsx",
+      "original_path": "data/manuscript_audit/GSE200616/supplements/41467_2022_34081_MOESM11_ESM.xlsx",
+      "original_sha256": "3cb5af0a0ef9b8dcd94132779387627f6cfd49637afdaee81b643873291a7b1c",
+      "extraction_path": "data/manuscript_audit/GSE200616/published_deg_analysis_ready.tsv",
+      "extraction_sha256": "00f96ec1d01f1a3227db035035f407df2a40d19b9984ff3cbdbed296afe6b2a0",
+      "rows": 1320,
+      "verified_fields": [
+        "log2_fold_change",
+        "p_value",
+        "adjusted_p_value"
+      ],
+      "available": {
+        "log2_fold_change": 1317,
+        "p_value": 1317,
+        "adjusted_p_value": 1317
+      },
+      "effect_multiplier": -1,
+      "original_columns": {
+        "effect_column": "l2fc BRCA_NT",
+        "p_column": "pvalue BRCA_NT",
+        "q_column": "p.adjust BRCA_NT"
+      },
+      "numerical_mismatches": 0,
+      "sheet_or_section": "1 .DE analysis"
+    },
+    "GSE239853": {
+      "study_id": "GSE239853",
+      "source_url": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-023-44117-x/MediaObjects/41467_2023_44117_MOESM9_ESM.xlsx",
+      "original_path": "data/manuscript_audit/GSE239853/supplements/41467_2023_44117_MOESM9_ESM.xlsx",
+      "original_sha256": "f483fe03aa4eb469c6c3979e6d71db2e11b618b03badc54bad5db0b2f4a3460f",
+      "extraction_path": "data/manuscript_audit/GSE239853/published_deg_analysis_ready.tsv",
+      "extraction_sha256": "d352d13027efafc91bc14ace675817a10c76d56846799786f76bef1cc94c59cf",
+      "rows": 467,
+      "verified_fields": [
+        "log2_fold_change",
+        "p_value",
+        "adjusted_p_value"
+      ],
+      "available": {
+        "log2_fold_change": 467,
+        "p_value": 467,
+        "adjusted_p_value": 467
+      },
+      "effect_multiplier": 1,
+      "original_columns": {
+        "effect_column": "logFC",
+        "p_column": "P.Value",
+        "q_column": "adj.P.Val"
+      },
+      "numerical_mismatches": 0,
+      "sheet_or_section": "Suppl. Data 6 Microdissection"
+    },
+    "GSE322686": {
+      "study_id": "GSE322686",
+      "source_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE322nnn/GSE322686/suppl/GSE322686_DeSeq2_metadata.xlsx",
+      "original_path": "data/raw/GSE322686/GSE322686_DeSeq2_metadata.xlsx",
+      "original_sha256": "e5eae42d1145a53924943fcecde10291dfe042707edcbae34af14f5c064e8427",
+      "extraction_path": "data/manuscript_audit/GSE322686/published_comparison.tsv",
+      "extraction_sha256": "42d2ccc2db4cc059795160ec00fb47a1f3d05095be2135dbc75dd7f538cc8f55",
+      "rows": 17342,
+      "verified_fields": [
+        "log2_fold_change",
+        "p_value",
+        "adjusted_p_value"
+      ],
+      "available": {
+        "log2_fold_change": 17342,
+        "p_value": 17340,
+        "adjusted_p_value": 17340
+      },
+      "effect_multiplier": 1,
+      "original_columns": {
+        "effect_column": "log2FoldChange (L)",
+        "p_column": "pvalue (O)",
+        "q_column": "padj (P)"
+      },
+      "numerical_mismatches": 0,
+      "sheet_or_section": "Sheet1"
+    },
+    "GSE218522": {
+      "study_id": "GSE218522",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11056135/bin/JAH3-13-e033553-s002.xlsx",
+      "original_path": "data/raw/GSE218522/JAH3-13-e033553-s002.xlsx",
+      "original_sha256": "e22742968c5c5ac5b450464dcbbb36a04637d0b528b78e0feea46438eee246f7",
+      "extraction_path": "data/manuscript_audit/GSE218522/published_comparison.tsv",
+      "extraction_sha256": "11e735d4574a51b580637662a12212c9fbb734f8cf915ae452bc587c75606b09",
+      "rows": 19864,
+      "verified_fields": [
+        "log2_fold_change",
+        "p_value",
+        "adjusted_p_value"
+      ],
+      "available": {
+        "log2_fold_change": 19864,
+        "p_value": 19855,
+        "adjusted_p_value": 16393
+      },
+      "effect_multiplier": 1,
+      "original_columns": {
+        "effect_column": "IV - HxTAC vs. NxTAC / log2FC (X)",
+        "p_column": "IV / pvalue (AB)",
+        "q_column": "IV / FDR (AC)"
+      },
+      "numerical_mismatches": 0,
+      "sheet_or_section": "All transcripts"
+    },
+    "GSE254695": {
+      "study_id": "GSE254695",
+      "source_url": "https://ars.els-cdn.com/content/image/1-s2.0-S2452302X2400322X-mmc1.pdf",
+      "original_path": "data/manuscript_audit/GSE254695/elsevier_mmc1.pdf",
+      "original_sha256": "290dc4f27933480a035c694c73a309c3aeffe9c65401fa9fc9cf02581ec2cd8b",
+      "extraction_path": "data/manuscript_audit/GSE254695/published_comparison.tsv",
+      "extraction_sha256": "d39c55b6b2d771bcbfb240ad44a855b20c4352f018edad17dcd867cdaa57ba2f",
+      "rows": 1170,
+      "verified_fields": [
+        "log2_fold_change",
+        "p_value",
+        "adjusted_p_value"
+      ],
+      "available": {
+        "log2_fold_change": 1170,
+        "p_value": 1170,
+        "adjusted_p_value": 1170
+      },
+      "effect_multiplier": 1,
+      "original_columns": {
+        "effect_column": "log2FoldChange",
+        "p_column": "pvalue",
+        "q_column": "padj"
+      },
+      "numerical_mismatches": 0,
+      "sheet_or_section": "Supplemental Tables1a and1b"
+    },
+    "GSE96566": {
+      "study_id": "GSE96566",
+      "source_url": "https://www.science.org/doi/suppl/10.1126/scitranslmed.aah5084/suppl_file/aah5084_table_s2.xlsx",
+      "original_path": "data/manuscript_audit/GSE96566/aah5084_Table S2.xlsx",
+      "original_sha256": "b50fcf7bea66282fc6cb9b5790f7c0eeb82148a133e4c6fab0c16731f5b9e927",
+      "extraction_path": "registry/manuscript_reanalysis/GSE96566-published-table.tsv",
+      "extraction_sha256": "396dd3c75545acd97d9c3c4af042afa24724941c6e20826afda198542db153cb",
+      "rows": 13939,
+      "verified_fields": [
+        "log2_fold_change",
+        "p_value",
+        "adjusted_p_value"
+      ],
+      "available": {
+        "log2_fold_change": 13937,
+        "p_value": 0,
+        "adjusted_p_value": 13937
+      },
+      "effect_multiplier": 1,
+      "original_columns": {
+        "effect_column": "Log2FC(TACjq1 / TACveh)",
+        "p_column": null,
+        "q_column": "TACveh vs TACjq1 Padj"
+      },
+      "numerical_mismatches": 0,
+      "sheet_or_section": "Table S2 - TAC DESeq all genes"
+    },
+    "GSE194273": {
+      "study_id": "GSE194273",
+      "source_url": "https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs43587-025-00880-8/MediaObjects/43587_2025_880_MOESM3_ESM.xlsx",
+      "original_path": "data/manuscript_audit/GSE194273/43587_2025_880_MOESM3_ESM.xlsx",
+      "original_sha256": "2a84b27fa3c5ecad4f360d4e20ef46bf1cff7b8a2f7c16f859b34bf0be820e48",
+      "extraction_path": "data/manuscript_audit/GSE194273/published_selp_high_vs_low.tsv",
+      "extraction_sha256": "12d906c39accfa4ec425283ce3b8a8fc79ab887ac586fbd3794bb7d1b728c134",
+      "rows": 22286,
+      "verified_fields": [
+        "log2_fold_change",
+        "p_value",
+        "adjusted_p_value"
+      ],
+      "available": {
+        "log2_fold_change": 22286,
+        "p_value": 22286,
+        "adjusted_p_value": 22286
+      },
+      "effect_multiplier": 1,
+      "original_columns": {
+        "effect_column": "logFC",
+        "p_column": "PValue",
+        "q_column": "FDR"
+      },
+      "numerical_mismatches": 0,
+      "sheet_or_section": "DEGs Selp_hi vs Selp_lo"
+    }
+  }
+}

@@ -1,9 +1,10 @@
 import sys
 import unittest
+import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from analysis.paper_agent_comparison import compare_rows, compare_directions, number
+from analysis.paper_agent_comparison import compare_rows, compare_directions, number, read_table
 
 
 def row(effect, q):
@@ -11,6 +12,29 @@ def row(effect, q):
 
 
 class PublicationComparisonTests(unittest.TestCase):
+    def test_raw_p_is_preserved_separately_from_adjusted_p(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / 'source.tsv'
+            path.write_text('feature_id\tlog2_fold_change\tp_value\tadjusted_p_value\n'
+                            'A\t2\t0.00001\t0.03\nB\t1\t0.2\tNA\nC\t-1\tNA\t0.04\n')
+            rows = read_table(path)
+        self.assertEqual(rows['A']['p'], .00001)
+        self.assertEqual(rows['A']['q'], .03)
+        self.assertEqual(rows['B']['p'], .2)
+        self.assertIsNone(rows['B']['q'])
+        self.assertIsNone(rows['C']['p'])
+        self.assertEqual(rows['C']['q'], .04)
+
+    def test_source_orientation_and_identifier_are_preserved(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / 'source.tsv'
+            path.write_text('feature_id\tlog2_fold_change\tp_value\tadjusted_p_value\toriginal_effect\toriginal_feature_id\n'
+                            'mapped\t2\t0.01\t0.03\t-2\toriginal\n')
+            row = read_table(path)['mapped']
+        self.assertEqual(row['lfc'], 2)
+        self.assertEqual(row['original_effect'], -2)
+        self.assertEqual(row['original_feature_id'], 'original')
+
     def test_ratio_comparison_does_not_invent_source_deg_negatives(self):
         out = compare_directions({'A': row(.2, None), 'B': row(-2, None), 'C': row(None, None)},
                                  {'A': row(2, .01), 'B': row(1, .01), 'C': row(2, .01)})

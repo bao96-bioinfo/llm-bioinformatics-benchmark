@@ -8,15 +8,15 @@
       "embedded_figures": 8,
       "ordered_design_figure_explanation_blocks": 8,
       "errors": 0,
-      "sha256": "b441888ee67865d0e455473642868bca757e337879b169ed41705cbb9e934399"
+      "sha256": "757598d05441b16db165243b804560ebb4e28031383082861584ede64c569d3c"
     },
     "02_published_studies.ipynb": {
-      "cells": 197,
+      "cells": 211,
       "executed_code_cells": 83,
       "embedded_figures": 28,
       "ordered_design_figure_explanation_blocks": 28,
       "errors": 0,
-      "sha256": "072e4817bc4a4cf8cf2e69b253983953bd3b57f59c4ab38c0156b39c259fd9b4"
+      "sha256": "1ccd5d31274da0cabf262cfbaf287afc54eae73bfa25e3c0f81b560881c56330"
     }
   },
   "archived_files_verified": 12,
@@ -32,18 +32,18 @@
   "paper_figures_verified": 15,
   "scope": "Presentation-only rewrite. No new model calls or statistical refits.",
   "source_hashes": {
-    "scripts/verify_readable_notebooks.py": "f44020bd8727f046c6a327cf78d7a6eca2c733abfd34318124373c1b074f0840",
+    "scripts/verify_readable_notebooks.py": "760a858628793e7002fbb89bd1a341ad510098dd2f166cba41848d04822fbe82",
     "scripts/build_readable_notebooks.py": "5f6ce877e61c476d81c0a2500fc6431ed02b24d6216c26fea80db0eee1fcd2f7",
-    "scripts/readable_notebooks/paper_comparison.py": "2bc25cff18ce531e41ce9e013520df2a2dd16b0b53776f4fca111f31f754cc13",
+    "scripts/readable_notebooks/paper_comparison.py": "26e48851b99a773e5c6a2c8c186efec48bc5c50eb1e4c1b4f2ecdb8dda023fa7",
     "scripts/readable_notebooks/reliability.py": "b516b0a6201c45c9105b1073b44731c5ec3030cb59a45a68116fb81b7f744795",
     "scripts/readable_notebooks/layout.py": "4ad4e7ab1c903bee47db9923665f3367aa82b0e10dc6f43ff51e5dfface26f45",
-    "scripts/readable_notebooks/papers.py": "df8ecc55792a910a072f0b29421f10c54b29538bbbf1e51c2d9d9381fd965300",
+    "scripts/readable_notebooks/papers.py": "ce9d7f9d469063c6e02f2dfe48a48afbe8b91a8fe9b6e27ce0ede98a4c7e50ab",
     "scripts/readable_notebooks/__init__.py": "5ac4c4ba9831d4ada160b6d3a5921122a5cd5783b701fe12446a42c07cbe5803",
     "scripts/readable_notebooks/agent_figure_text.py": "dc86f76bffa619d87ca2ff349ed9dce8b7821fce3495b183855c0edab48b7940",
     "scripts/readable_notebooks/paper_figure_text.py": "988e526b756243c1f441404e67e2f7968afde8bfc02b78b101ae5cca305fcc3a",
     "scripts/readable_notebooks/common.py": "989cf4cd4972bfb17200085a7eae5b4f2559476c3ea1954d00c71f6af9d1c4f1",
     "scripts/readable_notebooks/paper_figures.py": "64f20e9bf237b7aee1d9e6dbf6a5198facba32a28f9c2757682c92ff1eead55a",
     "scripts/readable_notebooks/paper_text.py": "24fb22a164162f277ba0e5b2ed2518aa3fa3e44dd5de651832c6f4d52e18f856",
-    "scripts/readable_notebooks/paper_comparison_text.py": "b72961cd681f62d0a075a1ae2b7da2064c860dcfda807788d8e3a03e2b5c8f92"
+    "scripts/readable_notebooks/paper_comparison_text.py": "c4fc9a15cabbdec7befbfc6f8620594308084c1e84264b11597cb5e84a31aea5"
   }
 }
