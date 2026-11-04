@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "base_commit": "e50fa6ed7922cdaf429b0c9b42b34ab472a1b054",
+  "studies": 13,
+  "cases": 780,
+  "source_files_verified": 791,
+  "new_direct_figures": 13,
+  "preserved_investigation_figures": 15,
+  "notebook_01_byte_unchanged": true,
+  "existing_display_settings_preserved": true,
+  "portable_replay": {
+    "01_agent_analysis.ipynb": "All cells replayed without raw inputs or run files",
+    "02_published_studies.ipynb": "All cells replayed without raw inputs or run files"
+  },
+  "tests_passed": 216,
+  "review": {
+    "reviewer": "paper_agent_comparison_review",
+    "resolved": [
+      "Wenric uses direction and published-label recovery only; no invented source DEG decisions",
+      "Wenric median availability explicitly says 16\u201330 versus 30 runs",
+      "Empty per-run disclosures omitted for named-only studies"
+    ],
+    "scope": "Independent source-hash, identity, numerical-count, median and claim checks; all 13 new figures inspected. No new fits or new upstream source extraction."
+  }
+}

@@ -59,6 +59,8 @@ def main():
         nb=builder(ROOT)
         if target.exists():
             previous=nbformat.read(target,as_version=4)
+            if 'kernelspec' in previous.metadata:
+                nb.metadata['kernelspec']=previous.metadata['kernelspec']
             display_settings={c.source:c.metadata.get('jupyter') for c in previous.cells if c.cell_type=='code'}
             for cell in nb.cells:
                 if cell.cell_type=='code' and cell.source in display_settings:

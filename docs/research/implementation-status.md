@@ -1,6 +1,6 @@
 # Current notebooks — 4 November 2026
 
-Read [01: agent analysis](../../notebooks/01_agent_analysis.ipynb), then [02: published studies](../../notebooks/02_published_studies.ipynb). They explain the experiments and every figure in plain language. Each of the 23 figures has its design before the image and its panel meanings, axes, aggregation and findings afterward, with exact evidence in expandable sections. Both contain executed outputs. All earlier notebooks are preserved byte-for-byte in [the notebook archive](../../notebooks/archive/); the saved scientific results and scores are unchanged. Earlier status entries below describe their dated versions.
+Read [01: agent analysis](../../notebooks/01_agent_analysis.ipynb), then [02: published studies](../../notebooks/02_published_studies.ipynb). They explain the experiments and every figure in plain language. Each of the 36 figures has its design before the image and its panel meanings, axes, aggregation and findings afterward. Notebook 02 now begins every study with original-publication results beside all 60 saved agents, explaining what matches, what differs and why; the existing 15 investigation figures follow those 13 direct comparisons. Exact evidence and a gene lookup are included. Both notebooks contain executed outputs. All earlier notebooks are preserved byte-for-byte in [the notebook archive](../../notebooks/archive/); the saved scientific results and scores are unchanged. Earlier status entries below describe their dated versions.
 
 # Previous notebook version — 30 October 2026
 

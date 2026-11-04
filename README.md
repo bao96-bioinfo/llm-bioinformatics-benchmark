@@ -7,7 +7,7 @@
 Read these two notebooks in order. Both contain saved figures and outputs; you can read them without running an analysis.
 
 1. [Can AI agents perform reliable gene-expression analyses?](notebooks/01_agent_analysis.ipynb) explains the task, the two requests, the comparison calculations, the evaluation criteria, failures and repeated-run consistency. Each figure has its experiment design before the image and a plain explanation of its axes, marks and result afterward.
-2. [How do the agents compare with published studies?](notebooks/02_published_studies.ipynb) has one section per paper. Each explains the published result, what the agents found, and what our later investigations established about differences.
+2. [How do the agents compare with published studies?](notebooks/02_published_studies.ipynb) starts each of 13 study sections with a figure placing original-publication results beside actual agent results. It states what matches, what differs and why, then shows the investigations explaining the differences. A gene lookup displays individual source and agent values.
 
 Exact prompts, programs, detailed tables and reproduction commands remain in expandable boxes. [Earlier notebooks](notebooks/archive/) are preserved as historical snapshots. The [notebook guide](notebooks/README.md) explains how to open or replay the current files. The [manuscript results](docs/research/comprehensive-results.md) develops the research claims from the evidence.
 

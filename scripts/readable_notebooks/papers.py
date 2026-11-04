@@ -1,8 +1,11 @@
 import ast
 import json
+import gzip
 from .common import Notebook, SETUP
 from .paper_text import TEXT
 from .paper_figure_text import FIGURES, ADDITIONAL_FINDINGS
+from .paper_comparison import HELPERS as COMPARISON_HELPERS
+from .paper_comparison_text import figure_text
 
 
 HELPERS=r'''
@@ -87,6 +90,7 @@ def evidence_boxes(paper):
 
 def build(root):
     bundle=json.loads((root/'registry/published-reanalysis-notebook-001.json').read_text())
+    comparisons=json.loads(gzip.decompress((root/'registry/paper-agent-comparison-001.json.gz').read_bytes()))['studies']
     records={p['study_id']:p for p in bundle['studies']}
     order=[p['study_id'] for p in bundle['studies'] if p['study_id']!='GSE103001']+['GSE103001']
     n=Notebook('How do the agents compare with published studies?')
@@ -99,7 +103,9 @@ def build(root):
 
     **There are three sources of results.** The original authors produced the published results. The evaluated agents analyzed prepared counts and sample descriptions without receiving the published answers. After the agent runs were complete, we performed additional calculations to explain disagreements. Those later calculations are our investigations, not work performed autonomously by the evaluated agents. Each section identifies which results its figures show.
 
-    In each section, read the experiment design, inspect the figure, and then read its explanation below. The explanation defines each panel, its x- and y-axes, its points or bars, and its finding. The agent-results table and additional findings follow. Expandable boxes retain the full study account, exact prompts, actual code, all saved comparisons and reproduction commands. The figures and results are already saved. Running this notebook displays the evidence and makes no model calls.
+    **Start with figure A in each study section.** It places the original publication beside the actual agent results. Where numerical tables exist, the three neighboring panels show the published numbers, general-request agents and agents given detailed instructions. Where only named findings exist, a comparison grid shows the published direction beside both agent groups. Every comparison is followed by **what matches, what does not match, and why**. The following figures explain the differences using our separate investigations.
+
+    Read the experiment design before each figure and its explanation afterward. The explanation defines the axes, points, bars and number of analyses. Numerical tables give the actual comparisons and their observed ranges. Expandable boxes retain the full study account, exact prompts, actual code, all saved comparisons and reproduction commands. The figures and results are already saved. Running this notebook displays the evidence and makes no model calls.
     ''')
     n.md('''
     ## The quantities used in the figures
@@ -114,7 +120,7 @@ def build(root):
 
     DESeq2, older DESeq, edgeR and limma are names of statistical software. “Paired” means the model accounts for samples from the same person or animal. A “gene list” identifies which genes were included in a calculation. Changing the included samples, gene list or adjustment can change uncertainty even when the requested group comparison stays the same.
     ''')
-    n.code(SETUP+'\n'+HELPERS+'''
+    n.code(SETUP+'\n'+HELPERS+'\n'+COMPARISON_HELPERS+'''
 paper_figures=read(ROOT/'registry/readable-paper-figures-001.json')
 assert len(paper_figures)==15
 ''')
@@ -123,10 +129,16 @@ assert len(paper_figures)==15
         t=TEXT[sid];p=records[sid];source=p['source']['paper']
         n.md(f'<a id="study-{sid.lower()}"></a>\n\n## {i}. {t["title"]} — {sid}\n\n'
              f'[Original paper]({source["url"]}).', structured=True)
+        direct=figure_text(comparisons[sid])
+        n.figure('direct-'+sid, f'Figure {i}A. Original publication beside actual agent results',
+                 direct['design'], f'direct_figure({sid!r})', direct['explanation'],
+                 evidence=f'direct_summary_table({sid!r})', level=3)
+        n.md('### Investigating the differences\n\nThe following figures show our separate follow-up calculations. '
+             'They explain the comparisons above; they do not replace the evaluated agents’ results.', structured=True)
         keys=[sid]+([sid+'_additional'] if sid in ('GSE96566','GSE305898') else [])
         for j,key in enumerate(keys):
             text=FIGURES[key]
-            n.figure(key, f'Figure {i}'+('b' if j else ''), text['design'], f'''
+            n.figure(key, f'Figure {i}'+('C' if j else 'B')+'. Investigating the comparison', text['design'], f'''
             figure=paper_figures[{key!r}]
             path=ROOT/next(p for p in figure['paths'] if p.endswith('.png'))
             assert hashlib.sha256(path.read_bytes()).hexdigest()==figure['png_sha256']
@@ -175,6 +187,22 @@ details('Every saved-case disagreement involving this gene',disagreements,as_tab
 details('All 12 diagnostic calculations and their numerical comparisons',dossier['notebook_summary']['fit_comparison_table'],as_table=True)
 ''',visible=True)
         n.code(f'evidence_boxes(papers[{sid!r}])')
+    n.md('''
+    ## Inspect an individual gene in the direct comparison
+
+    Use the cell below to look up a gene name or identifier in a published numerical table. Change `STUDY_TO_INSPECT` and `GENE_TO_INSPECT`, then run the cell. It shows the original published values, both agent groups' median values, the number of available results and how many actual analyses pass the task DEG rule.
+
+    - Examples include GSE239853 / TRIM9, GSE200616 / Postn, GSE218522 / Myh6, GSE194273 / Cebpb, and GSE96566 / Adam32 or Star.
+    - The seven studies with numerical comparisons and Wenric are supported. For studies with named findings only, use the side-by-side table in that study's section.
+    - This reads the saved comparison bundle. It makes no model calls and performs no new differential-expression analysis.
+    ''')
+    n.code('''
+    STUDY_TO_INSPECT = 'GSE239853'
+    GENE_TO_INSPECT = 'TRIM9'
+    gene_rows=direct_gene_rows(STUDY_TO_INSPECT, GENE_TO_INSPECT)
+    print(f'{len(gene_rows)} matching published rows; showing up to 20.')
+    table(gene_rows[:20])
+    ''',visible=True)
     n.md('''
     ## What do these comparisons establish about the agents?
 

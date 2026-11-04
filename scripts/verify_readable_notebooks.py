@@ -3,6 +3,7 @@
 import argparse
 from collections import Counter
 import hashlib
+import gzip
 import json
 from pathlib import Path
 import re
@@ -18,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src'))
 from ai4de.capability_release import load_release
 
-NAMES = {'01_agent_analysis.ipynb': 8, '02_published_studies.ipynb': 15}
+NAMES = {'01_agent_analysis.ipynb': 8, '02_published_studies.ipynb': 28}
 
 
 def read(path):
@@ -69,6 +70,7 @@ def portable_replay(notebooks, bundle, figures):
               'registry/published-reanalysis-notebook-001.json',
               'registry/reliability-assessment-001.json',
               'registry/readable-paper-figures-001.json'}
+    assets.update({'registry/paper-agent-comparison-001.json', 'registry/paper-agent-comparison-001.json.gz'})
     for paper in bundle['studies']:
         assets.update(x['path'] for x in paper['dossier']['provenance'].get('portable_tables', []))
     assets.update(p for figure in figures.values() for p in figure['paths'] if p.endswith('.png'))
@@ -121,6 +123,23 @@ def main():
     assert len(main_runs) == 720
     assert Counter(r['condition_id'] for r in main_runs if r['reference_class'] == 'matches_frozen_tolerance') == {'specific': 358, 'ordinary': 88}
     assert len(assessment['repeat_pairs']) == 1560
+    direct_manifest=read(ROOT/'registry/paper-agent-comparison-001.json')
+    direct_path=ROOT/direct_manifest['data_path']
+    assert sha(direct_path)==direct_manifest['data_sha256']
+    direct=json.loads(gzip.decompress(direct_path.read_bytes()))
+    assert len(direct['studies'])==13
+    assert {i for p in direct['studies'].values() for i in p['agent_ids']}==expected
+    for p in direct['studies'].values():
+        assert len(p['agent_ids'])==len(set(p['agent_ids']))==60
+        if p['kind']!='named':
+            assert Counter(r['condition_id'] for r in p['run_metrics'])=={'ordinary':30,'specific':30}
+        if p['kind']=='numerical':
+            for r in p['run_metrics']:
+                assert sum(r[k] for k in ['recovered','not_called','unassessed','opposite'])==r['paper_degs']
+        if p['kind']=='ratios':
+            assert all('paper_degs' not in r and 'agent_only_assessable' not in r for r in p['run_metrics'])
+    for path,digest in direct['source_hashes'].items():
+        assert sha(ROOT/path)==digest,path
     assert set(Counter((p['study_id'], p['config_id'], p['condition_id']) for p in assessment['repeat_pairs']).values()) == {10}
     for r in runs:
         for kind in ('result', 'code'):
