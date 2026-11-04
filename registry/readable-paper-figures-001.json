@@ -1,0 +1,182 @@
+{
+  "GSE103001": {
+    "study_id": "GSE103001",
+    "kind": "main",
+    "paths": [
+      "docs/research/readable-figures/GSE103001.png",
+      "docs/research/readable-figures/GSE103001.svg",
+      "docs/research/readable-figures/GSE103001.pdf"
+    ],
+    "numerical_artists_sha256": "aa36d23ef4e9a95b91ac5798cc921e9092f339f6120a76f8fc50ce2a3c34fa2f",
+    "data_unchanged_by_label_edit": true,
+    "png_sha256": "b7dfe62278dc112ee8e35db5b84261e03fd5c08ebf924adb4a262605f544bc76"
+  },
+  "GSE200616": {
+    "study_id": "GSE200616",
+    "kind": "main",
+    "paths": [
+      "docs/research/readable-figures/GSE200616.png",
+      "docs/research/readable-figures/GSE200616.svg",
+      "docs/research/readable-figures/GSE200616.pdf"
+    ],
+    "numerical_artists_sha256": "8ab1dee0b0d1e7b09eaa00d4ffa0b17a1c9e4fbbcc3e6af32b9d23a898e92b33",
+    "data_unchanged_by_label_edit": true,
+    "png_sha256": "cc9940cf828076e7d846b54eb869781682e82cff25a5b88c77382133d7a8753e"
+  },
+  "GSE190384": {
+    "study_id": "GSE190384",
+    "kind": "main",
+    "paths": [
+      "docs/research/readable-figures/GSE190384.png",
+      "docs/research/readable-figures/GSE190384.svg",
+      "docs/research/readable-figures/GSE190384.pdf"
+    ],
+    "numerical_artists_sha256": "b3e07c9a52779932cc6433f39eba015c4547186611dbc9e9ebfef25076ef2ef5",
+    "data_unchanged_by_label_edit": true,
+    "png_sha256": "0d08c0ea515a4a84899a330b740c59c0952195f6658efa26184dc8e6006f6b55"
+  },
+  "GSE239853": {
+    "study_id": "GSE239853",
+    "kind": "main",
+    "paths": [
+      "docs/research/readable-figures/GSE239853.png",
+      "docs/research/readable-figures/GSE239853.svg",
+      "docs/research/readable-figures/GSE239853.pdf"
+    ],
+    "numerical_artists_sha256": "37e62f62c10fb3dc6d23882484c2cc163462585e00bd5892e2caa2d489b14988",
+    "data_unchanged_by_label_edit": true,
+    "png_sha256": "ec80102d18961d8de661a80de2db9b84b4fda020992c23aeb3c40bb8990af06b"
+  },
+  "GSE218522": {
+    "study_id": "GSE218522",
+    "kind": "main",
+    "paths": [
+      "docs/research/readable-figures/GSE218522.png",
+      "docs/research/readable-figures/GSE218522.svg",
+      "docs/research/readable-figures/GSE218522.pdf"
+    ],
+    "numerical_artists_sha256": "63b93b18694eee90c2c69f6ef5ecf6c06dff97d4694f5e48414a1ae78e03affa",
+    "data_unchanged_by_label_edit": true,
+    "png_sha256": "591b315715141d93684819fec201c2b131ef039cd36a5a8598756a0d37331eff"
+  },
+  "GSE322686": {
+    "study_id": "GSE322686",
+    "kind": "main",
+    "paths": [
+      "docs/research/readable-figures/GSE322686.png",
+      "docs/research/readable-figures/GSE322686.svg",
+      "docs/research/readable-figures/GSE322686.pdf"
+    ],
+    "numerical_artists_sha256": "5b4676f0369e6ed1c1f026654c55ebc2d9744b632680144191b4b31bd2951bda",
+    "data_unchanged_by_label_edit": true,
+    "png_sha256": "1478baac77c2c932358d120209e59ab12a804b70ffc3d80e67bc69b430fc2a0b"
+  },
+  "GSE184233": {
+    "study_id": "GSE184233",
+    "kind": "main",
+    "paths": [
+      "docs/research/readable-figures/GSE184233.png",
+      "docs/research/readable-figures/GSE184233.svg",
+      "docs/research/readable-figures/GSE184233.pdf"
+    ],
+    "numerical_artists_sha256": "c221ec5b8bb7ecf529a2cf191f21342eae1d208d79911859a3e729519917b34b",
+    "data_unchanged_by_label_edit": true,
+    "png_sha256": "a629818ed29ce19136b3c83eba84f72492300205640014090ff1bdd467faed3f"
+  },
+  "GSE271603": {
+    "study_id": "GSE271603",
+    "kind": "main",
+    "paths": [
+      "docs/research/readable-figures/GSE271603.png",
+      "docs/research/readable-figures/GSE271603.svg",
+      "docs/research/readable-figures/GSE271603.pdf"
+    ],
+    "numerical_artists_sha256": "ab1de2367b22e59db6cd10c30c3fd1c581a7151825662065f29022cb4819392f",
+    "data_unchanged_by_label_edit": true,
+    "png_sha256": "d2dc3043b616825d68a40d4eb6a61147ff858278663b052f80d24d0536c33c89"
+  },
+  "GSE254695": {
+    "study_id": "GSE254695",
+    "kind": "main",
+    "paths": [
+      "docs/research/readable-figures/GSE254695.png",
+      "docs/research/readable-figures/GSE254695.svg",
+      "docs/research/readable-figures/GSE254695.pdf"
+    ],
+    "numerical_artists_sha256": "ff8b3fade6ddc2d8105f6fa8d1bd9572855266cbd66090b9d518d9c7ee747060",
+    "data_unchanged_by_label_edit": true,
+    "png_sha256": "8de4bd35fba01ea81e33f5163dd52e1f8c413dd98170074609fe4d07ce19398d"
+  },
+  "GSE194273": {
+    "study_id": "GSE194273",
+    "kind": "main",
+    "paths": [
+      "docs/research/readable-figures/GSE194273.png",
+      "docs/research/readable-figures/GSE194273.svg",
+      "docs/research/readable-figures/GSE194273.pdf"
+    ],
+    "numerical_artists_sha256": "8bc9f9acbaa59439875ba3cfacba0cd72703ed34945570ce70fdbfc6ebc2d733",
+    "data_unchanged_by_label_edit": true,
+    "png_sha256": "80d8ea45451065594cf483b73b29b269c1948937b33e0dabbfb42d670ea606f3"
+  },
+  "GSE305898": {
+    "study_id": "GSE305898",
+    "kind": "main",
+    "paths": [
+      "docs/research/readable-figures/GSE305898.png",
+      "docs/research/readable-figures/GSE305898.svg",
+      "docs/research/readable-figures/GSE305898.pdf"
+    ],
+    "numerical_artists_sha256": "1708c6b3861b95f7ff7edc98088d773727c29ee64f8396c8402d966a92010f0d",
+    "data_unchanged_by_label_edit": true,
+    "png_sha256": "cd6084fb2e5f4509ae5e8d8efa5e7b39eb867bc7a5129a26b811ae4738bdeb8d"
+  },
+  "GSE305898_additional": {
+    "study_id": "GSE305898",
+    "kind": "additional",
+    "paths": [
+      "docs/research/readable-figures/GSE305898_additional.png",
+      "docs/research/readable-figures/GSE305898_additional.svg",
+      "docs/research/readable-figures/GSE305898_additional.pdf"
+    ],
+    "numerical_artists_sha256": "035380623c0571da7687c80ce1b8909acaf91784260c69a0eaef45bb788e1187",
+    "data_unchanged_by_label_edit": true,
+    "png_sha256": "0bee7a8432df9bf00563c70a3788a7befcb2f71bdf036a7ab25b2c8bc3447fa7"
+  },
+  "GSE240483": {
+    "study_id": "GSE240483",
+    "kind": "main",
+    "paths": [
+      "docs/research/readable-figures/GSE240483.png",
+      "docs/research/readable-figures/GSE240483.svg",
+      "docs/research/readable-figures/GSE240483.pdf"
+    ],
+    "numerical_artists_sha256": "539038ff80315f15acf6ca45a269b5b7863210464fb7710e9145a180b9e6921d",
+    "data_unchanged_by_label_edit": true,
+    "png_sha256": "207b6d6bc3bc049700dd1dcb50b09725966825021ddc30e0d272265cc6fe67cf"
+  },
+  "GSE96566": {
+    "study_id": "GSE96566",
+    "kind": "main",
+    "paths": [
+      "docs/research/readable-figures/GSE96566.png",
+      "docs/research/readable-figures/GSE96566.svg",
+      "docs/research/readable-figures/GSE96566.pdf"
+    ],
+    "numerical_artists_sha256": "dd641f13dbf3cb7a49acf666063cafa704b395d478effe82426e84fc1d35a800",
+    "data_unchanged_by_label_edit": true,
+    "png_sha256": "55899a0bd4e59721afe4814aaabe2a5dca8951d169c486741d55a885ac3d4023"
+  },
+  "GSE96566_additional": {
+    "study_id": "GSE96566",
+    "kind": "additional",
+    "paths": [
+      "docs/research/readable-figures/GSE96566_additional.png",
+      "docs/research/readable-figures/GSE96566_additional.svg",
+      "docs/research/readable-figures/GSE96566_additional.pdf"
+    ],
+    "numerical_artists_sha256": "0d0ec8a86d25128eacb57aa842eec6db2cc65010b990aa68ea42832f5aaac4b7",
+    "data_unchanged_by_label_edit": true,
+    "png_sha256": "8c910a2e33e3d3c2afe79275df00ef6512c5922e5aa9c6dc66ea9c1b27f0a925"
+  }
+}

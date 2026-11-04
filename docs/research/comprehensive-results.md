@@ -1,6 +1,6 @@
 # Agent DE capability: comprehensive results and publication reconstructions
 
-The two current entry points are the [stability and reliability notebook](../../notebooks/agentic_de_format_recovery.executed.ipynb) and the [published-manuscript reanalysis notebook](../../notebooks/published_manuscript_reanalysis.executed.ipynb). Both are executed, explanatory notebooks. The first preserves the original six evaluation panels and adds complete failure diagnoses, independent numerical checks, ordinary-request agreement and repeatability. The second contains one substantive section for each of the 13 papers, with source/data/code inspection, actual saved agent work, controlled reconstructions, numerical outcomes, figures and attribution.
+The two current entry points are the [stability and reliability notebook](../../notebooks/01_agent_analysis.ipynb) and the [published-manuscript reanalysis notebook](../../notebooks/02_published_studies.ipynb). Both are executed, explanatory notebooks. The first explains the original evaluation criteria, complete failure diagnoses, independent numerical checks, general-request agreement and repeatability. The second contains one substantive section for each of the 13 papers, with source/data/code inspection, actual saved agent work, controlled reconstructions, numerical outcomes, figures and attribution.
 
 ## Manuscript result 1: agents execute complete, auditable workflows
 

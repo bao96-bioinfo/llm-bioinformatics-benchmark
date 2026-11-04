@@ -1,0 +1,16 @@
+# Read the results
+
+1. Open [01_agent_analysis.ipynb](01_agent_analysis.ipynb) first. It introduces the biological task and the agent experiment, then explains completion, numerical agreement, reporting errors and consistency across repeated analyses.
+2. Open [02_published_studies.ipynb](02_published_studies.ipynb) next. It compares the saved agent results with each of 13 papers and explains our investigations of differences.
+
+The figures and outputs are already saved. Read the text and figures from top to bottom; expand a box when you want the exact prompt, code or detailed table. The same files can be replayed with **Run → Run All Cells**. This reads saved evidence and redraws figures; it makes no model calls and does not repeat the statistical fits. A fresh clone includes the evidence needed for replay. The optional individual-run inspector can show additional raw files when the original local run directories are present.
+
+From the project directory, start JupyterLab with:
+
+```sh
+.venv/bin/jupyter lab notebooks/01_agent_analysis.ipynb
+```
+
+The previous notebooks are in [archive/](archive/). They are historical records, not additional steps in the reading order.
+
+For maintainers: `scripts/build_readable_notebooks.py` builds and executes both current notebooks from the complete author workspace. `scripts/readable_notebooks/paper_figures.py` regenerates the paper figures from cached numerical investigations using the analysis environment with pandas. `scripts/verify_readable_notebooks.py --portable` checks preserved evidence and replays the notebooks without raw run files. Older notebook builders and their verification receipts describe the archived versions and are retained for history.

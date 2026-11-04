@@ -1,0 +1,74 @@
+{
+  "date": "2026-11-04",
+  "source_commit": "a7403a5a28ac198975b17ddfbc7146968e072b21",
+  "archived_notebooks": [
+    {
+      "original": "notebooks/.ipynb_checkpoints/agentic_de_format_recovery-checkpoint.ipynb",
+      "archived": "notebooks/archive/agentic_de_format_recovery-checkpoint.ipynb",
+      "sha256": "90516012814358d6cb5ed4f372ae2bb78843a601a2d2d7b8b4dfb4161de878b7"
+    },
+    {
+      "original": "notebooks/.ipynb_checkpoints/agentic_de_format_recovery.executed-checkpoint.ipynb",
+      "archived": "notebooks/archive/agentic_de_format_recovery.executed-checkpoint.ipynb",
+      "sha256": "4432ac30316afa222a547444b8cea45c874ef4cb1fdf66e829daff2f0c352d0a"
+    },
+    {
+      "original": "notebooks/agentic_de_audit.executed.ipynb",
+      "archived": "notebooks/archive/agentic_de_audit.executed.ipynb",
+      "sha256": "31f7f6df885cd924ce745c359a779fcd713b07bb7b422e6f4c5b0c33a3fec619"
+    },
+    {
+      "original": "notebooks/agentic_de_audit.ipynb",
+      "archived": "notebooks/archive/agentic_de_audit.ipynb",
+      "sha256": "f318a0f42e119e6abeb54494209588ede402fdc64fc05542b09f4228a93db27c"
+    },
+    {
+      "original": "notebooks/agentic_de_capability.executed.ipynb",
+      "archived": "notebooks/archive/agentic_de_capability.executed.ipynb",
+      "sha256": "e6a59b13c04d01465345a59e4cb579f6bf8fb9a0a670f4c0783bd6b4dd7e9552"
+    },
+    {
+      "original": "notebooks/agentic_de_capability.ipynb",
+      "archived": "notebooks/archive/agentic_de_capability.ipynb",
+      "sha256": "57738f13ef0e581716b96dcd511c48c35048904551cc7ab91787a698c088900d"
+    },
+    {
+      "original": "notebooks/agentic_de_format_recovery.executed.ipynb",
+      "archived": "notebooks/archive/agentic_de_format_recovery.executed.ipynb",
+      "sha256": "a82235bd3a62e7b1667293d589912ccb63b7eca89f834db8dee00e325108c88a"
+    },
+    {
+      "original": "notebooks/agentic_de_format_recovery.ipynb",
+      "archived": "notebooks/archive/agentic_de_format_recovery.ipynb",
+      "sha256": "90516012814358d6cb5ed4f372ae2bb78843a601a2d2d7b8b4dfb4161de878b7"
+    },
+    {
+      "original": "notebooks/clean_rerun.ipynb",
+      "archived": "notebooks/archive/clean_rerun.ipynb",
+      "sha256": "ce456a25a080feec72d9979397fc8d46f2036eb0e2a6bb0ca61d7e3ae4ade308"
+    },
+    {
+      "original": "notebooks/published_manuscript_reanalysis.executed.ipynb",
+      "archived": "notebooks/archive/published_manuscript_reanalysis.executed.ipynb",
+      "sha256": "4e19fafee3df4de69838b3e958ace63ce6cd253a978766ccb25877848747a918"
+    },
+    {
+      "original": "notebooks/published_manuscript_reanalysis.ipynb",
+      "archived": "notebooks/archive/published_manuscript_reanalysis.ipynb",
+      "sha256": "64f0562ef84906e9d97fa3cefae8a3ee69bf68db24f5b34390d34205ca75100d"
+    }
+  ],
+  "existing_archive": [
+    {
+      "path": "notebooks/archive/agentic_de_format_recovery.executed.v1.ipynb",
+      "sha256": "4432ac30316afa222a547444b8cea45c874ef4cb1fdf66e829daff2f0c352d0a"
+    }
+  ],
+  "protected_evidence": {
+    "registry/reliability-assessment-001.json": "ca66d07360f27dca38b6f07b23ffb03b087f09117a6cf02c954bce671ff50119",
+    "registry/published-reanalysis-notebook-001.json": "815fdf0a7294ab6fb8d1b423c645e07f6dcec54ab45c0489ab5a4a657b0e3313",
+    "registry/reliability-rds-001.json": "e4e8fb261950c7cb29e234c702407b67aef3649b629afd023ae8cf6453ebeca0",
+    "registry/full-results-audit-003.json": "5f4748e1e3a5c77271b7d6e9009f8fbb34f514dd05ab566ac27bd5bcb29665fb",
+    "registry/comprehensive-notebooks-verification-001.json": "f762ac19e650ebb7fd9fbd68439b49437850ae9738a499a0a44f3700772ab38e"
+  }
+}
