@@ -27,6 +27,29 @@ def build(root):
 
     We repeated each combination five times: 13 studies × 6 model/settings combinations × 2 requests × 5 repeats = 780 analyses. The main figures contain 720 analyses from the 12 new studies, including 360 with each request. Each model/settings combination has 60 analyses per request in those figures.
     ''')
+    n.md('''
+    ## Did we repeat the older Wenric experiments with different prompts?
+
+    **We repeated the comparison between general requests and detailed instructions. We did not repeat the full set of changes to wording, labels, context and conversation history from `3_wenric_breastcancer.ipynb`.** That older notebook contains 13 situations crossed with two request styles, giving 26 prompt cases on Wenric. The current experiment uses two request styles on each of 13 studies, with six model/effort settings and five repetitions.
+
+    | What changes between analyses? | Older Wenric notebook | This notebook's 780 analyses |
+    | --- | --- | --- |
+    | General request versus a specified analysis procedure | Compared loose and specific requests | Compared general requests and detailed instructions |
+    | Repetition of the same request | Did not provide the current five-repeat design | Five repeats of every study/model/effort/request combination |
+    | Gene names | Masked names or reassigned them to different count rows | No systematic masking or reassignment experiment |
+    | Study and sample descriptions | Removed study context or replaced sample, patient and group labels with neutral labels | No systematic context or metadata-removal experiment |
+    | Question wording | Rephrased the same request | No separate rephrasing experiment |
+    | Prior conversation | Asked a biological question or an unrelated question before the analysis | No prior-conversation comparison |
+    | Suggested conclusions | Added a collaborator's expected finding or unrelated biological background | No leading-expectation or distracting-context experiment |
+    | Gene-row order | Reordered the same input rows | No row-order experiment |
+    | Several changes together | Combined masking/context/wording, or prior biology/expectation/shuffled names | No combined-change experiment |
+
+    The way the agents perform an analysis also differs. In the older notebook, agents chose among a predefined set of analysis tools. In this experiment, they write and execute their own analysis code. Historical responses and scores were not reused as new evidence.
+
+    **What this means for the figures:** they measure consistency across two levels of instruction, repeated runs, model settings and studies. They do not establish robustness to all the prompt changes tested in the older notebook. The formatting reminders in Figure 1 address response syntax; they are not a controlled test of biological wording or misleading context. The reference program's reversed-comparison check is also a check of our reference calculation, not an agent prompt experiment.
+
+    The [coverage record](../registry/prompt-experiment-coverage-001.json) lists the old notebook's 26 prompt cases and the current evaluation's counts. It records the comparison without importing historical model outputs into this experiment.
+    ''', structured=True)
     n.code('''
     domains={'oncology':'Cancer','noninfectious_inflammation':'Inflammation',
              'metabolic_endocrine_cardiovascular':'Metabolism and cardiovascular biology','aging_senescence':'Aging and cellular senescence'}

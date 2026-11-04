@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "scope": "Opening summaries and prompt-coverage explanation only; no model calls, refits or scoring changes.",
+  "notebooks": {
+    "01_agent_analysis.ipynb": {
+      "sha256": "548973973fc44f9d71d9dde0554af6e5d4705cf3f573f874445c2aa534713fea",
+      "figures_unchanged": 8,
+      "kernelspec_preserved": true,
+      "matching_code_display_settings_preserved": true
+    },
+    "02_published_studies.ipynb": {
+      "sha256": "a298a4d38769d23deaab1fce44bb0156b5dba9c7a9a3be54badacea7a4f5b06a",
+      "figures_unchanged": 28,
+      "kernelspec_preserved": true,
+      "matching_code_display_settings_preserved": true
+    }
+  },
+  "opening_summaries": 13,
+  "rendered_bullet_items": 52,
+  "numerical_evidence_studies": 13,
+  "evidence_sha256": "d65954fe3f993c8f88cd1c11883c7c209eaef9c44cda29c0f4331520f2b63fe9",
+  "source_hashes_verified": 17,
+  "historical_prompt_cases": 26,
+  "current_cases": 780,
+  "automated_review": {
+    "type": "Separate agent review of code and saved evidence; not human analyst validation",
+    "accepted_tables_checked": 780,
+    "outstanding_findings": 0,
+    "corrected_precision_issues": [
+      "GSE271603 absent versus unavailable rows",
+      "GSE96566 unresolved identifiers",
+      "GSE305898 auxiliary rule and full union denominator"
+    ]
+  },
+  "unit_tests": {
+    "tests": 218,
+    "failures": 0,
+    "errors": 0
+  },
+  "full_notebook_checks": "registry/readable-notebooks-verification-001.json"
+}

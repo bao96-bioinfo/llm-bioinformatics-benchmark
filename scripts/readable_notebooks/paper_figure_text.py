@@ -388,6 +388,6 @@ ADDITIONAL_FINDINGS = {
 - A few numerical differences remain despite close overall agreement. The historical statistical package ran in a recorded modern R environment; this reproduces the tested procedure without recreating every part of the author's original computing environment.''',
 'GSE305898': '''- All 60 agents estimate increased CD44 for the drug task. All 30 detailed-instruction runs and 26 of 30 general-request runs pass its DEG rule; the other four are explained by the adjustment difference.
 - The publication is more closely explained by the four-condition test together with a method that reduces uncertain effect estimates toward zero. Some source identifiers and positive results cannot be matched to the deposited data; those rows remain unavailable.''',
-'GSE240483': '''- The published marker-test p-values for Nppa and Nppb are reproduced when both collection times are included, despite the single-time scope described by the figure.
+'GSE240483': '''- The published marker-test p-values for Nppa and Nppb are reproduced at the published rounding when both collection times are included. The author response confirms this two-time scope.
 - Those two-time marker tests answer a different question from the agent task's one-time, genome-wide adjusted test. The corrected-input calculations quantify our preparation error without replacing the original agent outcomes.''',
 }

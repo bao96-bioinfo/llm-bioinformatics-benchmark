@@ -6,6 +6,7 @@ from .paper_text import TEXT
 from .paper_figure_text import FIGURES, ADDITIONAL_FINDINGS
 from .paper_comparison import HELPERS as COMPARISON_HELPERS
 from .paper_comparison_text import figure_text
+from .study_summary_text import opening_summary
 
 
 HELPERS=r'''
@@ -104,10 +105,19 @@ def build(root):
 
     **There are three sources of results.** The original authors produced the published results. The evaluated agents analyzed prepared counts and sample descriptions without receiving the published answers. After the agent runs were complete, we performed additional calculations to explain disagreements. Those later calculations are our investigations, not work performed autonomously by the evaluated agents. Each section identifies which results its figures show.
 
-    **Start with the source check and figure A in each study section.** The source check identifies the actual original file and available statistics. Where numerical tables exist, the figure plots the original effect size, raw p-value and adjusted p-value against the corresponding agent results in separate columns. Where only named findings exist, a comparison grid shows the published direction beside both agent groups. Every comparison is followed by **what matches, what does not match, and why**. The following figures explain the differences using our separate investigations.
+    **Start with the opening summary in each study section.** It states the initial agent results, what we changed in our follow-up calculations, and exactly what agreed afterward. Then read the source check and figure A. The source check identifies the actual original file and available statistics. Where numerical tables exist, the figure plots the original effect size, raw p-value and adjusted p-value against the corresponding agent results in separate columns. Where only named findings exist, a comparison grid shows the published direction beside both agent groups. Every comparison is followed by **what matches, what does not match, and why**. The following figures explain the differences using our separate investigations.
 
     Read the experiment design before each figure and its explanation afterward. The explanation defines the axes, points, bars and number of analyses. Numerical tables give the actual comparisons and their observed ranges. Expandable boxes retain the full study account, exact prompts, actual code, all saved comparisons and reproduction commands. The figures and results are already saved. Running this notebook displays the evidence and makes no model calls.
     ''')
+    n.md('''
+    ## How to read “initial results” and “afterward”
+
+    - **Initial results** means the original saved evaluation before we investigated the publications: 30 general-request runs and 30 detailed-instruction runs per study. Each group contains six model/effort settings × five repeats. These are the accepted outputs, including the formatting-only continuations explained in notebook 01; this is not a selection of repeat 1 alone.
+    - **Afterward** means our separate calculations using the deposited data, methods, original tables and author code where available. We did not send these discoveries back to the evaluated agents or rerun their prompts. A better match afterward is therefore a result of our investigation, not an improvement in the original agents' measured performance.
+    - **Recovered genes** means genes that pass the stated rule in both results. “135/191” means that 135 of the publication's 191 positive genes were also positive in the comparison. It does not say that there were no extra positives. A missing gene or missing adjusted value remains unrecovered, rather than being removed from that denominator.
+    - **The rule is stated for each summary.** We often use the paper's adjusted-p threshold to explain its list. Figure A's whole-list comparison instead uses our common rule of adjusted p < 0.05 and at least a twofold change. Those counts can differ because they answer different questions.
+    - **An identical DEG list is different from identical numbers.** Two calculations can select the same genes despite slightly different p-values. When we say numerical values match within tolerance, the permitted difference is 0.0000001 plus 0.00001 times the absolute source value; missing-value positions must also agree. Agreement on a few named genes is reported separately from agreement across the whole table.
+    ''', structured=True)
     n.md('''
     ## The quantities used in the figures
 
@@ -145,6 +155,7 @@ assert len(paper_figures)==15
         t=TEXT[sid];p=records[sid];source=p['source']['paper']
         n.md(f'<a id="study-{sid.lower()}"></a>\n\n## {i}. {t["title"]} — {sid}\n\n'
              f'[Original paper]({source["url"]}).', structured=True)
+        n.md(opening_summary(sid), structured=True)
         receipt=sources['studies'][sid];check=receipt['source_value_verification']
         source_text=['### Original result file and available numbers', '', receipt['summary'], '']
         if check:
@@ -237,7 +248,7 @@ details('All 12 diagnostic calculations and their numerical comparisons',dossier
 
     The saved agents perform useful differential expression analyses across varied biological settings. Reproducing a particular table depends on more than executing a program correctly: the included samples, gene filters, statistical model and reporting thresholds must also match. Our later calculations show concrete reasons for the differences instead of treating every mismatch as an agent error.
 
-    The evidence includes several distinct outcomes. Agents recover named directions even when our twofold rule changes the final label. General-request agents sometimes retain relevant genes excluded by our predefined filter. Using the original larger sample groups reconstructs entire published numerical tables. In other studies, differences reveal inconsistent descriptions in the paper or problems in supplied data. These outcomes should be reported separately rather than combined into one percentage of “papers reproduced.”
+    The evidence includes several distinct outcomes. Agents recover named directions even when our twofold rule changes the final label. General-request agents sometimes retain relevant genes excluded by our predefined filter. Using the original larger sample groups recovers published DEG lists and closely reconstructs numerical tables. In other studies, differences reveal inconsistent descriptions in the paper or problems in supplied data. These outcomes should be reported separately rather than combined into one percentage of “papers reproduced.”
 
     The project therefore supports an agentic-AI claim about executing analyses, consistency under guidance, scientifically interpretable alternatives and faithful reporting. It also identifies the need to check the source data and the meaning of the statistical question. The original evaluated agents did not autonomously perform all the later investigations described here.
 

@@ -78,5 +78,5 @@ story='''The task compares nicotinamide riboside treatment with water control at
 
 We repeated each observed agent workflow with the unnormalized matrix supported by that numerical check. The overlap of original and corrected DEG lists ranges from 95.2% to 100%. Nppa remains decreased and smaller than twofold in all 60 original and corresponding corrected analyses. The corrected calculations quantify the input error's impact; they do not replace the saved agent outcomes.
 
-We also reconstructed the publication's marker tests. The reported treatment p-values for Nppa and Nppb are reproduced when both collection times are included, rather than the single time described by the figure's scope. Those two-time marker tests answer a different question from the task's one-time genome-wide adjusted test.'''),
+We also reconstructed the publication's marker tests. The reported treatment p-values for Nppa and Nppb are reproduced at the published rounding when both collection times are included. The author response confirms this two-time scope. Those marker tests answer a different question from the task's one-time genome-wide adjusted test.'''),
 }
