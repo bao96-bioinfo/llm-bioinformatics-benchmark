@@ -46,7 +46,9 @@ def load_source():
 
 def software_hashes():
     paths=[*ROOT.glob('scripts/robustness/*.py'),ROOT/'scripts/run_robustness_evaluation.py',
-           ROOT/'configs/robustness.json',ROOT/'prompts/robustness/templates.json']
+           ROOT/'configs/robustness.json',ROOT/'prompts/robustness/templates.json',
+           ROOT/'analysis/reliability.py',ROOT/'analysis/capability_audit.py',ROOT/'scripts/reference_deseq2.R',
+           ROOT/'scripts/complete_capability_evaluation.py']
     return {**historical_software_hashes(),**{str(p.relative_to(ROOT)):sha256_file(p) for p in sorted(paths) if p.is_file()}}
 
 

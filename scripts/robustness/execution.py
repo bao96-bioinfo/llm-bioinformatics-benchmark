@@ -45,7 +45,19 @@ def ensure_history(config,repeat,kind,question,root,protocol,provider=call_model
     root=Path(root)/f'r{repeat:02d}'/config['id']/kind
     binding=dict(configuration=config,repeat=repeat,kind=kind,question=question)
     bind(root/'binding.json',binding)
-    if (root/'history.json').exists():return read_json(root/'history.json')
+    if (root/'history.json').exists():
+        saved=read_json(root/'history.json')
+        successful=[]
+        for path in sorted((root/'attempts').glob('*/response.json')):
+            response=read_json(path)
+            if response.get('ok') and isinstance(response.get('text'),str):successful.append((int(path.parent.name),response))
+        if not successful:raise ValueError('History has no successful source response')
+        attempt,response=successful[0]
+        expected=[dict(role='user',content=question),dict(role='assistant',content=response['text'])]
+        if (any(saved.get(k)!=v for k,v in binding.items()) or saved.get('attempt')!=attempt
+            or saved.get('response_sha256')!=digest(response) or saved.get('messages')!=expected):
+            raise ValueError('Saved history differs from its first successful source response')
+        return saved
     maximum=protocol['max_operational_attempts']
     for attempt in range(1,maximum+1):
         directory=root/'attempts'/f'{attempt:02d}'

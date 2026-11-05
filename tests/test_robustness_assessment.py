@@ -5,6 +5,7 @@ import unittest
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT));sys.path.insert(0,str(ROOT/'scripts'));sys.path.insert(0,str(ROOT/'src'))
 from ai4de.artifacts import sha256_file
+from ai4de.artifacts import write_new_json
 try:
     from robustness import assessment
 except ImportError:assessment=None
@@ -62,6 +63,16 @@ class AssessmentTests(unittest.TestCase):
         self.assertTrue(result['pass'])
         claims[0]['log2_fold_change']=-2
         self.assertFalse(assessment.claim_value_checks(claims,[row('E2',2,.001,.01)],['E2'],{'E2':'Cebpb'})['pass'])
+
+    def test_reversal_uses_executed_reference_and_verifies_its_hash(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);table=root/'reference-fits/C21/work/fit/results.tsv';table.parent.mkdir(parents=True)
+            table.write_text('feature_id\tlog2_fold_change\tp_value\tadjusted_p_value\nx\t-2.1\t0.01\t0.02\n')
+            write_new_json(root/'reference-checks.json',{'status':'passed','conditions':[{'condition_id':'C21','output_sha256':sha256_file(table)}]})
+            result=assessment.reference_for_condition({'root':root},'C21',root)
+            self.assertEqual(result[0]['log2_fold_change'],2.1)
+            table.write_text('changed')
+            with self.assertRaises(ValueError):assessment.reference_for_condition({'root':root},'C21',root)
 
 
 if __name__=='__main__':unittest.main()

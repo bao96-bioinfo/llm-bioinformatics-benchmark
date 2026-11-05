@@ -17,6 +17,15 @@ def main(argv=None):
     schedule.add_argument('--repeat',type=int,required=True);schedule.add_argument('--output',type=Path,required=True)
     inspect=commands.add_parser('inspect');inspect.add_argument('--release',type=Path,required=True)
     inspect.add_argument('--schedule',type=Path,required=True)
+    summary=commands.add_parser('summarize')
+    summary.add_argument('--release',type=Path,required=True);summary.add_argument('--schedule',type=Path,required=True)
+    summary.add_argument('--runs',type=Path,required=True);summary.add_argument('--output',type=Path,required=True)
+    qualify=commands.add_parser('qualify')
+    qualify.add_argument('--release',type=Path,required=True)
+    qualify.add_argument('--runtime',type=Path,default=ROOT/'data/runtime/evaluation-001/runtime.json')
+    qualify.add_argument('--output',type=Path,required=True)
+    qualify.add_argument('--stage',choices=['references','engineering','seal'],required=True)
+    qualify.add_argument('--execute',action='store_true')
     for command in ('run','status'):
         item=commands.add_parser(command)
         item.add_argument('--release',type=Path,required=True);item.add_argument('--schedule',type=Path,required=True)
@@ -38,6 +47,18 @@ def main(argv=None):
         from robustness.supervisor import status_snapshot
         _,block=load_schedule(args.release,args.schedule)
         print(json.dumps(status_snapshot(block['episodes'],args.output/'episodes'),indent=2))
+    elif args.command=='summarize':
+        from robustness.assessment import export_assessment
+        result=export_assessment(args.release,args.schedule,args.runs,args.output)
+        print(json.dumps(result['counts'],indent=2))
+    elif args.command=='qualify':
+        if not args.execute:
+            print(json.dumps(dict(mode='dry_run',stage=args.stage,model_calls=args.stage=='engineering')))
+        else:
+            from robustness.qualification import reference_checks,engineering_checks,seal_release
+            function={'references':reference_checks,'engineering':engineering_checks,'seal':seal_release}[args.stage]
+            result=function(args.release,args.runtime,args.output)
+            print(json.dumps(dict(status=result['status'],stage=args.stage)))
     else:
         from robustness.supervisor import supervise
         print(json.dumps(supervise(args.release,args.schedule,args.runtime,args.seal,args.output,args.execute,args.workers),indent=2))

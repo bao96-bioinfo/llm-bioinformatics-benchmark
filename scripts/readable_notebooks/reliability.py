@@ -11,7 +11,7 @@ def build(root):
 
     This notebook explains the experiment and its results. Read from top to bottom. Figures already contain their results; you do not need to run the code. Expand the boxes if you want the exact prompts, programs or detailed records. The companion [notebook on published studies](02_published_studies.ipynb) explains how the agents' results compare with the original papers.
 
-    The saved outputs cover **780 analyses of 13 studies**. Twelve studies form the main evaluation. A thirteenth study, Wenric (GSE103001), was used during development and is reported separately. All calculations shown here use those saved analyses.
+    The original experiment covers **780 analyses of 13 studies**. Twelve studies form the main evaluation. A thirteenth study, Wenric (GSE103001), was used during development and is reported separately. Figures 1–8 use those saved analyses. The final section describes the separate GSE194273 experiment on changes in requests and input presentation.
     ''')
     n.code(SETUP)
     n.md('''

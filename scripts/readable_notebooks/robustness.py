@@ -25,6 +25,9 @@ def append_robustness(n,root):
     table([{'Condition':key,'Change':label} for key,label in robustness_design['conditions']])
     details('Every exact request prepared before the runs',robustness_design.get('prompts',{}))
     ''')
+    n.md('''
+    **We checked the changed inputs before running agents.** The reference calculation returned matching results after changes in IDs, labels and table order. Reversing the comparison and fitting the model again changed five of 15,627 numerical rows beyond the existing tolerance, even though all 31 DEG calls and all effect directions agreed after restoring the original direction. Extracting the reverse comparison from the same fitted model agreed with sign reversal. We therefore use the separately executed reversed reference for the reversed request, and retain the small refitting differences when interpreting comparisons with the unchanged control. These are checks of the reference program, not agent results.
+    ''')
     path=root/'registry/robustness-assessment-001.json.gz'
     bundle=json.loads(gzip.open(path,'rt').read()) if path.exists() else None
     if not bundle or not bundle['counts']['completed']:
@@ -106,7 +109,7 @@ def append_robustness(n,root):
         '- **x-axis:** model and reasoning effort, first for general requests and then for detailed instructions.\n- **y-axis:** the changed condition.\n- **Cell value:** the number of genes called differentially expressed by both analyses divided by the number called by either. A value of 1 means identical DEG membership; 0 means no shared DEGs. This panel does not compare effect directions or exact p-values.\n- **Gray NA:** a table or control is unavailable, or both DEG lists are empty. It is not assigned perfect agreement.\n- **Denominator:** each cell compares one changed run with one unchanged run. With one repeat, a difference cannot yet be separated from ordinary variation between independent model runs.',
         "details('Exact differences in effects, p-values, missing genes and gene lists', [{'ID':r['episode_id'],'Condition':r['condition_id'],'Comparison':r.get('control_comparison')} for r in rr])")
     n.figure('robust-11','Figure 11. Did detailed instructions preserve the specified calculation?',
-        'For detailed requests, we compare the entire saved table with the checked DESeq2 calculation specified in the request. We restore true measurement-row IDs and align reversed effects before comparison. We check the tested gene set, effects, raw and adjusted p-values, and declared samples and comparison direction.',
+        'For detailed requests, we compare the entire saved table with the checked DESeq2 calculation specified in the request. We restore true measurement-row IDs and use the separately executed reversed reference for C21. We check the tested gene set, effects, raw and adjusted p-values, and declared samples and comparison direction.',
         '''
     robust_heatmap(list(condition_labels),['specific'],
         lambda r:float(r['reference_agreement']) if r['status']=='completed' else None,

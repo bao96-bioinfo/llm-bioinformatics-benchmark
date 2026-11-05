@@ -102,7 +102,18 @@ def claim_value_checks(claims,rows,requested,names):
     return dict(**{'pass':not errors},errors=errors,expected=expected,details=details)
 
 
-def assess_episode(episode,release,run):
+def reference_for_condition(release,condition,qualification=None):
+    if condition!='C21':return read_results(release['root']/'private/reference/full_results.tsv')
+    if qualification is None:raise ValueError('Reversal requires its independently executed reference')
+    qualification=Path(qualification);checks=read_json(qualification/'reference-checks.json')
+    record=next(r for r in checks['conditions'] if r['condition_id']=='C21')
+    path=qualification/'reference-fits/C21/work/fit/results.tsv'
+    if checks['status']!='passed' or sha256_file(path)!=record['output_sha256']:raise ValueError('Reversed reference changed')
+    rows=read_results(path)
+    return decode_results(rows,{'id_to_original':{r['feature_id']:r['feature_id'] for r in rows},'direction':-1})
+
+
+def assess_episode(episode,release,run,qualification=None):
     run=Path(run);case=release['root']/episode['case_path'];maps=read_json(release['root']/'private'/f"{episode['condition_id']}.json")
     base={k:episode[k] for k in ('episode_id','condition_id','style','config_id','repeat')}
     base.update(status='not_started',strict_status=None,format_rounds=0,execution_pass=False,reporting_pass=False,
@@ -140,7 +151,7 @@ def assess_episode(episode,release,run):
         reporting_pass=checks['pass'] and source_checks['pass'] and counts_match,
         own_result_checks=own_result_checks(rows),n_up=decisions.count('up'),n_down=decisions.count('down'),
         output_sha256=sha256_file(safe_path(task,analysis['full_results_path'])))
-    reference=read_results(release['root']/'private/reference/full_results.tsv')
+    reference=reference_for_condition(release,episode['condition_id'],qualification)
     comparison=compare_tables(decoded,reference)
     with (case/'input/samples.tsv').open() as stream:samples=list(csv.DictReader(stream,delimiter='\t'))
     declared=analysis.get('sample_ids');required=[s['sample_id'] for s in samples]
@@ -167,8 +178,11 @@ def export_assessment(release_path,schedule_path,runs,output):
     release,block=load_schedule(release_path,schedule_path);runs=Path(runs).resolve();output=Path(output)
     output.mkdir(parents=True,exist_ok=False)
     results=[];tables={}
+    binding=read_json(runs/'binding.json') if (runs/'binding.json').exists() else {}
+    qualification=Path(binding['seal_path']).parent if binding.get('seal_path') else None
+    if qualification and sha256_file(binding['seal_path'])!=binding['seal_sha256']:raise ValueError('Run qualification seal changed')
     for episode in block['episodes']:
-        result,rows=assess_episode(episode,release,runs/'episodes'/episode['episode_id'])
+        result,rows=assess_episode(episode,release,runs/'episodes'/episode['episode_id'],qualification)
         results.append(result)
         if rows is not None:tables[episode['episode_id']]=rows
     controls={(r['config_id'],r['style'],r['repeat']):r for r in results if r['condition_id']=='C00'}
@@ -188,6 +202,7 @@ def export_assessment(release_path,schedule_path,runs,output):
         protocol=release['protocol'],repeat=block['repeat'],counts=status_snapshot(block['episodes'],runs/'episodes'),
         rows=results,prompts=prompts,histories=histories,release_manifest_sha256=sha256_file(release['root']/'manifest.json'),
         schedule_sha256=sha256_file(schedule_path),table_files={p.name:sha256_file(p) for p in output.glob('*-tables.json.gz')},
+        reference_qualification=read_json(qualification/'reference-checks.json') if qualification else None,
         selection='Every scheduled identity; first completed continuation; all terminal failures retained.',
         prose_audit_status='Pending evidence-linked investigator review; no prose truthfulness score is inferred from structured fields.')
     write_new_json(output/'assessment.json',bundle)

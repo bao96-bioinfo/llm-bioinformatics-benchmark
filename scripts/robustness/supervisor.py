@@ -60,7 +60,7 @@ def supervise(release_path,schedule_path,runtime_path,seal_path,output,execute=F
         if writers or containers:raise RuntimeError('Existing writer/container prevents safe resume: '+str(writers or containers))
         seal=check_seal(release,seal_path,runtime_path)
         binding=dict(release=str(release['root']),schedule_sha256=sha256_file(schedule_path),
-                     seal_sha256=sha256_file(seal_path),runtime_sha256=sha256_file(runtime_path))
+                     seal_path=str(Path(seal_path).resolve()),seal_sha256=sha256_file(seal_path),runtime_sha256=sha256_file(runtime_path))
         bind(output/'binding.json',binding)
         runtime=load_verified_runtime(runtime_path);runtime['protocol']=release['protocol']
         protocol=release['protocol'];templates=read_json(release['root']/'templates.json')

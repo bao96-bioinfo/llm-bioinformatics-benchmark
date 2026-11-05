@@ -104,6 +104,14 @@ class ExecutionTests(unittest.TestCase):
         again=execution.ensure_history(config,1,'biological','Question',self.root/'history',self.runtime['protocol'],provider=provider)
         self.assertEqual(again,result);self.assertEqual(len(provider.prompts),2)
 
+    def test_saved_history_cannot_be_edited_without_detection(self):
+        config={'id':'test'};provider=ScriptedProvider(['Original answer'])
+        execution.ensure_history(config,1,'neutral','Question',self.root/'history',self.runtime['protocol'],provider=provider)
+        path=self.root/'history/r01/test/neutral/history.json'
+        record=json.loads(path.read_text());record['messages'][1]['content']='Edited answer';path.write_text(json.dumps(record))
+        with self.assertRaises(ValueError):
+            execution.ensure_history(config,1,'neutral','Question',self.root/'history',self.runtime['protocol'],provider=provider)
+
     def test_duplicate_supervisor_lock_is_rejected(self):
         with execution.exclusive_lock(self.root/'lock'):
             with self.assertRaises(RuntimeError):

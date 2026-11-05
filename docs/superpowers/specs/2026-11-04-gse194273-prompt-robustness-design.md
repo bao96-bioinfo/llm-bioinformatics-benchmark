@@ -233,3 +233,9 @@ Meaningful verification covers inverse-map conservation, hidden-label leakage, d
 The user approved the complete first pass after discussing identifier leakage and reducing repetitions. The builder may settle helper boundaries, deterministic seeds, serialization, plotting cosmetics and engineering fixtures without further approval, provided these preserve the scientific comparisons and declared limits. Record exact templates and seeds before execution. Do not add models, datasets or repeats, leak reference answers, optimize prompts from outcomes, or overwrite prior evidence.
 
 Proceed through implementation planning, preparation, verification, execution, analysis and notebook integration. Approval is not a claim that the software or new scientific results already exist.
+
+## Pre-execution reference qualification finding
+
+Executed on 4 November 2026, before any robustness model analysis: identity, metadata and table-order transformations preserve the specified reference. Refitting after reversing the condition factor levels changes five of 15,627 rows beyond the existing tolerance. All 31 DEG calls and all effect directions agree after sign alignment; the largest effect difference is 0.0740095793. Extracting the reverse contrast from the same fitted object agrees with sign reversal. Both independently fitted objects report convergence for the five rows; the largest discrepancy has different iteration counts (26 versus 4). The numerical difference therefore arises within the reference fitting procedure, before agent behavior is measured.
+
+C21 uses its separately executed reversed reference for reference-agreement scoring, as required by the design. Comparisons with the fresh agent control still show the actual sign-aligned differences, and retain this measured reference difference as context. The numeric tolerance is unchanged; no agent results were inspected to make this decision.
