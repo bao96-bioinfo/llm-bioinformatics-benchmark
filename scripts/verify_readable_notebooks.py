@@ -20,6 +20,10 @@ sys.path.insert(0, str(ROOT / 'src'))
 from ai4de.capability_release import load_release
 
 NAMES = {'01_agent_analysis.ipynb': 8, '02_published_studies.ipynb': 28}
+_robustness_bundle = ROOT/'registry/robustness-assessment-001.json.gz'
+if _robustness_bundle.exists():
+    with gzip.open(_robustness_bundle,'rt') as stream:
+        if json.load(stream)['counts']['completed']:NAMES['01_agent_analysis.ipynb'] += 5
 
 
 def read(path):
@@ -72,6 +76,8 @@ def portable_replay(notebooks, bundle, figures):
               'registry/readable-paper-figures-001.json'}
     assets.update({'registry/paper-agent-comparison-001.json', 'registry/paper-agent-comparison-001.json.gz'})
     assets.add('registry/publication-retrieval-001.json')
+    for name in ('registry/robustness-design-001.json','registry/robustness-assessment-001.json.gz'):
+        if (ROOT/name).exists():assets.add(name)
     direct=read(ROOT/'registry/paper-agent-comparison-001.json')
     assets.update(v['path'] for v in direct['exports'].values())
     for paper in bundle['studies']:

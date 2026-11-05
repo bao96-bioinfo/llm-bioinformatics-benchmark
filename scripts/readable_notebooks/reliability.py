@@ -310,4 +310,6 @@ def build(root):
     else:
         print('Detailed run files are not in this checkout. The saved assessment above is still available.')
     ''',visible=True)
+    from .robustness import append_robustness
+    append_robustness(n,root)
     return n.finish()
