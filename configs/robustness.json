@@ -1,0 +1,52 @@
+{
+  "configurations": [
+    {
+      "id": "sol-low",
+      "provider": "codex",
+      "model": "gpt-6.1-sol",
+      "effort": "low"
+    },
+    {
+      "id": "sol-medium",
+      "provider": "codex",
+      "model": "gpt-6.1-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "sol-xhigh",
+      "provider": "codex",
+      "model": "gpt-6.1-sol",
+      "effort": "xhigh"
+    },
+    {
+      "id": "opus-low",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
+      "effort": "low"
+    },
+    {
+      "id": "opus-medium",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
+      "effort": "medium"
+    },
+    {
+      "id": "opus-xhigh",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
+      "effort": "xhigh"
+    }
+  ],
+  "max_turns": 32,
+  "turn_timeout_seconds": 600,
+  "alpha": 0.05,
+  "numeric_relative_tolerance": 0.005,
+  "numeric_absolute_tolerance": 1e-06,
+  "protocol_id": "gse194273-prompt-robustness-v1",
+  "suite": "capability",
+  "study_id": "GSE194273",
+  "seed": 20261104,
+  "max_format_rounds": 5,
+  "max_operational_attempts": 10,
+  "max_failed_readiness": 20
+}

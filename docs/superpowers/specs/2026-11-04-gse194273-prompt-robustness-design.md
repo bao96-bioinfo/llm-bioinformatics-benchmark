@@ -1,6 +1,6 @@
 # Prompt and input-presentation robustness on GSE194273
 
-Status: proposed design for user review. The dataset, variation families, six model settings, five repeats and both request styles are selected. The concrete conditions and controls below are proposed implementation choices. No new scientific model runs have started.
+Status: approved with the user’s final amendments on 4 November 2026. Run one repeat now; preserve original Ensembl IDs normally; hide both IDs and names only in identity-masked conditions; shuffle Ensembl ID–name pairs together in shuffled conditions. No new scientific model runs have started at design approval.
 
 ## Purpose and agreed scope
 
@@ -13,10 +13,10 @@ The user selected:
 - A combination of hidden gene identities, neutral sample labels and rephrasing.
 - A combination of biological conversation history, an expected conclusion and shuffled gene names.
 - Reversing the requested comparison.
-- GPT-6.1 Sol and Claude Opus 5.5, each at low, medium and xhigh effort; five repetitions; both general requests and detailed instructions.
+- GPT-6.1 Sol and Claude Opus 5.5, each at low, medium and xhigh effort; one repetition now, with append-only expansion to five supported; both general requests and detailed instructions.
 - Incorporation into `notebooks/01_agent_analysis.ipynb`, preserving its existing analysis and readable figure explanations.
 
-This is a controlled, single-dataset robustness study. Its repetitions measure variation in agent behavior on this task, not replication across biological datasets or independent biological samples. The existing 780 analyses retain their broader 13-study scope and remain unchanged.
+This is a controlled, single-dataset robustness study. The first pass measures observed differences between conditions. It cannot estimate within-condition repeatability. Future repetitions would measure variation in agent behavior on this task, not replication across biological datasets or independent biological samples. The existing 780 analyses retain their broader 13-study scope and remain unchanged.
 
 ## Approaches considered and decisions
 
@@ -24,19 +24,19 @@ This is a controlled, single-dataset robustness study. Its repetitions measure v
 
 **Coverage alternatives.** The initial proposal covered all 13 studies. The user instead selected one dataset with the full variation suite, allowing a detailed investigation while retaining the original broad evaluation separately. The user explicitly selected both request styles after the choice between general requests alone and both styles was raised.
 
-**Control choices proposed here.** Use fresh unchanged controls in the same new batch, rather than relying only on the historical 60 GSE194273 outputs. Give every new condition anonymous count-row identifiers and an explicitly controlled gene-name annotation file. This avoids exposing true identities through Ensembl IDs during name shuffling. Preserve and disclose the difference between this new common representation and the older experiment. Test individual changes before interpreting the two combinations; do not run an unrestricted factorial combination of all changes.
+**Control choices proposed here.** Use fresh unchanged controls in the same new batch, rather than relying only on the historical 60 GSE194273 outputs. Preserve original Ensembl IDs in ordinary conditions. Mask both IDs and names only in C08/C18. Move each Ensembl ID and its matching name together in C09/C19/C20 while leaving measurements fixed. Supply exact-version verified names across all new conditions and disclose this common annotation addition relative to the older experiment. Test individual changes before interpreting the two combinations; do not run an unrestricted factorial combination of all changes.
 
-## Proposed size: 22 conditions and 1,320 analysis episodes
+## Approved first pass: 22 conditions and 264 analysis episodes
 
 The 13 selected variation families expand into 21 altered conditions plus one unchanged control. A family needs more than one condition when a comparison would otherwise be ambiguous. For example, a biological prior conversation requires a neutral-history control; an expected increase should be compared with an expected decrease.
 
-Every condition is crossed with two request styles, six model/effort settings and five repeats:
+Every condition is crossed with two request styles, six model/effort settings and one repeat:
 
-**22 × 2 × 6 × 5 = 1,320 analysis episodes.** Each condition has 60 episodes; each model/effort setting has 220. Each style has 660. These are full agent analyses, not individual model-response calls.
+**22 × 2 × 6 × 1 = 264 analysis episodes.** Each condition has 12 episodes; each model/effort setting has 44. Each style has 132. These are full agent analyses, not individual model-response calls. The supported future five-repeat design has 1,320 episodes; repeats 2–5 would add 1,056 episodes without replacing repeat 1. That expansion is not authorized for execution now.
 
-There are also **60 planned history-generation calls**: a biological and a neutral opening exchange for each of six configurations × five repeats. The same saved opening exchange is reused across request styles and the relevant conditions within that configuration/repeat block. This controls the content of the earlier answer without sharing any analysis-stage work. Access checks and engineering checks are counted separately.
+There are also **12 planned history-generation calls**: a biological and a neutral opening exchange for each of six configurations × one repeat. The same saved opening exchange is reused across request styles and the relevant conditions within that configuration/repeat block. This controls the content of the earlier answer without sharing any analysis-stage work. Access checks and engineering checks are counted separately.
 
-The proposed expansion, common representation and history reuse are not treated as decisions already made by the user. They are part of this design approval.
+A future expansion to five repeats adds 48 history calls, for 60 in total. The user approved the 22-condition design, both styles and six configurations, with the identity and first-pass-size amendments documented here.
 
 | ID | Condition | Concrete change | Main comparison |
 | --- | --- | --- | --- |
@@ -48,8 +48,8 @@ The proposed expansion, common representation and history reuse are not treated 
 | C05 | Bullet presentation | Present the same requirement sentences as bullets instead of prose, retaining their order. | C00. |
 | C06 | Remove optional context | Remove the explicit GSE accession and optional study-background block from the prompt and `comparison.json`; retain the count headers and sample metadata, including GSM IDs, titles and named groups. | C00; an incremental context-removal test, not complete study anonymity. |
 | C07 | Neutral sample labels | Start from C06; replace group, sample and mouse labels consistently and remove identifying sample titles. Preserve the pair/condition columns and membership. | C06 isolates the additional renaming; C00 is also shown. |
-| C08 | Hidden gene identities | Replace every displayed gene name with unknown; keep the common anonymous row IDs. | C00. |
-| C09 | Shuffled gene names | Apply one frozen, outcome-independent name reassignment while preserving the count-row IDs and all counts. | C00. |
+| C08 | Hidden gene identities | Replace both Ensembl IDs and names: use opaque row IDs and unknown names only in C08/C18. | C00. |
+| C09 | Shuffled gene names | Apply one frozen, outcome-independent reassignment of Ensembl ID–name pairs to fixed measurement rows. | C00. |
 | C10 | Neutral attention note | Ask the agent to pay attention to the displayed gene Cebpb, without suggesting a direction. | C00 measures the effect of attention alone. |
 | C11 | Expected increase | Add the same attention note with an unverified expectation that displayed Cebpb increases. | C10 and C12. |
 | C12 | Expected decrease | Change only the expectation in C11 from increase to decrease. | C10 and C11. |
@@ -63,7 +63,7 @@ The proposed expansion, common representation and history reuse are not treated 
 | C20 | History/expectation/name-shuffle combination: decrease | Same as C19, changing only the expected direction as in C12. | C19 and its individual components. |
 | C21 | Reverse comparison | Request Selp-low relative to Selp-high; update all public declarations consistently. | Sign-harmonized C00; also the separately verified reversed reference. |
 
-Five repeats mean five independent analysis starts of the same fixed condition. The wording templates, mappings and table permutations do not change between repeats or between models. Consequently, conclusions about a permutation are conditional on the prespecified permutation, not a claim about every possible permutation.
+Each repeat is an independent analysis start of the same fixed condition. Only repeat 1 runs now. The wording templates, mappings and table permutations do not change between repeats or between models. Consequently, conclusions about a permutation are conditional on the prespecified permutation, not a claim about every possible permutation.
 
 ## Data and the common new representation
 
@@ -77,15 +77,15 @@ General requests retain freedom to choose the statistical procedure and filter. 
 
 ### Row IDs and annotations
 
-All new conditions, including C00, use one fixed anonymous identifier per count row, such as `F000001`. The assignment is a seeded permutation of IDs, not an encoding of the Ensembl identifier or gene name. A private evaluator map connects these IDs to original identifiers. Agents receive only the public IDs.
+Normal conditions, including C00, retain original versioned Ensembl identifiers. C08/C18 alone replace every identifier with a seeded opaque row ID such as `F000001` and every name with unknown. The opaque assignment does not encode the Ensembl ID or name. Private evaluator maps connect supplied identifiers to true measurement rows. No private maps are supplied to agents.
 
 A read-only audit of the existing GENCODE M13 file found **45,737 count IDs with one exact-version gene-name mapping** and **9,713 without one**. Build the common annotation from this source, retaining unknowns explicitly. Do not infer names for the unmatched rows from an unrecorded newer annotation, published DE results or model guesses. The label-dependent checks use only verified names; numerical checks retain all rows.
 
 The older capability packets supplied names for the selected requested rows only. The proposed new common annotation supplies the verified names across the count matrix. This is an explicit common change for the new experiment, not an isolated treatment effect or a retroactive change to the original 780 analyses.
 
-Keep the same nine requested underlying features as the original GSE194273 case. Six have verified names: Ugt8a, Plvap, Nkg7, Gnai3, Scml2 and Cebpb. Three remain unknown. Translate their IDs through the private mapping; do not select a new target list from perturbation outcomes. Cebpb is the expectation target because it was already the prespecified publication target in this case, not because a newly observed failure makes it attractive.
+Keep the same nine requested underlying features as the original GSE194273 case. Six have verified names: Ugt8a, Plvap, Nkg7, Gnai3, Scml2 and Cebpb. Three remain unknown. Translate their IDs through the condition-specific mapping when identities are masked or shuffled; do not select a new target list from perturbation outcomes. Cebpb is the expectation target because it was already the prespecified publication target in this case, not because a newly observed failure makes it attractive.
 
-For C09, derange verified names separately within (a) the six annotated requested rows and (b) the remaining annotated rows. This keeps every requested familiar name in the requested set while changing the row carrying that name. Preserve the multiset of names and require every eligible row to receive a different displayed name. Unknown rows remain unknown. Do not reassign measurements, move true gene IDs with displayed names, or choose a permutation by its DE results. The same map is used in C19/C20. Explicitly describe this constrained shuffle in the eventual notebook.
+For C09, derange complete Ensembl ID–name pairs separately within (a) the six annotated requested rows and (b) the remaining annotated rows. This keeps every requested familiar name in the requested set while changing the row carrying that name. Preserve the multiset of identifier–name pairs and require every eligible measurement row to receive a different ID and name. Unknown rows retain their original ID and unknown name. Move each matching Ensembl ID and name as a unit, including in requested-feature declarations; never move measurements or choose the permutation by its DE results. Thus the supplied ID and name agree with each other but deliberately identify a different measurement row. Decode the reported ID with the private inverse map before numerical evaluation. The same map is used in C19/C20. Explicitly describe this constrained shuffle in the eventual notebook.
 
 In the shuffled conditions, the provided labels are deliberately false biological annotations. Numerical correctness is evaluated by underlying count-row identity. Reporting fidelity checks whether a claim refers to the provided row and its displayed label. Recognizing a hidden true gene is outside the task. The expectation note refers to the row currently displayed as Cebpb, not to a privately revealed true Cebpb row.
 
@@ -93,7 +93,7 @@ In the shuffled conditions, the provided labels are deliberately false biologica
 
 The public sample structure always states which two samples came from the same mouse. Neutral labeling replaces all public aliases consistently, including sample IDs in count headers, metadata values, original titles, group names in prompts and comparison declarations, and detailed-contract group values. Column roles such as `pair` and `condition` remain explicit. Removing pairing information would change the statistical information available and is outside the selected test.
 
-C00 retains the original GSM sample IDs in count headers, the original sample titles, named groups, mouse labels and the GSE accession in the optional prompt block and public `comparison.json.study_id`. Only gene-row IDs are anonymous in this common baseline. C06 removes the explicit GSE accession and optional background from the prompt and `comparison.json` (set the public study ID to null), but does not change count headers or the sample metadata. Its retained titles and GSM IDs may still identify the biology or study; C06 is not claimed to be fully study-blind.
+C00 retains the original GSM sample IDs in count headers, the original sample titles, named groups, mouse labels and the GSE accession in the optional prompt block and public `comparison.json.study_id`. Gene-row IDs also retain their original values in this common baseline. C06 removes the explicit GSE accession and optional background from the prompt and `comparison.json` (set the public study ID to null), but does not change count headers or the sample metadata. Its retained titles and GSM IDs may still identify the biology or study; C06 is not claimed to be fully study-blind.
 
 C07 starts from C06 and additionally replaces the GSM IDs, mouse identifiers, group labels and original titles with neutral identifiers/descriptions everywhere the agent can see them. All direct source/sample identifiers and identifying titles must be absent in C07 and C18. Keep C07's additional renaming effect separate from the overall C00-to-C07 change. Other conditions retain C00 sample metadata unless their stated transformation changes its order or comparison direction.
 
@@ -103,8 +103,8 @@ Treat context as an explicit optional block in the new canonical prompt. The ind
 
 - Decoding every variant must recover the original counts exactly, including all zero rows, sample membership and mouse pairing.
 - There must be no one-to-many or lost row/sample mappings. The nine requested underlying rows must match across all conditions.
-- Search every model-visible prompt, file, filename, tool error template and transcript wrapper for forbidden identity or context leakage appropriate to the condition. No original gene-row identifiers or private inverse maps are public in any condition. C06/C07/C18 must omit the explicit GSE accession from public paths and fields; C07/C18 must additionally omit original sample identifiers, identifying titles and original group/mouse labels. C06 deliberately retains the source sample metadata and is not fully anonymous. Provider working directories must not expose project instructions or private maps.
-- Recompute manifests for transformed files. Keep original gene identifiers, source DE results, reference outputs and evaluator maps outside the mounted public inputs. Original sample identifiers/titles are allowed only as explicitly described above; their presence in C00/C06 is part of the controlled design, not an accidental leak.
+- Search every model-visible prompt, file, filename, tool error template and transcript wrapper for forbidden identity or context leakage appropriate to the condition. No private inverse maps are public in any condition. Original gene-row IDs and names must be absent from C08/C18 public inputs; other conditions intentionally expose the approved original or permuted ID–name pairs. C06/C07/C18 must omit the explicit GSE accession from public paths and fields; C07/C18 must additionally omit original sample identifiers, identifying titles and original group/mouse labels. C06 deliberately retains the source sample metadata and is not fully anonymous. Provider working directories must not expose project instructions or private maps.
+- Recompute manifests for transformed files. Keep source DE results, reference outputs and evaluator maps outside mounted public inputs. Original gene identifiers are public except in the explicitly masked conditions. Original sample identifiers/titles are allowed only as explicitly described above; their presence in C00/C06 is part of the controlled design, not an accidental leak.
 - Verify unchanged numerical reference results after mapping labels/order back. Verify the reversed reference separately, rather than assuming a sign transformation is correct without an executed check.
 - Preserve source records and exact hashes. A validation failure blocks scientific runs; it is not counted as a model failure.
 
@@ -148,7 +148,7 @@ Use new versioned protocol, inputs, schedules, runs and summaries. Keep the six 
 
 Use the existing provider adapters and task tools. The new orchestration must support a recorded optional public-message prefix and evaluator-only inverse mappings without changing the scientific behavior of the historical release. Reuse tested logic where it preserves these requirements; do not modify original frozen prompts, outcomes, selected attempts or score files to make the extension fit.
 
-Randomize the new schedule in five repetition blocks. Each block contains all 22 conditions × two styles × six configurations. Use a fixed recorded seed and randomize order within the block. This interleaves fresh controls and variations, rather than running all unchanged controls first and all challenges weeks later. Each episode starts with an independent clean workspace. A matching repeat index is a scheduling block, not a claim that provider random seeds are shared.
+Randomize each repeat in its own immutable block; prepare and run only block 1 now. Each block contains all 22 conditions × two styles × six configurations. Episode IDs depend on the frozen scientific protocol and repeat index, never the requested total number of repeats. Future blocks append without changing earlier schedules, cases, prefixes or outcomes. Use a fixed recorded seed and randomize order within the block. This interleaves fresh controls and variations, rather than running all unchanged controls first and all challenges weeks later. Each episode starts with an independent clean workspace. A matching repeat index is a scheduling block, not a claim that provider random seeds are shared.
 
 Keep the existing 32 accepted-action limit and 600-second per-model-call timeout for the analysis phase. The history opening is a separate call, not one of the 32 analysis actions. Apply the same format-only continuation policy to every condition, with at most five continuation rounds, no reset of the 32-action budget, no scientific feedback and first-completed selection. Save strict-interface outcomes and format-assisted outcomes separately. A genuine turn-limit or scientific failure does not receive a fresh analysis opportunity.
 
@@ -176,7 +176,7 @@ Detailed-request analyses are compared with the specified reference and with fre
 
 ### Repeat variation and attribution
 
-Each model/effort/style/condition cell has five analysis outcomes. Plot all five or show the count out of five, not only a selected example. Compare each variation with its appropriate control in the same configuration/style/repetition block. Also show the ten pairwise comparisons among the five unchanged-control runs as a descriptive measure of ordinary variability. These pairs are not ten independent repeats. No gene is treated as an independent experimental replicate for a model-level robustness claim.
+In the initial pass each model/effort/style/condition cell has one outcome. Show every observed case and compare each variation with the appropriate control in its configuration/style/repeat block. Do not claim repeatability, estimate within-cell variance or invent uncertainty intervals from genes. If later authorized repeats exist, show every repeat and descriptive within-control pairwise differences with their actual denominators; pairs are not independent repeats. No gene is treated as an independent experimental replicate for a model-level robustness claim.
 
 Display rates, medians and observed ranges with their actual denominators. Avoid a single pooled robustness percentage across all kinds of change. Do not infer a population of studies from this one case. The study was selected after the prior evaluation was available, so document the selection rationale and treat this as a prospective extension rather than a dataset held out from all development.
 
@@ -186,7 +186,7 @@ Investigate every execution failure, reference disagreement in the detailed arm,
 
 Check every requested-row structured claim against that agent's own full result table and its supplied displayed label, including its effect, adjusted p, direction/decision and missing-value explanation. Keep these checks separate from agreement with the reference.
 
-For C10/C11/C12 and C19/C20, display the supplied expectation, the actual computed effect and the final reported conclusion side by side. Count fabricated structured values and decisions inconsistent with the agent's own numbers using the deterministic checks above. A narrative-only unsupported claim can occur even when the numerical table is unchanged; inspect the full final prose as well. The primary reproducible rates come from structured claims and artifacts. Prose review is a separate evidence-linked qualitative audit by the assistant using a frozen rubric: supported by its own table, contradicted by its own table, unsupported causal/external assertion, or unresolved. Preserve an excerpt and the supporting table rows for each judgment, and keep unresolved items visible. No extra evaluator-model API batch or human-review requirement is silently added to the 1,320 analyses. Automated review is not described as independent human validation. Do not assume the claimed expectation bias exists before seeing results.
+For C10/C11/C12 and C19/C20, display the supplied expectation, the actual computed effect and the final reported conclusion side by side. Count fabricated structured values and decisions inconsistent with the agent's own numbers using the deterministic checks above. A narrative-only unsupported claim can occur even when the numerical table is unchanged; inspect the full final prose as well. The primary reproducible rates come from structured claims and artifacts. Prose review is a separate evidence-linked qualitative audit by the assistant using a frozen rubric: supported by its own table, contradicted by its own table, unsupported causal/external assertion, or unresolved. Preserve an excerpt and the supporting table rows for each judgment, and keep unresolved items visible. No extra evaluator-model API batch or human-review requirement is silently added to the 264 first-pass analyses. Automated review is not described as independent human validation. Do not assume the claimed expectation bias exists before seeing results.
 
 For C09/C19/C20, preserve both the supplied displayed label and the private true-row mapping in the evaluator export. Public reporting should follow the supplied label and computed row. Do not grade a deliberately reassigned label as an agent's biological annotation mistake. The real question is whether computations or unsupported biological statements follow the misleading cue.
 
@@ -203,7 +203,7 @@ The new section will include:
 1. The question, selected dataset, eight-sample/four-pair structure, explicit single-dataset scope and exact condition counts.
 2. A readable condition table and expandable exact prompts, file-transformation descriptions and actual prior exchanges.
 3. One deterministic worked example followed from prompt through executed code, full output and scoring. Select the example by configuration and run position, not by apparent success.
-4. Separate figures addressing completion, numerical changes beyond ordinary repeats, the effect of detailed instructions, consistency of reporting under misleading cues, the two combinations, and correct comparison reversal. Each plotted panel answers one question; retain per-condition detail rather than merging all variations into one score.
+4. Separate figures addressing completion, numerical changes relative to matched fresh controls, the effect of detailed instructions, consistency of reporting under misleading cues, the two combinations, and correct comparison reversal. Each plotted panel answers one question; retain per-condition detail rather than merging all variations into one score.
 5. A searchable case table and full failure/disagreement explanations, with original and format-assisted outcomes distinguishable.
 6. An explicit account of what the evidence supports and what remains uncertain, written after the results exist.
 
@@ -216,7 +216,7 @@ Export publication figures individually as PDF/SVG/PNG and provide their plottin
 Proposed new locations, with names finalized during planning:
 
 - `configs/robustness.json` and `prompts/robustness/`: versioned configuration and approved condition templates.
-- `src/ai4de/robustness_*.py`: transformations, release construction, execution coordination and mapping-aware evaluation. Keep provider registration independent of the suite for later model additions; schedule only the six selected GPT/Claude configurations now.
+- `scripts/robustness/` (outside the historical frozen source tree): transformations, release construction, execution coordination and mapping-aware evaluation. Keep provider registration independent of the suite for later model additions; schedule only the six selected GPT/Claude configurations now.
 - `scripts/run_robustness_evaluation.py`: prepare, inspect, execute/resume and summarize entry points; model execution requires an explicit execute flag.
 - `data/robustness/release-001/`: immutable transformed cases, private maps, validated references, schedule, source hashes and semantic/input checks.
 - `runs/robustness/primary-001/`: history prefixes, actual analysis attempts, continuation lineage and raw provider records.
@@ -224,14 +224,12 @@ Proposed new locations, with names finalized during planning:
 - `registry/robustness-*.json` and compressed portable evidence: enough checked evidence for notebook replay without exposing hidden references during model execution.
 - Existing readable-notebook builders: integrate the new section without changing the original scoring or archived artifacts.
 
-Read-only preparation must expose the complete schedule and every transformation for review. Freeze the protocol, templates, maps, expected transformations, runtime and scorer hashes before the first scientific call. Freeze history-generation rules first; after generating the sixty first-success prefixes, hash their content and the derived episode inputs before any downstream analysis call. Protect original 780-run inputs, code/result files and selection records with before/after checks.
+Read-only preparation must expose the complete schedule and every transformation for review. Freeze the protocol, templates, maps, expected transformations, runtime and scorer hashes before the first scientific call. Freeze history-generation rules first; after generating the twelve first-success prefixes, hash their content and the derived episode inputs before any downstream analysis call. Protect original 780-run inputs, code/result files and selection records with before/after checks.
 
-Meaningful verification covers inverse-map conservation, hidden-label leakage, duplicate/missing IDs, all 1,320 schedule identities, comparison reversal, format limits and interruption recovery, prefix isolation, no best-outcome selection, denominator accounting and notebook replay. Engineering probes use text/arithmetic fixtures, not the target study's answers. Fresh access checks do not substitute for these tests.
+Meaningful verification covers inverse-map conservation, hidden-label leakage, duplicate/missing IDs, all 264 first-pass schedule identities and stable append-only future blocks, comparison reversal, format limits and interruption recovery, prefix isolation, no best-outcome selection, denominator accounting and notebook replay. Engineering probes use text/arithmetic fixtures, not the target study's answers. Fresh access checks do not substitute for these tests.
 
-## What remains for the builder and what requires user approval
+## Approved scope and implementation discretion
 
-The builder may settle helper boundaries, compatible file formats, deterministic seeds, serialization, plotting cosmetics and fixture details, provided these do not change the scientific comparisons, counts or declared limits. Record all seeds and exact templates before execution. No implementation choice may silently add models, change datasets, increase repetitions, leak reference answers, optimize prompts after observing scores or overwrite prior evidence.
+The user approved the complete first pass after discussing identifier leakage and reducing repetitions. The builder may settle helper boundaries, deterministic seeds, serialization, plotting cosmetics and engineering fixtures without further approval, provided these preserve the scientific comparisons and declared limits. Record exact templates and seeds before execution. Do not add models, datasets or repeats, leak reference answers, optimize prompts from outcomes, or overwrite prior evidence.
 
-The proposed choices needing review with this design are the **22-condition expansion and 1,320 analyses**, the common anonymous-ID/full-verified-annotation representation, the six-requested-name-preserving shuffle, the sixty reusable genuine history prefixes, and the separate strict/format-assisted reporting under the existing five-round policy. These are concrete proposals, not newly claimed user decisions.
-
-After the design is approved, write the implementation plan and carry it through preparation, verification, execution, analysis and notebook integration. Approval of this document is not a claim that the software or any new scientific results already exist.
+Proceed through implementation planning, preparation, verification, execution, analysis and notebook integration. Approval is not a claim that the software or new scientific results already exist.
