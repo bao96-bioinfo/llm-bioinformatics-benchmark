@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 import shutil
 
-from ai4de.artifacts import digest,sha256_file,tree_hash,utc_now,write_new_json
+from ai4de.artifacts import digest,safe_path,sha256_file,tree_hash,utc_now,write_new_json
 from ai4de.runtime import load_verified_runtime
 from ai4de.tools import TaskTools
 from ai4de.transports import preflight
@@ -14,9 +14,22 @@ from .assessment import decode_results,compare_tables
 from .execution import run_episode,ensure_history
 
 
+def qualification_binding(release_path,runtime_path):
+    return dict(release_manifest_sha256=sha256_file(Path(release_path)/'manifest.json'),
+                runtime_sha256=sha256_file(runtime_path),software=software_hashes())
+
+
+def qualification_artifacts(output,subdirectories,extra=()):
+    output=Path(output)
+    paths=[p for directory in subdirectories for p in (output/directory).rglob('*') if p.is_file()]
+    paths.extend(output/name for name in extra)
+    return {str(p.relative_to(output)):sha256_file(p) for p in paths}
+
+
 def reference_checks(release_path,runtime_path,output):
     release=load_release(release_path);runtime=load_verified_runtime(runtime_path)
     runtime['protocol']=release['protocol'];output=Path(output).resolve();output.mkdir(parents=True,exist_ok=True)
+    binding=qualification_binding(release_path,runtime_path)
     load_historical_release(ROOT/'data/capability/release-001')
     reference=read_results(release['root']/'private/reference/full_results.tsv')
     unique={};records=[]
@@ -74,8 +87,9 @@ write.table(data.frame(feature_id=rownames(r),log2_fold_change=r$log2FoldChange,
     same_fit=compare_tables(decode_results(read_results(reversed_path),maps),reference)
     if not same_fit['whole_table_agreement']:raise ValueError('Same-fit reversal failed')
     load_historical_release(ROOT/'data/capability/release-001')
-    report=dict(status='passed',created_at=utc_now(),distinct_fits=len(unique),conditions=records,
-                release_manifest_sha256=sha256_file(release['root']/'manifest.json'),runtime_sha256=sha256_file(runtime_path),
+    if binding!=qualification_binding(release_path,runtime_path):raise ValueError('Software or inputs changed during qualification')
+    report=dict(binding,status='passed',created_at=utc_now(),distinct_fits=len(unique),conditions=records,
+                artifacts=qualification_artifacts(output,['reference-fits'],['same-fit-reversal-execution.json']),
                 original_release_verified=True,same_fit_reversal=same_fit,
                 reversal_note='C21 is scored against its separately executed reversed reference. Releveling and refitting changed five rows beyond the original tolerance, while all 31 DEG calls and all effect directions agreed after sign alignment. The shared-fit reverse contrast agrees. These reference-level numerical differences are recorded before scientific model calls, and are not labeled agent errors.')
     write_new_json(output/'reference-checks.json',report);return report
@@ -83,6 +97,7 @@ write.table(data.frame(feature_id=rownames(r),log2_fold_change=r$log2FoldChange,
 
 def engineering_checks(release_path,runtime_path,output):
     release=load_release(release_path);output=Path(output).resolve();output.mkdir(parents=True,exist_ok=True)
+    binding=qualification_binding(release_path,runtime_path)
     protocol=release['protocol'];runtime=load_verified_runtime(runtime_path);runtime['protocol']=protocol
     if not runtime.get('isolation_review',{}).get('reviewer'):raise ValueError('Missing interface isolation audit')
     preflight_path=output/'preflight/preflight.json'
@@ -114,7 +129,9 @@ def engineering_checks(release_path,runtime_path,output):
         passed=result['status']=='completed' and answer.exists() and answer.read_text().strip()=='12' and executed
         records.append(dict(configuration=config['id'],passed=passed,result=result,executed_answer=executed))
         if not passed:raise ValueError('Live engineering fixture failed: '+config['id'])
-    report=dict(status='passed',created_at=utc_now(),preflight_sha256=sha256_file(preflight_path),records=records,
+    if binding!=qualification_binding(release_path,runtime_path):raise ValueError('Software or inputs changed during qualification')
+    report=dict(binding,status='passed',created_at=utc_now(),preflight_sha256=sha256_file(preflight_path),records=records,
+        artifacts=qualification_artifacts(output,['engineering-case','engineering-histories','engineering-runs','preflight']),
         scope='All six model access/isolation checks; same-provider generated history and actual arithmetic execution at low effort.')
     write_new_json(output/'engineering.json',report);return report
 
@@ -122,7 +139,13 @@ def engineering_checks(release_path,runtime_path,output):
 def seal_release(release_path,runtime_path,output):
     output=Path(output)
     names=['reference-checks.json','engineering.json']
-    if any(read_json(output/name).get('status')!='passed' for name in names):raise ValueError('Qualification checks have not all passed')
-    record=dict(status='qualified',created_at=utc_now(),release_manifest_sha256=sha256_file(Path(release_path)/'manifest.json'),
-        runtime_sha256=sha256_file(runtime_path),software=software_hashes(),evidence={name:sha256_file(output/name) for name in names})
+    binding=qualification_binding(release_path,runtime_path)
+    for name in names:
+        report=read_json(output/name)
+        if report.get('status')!='passed':raise ValueError('Qualification checks have not all passed')
+        if any(report.get(k)!=v for k,v in binding.items()):raise ValueError('Qualification evidence belongs to different inputs or software')
+        if not isinstance(report.get('artifacts'),dict):raise ValueError('Qualification artifact inventory is absent')
+        for relative,expected in report['artifacts'].items():
+            if sha256_file(safe_path(output,relative))!=expected:raise ValueError('Qualification artifact changed')
+    record=dict(binding,status='qualified',created_at=utc_now(),evidence={name:sha256_file(output/name) for name in names})
     write_new_json(output/'seal.json',record);return record

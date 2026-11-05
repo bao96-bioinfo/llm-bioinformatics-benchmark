@@ -1,5 +1,6 @@
 """One locked coordinator; immutable prefixes before any scientific analysis."""
 from collections import Counter
+from contextlib import contextmanager
 from concurrent.futures import ThreadPoolExecutor,wait,FIRST_COMPLETED
 import json
 import os
@@ -16,14 +17,60 @@ from .release import ROOT,read_json,load_schedule,software_hashes
 TERMINAL={'completed','format_failure','turn_limit','interrupted','infrastructure_failure','history_interrupted'}
 
 
+def needs_finalization(root):
+    root=Path(root)
+    if (root/'result.json').exists() and read_json(root/'result.json')['status']=='history_interrupted':return False
+    return not all((root/name).exists() for name in ('result.json','strict.json','transcript.json','trace.json','finalization.json'))
+
+
+@contextmanager
+def claim_schedule(schedule,output):
+    key=digest(sorted(row['episode_id'] for row in schedule))
+    claims=ROOT/'build/robustness-schedule-claims'
+    # The persistent owner blocks duplicate reruns even after a first coordinator
+    # exits. Copying or reformatting a schedule cannot create new episode IDs.
+    with exclusive_lock(ROOT/'build/robustness-supervisor.lock'):
+        with exclusive_lock(claims/(key+'.lock')):
+            bind(claims/(key+'.json'),dict(identities=sorted(row['episode_id'] for row in schedule),output=str(Path(output).resolve())))
+            yield
+
+
+def readiness_remaining(path,maximum):
+    failures=read_json(path)['consecutive_failures'] if Path(path).exists() else 0
+    if type(failures) is not int or not 0<=failures<=maximum:raise ValueError('Invalid saved readiness counter')
+    return maximum-failures
+
+
+def record_readiness(path,ready,maximum):
+    remaining=readiness_remaining(path,maximum)
+    if not ready and remaining==0:raise ValueError('Readiness ceiling already reached')
+    value=dict(consecutive_failures=0 if ready else maximum-remaining+1,updated_at=utc_now())
+    atomic_json(path,value);return value
+
+
+def robustness_launchers(exclude=()):
+    import psutil
+    found=[]
+    for process in psutil.process_iter(['pid','cmdline']):
+        if process.pid in exclude:continue
+        try:
+            args=process.info['cmdline'] or []
+            if any(Path(arg).name=='run_robustness_evaluation.py' for arg in args) and 'run' in args and '--execute' in args:
+                if Path(process.cwd()).resolve()==ROOT or str(ROOT/'scripts/run_robustness_evaluation.py') in args:
+                    found.append({'pid':process.pid})
+        except (psutil.NoSuchProcess,psutil.AccessDenied):pass
+    return found
+
+
 def status_snapshot(schedule,episodes):
-    episodes=Path(episodes);counts=Counter();strict=Counter();recovered=0;rounds=Counter()
+    episodes=Path(episodes);counts=Counter();strict=Counter();recovered=0;rounds=Counter();unfinished_finalization=0
     for row in schedule:
         root=episodes/row['episode_id'];path=root/'result.json'
         if path.exists():
             result=read_json(path)
             if result['episode_id']!=row['episode_id']:raise ValueError('Result identity mismatch')
             if result['status'] not in TERMINAL:raise ValueError('Unknown terminal status')
+            unfinished_finalization+=needs_finalization(root)
             counts[result['status']]+=1;rounds[str(result.get('format_rounds',0))]+=1
             if (root/'strict.json').exists():
                 first=read_json(root/'strict.json');strict[first['status']]+=1
@@ -34,7 +81,9 @@ def status_snapshot(schedule,episodes):
         format_failures=counts['format_failure'],turn_limits=counts['turn_limit'],
         interruptions=counts['interrupted']+counts['infrastructure_failure']+counts['history_interrupted'],
         remaining=counts['remaining'],terminal=len(schedule)-counts['remaining'],rounds_used=dict(rounds),
-        all_terminal=counts['remaining']==0,all_analyses_completed=counts['completed']==len(schedule))
+        finalization_pending=unfinished_finalization,
+        all_terminal=counts['remaining']==0 and unfinished_finalization==0,
+        all_analyses_completed=counts['completed']==len(schedule) and unfinished_finalization==0)
 
 
 def check_seal(release,seal_path,runtime_path):
@@ -45,6 +94,12 @@ def check_seal(release,seal_path,runtime_path):
     if seal['software']!=software_hashes():raise ValueError('Reviewed scientific software changed')
     for name,expected in seal['evidence'].items():
         if sha256_file(Path(seal_path).parent/name)!=expected:raise ValueError('Qualification evidence changed')
+        report=read_json(Path(seal_path).parent/name)
+        for field in ('release_manifest_sha256','runtime_sha256','software'):
+            if report.get(field)!=seal[field]:raise ValueError('Qualification report binding changed: '+field)
+        for artifact,value in report.get('artifacts',{}).items():
+            from ai4de.artifacts import safe_path
+            if sha256_file(safe_path(Path(seal_path).parent,artifact))!=value:raise ValueError('Qualification artifact changed')
     return seal
 
 
@@ -53,10 +108,12 @@ def supervise(release_path,schedule_path,runtime_path,seal_path,output,execute=F
     if not execute:return status_snapshot(rows,output/'episodes')
     if not 1<=workers<=6:raise ValueError('Workers must be between one and six')
     if release['manifest']['data_kind']!='observed_study':raise ValueError('Engineering fixture cannot enter scientific run')
-    with exclusive_lock(output/'supervisor.lock'):
+    with claim_schedule(rows,output),exclusive_lock(output/'supervisor.lock'):
         # An orphaned provider/container must finish before a new coordinator resumes.
         from complete_capability_evaluation import active_writers,active_containers
-        writers=active_writers([output],exclude=[os.getpid()]);containers=active_containers([output])
+        roots=[output,ROOT/'runs/robustness']
+        writers=active_writers(roots,exclude=[os.getpid()])+robustness_launchers(exclude=[os.getpid()])
+        containers=active_containers(roots)
         if writers or containers:raise RuntimeError('Existing writer/container prevents safe resume: '+str(writers or containers))
         seal=check_seal(release,seal_path,runtime_path)
         binding=dict(release=str(release['root']),schedule_sha256=sha256_file(schedule_path),
@@ -67,17 +124,22 @@ def supervise(release_path,schedule_path,runtime_path,seal_path,output,execute=F
         def status(**extra):
             value=dict(status_snapshot(rows,output/'episodes'),pid=os.getpid(),**extra)
             atomic_json(output/'status.json',value);return value
-        if (output/'completion.json').exists():
+        if (output/'completion.json').exists() and all(not needs_finalization(output/'episodes'/r['episode_id']) for r in rows):
             previous=read_json(output/'completion.json')
             if previous['identities']!=sorted(r['episode_id'] for r in rows) or previous['binding']!=binding:
                 raise ValueError('Completion receipt identity mismatch')
             return status(stage='finished',active=[])
         status(stage='preflight',active=[])
-        for attempt in range(protocol['max_failed_readiness']):
+        readiness_path=output/'readiness.json';maximum=protocol['max_failed_readiness']
+        remaining=readiness_remaining(readiness_path,maximum)
+        if remaining==0:return status(stage='readiness_exhausted',failed_readiness=maximum,active=[])
+        for attempt in range(remaining):
             check=preflight(protocol,output/'preflights'/uuid.uuid4().hex,execute=True)
-            if all(r['status']=='ready' for r in check['records']):break
-            status(stage='readiness_blocked',failed_readiness=attempt+1,active=[])
-            if attempt+1==protocol['max_failed_readiness']:return status(stage='readiness_exhausted',active=[])
+            ready=all(r['status']=='ready' for r in check['records'])
+            counter=record_readiness(readiness_path,ready,maximum)
+            if ready:break
+            status(stage='readiness_blocked',failed_readiness=counter['consecutive_failures'],active=[])
+            if readiness_remaining(readiness_path,maximum)==0:return status(stage='readiness_exhausted',active=[])
             time.sleep(30)
         history_manifest={}
         for config in protocol['configurations']:
@@ -92,7 +154,7 @@ def supervise(release_path,schedule_path,runtime_path,seal_path,output,execute=F
                                               if row['history_kind'] else []) for row in rows}
         bind(output/'episode-inputs.json',{row['episode_id']:dict(case_hash=row['case_hash'],
             prefix_hash=digest(prefix_by_episode[row['episode_id']]),history_manifest_hash=history_hash) for row in rows})
-        pending=[row for row in rows if not (output/'episodes'/row['episode_id']/'result.json').exists()]
+        pending=[row for row in rows if needs_finalization(output/'episodes'/row['episode_id'])]
         failures=[]
         def perform(row):
             # Validate all frozen source files before each episode, including resume.
@@ -122,7 +184,7 @@ def supervise(release_path,schedule_path,runtime_path,seal_path,output,execute=F
                     except Exception as exc:
                         failures.append(dict(episode_id=row['episode_id'],error=type(exc).__name__,message=str(exc)))
         value=status(stage='finished' if not failures else 'held',active=[],blockers=failures)
-        if value['all_terminal']:
+        if value['all_terminal'] and not failures:
             bind(output/'completion.json',dict(status='complete_terminal_outcomes',binding=binding,
                 identities=sorted(r['episode_id'] for r in rows),counts={k:v for k,v in value.items() if k!='updated_at'}))
         return value

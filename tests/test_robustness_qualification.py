@@ -22,14 +22,32 @@ class QualificationTests(unittest.TestCase):
             write_new_json(release/'manifest.json',{'fixture':True})
             runtime=root/'runtime.json';write_new_json(runtime,{'fixture':True})
             output=root/'checks';output.mkdir()
-            write_new_json(output/'reference-checks.json',{'status':'failed'})
-            write_new_json(output/'engineering.json',{'status':'passed'})
+            binding=dict(release_manifest_sha256=sha256_file(release/'manifest.json'),runtime_sha256=sha256_file(runtime),software=software_hashes())
+            write_new_json(output/'reference-checks.json',dict(binding,status='failed',artifacts={}))
+            write_new_json(output/'engineering.json',dict(binding,status='passed',artifacts={}))
             with self.assertRaises(ValueError):qualification.seal_release(release,runtime,output)
-            (output/'reference-checks.json').write_text(json.dumps({'status':'passed'}))
+            (output/'reference-checks.json').write_text(json.dumps(dict(binding,status='passed',artifacts={})))
             qualification.seal_release(release,runtime,output)
             check_seal({'root':release},output/'seal.json',runtime)
             (output/'engineering.json').write_text('{}')
             with self.assertRaises(ValueError):check_seal({'root':release},output/'seal.json',runtime)
+
+    def test_seal_rejects_wrong_release_runtime_or_software_and_changed_artifacts(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);release=root/'release';release.mkdir()
+            write_new_json(release/'manifest.json',{'fixture':True})
+            runtime=root/'runtime.json';write_new_json(runtime,{'fixture':True})
+            for field in ('release_manifest_sha256','runtime_sha256','software','artifact'):
+                with self.subTest(field=field):
+                    output=root/field;output.mkdir();artifact=output/'evidence.txt';artifact.write_text('original')
+                    binding=dict(status='passed',release_manifest_sha256=sha256_file(release/'manifest.json'),
+                                 runtime_sha256=sha256_file(runtime),software=software_hashes(),artifacts={'evidence.txt':sha256_file(artifact)})
+                    bad=dict(binding)
+                    if field=='artifact':artifact.write_text('changed')
+                    else:bad[field]='different'
+                    write_new_json(output/'reference-checks.json',bad)
+                    write_new_json(output/'engineering.json',binding)
+                    with self.assertRaises(ValueError):qualification.seal_release(release,runtime,output)
 
 
 if __name__=='__main__':unittest.main()

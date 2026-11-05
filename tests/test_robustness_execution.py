@@ -3,6 +3,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'));sys.path.insert(0,str(ROOT/'src'))
@@ -129,6 +130,58 @@ class ExecutionTests(unittest.TestCase):
         self.assertFalse(value['all_terminal'])
         write_new_json(self.root/'jobs/2/result.json',{'episode_id':'WRONG','status':'completed'})
         with self.assertRaises(ValueError):status_snapshot(schedule,self.root/'jobs')
+
+    def test_resume_after_each_final_artifact_write_never_calls_model_again(self):
+        original=execution.write_new_json
+        for name in ('transcript.json','trace.json','result.json','strict.json'):
+            with self.subTest(name=name):
+                output=self.root/name.replace('.','_')
+                def interrupt_after_write(path,value):
+                    original(path,value)
+                    if Path(path).name==name:raise KeyboardInterrupt()
+                provider=ScriptedProvider([json.dumps({'action':'finish','report':{'summary':'done'}})])
+                with patch.object(execution,'write_new_json',interrupt_after_write):
+                    with self.assertRaises(KeyboardInterrupt):
+                        execution.run_episode(self.episode,self.case,output,self.runtime,[],provider=provider)
+                resumed=ScriptedProvider([])
+                result=execution.run_episode(self.episode,self.case,output,self.runtime,[],provider=resumed)
+                self.assertEqual(result['status'],'completed')
+                self.assertEqual(resumed.prompts,[])
+                self.assertTrue(all((output/self.episode['episode_id']/part).exists()
+                                    for part in ('transcript.json','trace.json','result.json','strict.json')))
+                strict=json.loads((output/self.episode['episode_id']/'strict.json').read_text())
+                self.assertEqual(strict['status'],'completed')
+
+    def test_one_schedule_cannot_claim_a_second_output_directory(self):
+        from robustness import supervisor
+        with patch.object(supervisor,'ROOT',self.root):
+            rows=[self.episode]
+            with supervisor.claim_schedule(rows,self.root/'first'):
+                with self.assertRaises((RuntimeError,ValueError)):
+                    with supervisor.claim_schedule(rows,self.root/'second'):pass
+            with self.assertRaises(ValueError):
+                with supervisor.claim_schedule(rows,self.root/'second'):pass
+
+    def test_readiness_ceiling_survives_restarts(self):
+        from robustness import supervisor
+        path=self.root/'readiness.json'
+        self.assertEqual(supervisor.readiness_remaining(path,2),2)
+        supervisor.record_readiness(path,False,2)
+        self.assertEqual(supervisor.readiness_remaining(path,2),1)
+        supervisor.record_readiness(path,False,2)
+        self.assertEqual(supervisor.readiness_remaining(path,2),0)
+        with self.assertRaises(ValueError):supervisor.record_readiness(path,False,2)
+        supervisor.record_readiness(path,True,2)
+        self.assertEqual(supervisor.readiness_remaining(path,2),2)
+
+    def test_completion_waits_for_final_artifacts_not_just_result_json(self):
+        from robustness.supervisor import status_snapshot
+        output=self.root/'jobs';job=output/'episode'
+        write_new_json(job/'result.json',{'episode_id':'episode','status':'completed','format_rounds':0})
+        value=status_snapshot([self.episode],output)
+        self.assertEqual(value['completed'],1)
+        self.assertFalse(value['all_terminal'])
+        self.assertEqual(value['finalization_pending'],1)
 
 
 if __name__=='__main__':unittest.main()

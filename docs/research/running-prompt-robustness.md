@@ -21,24 +21,24 @@ Reference qualification executes every distinct transformed numerical input unde
 
 ```sh
 .venv/bin/python scripts/run_robustness_evaluation.py qualify \
-  --release data/robustness/release-001 --output data/robustness/qualification-001 \
+  --release data/robustness/release-001 --output data/robustness/qualification-002 \
   --stage references --execute
 .venv/bin/python scripts/run_robustness_evaluation.py qualify \
-  --release data/robustness/release-001 --output data/robustness/qualification-001 \
+  --release data/robustness/release-001 --output data/robustness/qualification-002 \
   --stage engineering --execute
 # Seal only after checks and software review have passed.
 .venv/bin/python scripts/run_robustness_evaluation.py qualify \
-  --release data/robustness/release-001 --output data/robustness/qualification-001 \
+  --release data/robustness/release-001 --output data/robustness/qualification-002 \
   --stage seal --execute
 ```
 
-The runner acquires an exclusive supervisor lock, checks for surviving workers, validates saved software/runtime hashes and generates all twelve histories before beginning analyses. One coordinator can run three independent analyses concurrently. Do not start another launcher while one is active.
+The runner claims each immutable schedule for one output directory, acquires a project-wide supervisor lock, checks for surviving workers, validates saved software/runtime hashes and generates all twelve histories before beginning analyses. The twenty-consecutive-failed-readiness ceiling persists across process restarts. Qualification records also bind the exact release, runtime, software and all supporting file hashes. One coordinator can run three independent analyses concurrently. Do not start another launcher while one is active.
 
 ```sh
 .venv/bin/python scripts/run_robustness_evaluation.py run \
   --release data/robustness/release-001 \
   --schedule data/robustness/schedules/repeat-01.json \
-  --seal data/robustness/qualification-001/seal.json \
+  --seal data/robustness/qualification-002/seal.json \
   --output runs/robustness/primary-001 --workers 3 --execute
 ```
 

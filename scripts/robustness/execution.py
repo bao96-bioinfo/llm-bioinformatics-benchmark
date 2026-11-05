@@ -100,7 +100,6 @@ def run_episode(episode,case_path,output,runtime,prefix,provider=call_model,task
     if not (task/'input').exists():shutil.copytree(case/'input',task/'input')
     if tree_hash(task/'input')!=tree_hash(case/'input'):raise ValueError('Agent input copy changed')
     (task/'work').mkdir(exist_ok=True)
-    if (root/'result.json').exists():return read_json(root/'result.json')
     initial=dict(messages=copy.deepcopy(prefix)+[dict(role='user',content=(case/'prompt.txt').read_text())],
         trace=[],calls=0,format_rounds=0,operational_failures=0,status='running',report=None,error=None,started_at=utc_now())
     if (root/'initial.json').exists():initial=read_json(root/'initial.json')
@@ -169,8 +168,24 @@ def run_episode(episode,case_path,output,runtime,prefix,provider=call_model,task
                         state['error']=observation;state['status']='infrastructure_failure'
         write_new_json(root/'events'/f'{index:04d}.json',state)
         atomic_json(root/'status.json',_outcome(episode,state))
-    result=_outcome(episode,state)
-    write_new_json(root/'transcript.json',state['messages']);write_new_json(root/'trace.json',state['trace'])
-    write_new_json(root/'result.json',result)
-    if not (root/'strict.json').exists():write_new_json(root/'strict.json',result)
+    finalization=root/'finalization.json'
+    if finalization.exists():
+        saved=read_json(finalization)
+        if saved['state_sha256']!=digest(state):raise ValueError('Final event changed after finalization')
+        result=saved['result']
+    else:
+        result=_outcome(episode,state)
+        # Preserve an already written terminal receipt when upgrading a partial
+        # engineering run; verify every substantive value before finishing it.
+        if (root/'result.json').exists():
+            existing=read_json(root/'result.json')
+            if any(existing.get(k)!=v for k,v in result.items() if k!='finished_at'):
+                raise ValueError('Existing terminal result differs from saved events')
+            result=existing
+        write_new_json(finalization,dict(state_sha256=digest(state),result=result))
+    bind(root/'transcript.json',state['messages']);bind(root/'trace.json',state['trace'])
+    bind(root/'result.json',result)
+    if not (root/'strict.json').exists():
+        if state['format_rounds']:raise ValueError('Missing original format-failure receipt')
+        write_new_json(root/'strict.json',result)
     return result
