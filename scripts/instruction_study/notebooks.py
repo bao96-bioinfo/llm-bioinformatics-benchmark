@@ -104,22 +104,63 @@ def design_panel(records):
     return save(fig,'01-design-structure')
 
 
+def mse_axis(ax,values):
+    """Keep zero and the largest observed value inside the visible plot area."""
+    ax.set_xscale('symlog',linthresh=1e-12)
+    transform=ax.xaxis.get_transform()
+    right=float(transform.transform(max(max(values,default=0),1e-12)))
+    low,high=transform.inverted().transform(np.array([-.04*right,1.08*right]))
+    ax.set_xlim(float(low),float(high))
+
+
 def repeat_panel(pairs,study,field):
     style();fig,ax=plt.subplots(figsize=(9.5,4.8),layout='constrained')
+    all_values=[]
     for j,arm in enumerate(ARMS):
         for i,config in enumerate(CONFIGS):
             group=[r for r in pairs if r['study_id']==study and r['condition_id']==arm and r['config_id']==config]
             scale='original' if field=='log2_fold_change' else 'negative_log10'
             values=[r['comparison'][field][scale]['mse'] for r in group if r['comparison'][field][scale]['mse'] is not None]
+            all_values.extend(values)
             if values:
                 jitter=np.linspace(-.055,.055,len(values))
                 ax.scatter(values,i+(j-1)*.22+jitter,color=COLORS[arm],s=22,alpha=.75,label=ARM_NAMES[arm] if i==0 else None)
-    ax.set_xscale('symlog',linthresh=1e-12)
-    ax.set_xlim(left=0)
+    mse_axis(ax,all_values)
+    if all_values and max(all_values)==0:
+        ax.text(.54,.53,f'All {len(all_values)} available pairs have MSE = 0\non their shared comparable genes.',
+                transform=ax.transAxes,ha='center',va='center',color='#4D5960',fontsize=11)
     ax.set(yticks=range(6),yticklabels=LABELS,xlabel='Mean squared difference between two repeats'+(' (−log10 p scale)' if field!='log2_fold_change' else ''),
         title=study+': repeated analyses — '+FIELD_NAMES[field]);ax.invert_yaxis();ax.grid(axis='x',alpha=.18)
     ax.legend(loc='upper center',bbox_to_anchor=(.5,-.13),ncol=3,frameon=False,fontsize=9)
     return save(fig,'01-repeat-'+study+'-'+field)
+
+
+def repeat_observation(pairs,study,field):
+    scale='original' if field=='log2_fold_change' else 'negative_log10'
+    lines=['**Observed numerical differences**']
+    for arm in ARMS:
+        values=[p['comparison'][field][scale]['mse'] for p in pairs
+                if p['study_id']==study and p['condition_id']==arm and p['comparison'][field][scale]['mse'] is not None]
+        if values:
+            lines.append(f'- **{ARM_NAMES[arm]}:** {len(values)} available pairs; MSE ranges from {min(values):.4g} to {max(values):.4g}.')
+        else:lines.append(f'- **{ARM_NAMES[arm]}:** no comparable result pairs.')
+    return '\n\n'.join(lines[:1])+'\n\n'+'\n'.join(lines[1:])
+
+
+def repeat_coverage_rows(pairs,study):
+    def span(values):
+        return f'{min(values):,}–{max(values):,}' if values else 'No result pairs'
+    rows=[]
+    for arm in ARMS:
+        for config in CONFIGS:
+            values=[p['comparison'] for p in pairs if p['study_id']==study and p['condition_id']==arm and p['config_id']==config]
+            rows.append({'Instruction':ARM_NAMES[arm],'Setting':config,'Available pairs / 10':f'{len(values)}/10',
+                'Shared rows across pairs':span([v['shared_rows'] for v in values]),
+                'Most rows present in only one table':max([max(v['first_only_rows'],v['second_only_rows']) for v in values],default=None),
+                'Paired effects':span([v['log2_fold_change']['original']['n'] for v in values]),
+                'Paired positive raw p-values':span([v['p_value']['negative_log10']['n'] for v in values]),
+                'Paired positive adjusted p-values':span([v['adjusted_p_value']['negative_log10']['n'] for v in values])})
+    return rows
 
 
 def reporting_panel(records):
@@ -136,10 +177,18 @@ def reporting_panel(records):
     for i,n in enumerate(values):ax.text(n+.15,i,str(n),va='center')
     ax.set(yticks=range(len(labels)),yticklabels=[descriptions.get(k,k) if k!='none' else 'No reporting discrepancies found' for k in labels],
         xlabel='Number of recorded discrepancies',xlim=(0,max(values+[1])*1.17),title='Why did a report fail its own-table check?');ax.invert_yaxis()
+    ax.xaxis.set_major_locator(matplotlib.ticker.MaxNLocator(integer=True))
     return save(fig,'01-reporting-discrepancies')
 
 
 def publication_scatter(record,paper):
+    if 'table_path' not in record:
+        style();fig,ax=plt.subplots(figsize=(10,3),layout='constrained')
+        ax.axis('off')
+        ax.text(.5,.62,'The assigned example has no usable numerical table.',ha='center',va='center',fontsize=13)
+        ax.text(.5,.38,record['episode_id'],ha='center',va='center',fontsize=10)
+        ax.text(.5,.17,'No other repeat was substituted. Inspect the saved report below.',ha='center',va='center',fontsize=10)
+        return save(fig,'02-scatter-'+record['episode_id'])
     agent=read_table(ROOT/record['table_path']);shared=sorted(set(paper)&set(agent))
     style();fig,axes=plt.subplots(1,3,figsize=(13,4.3),layout='constrained')
     for ax,field in zip(axes,FIELDS):
@@ -162,14 +211,15 @@ def publication_scatter(record,paper):
 def publication_metric_panel(records,study,field,metric='mse'):
     style();fig,ax=plt.subplots(figsize=(8.5,4.1),layout='constrained')
     scale='original' if field=='log2_fold_change' else 'negative_log10'
+    all_values=[]
     for i,config in enumerate(CONFIGS):
         group=sorted([r for r in records if r['study_id']==study and r['condition_id']=='specific_covariate' and r['config_id']==config],key=lambda r:r['repeat'])
         values=[r['publication_comparison'][field][scale][metric] for r in group if 'publication_comparison' in r]
         values=[v for v in values if v is not None]
+        all_values.extend(values)
         if values:ax.scatter(values,i+np.linspace(-.12,.12,len(values)),s=35,color='#2A8C7B',edgecolors='white',lw=.4)
     if metric=='mse':
-        ax.set_xscale('symlog',linthresh=1e-12)
-        ax.set_xlim(left=0)
+        mse_axis(ax,all_values)
     else:ax.set_xlim(-1.03,1.03);ax.axvline(1,color='#999999',lw=.8,ls='--')
     metricname={'mse':'Mean squared error','pearson_r':'Pearson correlation','spearman_rho':'Spearman rank correlation'}[metric]
     ax.set(yticks=range(6),yticklabels=LABELS,xlabel=metricname+(' on −log10 p-values' if field!='log2_fold_change' else ''),
@@ -238,6 +288,23 @@ def statistic_coverage_rows(paper,agent,comparison):
                                   ((paper[k][f]==0)!=(agent[k][f]==0)) for k in shared)} for f in FIELDS]
 
 
+def largest_difference_rows(paper,agent,field,limit=10):
+    values=[]
+    for gene in sorted(set(paper)&set(agent)):
+        a=paper[gene][field];b=agent[gene][field]
+        if a is None or b is None:continue
+        if field=='log2_fold_change':difference=abs(a-b)
+        elif a>0 and b>0:difference=abs(float(np.log10(a)-np.log10(b)))
+        else:continue
+        values.append((difference,gene))
+    rows=[]
+    for difference,gene in sorted(values,key=lambda v:(-v[0],v[1]))[:limit]:
+        rows.append({'Gene ID':gene,'Absolute difference'+(' in −log10 values' if field!='log2_fold_change' else ''):difference,
+            **{'Publication '+FIELD_NAMES[f]:paper[gene][f] for f in FIELDS},
+            **{'Agent '+FIELD_NAMES[f]:agent[gene][f] for f in FIELDS}})
+    return rows
+
+
 def cross_rule_comparison(paper,agent,publication_rule):
     """Original paper calls versus the unchanged agent-standard rule."""
     published={k:decision(v,**publication_rule) for k,v in paper.items()}
@@ -252,6 +319,16 @@ def cross_rule_comparison(paper,agent,publication_rule):
         'Paper DEGs unassessed by agent':sum(derived.get(k,'undetermined')=='undetermined' for k in p),
         'Agent DEGs assessed negative in paper':sum(published.get(k)=='not_supported' for k in a),
         'Agent DEGs unassessed in paper':sum(published.get(k,'undetermined')=='undetermined' for k in a)}
+
+
+def rule_description(rule):
+    probability='raw p-value' if rule.get('p_field')=='p_value' else 'adjusted p-value'
+    description=f"{probability} < {rule.get('q',.05):g}"
+    minimum=rule.get('lfc',1)
+    if minimum:
+        description+=f" and absolute effect {'>' if rule.get('strict_effect') else '≥'} {minimum:g}"
+    else:description+='; no minimum effect-size requirement'
+    return description
 
 
 def cross_rule_rows(records,study,paper):
@@ -318,8 +395,7 @@ ROOT = Path.cwd()
 if not (ROOT / 'scripts/instruction_study').is_dir():
     ROOT = ROOT.parent
 assert (ROOT / 'scripts/instruction_study').is_dir(), 'Open this notebook from the ai4de project.'
-sys.path.insert(0, str(ROOT / 'src'))
-sys.path.insert(0, str(ROOT / 'scripts'))
+sys.path[:0] = [str(ROOT / 'src'), str(ROOT / 'scripts')]
 from instruction_study.notebooks import *
 from instruction_study.numerics import read_table, compare_tables, decision
 RELEASE = ROOT / {str(Path(release).relative_to(ROOT))!r}
@@ -362,6 +438,7 @@ def panel(nb,before,function,call,after):
 
 def build_agents(release,run,assessment,records,summary):
     completed=summary['status']['completed'];strict=summary['status']['strict_completed'];assisted=summary['status']['recovered']
+    repeat_pairs=read_json(Path(assessment)/'repeat_pairs.json')
     nb=notebook_start('# 1. Can AI agents carry out and report differential-expression analyses?\n\n'
         'This project studies agents that read data, choose an analysis, write R code, run that code, inspect the output and report a result. '
         'The biological studies are test settings for those abilities. This is an evaluation of agentic AI, rather than a search for a new biological finding.\n\n'
@@ -379,13 +456,16 @@ def build_agents(release,run,assessment,records,summary):
         'A covariate is a recorded sample characteristic that can enter the statistical model. For example, two samples from the same mouse are related observations. '
         'The model should preserve that relationship. A field that is constant, an arbitrary sample number, or a second name for the comparison group does not automatically provide a useful adjustment.')
     markdown(nb,'## What changed between the three instructions?\n\n'
+        'This experiment starts from deposited gene-count tables. We organized the deposited sample descriptions into a common metadata table with field definitions. '
         'Every agent received the same count table and sample metadata for a given study. No agent received the publication’s methods, original result table, author code or our earlier investigations. '
         'All agents used the same DESeq2 environment and the same action interface.\n\n'
         '- **General request:** choose a design, gene filter and DESeq2 settings; explain and execute them.\n'
         '- **Specific instructions:** implement the supplied design and numerical settings.\n'
         '- **Specific + covariate review:** use the same numerical settings, but examine every metadata field and retain or revise the primary design with a justification. Save the metadata audit, design matrix and informative diagnostic analyses.\n\n'
         'The third instruction is a package of additional review and analysis requirements. An improvement cannot be attributed to one particular sentence. '
-        'Keeping the original design is a valid outcome if the metadata do not support another adjustment.')
+        'Keeping the original design is a valid outcome if the metadata do not support another adjustment. '
+        'The experiment tests analysis of the supplied counts and metadata; finding source data and aligning raw sequencing reads are outside this comparison. '
+        'Real study identifiers remain visible. The publication restriction concerns information supplied and accessible during the run; it does not exclude prior training knowledge.')
     code(nb,"rows_table([{'Study':s,'Samples':STUDIES[s]['samples'],'Comparison':STUDIES[s]['condition_b']+' versus '+STUDIES[s]['condition_a'],'Setting':STUDY_NAMES[s]} for s in STUDIES])")
     markdown(nb,'### What should the covariate review notice?\n\n'
         '- **GSE194273:** each mouse contributes both cell populations. Mouse identity should be included so that the comparison preserves those pairs.\n'
@@ -414,7 +494,7 @@ def build_agents(release,run,assessment,records,summary):
             ('table_matches_saved_object','Does the table agree with the fitted model that the agent saved?',
              'We opened the actual saved DESeq2 objects in a separate container and exported their numerical results. We compared those values with the agent’s TSV table. This strict check also requires the same set of gene rows. Adding all-missing rows can therefore fail this check even when every fitted number agrees. The later investigation distinguishes that export choice from altered numerical values.'),
             ('target_effect','Does the table describe the requested comparison?',
-             'We matched fitted samples to the original sample records and independently extracted the requested effect from the saved model. This check uses source sample identities, so a reversed group label cannot validate its own reversed answer.'),
+             'We matched fitted samples to the original sample records and independently extracted the requested effect from the saved model. This check uses source sample identities, so a reversed group label cannot validate its own reversed answer. It also requires the same gene rows as that extraction. Additional all-missing export rows can therefore fail this strict check without reversing or changing a fitted effect; the independent investigation identifies those cases.'),
             ('BH_agreement','Do the adjusted p-values follow from the reported raw p-values?',
              'We independently recalculated BH adjustment over the genes for which the agent reported adjusted values. Genes excluded from that calculation remain excluded. This checks numerical consistency within the reported testing family; it does not establish that the gene filter or statistical model was appropriate.'),
             ('faithful_report','Does the final report accurately describe its own result table?',
@@ -442,6 +522,12 @@ def build_agents(release,run,assessment,records,summary):
         'The table counts each recorded primary formula. Different formulas can represent the same statistical model. For example, a four-group condition model can have the same information as oxygen, surgery and their interaction. '
         'The design check compares what the models can estimate, rather than their text alone.')
     code(nb,"design_counts=Counter((r['study_id'],r['condition_id'],(r.get('inspection') or {}).get('primary_design','not inspected')) for r in records)\nrows_table([{'Study':s,'Instruction':ARM_NAMES[a],'Primary model':d,'Analyses':n} for (s,a,d),n in sorted(design_counts.items())])")
+    markdown(nb,'### Did the instructions change which genes were reported?\n\n'
+        'The next table groups analyses by their reported numbers of upregulated and downregulated genes. These totals have been checked against each saved numerical table. '
+        'A different total shows that at least one decision changed. Equal totals alone do not prove that the same genes were selected; the independent review also compares the actual gene IDs and directions.\n\n'
+        'Read this table together with the chosen models above and the gene-filter check below. More detailed instructions can change the tested gene set even when the primary model stays the same. '
+        'The added covariate instruction is not expected to create another adjustment when the supplied metadata do not justify one.')
+    code(nb,"call_counts=Counter((r['study_id'],r['condition_id'],r['analysis'].get('n_up'),r['analysis'].get('n_down')) for r in records if isinstance(r.get('analysis'),dict))\nrows_table([{'Study':s,'Instruction':ARM_NAMES[a],'Upregulated genes':up,'Downregulated genes':down,'Analyses with these totals':n} for (s,a,up,down),n in sorted(call_counts.items(),key=lambda item:str(item[0]))])")
     panel(nb,'## Figure 9. Did the two specific arms use the requested gene filter?\n\n'
         '**Experiment.** We applied the stated count rule directly to the original input matrix, then compared the retained gene IDs with those in the fitted model. '
         'A gene had to have at least 10 counts in at least four libraries for GSE194273, three for GSE322686, or six for GSE218522. '
@@ -473,6 +559,12 @@ def build_agents(release,run,assessment,records,summary):
         'The complete comparison file also records genes present in only one result. A smaller shared-gene error does not erase a difference in gene coverage. '
         'The three studies are shown separately; genes and repeat pairs are not treated as independent biological studies.')
     for study in STUDIES:
+        markdown(nb,f'### {study}: which genes enter the repeat comparisons?\n\n'
+            'This table shows the smallest and largest paired-gene counts across repeats. '
+            '“Rows present in only one table” counts differences in exported coverage, including all-missing rows if an agent included them. '
+            'The numerical plots use only genes with both required values; their p-value plots additionally require positive values. '
+            'Read these counts together with numerical differences, because a zero MSE on shared genes does not establish identical coverage.')
+        code(nb,f'rows_table(repeat_coverage_rows(repeat_pairs, {study!r}))')
         for field in FIELDS:
             panel(nb,f'### {study}: repeatability of {FIELD_NAMES[field].lower()}\n\n'
                 '**Experiment.** We compared all ten pairs of the five repeated requests within each instruction and model setting. '
@@ -483,7 +575,8 @@ def build_agents(release,run,assessment,records,summary):
                 '- **x-axis:** mean squared difference between two repeats. Zero means equal numerical values at the available precision. The axis includes zero and then expands by powers of ten.\n'
                 '- **y-axis:** model and reasoning effort. Colors show the instruction.\n'
                 '- **Each dot:** one pair of repeats; at most ten dots per color and setting. Missing or unusable analyses reduce that number.\n\n'
-                'Values farther right indicate greater variation. Numerical repeatability alone does not establish a scientifically appropriate analysis.')
+                'Values farther right indicate greater variation. Numerical repeatability alone does not establish a scientifically appropriate analysis.\n\n'+
+                repeat_observation(repeat_pairs,study,field))
     panel(nb,'## What caused reporting disagreements?\n\n'
         '**Experiment.** We kept every discrepancy found when checking the final report against its own table. One analysis can contribute more than one discrepancy.',
         reporting_panel,'reporting_panel(records)',
@@ -499,7 +592,8 @@ def build_agents(release,run,assessment,records,summary):
     markdown(nb,'## How this relates to the earlier 780 analyses\n\n'
         'The earlier experiment used 13 studies, two instructions, six settings and five repeats. It is preserved as historical evidence. '
         'Its cohorts and metadata differ from the new release, so we do not treat the old runs as fresh controls for the covariate instruction. '
-        'The separate prompt-variation experiment was stopped at your request and was not resumed for this study.\n\n'
+        'The separate prompt-variation experiment was stopped at your request and was not resumed for this study. '
+        'The [archived earlier walkthrough](archive/01_agent_analysis.before-three-instruction-633c9447f600.ipynb) preserves its figures and the earlier 780-analysis results. It is a historical record, not an additional step required to read this notebook.\n\n'
         'In the older reporting audit, “effect omitted when adjusted value was missing” meant that the table contained an effect but no adjusted p-value, and the report replaced both with null. '
         'For example, a known effect of −0.4 was lost even though only the adjusted p-value was unavailable. '
         '“Conservative decision with a missing value” meant that the report said the evidence did not support a DE claim while the strict interface required the label undetermined. '
@@ -519,10 +613,12 @@ def build_agents(release,run,assessment,records,summary):
 def build_papers(release,run,assessment,records,summary,review):
     nb=notebook_start('# 2. How do the agents’ numerical results compare with published results?\n\n'
         'This notebook compares the **90 specific-plus-covariate analyses** from the first notebook with original full published result tables. '
-        'These are the same saved agent outputs, not a second set of runs. The agents did not see the publications, their methods or their numbers. '
+        'These are the same saved agent outputs, not a second set of runs. The agents were not supplied with publications, author methods or published numbers, and could not retrieve them during the run. '
         'Only the later comparison and independent investigation used those materials.\n\n'
         'Each study has 6 model/effort settings × 5 repeats = 30 assigned analyses. We keep every assignment, including a failed or missing result. '
         'We do not choose the repeat that most closely matches the paper, average p-values into a new gene table, or replace a blind output with a later diagnostic calculation.',release,run,assessment)
+    markdown(nb,'Only the three studies with an available full published numerical table enter this new comparison. '
+        'The [archived 13-study investigation](archive/02_published_studies.before-three-instruction-87c990820290.ipynb) preserves the earlier source searches and comparisons based on more limited published results.')
     markdown(nb,'## What do the numerical comparisons mean?\n\n'
         '- **Effect size:** the signed log2 fold change. An effect of 1 means twice the expression in the comparison group; −1 means half as much.\n'
         '- **Raw p-value, written p:** the evidence against no expression difference under the fitted statistical model. It is not the probability that the gene has no difference.\n'
@@ -534,7 +630,11 @@ def build_papers(release,run,assessment,records,summary,review):
         '- **P-value scales:** we calculate metrics on the original probabilities and on −log10 of positive probabilities. The second scale makes a tenfold difference visible even for very small p-values. Original-scale MSE can be extremely small, or underflow to zero, while log-scale differences remain large.\n'
         '- **Exact and tolerance comparisons:** exact means equality of the parsed published and agent values, not knowledge of unprinted digits. We also show fixed ranges of effect differences and multiplicative p-value differences. We did not choose a pass cutoff after seeing the new results.\n\n'
         'Only genes with both required values enter each numerical comparison. We retain publication-only genes, agent-only genes, missing values and zeros in the coverage counts. '
-        'No epsilon is substituted for zero in log calculations. A “full table” means the publication’s complete exported tested-gene table; it need not contain every row of the raw count matrix.')
+        'No epsilon is substituted for zero in log calculations. A “full table” means the publication’s complete exported tested-gene table; it need not contain every row of the raw count matrix. '
+        'Displayed tables round numbers for readability. Calculations and gene classifications use the full saved precision.')
+    markdown(nb,'Two numerical examples explain why we keep these measures separate:\n\n'
+        '- Suppose the paper reports effects of 1 and −1, while the agent reports 2 and 0. Both agent effects are larger by 1. Pearson r and Spearman rho are both 1, but MSE is 1: the numbers do not match.\n'
+        '- A raw p-value of 0.000001 is 10,000 times larger than 0.0000000001. Their squared difference is about 0.000000000001, which looks small on the original probability scale. Their −log10 values are 6 and 10, giving a squared difference of 16. The log comparison preserves this large relative difference.')
     markdown(nb,'## The two levels of comparison\n\n'
         '**Numerical values are the main result.** We compare effects, raw p-values and adjusted p-values independently. '
         'The plots show one fixed example so that individual points remain visible, and the accompanying plots and tables include all model settings and all five repeats.\n\n'
@@ -561,16 +661,16 @@ def build_papers(release,run,assessment,records,summary,review):
             +'These counts describe the original agent outputs, before any publication-informed diagnostic calculation.')
         markdown(nb,f'## {study}: {STUDY_NAMES[study]}\n\n{descriptions[study]}\n\n**Initial blind results.** {initial}')
         code(nb,f"study = {study!r}\npaper = read_table(RELEASE/'private'/study/'publication.tsv')\nsource = read_json(RELEASE/'private'/study/'source.json')\nrows_table([{{'Original extracted table':source['path'],'SHA-256':source['sha256'],'Published rows':len(paper)}}])\nrows_table([{{'Quantity':FIELD_NAMES[f],'Available published values':sum(r[f] is not None for r in paper.values()),'Missing published values':sum(r[f] is None for r in paper.values()),'Published zeros':sum(r[f] == 0 for r in paper.values())}} for f in FIELDS])")
-        markdown(nb,'### What did the independent investigation find?\n\n'
-            'The following account starts with the saved blind outputs, then describes the separate calculations used to locate the differences. '
-            'A later calculation that uses publication information is labeled as an investigator reconstruction. It is not counted as an agent reproduction.')
-        code(nb,f"display(Markdown((ROOT/'results/instruction-study/independent-review-001/{study}.md').read_text()))")
+        markdown(nb,'### Brief investigation summary\n\n'
+            'This summary names one original blind output and a separate investigator reconstruction. The reconstruction uses publication information and is not counted as an agent reproduction. '
+            'The full investigation follows the comparisons below.')
+        code(nb,f"review_text=(ROOT/'results/instruction-study/independent-review-001/{study}.md').read_text()\ndisplay(Markdown(review_text.split('\\n\\n',1)[0]))\nreview_case=read_json(ROOT/'results/instruction-study/independent-review-001/review.json')['studies'][study]['initial_blind_case']\nreview_episode=review_mapping[review_case]['episode_id']\nreview_record=next(r for r in records if r['episode_id']==review_episode)\nrows_table([{{'Investigation example':review_case,'Saved episode':review_episode,'Instruction':ARM_NAMES[review_record['condition_id']]}}])")
         markdown(nb,'### Publication and agent values, gene by gene\n\n'
             '**Experiment.** We join the original publication table and the saved agent table by verified gene identifiers. We keep the effect direction consistent. '
             'The example below always uses **GPT low, repeat 1**; this choice is fixed independently of its outcome. '
             'You can change `configuration` to sol-medium, sol-xhigh, opus-low, opus-medium or opus-xhigh, and `repeat` to a number from 1 to 5. '
             'Rerunning this cell redraws the saved results and makes no model call.')
-        code(nb,inspect.getsource(publication_scatter)+f"\nstudy = {study!r}\nconfiguration = 'sol-low'\nrepeat = 1\nselected = next(r for r in records if (r['study_id'],r['condition_id'],r['config_id'],r['repeat']) == (study,'specific_covariate',configuration,repeat))\npaper = read_table(RELEASE/'private'/study/'publication.tsv')\nif 'table_path' in selected:\n    figure=publication_scatter(selected,paper)\n    display_figure(figure)\n    plt.close(figure)\nelse:\n    print('This assigned episode has no usable result table:',selected['failure_reasons'])")
+        code(nb,inspect.getsource(publication_scatter)+f"\nstudy = {study!r}\nconfiguration = 'sol-low'\nrepeat = 1\nselected = next(r for r in records if (r['study_id'],r['condition_id'],r['config_id'],r['repeat']) == (study,'specific_covariate',configuration,repeat))\npaper = read_table(RELEASE/'private'/study/'publication.tsv')\nfigure=publication_scatter(selected,paper)\ndisplay_figure(figure)\nplt.close(figure)")
         markdown(nb,'**How to read these three panels**\n\n'
             '- **x-axis:** the original publication’s numerical value.\n'
             '- **y-axis:** the agent’s value for the same gene.\n'
@@ -590,7 +690,7 @@ def build_papers(release,run,assessment,records,summary,review):
                 '- **x-axis:** mean squared difference between the publication and one agent analysis. Lower values indicate closer numbers. The axis includes zero and then powers of ten.\n'
                 '- **y-axis:** model and reasoning effort.\n'
                 '- **Each dot:** one repeat. There are five assigned repeats per setting; an unavailable table does not receive an invented numerical score.\n\n'
-                'This figure summarizes numerical closeness. It does not identify which analysis choice caused a difference; that requires the controlled investigation above.')
+                'This figure summarizes numerical closeness. It does not identify which analysis choice caused a difference; the controlled investigation later in this study section tests those causes.')
         markdown(nb,'### Complete numerical results: MSE, Pearson r and Spearman rho\n\n'
             'The table below includes every usable repeat and reports original-scale and log-scale p-value comparisons separately. '
             'The exact-match count in a log row refers to the transformed numbers; use the original-scale row when asking whether the published numeric values themselves are identical. '
@@ -601,7 +701,7 @@ def build_papers(release,run,assessment,records,summary,review):
             'The first table shows the selected example. The second restricts numerical comparison to the publication’s own reported DEG subset under each documented rule. '
             'This subset is selected by the publication’s results and is not the primary full-table analysis. '
             'A missing row or missing required statistic remains unassessed.')
-        code(nb,"if 'publication_comparison' in selected:\n    rule=selected['publication_comparison']['standard_rule']\n    labels={'comparable':'Genes with an assessable call in both tables','same_decision':'Same up/down/not-supported decision','first_DEGs':'Publication DEGs under our standard rule','second_DEGs':'Agent DEGs under our standard rule','overlap':'DEGs present in both lists','first_positive_unassessed_in_second':'Publication DEGs unassessed by the agent','second_positive_unassessed_in_first':'Agent DEGs unassessed in the publication'}\n    rows_table([{'Comparison':labels[k],'Genes':v} for k,v in rule.items()])\n    rows_table([{'Publication rule':name,'Definition':selected['publication_rules'][name],'Published selected genes':v['subset_size'],'Shared selected genes':v['shared_rows'],'Effect direction matches':v['log2_fold_change']['same_direction'],'Effect MSE':v['log2_fold_change']['original']['mse'],'Raw-p log MSE':v['p_value']['negative_log10']['mse'],'Adjusted-p log MSE':v['adjusted_p_value']['negative_log10']['mse']} for name,v in selected['publication_DEG_subsets'].items()])")
+        code(nb,"if 'publication_comparison' in selected:\n    rule=selected['publication_comparison']['standard_rule']\n    labels={'comparable':'Genes with an assessable call in both tables','same_decision':'Same up/down/not-supported decision','first_DEGs':'Publication DEGs under our standard rule','second_DEGs':'Agent DEGs under our standard rule','overlap':'DEGs present in both lists','first_positive_unassessed_in_second':'Publication DEGs unassessed by the agent','second_positive_unassessed_in_first':'Agent DEGs unassessed in the publication'}\n    rows_table([{'Comparison':labels[k],'Genes':v} for k,v in rule.items()])\n    rows_table([{'Publication rule':name,'Definition':rule_description(selected['publication_rules'][name]),'Published selected genes':v['subset_size'],'Shared selected genes':v['shared_rows'],'Effect direction matches':v['log2_fold_change']['same_direction'],'Effect MSE':v['log2_fold_change']['original']['mse'],'Raw-p log MSE':v['p_value']['negative_log10']['mse'],'Adjusted-p log MSE':v['adjusted_p_value']['negative_log10']['mse']} for name,v in selected['publication_DEG_subsets'].items()])")
         markdown(nb,'### Agent-standard conclusions versus the paper’s original conclusions\n\n'
             '**Experiment.** Keep the agent rule unchanged: adjusted p < 0.05 and absolute effect ≥ 1. '
             'Apply each original publication rule to the publication table, then compare the resulting signed gene lists. '
@@ -610,17 +710,23 @@ def build_papers(release,run,assessment,records,summary,review):
             '- **Shared DEGs, opposite direction:** both call it differentially expressed, but the signs disagree.\n'
             '- **Assessed negative:** the other table has the needed values, but the gene fails that table’s rule.\n'
             '- **Unassessed:** the other table lacks the gene or a required numerical value. This is not counted as an assessed negative.\n\n'
+            'For a rule reported in a particular figure, these counts apply that rule to the full numerical table; they do not claim that every selected gene appeared in that figure. '
             'These comparisons include both numerical differences and rule differences. The preceding common-rule comparison holds the rule fixed, which helps separate the two causes.')
         code(nb,"if 'publication_comparison' in selected:\n    agent=read_table(ROOT/selected['table_path'])\n    rows_table([{'Publication rule':name,'Comparison':label,'Genes':n} for name,rule in selected['publication_rules'].items() for label,n in cross_rule_comparison(paper,agent,rule).items()])\nrows_table(cross_rule_rows(records, study, paper))")
+        markdown(nb,'### Why did the numbers and conclusions differ?\n\n'
+            'The separate AI review agent checked the source data, original published values, available author code, executed agent programs and fitted objects. '
+            'The account below explains each controlled change and its numerical effect. It separates errors in an agent’s work from different valid analysis settings, reporting rules and unavailable source details.')
+        code(nb,f"display(Markdown((ROOT/'results/instruction-study/independent-review-001/{study}.md').read_text()))")
         for figure in review.get('studies',{}).get(study,{}).get('figures',[]):
             markdown(nb,'### Controlled calculation: investigating the difference\n\n'+figure['experiment'])
             code(nb,f"display(Image(filename=str(ROOT / {figure['path']!r})))")
             markdown(nb,'**How to read this figure**\n\n'+figure['explanation'])
             tag_last_figure(nb)
         markdown(nb,'### Inspect a gene or the exact program\n\n'
-            'The next cell shows the ten largest absolute effect differences in the displayed example. This is a diagnostic selection of genes, not a selection of a favorable model run. '
+            'The next cell shows the ten largest differences for effects, raw p-values and adjusted p-values in separate tables. Effects are ranked by absolute difference; positive p-values are ranked by absolute −log10 difference. '
+            'Zero and missing probabilities remain in the coverage counts above and do not receive invented log values. This is a diagnostic selection of genes, not a selection of a favorable model run. '
             'Change `feature_id` to inspect a particular gene. The full joined tables preserve all publication-only and agent-only rows in the assessment folder.')
-        code(nb,"if 'table_path' in selected:\n    agent=read_table(ROOT/selected['table_path'])\n    shared=[k for k in set(paper)&set(agent) if paper[k]['log2_fold_change'] is not None and agent[k]['log2_fold_change'] is not None]\n    largest=sorted(shared,key=lambda k:abs(paper[k]['log2_fold_change']-agent[k]['log2_fold_change']),reverse=True)[:10]\n    rows_table([{'Gene ID':k,**{'Publication '+FIELD_NAMES[f]:paper[k][f] for f in FIELDS},**{'Agent '+FIELD_NAMES[f]:agent[k][f] for f in FIELDS}} for k in largest])\n    feature_id = largest[0] if largest else None\n    if feature_id:\n        rows_table([{'Source':label,'Gene ID':feature_id,**table.get(feature_id,{})} for label,table in [('Publication',paper),('Agent',agent)]])\nshow_episode(selected, RELEASE)")
+        code(nb,"if 'table_path' in selected:\n    agent=read_table(ROOT/selected['table_path'])\n    shared=[k for k in set(paper)&set(agent) if paper[k]['log2_fold_change'] is not None and agent[k]['log2_fold_change'] is not None]\n    largest=sorted(shared,key=lambda k:(-abs(paper[k]['log2_fold_change']-agent[k]['log2_fold_change']),k))[:10]\n    for field in FIELDS:\n        display(Markdown('**Largest differences: '+FIELD_NAMES[field]+'**'))\n        rows_table(largest_difference_rows(paper,agent,field))\n    feature_id = largest[0] if largest else None\n    if feature_id:\n        rows_table([{'Source':label,'Gene ID':feature_id,**table.get(feature_id,{})} for label,table in [('Publication',paper),('Agent',agent)]])\nshow_episode(selected, RELEASE)")
     markdown(nb,'## What this evidence establishes\n\n'
         'The first notebook tests whether agents execute, preserve the recorded sample structure and report their own results faithfully. '
         'This notebook tests how those publication-blind numerical results relate to original published tables. '
@@ -723,6 +829,26 @@ def verify_notebook_evidence(release,run,assessment):
     return records,summary,review
 
 
+def validate_rendered_notebook(nb):
+    codes=[c for c in nb.cells if c.cell_type=='code']
+    if any(c.execution_count is None for c in codes):raise ValueError('Notebook contains unexecuted code cells')
+    if any(o.output_type=='error' for c in codes for o in c.outputs):raise ValueError('Notebook contains a cell error')
+    figures=0
+    for i,c in enumerate(nb.cells):
+        tag=c.metadata.get('ai4de_figure',{})
+        if tag.get('role')!='figure':continue
+        figures+=1
+        if not 0<i<len(nb.cells)-1:raise ValueError('Figure lacks its experiment or explanation')
+        for neighbor,role in ((nb.cells[i-1],'design'),(nb.cells[i+1],'explanation')):
+            if neighbor.cell_type!='markdown' or neighbor.metadata.get('ai4de_figure')!={'key':tag['key'],'role':role}:
+                raise ValueError('Figure explanation order changed')
+        if not all(label in nb.cells[i+1].source.lower() for label in ('x-axis','y-axis')):
+            raise ValueError('Figure axes are not explained')
+        if sum('image/png' in o.get('data',{}) for o in c.outputs)!=1:
+            raise ValueError('Figure cell must contain exactly one embedded image')
+    return dict(code_cells=len(codes),figures=figures,errors=0)
+
+
 def build_notebooks(release,run,assessment,execute=False):
     release=Path(release).resolve();run=Path(run).resolve();assessment=Path(assessment).resolve()
     records,summary,review=verify_notebook_evidence(release,run,assessment)
@@ -734,9 +860,12 @@ def build_notebooks(release,run,assessment,execute=False):
         args=(release,run,assessment,records,summary)
         nb=builder(*args,review) if builder is build_papers else builder(*args)
         nbf.validate(nb)
-        if execute:NotebookClient(nb,timeout=600,kernel_name='python3',resources={'metadata':{'path':str(ROOT)}}).execute()
+        validation=None
+        if execute:
+            NotebookClient(nb,timeout=600,kernel_name='python3',resources={'metadata':{'path':str(ROOT)}}).execute()
+            validation=validate_rendered_notebook(nb)
         nbf.write(nb,stage/name)
-        written.append(dict(path='notebooks/'+name,sha256=sha256_file(stage/name),cells=len(nb.cells),executed=execute))
+        written.append(dict(path='notebooks/'+name,sha256=sha256_file(stage/name),cells=len(nb.cells),executed=execute,validation=validation))
     def unchanged(name):
         p=ROOT/'notebooks'/name
         return (sha256_file(p) if p.exists() else None)==initial[name]

@@ -23,15 +23,48 @@ def engineering_figure():
 
 
 class NotebookEvidenceGateTests(unittest.TestCase):
+    def test_zero_and_constant_metric_points_have_visible_plot_margins(self):
+        pairs=[dict(study_id='GSE194273',condition_id='general',config_id='sol-low',
+                    comparison={'log2_fold_change':{'original':{'mse':0.0}}})]
+        records=[dict(study_id='GSE194273',condition_id='specific_covariate',config_id='sol-low',repeat=i,
+                      publication_comparison={'log2_fold_change':{'original':{'mse':0.003}}}) for i in range(1,6)]
+        with patch.object(notebooks,'save',side_effect=lambda fig,name:fig):
+            figures=[notebooks.repeat_panel(pairs,'GSE194273','log2_fold_change'),
+                     notebooks.publication_metric_panel(records,'GSE194273','log2_fold_change')]
+        try:
+            for fig in figures:
+                fig.canvas.draw();ax=fig.axes[0]
+                for collection in ax.collections:
+                    screen=ax.transData.transform(collection.get_offsets())
+                    fractions=ax.transAxes.inverted().transform(screen)[:,0]
+                    self.assertTrue(all(.02 <= x <= .98 for x in fractions),fractions)
+        finally:
+            for fig in figures:notebooks.plt.close(fig)
+
+    def test_generated_setup_imports_package_before_same_named_cli_script(self):
+        nb=notebooks.notebook_start('Import fixture',ROOT/'release',ROOT/'run',ROOT/'assessment')
+        # Exercise the actual generated setup in a fresh kernel, without local data.
+        setup=nb.cells[1].source.split('RELEASE = ',1)[0]
+        setup+='\nimport ai4de\nassert Path(ai4de.__file__).parent == ROOT / "src/ai4de"\n'
+        nb.cells=[notebooks.nbf.v4.new_code_cell(setup)]
+        notebooks.NotebookClient(nb,kernel_name='python3',timeout=60,
+            resources={'metadata':{'path':str(ROOT/'notebooks')}}).execute()
+        self.assertEqual(nb.cells[0].execution_count,1)
+
     def test_figure_cell_embeds_one_actual_image_with_the_configured_backend(self):
         nb=notebooks.nbf.v4.new_notebook(cells=[notebooks.nbf.v4.new_code_cell(
             'from instruction_study.notebooks import *\nfrom IPython.display import display')])
-        notebooks.panel(nb,'Engineering design',engineering_figure,'engineering_figure()','Engineering explanation')
+        notebooks.panel(nb,'Engineering design',engineering_figure,'engineering_figure()',
+            'Engineering explanation: x-axis and y-axis are fixture coordinates.')
         notebooks.NotebookClient(nb,kernel_name='python3',timeout=60,
             resources={'metadata':{'path':str(ROOT)}}).execute()
         outputs=nb.cells[2].outputs
         images=[o for o in outputs if 'image/png' in o.get('data',{})]
         self.assertEqual(len(images),1,outputs)
+        self.assertEqual(notebooks.validate_rendered_notebook(nb)['figures'],1)
+        images[0].data={'text/plain':'Figure object without an embedded image'}
+        with self.assertRaisesRegex(ValueError,'embedded image'):
+            notebooks.validate_rendered_notebook(nb)
 
     def test_edit_during_execution_survives_and_neither_notebook_is_published(self):
         with tempfile.TemporaryDirectory() as tmp:

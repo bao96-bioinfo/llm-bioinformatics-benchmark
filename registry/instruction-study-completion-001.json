@@ -1,0 +1,93 @@
+{
+  "created_at": "2026-11-09T11:15:18.676638+00:00",
+  "status": "complete",
+  "scope": "Fresh three-instruction DESeq2 experiment; historical outcomes are not reused",
+  "studies": [
+    "GSE194273",
+    "GSE322686",
+    "GSE218522"
+  ],
+  "scheduled": 270,
+  "final_reports": 270,
+  "strict_reports": 252,
+  "format_assisted_reports": 18,
+  "unresolved_interruptions": 0,
+  "publication_comparisons": 90,
+  "repeat_pairs": 540,
+  "checks": {
+    "BH_agreement": 270,
+    "common_filter": 180,
+    "covariate_audit_present": 90,
+    "executed_table": 270,
+    "faithful_report": 270,
+    "fixed_design_adherence": 90,
+    "metadata_structure": 270,
+    "replay_agreement": 178,
+    "table_matches_saved_object": 268,
+    "target_effect": 268
+  },
+  "check_denominators": {
+    "BH_agreement": 270,
+    "common_filter": 180,
+    "covariate_audit_present": 90,
+    "executed_table": 270,
+    "faithful_report": 270,
+    "fixed_design_adherence": 90,
+    "metadata_structure": 270,
+    "replay_agreement": 180,
+    "table_matches_saved_object": 270,
+    "target_effect": 270
+  },
+  "strict_export_failures": 2,
+  "independently_reviewed": 270,
+  "independently_reviewed_covariate_outputs": 90,
+  "independent_metric_combinations": 450,
+  "software_tests": 284,
+  "notebooks": [
+    {
+      "path": "notebooks/01_agent_analysis.ipynb",
+      "sha256": "24256ccfb8dbe60191f3d33ec27c55e3d9a043e9f0edc897de39602be52a3a50",
+      "cells": 88,
+      "executed": true,
+      "validation": {
+        "code_cells": 33,
+        "figures": 20,
+        "errors": 0
+      }
+    },
+    {
+      "path": "notebooks/02_published_studies.ipynb",
+      "sha256": "c12f38691eb868218e2c0c3c4ba8a45291375f4585dd58bb903e486efa7514ad",
+      "cells": 99,
+      "executed": true,
+      "validation": {
+        "code_cells": 41,
+        "figures": 15,
+        "errors": 0
+      }
+    }
+  ],
+  "figures_visually_checked": 35,
+  "broken_local_notebook_markdown_links": 0,
+  "source_bindings": {
+    "data/instruction-study/release-002/manifest.json": "73f6db1ed1613430a751b28b59b92a7b446325e6bb2f30ecfd435fef514d7272",
+    "data/instruction-study/qualification-002/seal.json": "d71b14e2c10e428ef96c5226b0f0c852d12e37f691468a9e8a515d1d27411587",
+    "runs/instruction-study/primary-001/completion.json": "8a02dba9fcfaa59abb3b8d0d5071a8e8aec6cc8d0e04ee4e6f6a7553db218a80",
+    "results/instruction-study/assessment-001/manifest.json": "e794896685474bfa68e57a167cd2ec4ec5e4f8bbe76b018fa92d07a05f466426",
+    "results/instruction-study/independent-review-001/handoff-manifest.json": "02e28a437cd348f8ca3ead0021fafeaf8599aceffd7b6e1355c8e9ec0a24c9ee",
+    "build/instruction-study-final-numeric-verification.json": "cf523fce71cb0e8e799ec408a24886887c0e9350b6ef0c214176a4511b649dbe",
+    "build/instruction-study-prescribed-call-set-verification.json": "f8490ee15ac81f52e3e92a81c5793a461bae5aed8eccd77f4541bb0a0af22ed2",
+    "build/instruction-study-notebook-archive-001.json": "3d8ae18c97dea6097026c06ef8980e0377eca69f9a41aae1c4bd3febb7faa36b",
+    "build/instruction-study-notebooks.json": "6cfa1f78c003161208b5bbc54abed541fe9a7f5a5b01dacda184d771f2a77ed5",
+    "build/instruction-study-visual-qa/index.json": "772b4178a39a2857540c43446ae2a61f33dca7c099541b585e62c14da44a30c5"
+  },
+  "interpretation": [
+    "All source-count, complete-cohort/model-structure, BH and checked-reporting tests passed.",
+    "Two exported tables added all-missing rows; fitted values were unchanged, and strict row-set/replay failures remain recorded.",
+    "The two specific arms selected the same signed DEG sets in each study. Added covariate audit requirements did not establish an improvement in primary numerical results here.",
+    "Publication-informed diagnostic reconstructions are separate from original blind agent outputs.",
+    "One incomplete field inventory, two overstated covariate explanations, four self-corrected coding errors and optional diagnostic limitations are documented in the independent review."
+  ],
+  "previous_prompt_robustness_status": "stopped_by_user",
+  "reporter_status": "finished_after_terminal_report"
+}

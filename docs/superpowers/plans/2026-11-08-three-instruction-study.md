@@ -1,6 +1,6 @@
 # Three-instruction DESeq2 study implementation plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** Complete the approved 270 fresh DESeq2 analyses, independently assess their numerical and design evidence, and deliver two explanatory executed notebooks.
 
@@ -80,8 +80,8 @@ Consumes immutable episodes and private source tables. Produces `assess(release:
 - [x] Write and run failing tests for exact versus correlated vectors, ties, missing/zero p-values, duplicate IDs, source-only rows, reversed direction, data-derived genes versus publication-selected subset and valid design changes.
 - [x] Implement numerical metrics with explicit comparable denominators and observed source precision. Keep original p-scale and negative-log10 results separate and match same genes in control deltas.
 - [x] Verify successful code/result receipts, parent-driver artifacts, own-table BH, declared cohort/contrast and report claims/counts. Inspect/re-extract saved model objects where available; replay documented models where feasible. Mark unverifiable properties explicitly rather than infer a pass from similar numbers.
-- [ ] Assess covariate/design evidence against the pre-run ledger for all arms. Require extra audit artifacts only in the third condition. Preserve source-linked reasons and distinguish limitations, abstention and implementation error.
-- [ ] Compute all five-repeat comparisons within study/model/arm, then summarize by study; no pooled independent-gene inference. Independently recompute critical summary statistics and compare with source tables.
+- [x] Assess covariate/design evidence against the pre-run ledger for all arms. Require extra audit artifacts only in the third condition. Preserve source-linked reasons and distinguish limitations, abstention and implementation error.
+- [x] Compute all five-repeat comparisons within study/model/arm, then summarize by study; no pooled independent-gene inference. Independently recompute critical summary statistics and compare with source tables.
 - [x] Commit tested assessment code before frozen scientific launch; post-run changes may repair presentation or verified assessment defects only with versioned provenance and without outcome-driven metric selection.
 
 ## Task 5: run the approved experiment and investigate discrepancies
@@ -89,21 +89,25 @@ Consumes immutable episodes and private source tables. Produces `assess(release:
 Consumes sealed release and approved 270-case scope; produces saved actual episodes and independently reviewed results.
 
 - [x] Launch one detached resumable coordinator after prelaunch review and qualification. Keep it in this project's new run directory and maintain user-requested progress reporting without duplicate timers/workers.
-- [ ] Monitor saved outcomes and live status through all 270 cases, diagnosing actual operational blockers. Continue independent artifact/notebook work while jobs run. No increase of repetitions, format budgets or scientific feedback.
-- [ ] Verify all identities and terminal/completed counts; assess saved tables only. Report any genuine terminal failure without concealing it.
+- [x] Monitor saved outcomes and live status through all 270 cases, diagnosing actual operational blockers. Continue independent artifact/notebook work while jobs run. No increase of repetitions, format budgets or scientific feedback.
+- [x] Verify all identities and terminal/completed counts; assess saved tables only. Report any genuine terminal failure without concealing it.
 - [x] Dispatch a fresh independent numerical-gap reviewer to read primary sources, first record hypotheses, then investigate new covariate-arm results with controlled calculations. Reused earlier reconstructions remain explicitly secondary evidence. Reviewer outputs never enter evaluated episodes.
-- [ ] Summarize verified causes, unresolved missing information and sample/gene examples. Preserve all original results and each diagnostic calculation.
+- [x] Summarize verified causes, unresolved missing information and sample/gene examples. Preserve all original results and each diagnostic calculation.
 
 ## Task 6: complete the two notebooks and handoff
 
 Consumes current results and review evidence; produces updated 01/02 notebooks, figures, reader guide and manifest.
 
 - [x] Archive the existing two notebook files byte-for-byte with hashes before replacement, including pre-existing user edits. Do not create extra top-level notebooks.
-- [ ] Build each panel from a standalone plotting function and an individual notebook cell. Add full experiment explanation before each figure and simple axis/denominator/numerical interpretation afterward. Include exact prompt, chosen covariates, executed code, model responses and per-gene inspection links.
-- [ ] Notebook 01 covers all three instructions and preserves clearly labeled historical evidence. Notebook 02 has one section per eligible study, with actual publication-versus-agent effect/raw-p/adjusted-p panels and controlled discrepancy explanations.
-- [ ] Execute both notebooks, inspect every figure and check no cell errors, broken artifact links, missing identity coverage or unsupported completion claims. Independently compare displayed numbers with saved assessment files.
-- [ ] Update README/run guide and approved design status. Commit only task-owned changes; integrate into the requested checkout without overwriting unrelated edits. Provide concise final counts and clickable notebook links, with any actual unresolved limitation.
+- [x] Build each panel from a standalone plotting function and an individual notebook cell. Add full experiment explanation before each figure and simple axis/denominator/numerical interpretation afterward. Include exact prompt, chosen covariates, executed code, model responses and per-gene inspection links.
+- [x] Notebook 01 covers all three instructions and preserves clearly labeled historical evidence. Notebook 02 has one section per eligible study, with actual publication-versus-agent effect/raw-p/adjusted-p panels and controlled discrepancy explanations.
+- [x] Execute both notebooks, inspect every figure and check no cell errors, broken artifact links, missing identity coverage or unsupported completion claims. Independently compare displayed numbers with saved assessment files.
+- [x] Update README/run guide and approved design status. Commit only task-owned changes; integrate into the requested checkout without overwriting unrelated edits. Provide concise final counts and clickable notebook links, with any actual unresolved limitation.
 
 ## Plan self-review
 
 The plan covers public blinding, full cohorts, all three instruction packages, unchanged numerical specification, 270-case accounting, strict/assisted distinction, adaptive-model assessment, full-table numeric metrics, independent post-run review, and two completed explanatory notebooks. New code is versioned outside frozen paths. Source preparation and observed outcomes remain separate from prior studies. Approval and execution are already supplied by the user's latest message; no additional plan or execution-method permission is required.
+
+## Completion record — 9 November 2026
+
+All six tasks are complete. The final batch contains 270 reports (252 strict, 18 after one format-only reminder), 90 original publication comparisons and 540 repeat-pair comparisons. All 270 cases and all 90 covariate outputs received an explicit independent review. Both notebooks executed successfully: 74 code cells, 35 embedded and visually checked figures, no cell errors or broken local Markdown links. The final software suite passed 284 tests; a separate NumPy/SciPy implementation verified 450 statistic/scale combinations. Strict export/replay failures and review findings remain visible. See `registry/instruction-study-completion-001.json` and `docs/research/three-instruction-study.md`. The prior stopped robustness experiment was not resumed.

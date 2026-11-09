@@ -1,0 +1,41 @@
+# Investigator-only implementation of the retrieved author's numerical block.
+# Publication-family runs are conditional on a result-derived feature universe.
+args <- commandArgs(trailingOnly=TRUE)
+study <- args[1]; family <- args[2]; model <- args[3]; engine <- args[4]
+stopifnot(study=='GSE194273', model %in% c('baseline','unpaired'))
+if(engine=='edger334') .libPaths(c('/opt/historical/edgeR-3.34.0','/opt/historical/limma-3.50.3',.libPaths()))
+suppressPackageStartupMessages({library(edgeR);library(limma);library(jsonlite)})
+if(engine=='edger334')stopifnot(as.character(packageVersion('edgeR'))=='3.34.0')
+s <- read.delim('/input/samples.tsv',check.names=FALSE)
+x <- read.delim('/input/counts.tsv',check.names=FALSE,row.names=1)
+m <- as.matrix(x[,s$sample_id]); storage.mode(m)<-'integer'
+minimum <- min(table(s$condition))
+keep <- switch(family,recipe=rowSums(m>=10)>=minimum,publication=rownames(m)%in%read.delim('/publication.tsv')$feature_id,nonzero=rowSums(m)>0,stop('Unknown family'))
+# Preserve the author's group and mouse parameterization.
+express <- ifelse(s$condition=='selp_low','O_L','O_H')
+mouse <- as.character(s$pair)
+y <- DGEList(m[keep,,drop=FALSE],remove.zeros=TRUE)
+y$samples$condition <- relevel(as.factor(express),ref='O_H')
+y <- calcNormFactors(y,lib.size=y$samples$lib.size,method='TMM',p=.75)
+design <- if(model=='baseline')model.matrix(~0+express+mouse) else model.matrix(~0+express)
+y <- estimateGLMTrendedDisp(y,design)
+y <- estimateGLMTagwiseDisp(y,design,prior.df=10)
+y <- estimateGLMRobustDisp(y,design,prior.df=10,verbose=TRUE)
+contrast <- makeContrasts(expressO_H-expressO_L,levels=design)
+fit <- glmFit(y,design=design,prior.count=.125)
+lrt <- glmLRT(fit,contrast=contrast)
+r <- topTags(lrt,adjust.method='BH',n=Inf,sort.by='none')$table
+fit0 <- glmFit(y,design=design,prior.count=0)
+lrt0 <- glmLRT(fit0,contrast=contrast)
+r0 <- topTags(lrt0,adjust.method='BH',n=Inf,sort.by='none')$table
+stopifnot(identical(rownames(r),rownames(r0)))
+tab<-data.frame(feature_id=rownames(r),log2_fold_change=r$logFC,p_value=r$PValue,adjusted_p_value=r$FDR,logCPM=r$logCPM,LR=r$LR,unshrunk_log2_fold_change=r0$logFC,p_value_without_prior=r0$PValue,adjusted_p_value_without_prior=r0$FDR)
+write.table(tab,'/output/results.tsv',sep='\t',row.names=FALSE,quote=FALSE,na='NA')
+write.table(data.frame(sample_id=s$sample_id,design,check.names=FALSE),'/output/design.tsv',sep='\t',row.names=FALSE,quote=FALSE)
+write.table(data.frame(sample_id=rownames(y$samples),y$samples),'/output/normalization.tsv',sep='\t',row.names=FALSE,quote=FALSE)
+saveRDS(list(y=y,fit=fit,result=lrt,fit_prior_zero=fit0),'/output/fit.rds')
+writeLines(capture.output(sessionInfo()),'/output/session-info.txt')
+writeLines(deparse(edgeR::glmFit.default),'/output/glmFit-function.R')
+summary<-list(study=study,family=family,model=model,engine=engine,edgeR_version=as.character(packageVersion('edgeR')),n_fitted=nrow(y),n_samples=ncol(y),rank=qr(design)$rank,residual_df=nrow(design)-qr(design)$rank,prior_count=.125,max_p_change_with_zero_prior=max(abs(r$PValue-r0$PValue)),max_lfc_change_with_zero_prior=max(abs(r$logFC-r0$logFC)),n_original_rule=sum(r$FDR<.01),n_up=sum(r$FDR<.05&r$logFC>=1),n_down=sum(r$FDR<.05&r$logFC<= -1),analysis_role='investigator-only conditional author-code control; published universe does not recover missing original upstream input',VmHWM=grep('^VmHWM:',readLines('/proc/self/status'),value=TRUE))
+write_json(summary,'/output/summary.json',pretty=TRUE,auto_unbox=TRUE,digits=17)
+print(summary)

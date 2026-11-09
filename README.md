@@ -1,56 +1,69 @@
 # AI4DE
 
-**Agentic AI capability in differential-expression analysis, demonstrated through reanalysis of published studies.** We evaluate whether agents can execute reproducible DE workflows, faithfully report their results, and maintain performance across studies, instruction conditions and reasoning efforts. Published-study reanalyses provide the demonstrations for this AI claim.
+**Agentic AI for differential-expression analysis, evaluated through executed workflows and comparison with published numerical results.** The studies demonstrate agent capability; new biological discoveries are not the central contribution.
 
-## Start here
+## Current study
 
-Read these two notebooks in order. Both contain saved figures and outputs; you can read them without running an analysis.
+The approved extension is complete: **270 fresh analyses**, comprising three studies × three instructions × six model/effort settings × five repeats. All 270 returned executed numerical tables and passed the source-count, cohort/model-structure, BH-adjustment and checked-reporting tests. There were 252 strict-interface reports and 18 reports completed after one format-only reminder. The two updated notebooks contain the executed results, independent investigation and 35 explained figures. See the [current study guide](docs/research/three-instruction-study.md) for detailed counts, evidence and commands.
 
-1. [Can AI agents perform reliable gene-expression analyses?](notebooks/01_agent_analysis.ipynb) explains the task, the two requests, the comparison calculations, the evaluation criteria, failures and repeated-run consistency. Each figure has its experiment design before the image and a plain explanation of its axes, marks and result afterward.
-2. [How do the agents compare with published studies?](notebooks/02_published_studies.ipynb) starts each of 13 study sections with its original source file and a direct comparison with actual agent results. Separate panels compare original effect sizes, raw p-values and adjusted p-values wherever reported. It states what matches, what differs and why, then shows the investigations explaining the differences. The [original-results report](docs/research/original-publication-results.md) links all gene-by-gene comparison tables and documents missing source results and retrieval status.
+The [completion record](registry/instruction-study-completion-001.json) preserves final counts and evidence hashes. Both notebooks execute without cell errors; all 284 software tests and 450 independent numerical comparisons passed.
 
-Exact prompts, programs, detailed tables and reproduction commands remain in expandable boxes. [Earlier notebooks](notebooks/archive/) are preserved as historical snapshots. The [notebook guide](notebooks/README.md) explains how to open or replay the current files. The [manuscript results](docs/research/comprehensive-results.md) develops the research claims from the evidence.
+Two exports added all-missing rows, so strict table-shape/replay checks retain those failures despite unchanged fitted values. Independent review also records one incomplete metadata inventory, two overstated covariate explanations and four coding errors corrected during execution. These findings are explained individually. The covariate instructions produced explicit audits but did not improve the primary DEG sets over the specific instructions in these three settings.
 
-For the experiment itself, see the [run guide](docs/research/running-capability-evaluation.md), [current status](docs/research/implementation-status.md), [protocol](configs/capability.json), [design](docs/superpowers/specs/2026-10-28-agentic-capability-design.md) and [project requirements](AGENTS.md).
+The three instructions are:
 
-## Primary experiment
+- **General:** choose and execute a DESeq2 analysis from the supplied counts and metadata.
+- **Specific:** follow a fixed statistical design and numerical recipe.
+- **Specific + covariate review:** use the same numerical recipe, critically review the metadata, and retain or revise the primary design with a documented justification.
 
-The core comparison is **ordinary analysis requests versus specific analytical instructions**, using identical visible input data. Both conditions require agents to write and execute their own code and save complete result tables and structured reports. The specific condition additionally provides the declared statistical recipe. Neither condition receives reference results, reference scripts or published gene directions.
+The settings are GPT-6.1 Sol and Claude Opus 5.5, each at low, medium and xhigh reasoning effort. The selected studies have full original published result tables: GSE194273, GSE322686 and GSE218522. Their complete fitting cohorts contain 8 paired libraries, 9 independent mice and 24 independent mice, respectively. All instruction arms receive identical input bytes within a study. The evaluated agents receive no publication methods, author code, published numbers or earlier investigator interpretations.
 
-The completed batch contains **780 fresh episodes**: 12 new studies across four domains plus Wenric as a separate worked example, two instruction conditions, six model settings and five repeats. GPT-6.1 Sol and Claude Opus 5.5 each use low, medium and xhigh effort. Gemini through agy is deferred. Provider interfaces and figure metadata remain extensible; see [adding models](docs/research/adding-models.md).
+The **90 specific-plus-covariate outputs are reused** for publication comparison. We compare signed effects, raw p-values and adjusted p-values using MSE, Pearson correlation, Spearman correlation, exact matches, tolerance ranges and explicit gene coverage. P-values are compared on both the original and negative-log10 scales. DEG conclusions are compared separately under a common rule and each publication’s original rule.
 
-The four domains are oncology, noninfectious inflammation, metabolic/endocrine/cardiovascular biology and aging/senescence. These are diverse evaluation settings, not four biological discovery programs. Domain labels do not imply strict separation: for example, GSE271603 includes a neuroinflammatory context. The prospective [aging amendment](registry/scope-amendment-aging-2026-10-27.json) and original selection records remain available.
+A separate AI review agent investigates numerical gaps using source data, available author code and controlled calculations. It records primary-source findings before reading earlier interpretations. Publication-informed diagnostic calculations remain separate from the original blind outputs. Scripted references and AI review are not measured human performance.
 
-We report code/artifact completion, structured-report fidelity and numerical reference agreement separately. Their conjunction is **computational workflow conformance**. Agreement with a scripted reference is not measured human performance or universal scientific validity. An ordinary-arm methodological difference is not automatically an error. Arbitrary prose and causal claims are not automatically adjudicated.
+## Read the two notebooks
 
-**External analyst recruitment is optional for this primary experiment.** The user-approved 28 October amendment replaced the mandatory human-review gate with explicit computational reference admission for this suite only. Historical review records remain pending and unchanged. The older human-reviewed challenge and supervision workflows remain optional extensions; the [analyst brief](docs/research/analyst-brief.md), [coordinator workflow](docs/research/coordinator-workflow.md) and [older notebook](notebooks/archive/clean_rerun.ipynb) describe those workflows.
+1. [01_agent_analysis.ipynb](notebooks/01_agent_analysis.ipynb): how the agents analyze data, what each reliability check means, where disagreements arise, and how results vary across repeated requests.
+2. [02_published_studies.ipynb](notebooks/02_published_studies.ipynb): one section per eligible study, with original and agent values side by side, full numerical summaries and controlled explanations of differences.
 
-**The original strict-format collection has 780 verified terminal outcomes: 666 completed analyses and 114 response-format failures**, with no unresolved infrastructure interruptions after four separately preserved infrastructure recoveries. All 114 format failures contained prose followed by one otherwise valid JSON action. The user authorized a [format-only follow-up](docs/research/format-only-recovery.md) with at most five continuation rounds per failed case; original completed cases and strict-interface outcomes remain unchanged. The follow-up has a separate [implementation review](docs/research/format-recovery-review.md), notebook and strict/assisted exports. Completion means a final agent report, not established analytical correctness. The [full post-run audit](docs/research/full-results-audit-003.md) now covers all 780 final analyses and the original publications; the [398-case audit](docs/research/capability-progress-002.md) is historical. All 13 references passed the original computational admission, but the new source audit identifies chromosome-restricted deposited counts in GSE96566 and HTSeq counters in two inputs. The deeper reanalysis also identifies reversed raw/normalized deposit naming and a staging error in GSE240483. Controlled correction and source-specific limitations are documented in the [comprehensive results](docs/research/comprehensive-results.md); frozen outcomes remain intact. Repeats are aggregated within study, studies within domain, and domains equally; Wenric stays separate.
+Each figure has the experiment design before it and an explanation of its axes, marks, denominator and observed result afterward. Exact prompts, programs and model/tool exchanges are available in expandable sections. The [notebook guide](notebooks/README.md) gives the reading order and launch command. Earlier versions are retained in [notebooks/archive/](notebooks/archive/).
 
-**The format-assisted follow-up is complete: 780/780 final agent reports.** All 114 format failures recovered: 108 in round 1 and six in round 2 (120 rounds total). No format failures, turn-limit failures or unresolved interruptions remain in the assisted selection. The original 666 completed cases were not rerun. The [completion record](registry/format-recovery-completion-001.json) binds the verified selection, preserved baseline and [original executed notebook](notebooks/archive/agentic_de_format_recovery.executed.v1.ipynb). The [walkthrough verification](registry/notebook-walkthrough-001.json) records the later explanatory revision and checks that the scientific results are unchanged. These completion counts do not replace the separate quality endpoints or constitute a claim that every analysis is scientifically correct.
-
-## Run locally
-
-Use the existing Python 3.12 environment, or install `requirements-verified.txt` into a new environment. Author-side data and the immutable runtime image must be prepared locally; large artifacts are excluded from Git. The [run guide](docs/research/running-capability-evaluation.md) explains these prerequisites and the staged source limitations.
+From this project directory:
 
 ```sh
-.venv/bin/python scripts/run_capability_evaluation.py prepare --output data/capability/release-001
-.venv/bin/python scripts/run_capability_evaluation.py run --batch data/capability/release-001 --output runs/capability/primary-001
+.venv/bin/jupyter lab notebooks/01_agent_analysis.ipynb
 ```
 
-The second command is a dry run. Add `--execute` in an authenticated terminal to refresh all six access checks, run the frozen batch and export a versioned summary and empirical figures. Existing attempts are never overwritten. The script stops on infrastructure failures; inspect those before continuing.
+Saved notebook outputs can be read without rerunning the experiment. Replaying cells reads saved evidence and redraws figures; it makes no model calls. The complete local evidence directories are required for replay. Large raw data, model runs and derived numerical tables are excluded from Git.
+
+Read current run status without launching evaluation workers:
 
 ```sh
-PYTHONPATH=src:tests .venv/bin/python -m unittest discover -s tests -v
+.venv/bin/python scripts/run_instruction_study.py status
 ```
+
+The [study guide](docs/research/three-instruction-study.md) documents qualification, controlled execution, numerical assessment and notebook regeneration. The [approved design](docs/superpowers/specs/2026-11-08-three-instruction-numerical-comparison-design.md), [protocol](configs/instruction_study.json) and [project requirements](AGENTS.md) define the scope. Providers remain extensible; see [adding models](docs/research/adding-models.md).
+
+## Earlier experiments
+
+The earlier **780-case study** covered 13 studies, two instructions, six settings and five repeats. It produced 666 strict-interface reports and 114 format failures. A separately recorded format-only continuation recovered all 114, giving 780 final reports. A final report is not the same as a verified numerical analysis. Its [completion record](registry/format-recovery-completion-001.json), [full audit](docs/research/full-results-audit-003.md), [detailed findings](docs/research/comprehensive-results.md) and [original publication-source search](docs/research/original-publication-results.md) remain available.
+
+The fresh extension uses corrected, complete cohorts and curated metadata. Historical model outputs are not reused as new controls. The earlier prompt-variation experiment remains stopped at the user’s request. Archived notebooks preserve its completed observations.
+
+External analyst recruitment and the earlier human-supervision workflow remain optional extensions. The [analyst brief](docs/research/analyst-brief.md) and [coordinator workflow](docs/research/coordinator-workflow.md) describe them; they are not prerequisites for this approved computational study.
+
+## Repository map
 
 | Directory | Contents |
 |---|---|
-| `src/ai4de/` | Staging, references, shared agent loop, capability scoring, optional human workflows |
-| `configs/`, `prompts/`, `registry/` | Versioned protocols, source specifications, prompts and provenance |
-| `analysis/`, `scripts/` | Separate post-run audit utilities; preparation, execution, replay and optional coordinator commands |
-| `notebooks/` | Two current executed notebooks; historical versions in `archive/` |
+| `scripts/instruction_study/` | Versioned inputs, release, qualification, execution, assessment and notebook functions |
+| `prompts/instruction_study/`, `configs/instruction_study.json` | Exact three-instruction texts and protocol |
+| `analysis/independent_review/instruction_v2/` | Separate source audits and diagnostic calculations |
+| `src/ai4de/` | Shared providers, bounded tools, runtime and artifact utilities |
+| `notebooks/` | Two reader-facing notebooks; older versions in `archive/` |
+| `docs/`, `registry/` | Research designs, guides and historical records |
 | `tests/` | Software fixtures; never scientific observations |
-| `data/`, `runs/`, `results/`, `figures/` | Local immutable inputs/runs and derived outputs, excluded from Git |
+| `data/`, `runs/`, `results/`, `figures/` | Local frozen inputs, actual model runs and derived evidence |
 
-GitHub [main](https://github.com/bao96-bioinfo/llm-bioinformatics-benchmark/tree/main) hosts this project; [archive](https://github.com/bao96-bioinfo/llm-bioinformatics-benchmark/tree/archive) preserves the old explorations; [analyst-request](https://github.com/bao96-bioinfo/llm-bioinformatics-benchmark/tree/analyst-request) retains the optional standalone analyst toolkit. Earlier handoff readiness and publication records apply to their recorded commits, not to this revised capability protocol. Historical model outputs are never reused as fresh evaluation evidence.
+The GitHub repository retains [main](https://github.com/bao96-bioinfo/llm-bioinformatics-benchmark/tree/main) for the project, [archive](https://github.com/bao96-bioinfo/llm-bioinformatics-benchmark/tree/archive) for the original explorations, and [analyst-request](https://github.com/bao96-bioinfo/llm-bioinformatics-benchmark/tree/analyst-request) for the optional analyst toolkit. Earlier release records apply to their recorded commits.
