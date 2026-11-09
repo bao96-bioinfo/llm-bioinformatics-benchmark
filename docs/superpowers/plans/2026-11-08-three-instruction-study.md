@@ -47,58 +47,58 @@
 Consumes approved spec, deposited source counts/GEO metadata, existing original result extractions evaluator-side.
 Produces `build_inputs(study_id: str, output: Path) -> dict`, `prepare_release(output: Path) -> dict`, `load_release(path: Path) -> dict`; release contains cases, protocol, private references and 270-row schedule.
 
-- [ ] Write and run failing tests for full-cohort extraction, target-group filtering minimum, exact sample mapping, deterministic nonpublication panel, prohibited public files/fields, matched-arm input bytes, unique 270 identities and tampered release rejection.
-- [ ] Implement extraction from raw GEO/counts (never derived publication families), remove documented counters, preserve known constants/redundancy, build field definitions and unavailable-field notes. Verify overlapping source counts against old packets without adopting their reduced cohorts.
-- [ ] Implement all three prompts and schedule. Preserve common action output contract. Explicitly permit primary covariate revision only in the third arm. Keep fixed numerical settings identical between the two specific arms.
-- [ ] Prepare `data/instruction-study/release-001`; check counts and allowed files for every case and freeze private metadata-grounded decision ledger before model calls.
-- [ ] Run `env PYTHONPATH=src:scripts:tests .venv/bin/python -m unittest test_instruction_inputs test_instruction_release -v`, inspect actual public files and commit only task-owned source/tests.
+- [x] Write and run failing tests for full-cohort extraction, target-group filtering minimum, exact sample mapping, deterministic nonpublication panel, prohibited public files/fields, matched-arm input bytes, unique 270 identities and tampered release rejection.
+- [x] Implement extraction from raw GEO/counts (never derived publication families), remove documented counters, preserve known constants/redundancy, build field definitions and unavailable-field notes. Verify overlapping source counts against old packets without adopting their reduced cohorts.
+- [x] Implement all three prompts and schedule. Preserve common action output contract. Explicitly permit primary covariate revision only in the third arm. Keep fixed numerical settings identical between the two specific arms.
+- [x] Prepare `data/instruction-study/release-001`; check counts and allowed files for every case and freeze private metadata-grounded decision ledger before model calls.
+- [x] Run `env PYTHONPATH=src:scripts:tests .venv/bin/python -m unittest test_instruction_inputs test_instruction_release -v`, inspect actual public files and commit only task-owned source/tests.
 
 ## Task 2: numerical references and release qualification
 
 Consumes `load_release`, pinned runtime, bounded TaskTools/provider APIs. Produces `qualify(release: Path, runtime: Path, output: Path, execute: bool) -> dict` and artifact-bound `seal.json`.
 
-- [ ] Write and run failing tests for additional condition levels, required target levels, rank failure, stale software/input bindings and invalid qualification artifacts.
-- [ ] Add a separate reference R program for complete cohorts, preserving the existing recipe and explicit target-group filter minimum. Save fitted objects, model matrices, counts/coverage, full results and sessionInfo.
-- [ ] Execute all three evaluator references in restricted containers. Verify raw counts, independent units, design rank and result integrity. Do not expose reference programs or values publicly.
-- [ ] Run access checks for all six settings and real text/arithmetic code-execution fixtures at low effort for each provider. Save their actual responses and isolation evidence, distinct from scientific cases.
-- [ ] Bind final release, runtime, scientific execution software and all qualification outputs in a seal; test stale seal rejection. Commit implementation and test changes.
+- [x] Write and run failing tests for additional condition levels, required target levels, rank failure, stale software/input bindings and invalid qualification artifacts.
+- [x] Add a separate reference R program for complete cohorts, preserving the existing recipe and explicit target-group filter minimum. Save fitted objects, model matrices, counts/coverage, full results and sessionInfo.
+- [x] Execute all three evaluator references in restricted containers. Verify raw counts, independent units, design rank and result integrity. Do not expose reference programs or values publicly.
+- [x] Run access checks for all six settings and real text/arithmetic code-execution fixtures at low effort for each provider. Save their actual responses and isolation evidence, distinct from scientific cases.
+- [x] Bind final release, runtime, scientific execution software and all qualification outputs in a seal; test stale seal rejection. Commit implementation and test changes.
 
 ## Task 3: safe concurrent execution and recovery
 
 Consumes release/schedule/qualification, `run_episode(...)`. Produces `supervise(release, runtime, qualification, output, execute=False, workers=3) -> dict` and `status(release, output) -> dict`.
 
-- [ ] Write and run failing tests for schedule-wide exclusivity across output directories, partial finalization resume, terminal identity validation, cumulative budgets, stop behavior and truthful failure counts.
-- [ ] Reuse the frozen event-based runner. Build a single coordinator with persistent schedule ownership, per-episode locking, immutable bindings, six-worker upper bound, and status updates. Refuse orphan writers/containers before resume.
-- [ ] Preserve strict and assisted results separately. Never rerun terminal scientific failure for a better answer; diagnose operational interruption without resetting budgets or contaminating the transcript.
-- [ ] Add a resumable CLI and completion verifier requiring all 270 exact identities and preserved artifact receipts. Do not confuse terminal outcomes with 270 completed analyses.
-- [ ] Run targeted execution tests and the full suite; request one fresh-context prelaunch review of new release/execution/assessment software. Fix important verified defects before scientific launch.
+- [x] Write and run failing tests for schedule-wide exclusivity across output directories, partial finalization resume, terminal identity validation, cumulative budgets, stop behavior and truthful failure counts.
+- [x] Reuse the frozen event-based runner. Build a single coordinator with persistent schedule ownership, per-episode locking, immutable bindings, six-worker upper bound, and status updates. Refuse orphan writers/containers before resume.
+- [x] Preserve strict and assisted results separately. Never rerun terminal scientific failure for a better answer; diagnose operational interruption without resetting budgets or contaminating the transcript.
+- [x] Add a resumable CLI and completion verifier requiring all 270 exact identities and preserved artifact receipts. Do not confuse terminal outcomes with 270 completed analyses.
+- [x] Run targeted execution tests and the full suite; request one fresh-context prelaunch review of new release/execution/assessment software. Fix important verified defects before scientific launch.
 
 ## Task 4: assessment and independent verification
 
 Consumes immutable episodes and private source tables. Produces `assess(release: Path, run: Path, output: Path) -> dict`, per-run/gene metrics, failures ledger, repeat comparisons and numerical source mappings.
 
-- [ ] Write and run failing tests for exact versus correlated vectors, ties, missing/zero p-values, duplicate IDs, source-only rows, reversed direction, data-derived genes versus publication-selected subset and valid design changes.
-- [ ] Implement numerical metrics with explicit comparable denominators and observed source precision. Keep original p-scale and negative-log10 results separate and match same genes in control deltas.
-- [ ] Verify successful code/result receipts, parent-driver artifacts, own-table BH, declared cohort/contrast and report claims/counts. Inspect/re-extract saved model objects where available; replay documented models where feasible. Mark unverifiable properties explicitly rather than infer a pass from similar numbers.
+- [x] Write and run failing tests for exact versus correlated vectors, ties, missing/zero p-values, duplicate IDs, source-only rows, reversed direction, data-derived genes versus publication-selected subset and valid design changes.
+- [x] Implement numerical metrics with explicit comparable denominators and observed source precision. Keep original p-scale and negative-log10 results separate and match same genes in control deltas.
+- [x] Verify successful code/result receipts, parent-driver artifacts, own-table BH, declared cohort/contrast and report claims/counts. Inspect/re-extract saved model objects where available; replay documented models where feasible. Mark unverifiable properties explicitly rather than infer a pass from similar numbers.
 - [ ] Assess covariate/design evidence against the pre-run ledger for all arms. Require extra audit artifacts only in the third condition. Preserve source-linked reasons and distinguish limitations, abstention and implementation error.
 - [ ] Compute all five-repeat comparisons within study/model/arm, then summarize by study; no pooled independent-gene inference. Independently recompute critical summary statistics and compare with source tables.
-- [ ] Commit tested assessment code before frozen scientific launch; post-run changes may repair presentation or verified assessment defects only with versioned provenance and without outcome-driven metric selection.
+- [x] Commit tested assessment code before frozen scientific launch; post-run changes may repair presentation or verified assessment defects only with versioned provenance and without outcome-driven metric selection.
 
 ## Task 5: run the approved experiment and investigate discrepancies
 
 Consumes sealed release and approved 270-case scope; produces saved actual episodes and independently reviewed results.
 
-- [ ] Launch one detached resumable coordinator after prelaunch review and qualification. Keep it in this project's new run directory and maintain user-requested progress reporting without duplicate timers/workers.
+- [x] Launch one detached resumable coordinator after prelaunch review and qualification. Keep it in this project's new run directory and maintain user-requested progress reporting without duplicate timers/workers.
 - [ ] Monitor saved outcomes and live status through all 270 cases, diagnosing actual operational blockers. Continue independent artifact/notebook work while jobs run. No increase of repetitions, format budgets or scientific feedback.
 - [ ] Verify all identities and terminal/completed counts; assess saved tables only. Report any genuine terminal failure without concealing it.
-- [ ] Dispatch a fresh independent numerical-gap reviewer to read primary sources, first record hypotheses, then investigate new covariate-arm results with controlled calculations. Reused earlier reconstructions remain explicitly secondary evidence. Reviewer outputs never enter evaluated episodes.
+- [x] Dispatch a fresh independent numerical-gap reviewer to read primary sources, first record hypotheses, then investigate new covariate-arm results with controlled calculations. Reused earlier reconstructions remain explicitly secondary evidence. Reviewer outputs never enter evaluated episodes.
 - [ ] Summarize verified causes, unresolved missing information and sample/gene examples. Preserve all original results and each diagnostic calculation.
 
 ## Task 6: complete the two notebooks and handoff
 
 Consumes current results and review evidence; produces updated 01/02 notebooks, figures, reader guide and manifest.
 
-- [ ] Archive the existing two notebook files byte-for-byte with hashes before replacement, including pre-existing user edits. Do not create extra top-level notebooks.
+- [x] Archive the existing two notebook files byte-for-byte with hashes before replacement, including pre-existing user edits. Do not create extra top-level notebooks.
 - [ ] Build each panel from a standalone plotting function and an individual notebook cell. Add full experiment explanation before each figure and simple axis/denominator/numerical interpretation afterward. Include exact prompt, chosen covariates, executed code, model responses and per-gene inspection links.
 - [ ] Notebook 01 covers all three instructions and preserves clearly labeled historical evidence. Notebook 02 has one section per eligible study, with actual publication-versus-agent effect/raw-p/adjusted-p panels and controlled discrepancy explanations.
 - [ ] Execute both notebooks, inspect every figure and check no cell errors, broken artifact links, missing identity coverage or unsupported completion claims. Independently compare displayed numbers with saved assessment files.
