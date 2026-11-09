@@ -4,6 +4,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 import nbformat
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -41,6 +42,12 @@ class NotebookTests(unittest.TestCase):
             receipt()
             bundle,review=notebooks.load_evidence(assessment,root)
             self.assertEqual(len(review),396)
+            # The completed independent review names its case collection rows.
+            (root/'decisions.json').write_text(json.dumps({'rows':decisions}));receipt()
+            self.assertEqual(len(notebooks.load_evidence(assessment,root)[1]),396)
+            (root/'decisions.json').write_text(json.dumps({'rows':decisions,'decisions':decisions}));receipt()
+            with self.assertRaises(ValueError):notebooks.load_evidence(assessment,root)
+            (root/'decisions.json').write_text(json.dumps({'decisions':decisions}));receipt()
             receipt(status='pending')
             with self.assertRaises(ValueError):notebooks.load_evidence(assessment,root)
             decisions[-1]['classification']='pending'
@@ -69,10 +76,58 @@ class NotebookTests(unittest.TestCase):
         for cell in result.cells:
             if cell.cell_type=='code':
                 compile(cell.source,'generated-notebook-cell','exec')
+            elif cell.metadata.get('robustness_covariate'):
+                import mistune
+                self.assertNotIn('<pre><code>',mistune.html(cell.source),
+                                 'Narrative prose must render as prose, not an indented code block')
         self.assertIn('one repeat',text)
         self.assertIn('Pearson',text)
         self.assertIn('Spearman',text)
         self.assertIn('covariate',text)
+
+    def test_reviewed_view_preserves_automatic_scores_and_requires_bound_execution(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory); review=root/'review';review.mkdir()
+            assessment=root/'assessment.json.gz';assessment.write_bytes(b'immutable assessment')
+            work=root/'run/task/work';work.mkdir(parents=True)
+            for name in ['analysis.R','wrapper.R','results.tsv']:(work/name).write_text(name)
+            row=dict(episode_id='case',control_episode_id='control',run_path='run',
+                     numeric_table_valid=True,finite_effects=1,finite_raw_p=1,
+                     valid_executed_table=False,control_numerics=None,reference_numerics=None,
+                     report={'analysis':{'code_path':'work/analysis.R','full_results_path':'work/results.tsv'}})
+            raw=dict(rows=[row],counts={'valid_executed_tables':0})
+            proof=dict(episode_id='case',review_execution_verified=True,
+                       exact_single_line_reconstruction_matches_saved_analysis=True,
+                       successful_wrapper_receipt_contains_final_code_and_table_hashes=True,
+                       wrapper_path='run/task/work/wrapper.R',wrapper_sha256=sha256_file(work/'wrapper.R'),
+                       final_analysis_sha256=sha256_file(work/'analysis.R'),primary_table_sha256=sha256_file(work/'results.tsv'))
+            comparison={'log2_fold_change':{'original':{'n':1,'mse':0}}}
+            supplement=dict(assessment_sha256=sha256_file(assessment),rows=[dict(
+                episode_id='case',control_episode_id='control',control_numerics=comparison,
+                reference_numerics=comparison,artifacts={'run/task/work/results.tsv':sha256_file(work/'results.tsv')})])
+            files={'execution-review.json':{'review_verified_executed_tables':1,'rows':[proof]},
+                   'reviewed-control-comparisons.json':supplement,
+                   'covariate-validation.json':[], 'independent-report-checks.json':[],
+                   'controlled-matches.json':{'rows':[]}, 'order-control-review.json':{},
+                   'reporting-review.json':{},'covariate-review.json':{}}
+            for name,value in files.items():(review/name).write_text(json.dumps(value))
+            (review/'investigation.md').write_text('Evidence and interpretation.')
+            artifacts={p.name:sha256_file(p) for p in review.iterdir()}
+            (review/'completion.json').write_text(json.dumps({'artifacts':artifacts}))
+            with patch.object(notebooks,'ROOT',root),patch.object(notebooks,'load_evidence',return_value=(raw,[])):
+                view,_=notebooks.load_reviewed_evidence(assessment,review)
+                self.assertFalse(raw['rows'][0]['valid_executed_table'])
+                self.assertIsNone(raw['rows'][0]['control_numerics'])
+                self.assertFalse(view['rows'][0]['valid_executed_table'])
+                self.assertEqual(view['counts']['valid_executed_tables'],0)
+                self.assertTrue(view['rows'][0]['reviewed_execution_pass'])
+                self.assertEqual(view['rows'][0]['reviewed_control_numerics'],comparison)
+                self.assertEqual(view['reviewed_counts']['valid_executed_tables'],1)
+                row['numeric_table_valid']=False
+                with self.assertRaises(ValueError):notebooks.load_reviewed_evidence(assessment,review)
+                row['numeric_table_valid']=True
+                (work/'wrapper.R').write_text('changed')
+                with self.assertRaises(ValueError):notebooks.load_reviewed_evidence(assessment,review)
 
     def test_all_numeric_panels_render_with_zero_error_and_missing_pairs(self):
         import matplotlib

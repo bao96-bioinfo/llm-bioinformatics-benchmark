@@ -46,7 +46,7 @@ Interfaces: qualification verifies inherited reference and engineering artifacts
 - [x] Write tests for full combined identity accounting, duplicate ownership, strict/assisted counts, no terminal receipt on an unfinished episode and history preservation; run failing tests first.
 - [x] Implement bounded supervision using the frozen episode runner, plus combined status/terminal receipt and reporter. Do not reset budgets on restart.
 - [x] Check local live services, old seal and the three interrupted transcripts; record resumption authorization and saved-result hashes.
-- [x] Reuse and verify the executed arithmetic/format qualification for the unchanged executor, verify new seal and code review, resume original 181 episodes and queue 132 new ones. Start exactly one 30-minute reporter. (Launched; scientific outcomes still pending.)
+- [x] Reuse and verify the executed arithmetic/format qualification for the unchanged executor, verify new seal and code review, resume original 181 episodes and queue 132 new ones. Start exactly one 30-minute reporter. (All 396 completed; reporter sent its terminal notice and exited.)
 
 ### Task 3: Numerical assessment and independent discrepancy review
 
@@ -55,15 +55,15 @@ Files: create extension `assessment.py`; outputs in `results/robustness/covariat
 Interfaces: aggregate original frozen assessment with new-arm assessments, condition-to-control numerical comparisons and covariate evidence, bound to 396 IDs.
 
 - [x] Test decoding, sign alignment, missing/zero probabilities, execution receipts, and identical-table vs reference distinctions.
-- [ ] Assess all outcomes; compute numeric and conclusion metrics; inspect metadata/design artifacts.
-- [ ] Request a separate source-first scientific review for differences/failures, then calculate controlled explanations as warranted.
-- [ ] Save immutable counts, metrics, trace links and investigation outcomes; never upgrade terminal failures to successful analyses.
+- [x] Assess all outcomes; compute numeric and conclusion metrics; inspect metadata/design artifacts.
+- [x] Request a separate source-first scientific review for differences/failures, then calculate controlled explanations as warranted.
+- [x] Save immutable counts, metrics, trace links and investigation outcomes; never upgrade terminal failures to successful analyses.
 
 ### Task 4: Notebook delivery and final verification
 
 Files: extension notebook builder/section; `notebooks/01_agent_analysis.ipynb`; preserve `02_published_studies.ipynb`; new delivery registry.
 
-- [ ] Archive the exact current Notebook 01 under its hash.
-- [ ] Add experiment scope, exact prompts, agent evidence, numerical/control panels, covariate decisions and investigation. Explain figures before and after with denominators and axes.
-- [ ] Execute notebook; check errors, figure layout and counts against 396 unique identities; run relevant regressions once.
-- [ ] Commit completed source/delivery, report actual successful-table and terminal-failure counts and limitations. If jobs remain running, report their status and continue through the existing schedule without claiming completion.
+- [x] Archive the exact current Notebook 01 under its hash.
+- [x] Add experiment scope, exact prompts, agent evidence, numerical/control panels, covariate decisions and investigation. Explain figures before and after with denominators and axes.
+- [x] Execute notebook; check errors, figure layout and counts against 396 unique identities; run relevant regressions once.
+- [x] Commit completed source/delivery, report actual successful-table and terminal-failure counts and limitations. All jobs and downstream assessment/review/notebook work are complete; the existing reporter finished after its terminal notice.

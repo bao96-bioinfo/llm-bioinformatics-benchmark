@@ -4,9 +4,9 @@
 
 ## Current study
 
-The approved extension is complete: **270 fresh analyses**, comprising three studies × three instructions × six model/effort settings × five repeats. All 270 returned executed numerical tables and passed the source-count, cohort/model-structure, BH-adjustment and checked-reporting tests. There were 252 strict-interface reports and 18 reports completed after one format-only reminder. The two updated notebooks contain the executed results, independent investigation and 35 explained figures. See the [current study guide](docs/research/three-instruction-study.md) for detailed counts, evidence and commands.
+The approved three-study comparison is complete: **270 fresh analyses**, comprising three studies × three instructions × six model/effort settings × five repeats. All 270 returned executed numerical tables and passed the source-count, cohort/model-structure, BH-adjustment and checked-reporting tests. There were 252 strict-interface reports and 18 reports completed after one format-only reminder. This experiment and its publication comparisons have 35 explained figures across the two notebooks, followed by the six robustness figures described below. See the [three-study guide](docs/research/three-instruction-study.md) for detailed counts, evidence and commands.
 
-The [completion record](registry/instruction-study-completion-001.json) preserves final counts and evidence hashes. Both notebooks execute without cell errors; all 284 software tests and 450 independent numerical comparisons passed.
+The [completion record](registry/instruction-study-completion-001.json) preserves that release's counts, notebook versions and evidence hashes. Both notebooks executed without cell errors in that release; its 284 software tests and 450 independent numerical comparisons passed.
 
 Two exports added all-missing rows, so strict table-shape/replay checks retain those failures despite unchanged fitted values. Independent review also records one incomplete metadata inventory, two overstated covariate explanations and four coding errors corrected during execution. These findings are explained individually. The covariate instructions produced explicit audits but did not improve the primary DEG sets over the specific instructions in these three settings.
 
@@ -21,6 +21,16 @@ The settings are GPT-6.1 Sol and Claude Opus 5.5, each at low, medium and xhigh 
 The **90 specific-plus-covariate outputs are reused** for publication comparison. We compare signed effects, raw p-values and adjusted p-values using MSE, Pearson correlation, Spearman correlation, exact matches, tolerance ranges and explicit gene coverage. P-values are compared on both the original and negative-log10 scales. DEG conclusions are compared separately under a common rule and each publication’s original rule.
 
 A separate AI review agent investigates numerical gaps using source data, available author code and controlled calculations. It records primary-source findings before reading earlier interpretations. Publication-informed diagnostic calculations remain separate from the original blind outputs. Scripted references and AI review are not measured human performance.
+
+## Completed prompt-robustness experiment
+
+The resumed GSE194273 experiment contains **396 analyses**: 22 conditions × general/specific/specific-plus-covariate instructions × six model settings × **one repeat**. All 396 returned reports: 364 without formatting help and 32 after format-only reminders. No terminal format failures, turn-limit failures or interruptions remain. The original 83 completed results and 12 opening histories were preserved.
+
+Independent execution review verified all 396 numerical tables. The unchanged automatic checker recognized 394; two agents executed their analysis through a repair script, which the checker did not follow. All 396 saved tables were exactly reproduced by controlled calculations once the actual filtering, fitting orientation and input ordering were matched. Detailed instructions and detailed instructions plus covariate review each preserved the same 31-DEG set across all 132 analyses. General requests produced 24–38 DEGs through differing analysis choices.
+
+The investigation also found four omitted gene names in one report and one incorrect secondary covariate-estimability statement. Both primary numerical tables were correct. Missing-value labels, withheld structured effects and rounding losses remain separately documented; the raw report-check score was not replaced by a new blanket success rate. These one-repeat observations do not establish a universal model ranking or a benefit from covariate review when the supplied paired model was already appropriate.
+
+Notebook 01 contains six additional figures and the investigation. The [robustness guide](docs/research/running-robustness-covariate-extension.md) maps the immutable evidence and rebuild command; the [delivery record](registry/robustness-covariate-completion-001.json) binds this extension separately from the earlier study.
 
 ## Read the two notebooks
 
@@ -49,7 +59,7 @@ The [study guide](docs/research/three-instruction-study.md) documents qualificat
 
 The earlier **780-case study** covered 13 studies, two instructions, six settings and five repeats. It produced 666 strict-interface reports and 114 format failures. A separately recorded format-only continuation recovered all 114, giving 780 final reports. A final report is not the same as a verified numerical analysis. Its [completion record](registry/format-recovery-completion-001.json), [full audit](docs/research/full-results-audit-003.md), [detailed findings](docs/research/comprehensive-results.md) and [original publication-source search](docs/research/original-publication-results.md) remain available.
 
-The fresh extension uses corrected, complete cohorts and curated metadata. Historical model outputs are not reused as new controls. The earlier prompt-variation experiment remains stopped at the user’s request. Archived notebooks preserve its completed observations.
+The fresh three-study instruction comparison uses corrected, complete cohorts and curated metadata. Historical model outputs were not reused as new controls for that experiment. The prompt-variation experiment was subsequently resumed at the user's request and extended as described above; it retains its original inputs and completed observations.
 
 External analyst recruitment and the earlier human-supervision workflow remain optional extensions. The [analyst brief](docs/research/analyst-brief.md) and [coordinator workflow](docs/research/coordinator-workflow.md) describe them; they are not prerequisites for this approved computational study.
 

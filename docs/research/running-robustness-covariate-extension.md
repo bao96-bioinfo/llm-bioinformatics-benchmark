@@ -1,6 +1,17 @@
 # Three-instruction robustness experiment
 
-The user resumed the stopped experiment on 9 November 2026 and added the specific-plus-covariate instruction. The scope is **GSE194273 × 22 conditions × three instruction versions × six model settings × one repeat = 396 episodes**. The original 264-episode schedule contains 83 preserved completed reports. Its remaining 181 episodes resume first, then the additional 132 run automatically. There are no new opening-history calls: the extension uses the twelve saved responses.
+The user resumed the stopped experiment on 9 November 2026 and added the specific-plus-covariate instruction. The completed scope is **GSE194273 × 22 conditions × three instruction versions × six model settings × one repeat = 396 episodes**. The original 264-episode schedule contains 83 preserved completed reports. Its remaining 181 episodes finished first, followed by the additional 132. There were no new opening-history calls: the extension reused the twelve saved responses.
+
+All 396 reports completed: **364 strict and 32 format-assisted**, with no remaining format failures, turn limits or interruptions. Thirty cases used one format round and two used two rounds. Independent review verified 396 executed numerical tables; the automatic checker recognized 394 because it could not follow two repair-script entry points. Raw automatic flags remain unchanged. All saved fitted numbers were exactly reproduced once the actual method and input ordering were matched. The two specific arms each preserved the same 31-DEG set; general requests produced 24–38 DEGs. The detailed review retains reporting limitations and two localized errors that did not alter the primary numerical fit.
+
+Completed evidence:
+
+- `results/robustness/covariate-assessment-001/`: immutable automatic assessment and metrics.
+- `results/robustness/covariate-independent-review-001/`: source-first review, all 396 decisions, exact controlled matches, numerical supplements for two verified wrapper executions, component-level reporting findings and covariate checks.
+- `results/robustness/covariate-diagnostics-001/`: 12 controlled filtering/orientation fits and verified output hashes.
+- `results/robustness/covariate-order-diagnostics-001/`: four additional ordinary-workflow order controls; 27 fixed-workflow order comparisons reuse the existing qualification fits.
+- `notebooks/01_agent_analysis.ipynb` and `figures/robustness-covariate/`: executed walkthrough and six explained panels.
+- `registry/robustness-covariate-completion-001.json`: final delivery hashes and counts. The earlier three-study completion record is preserved.
 
 The original count matrix, original metadata, requested genes, transformed identifiers and reverse comparison are byte-matched between arms. The newer metadata used for the separate three-study instruction experiment is not added here. General requests retain their original workflow-choice freedom; the two specific versions use the old DESeq2 numerical contract. The covariate version may revise its baseline primary design for an explained metadata-based reason.
 
@@ -9,9 +20,9 @@ This is completion plus extension of an existing experiment, not a simultaneous 
 ## Where to check progress
 
 - `runs/robustness/primary-001/status.json`: original two arms.
-- `runs/robustness/covariate-001/status.json`: new arm, present when it starts.
-- `runs/robustness/combined-001/status.json`: coordinator status; the new arm waits while the original supervisor is active.
-- `build/robustness-covariate-reporting.json`: the one authorized 30-minute reporter.
+- `runs/robustness/covariate-001/status.json`: completed new arm.
+- `runs/robustness/combined-001/status.json`: completed coordinator status.
+- `build/robustness-covariate-reporting.json`: the authorized 30-minute reporter; it sent the terminal notice and exited.
 - `build/robustness-resume-001.log` and `build/robustness-covariate-coordinator.log`: supervisor logs.
 
 Use the read-only command for counts recomputed from saved evidence:
@@ -25,7 +36,9 @@ Use the read-only command for counts recomputed from saved evidence:
 
 Do not start another launcher or timer while these are active. The recorded restart command is in `build/robustness-covariate-launch.json`. All original seals, source files and the stopped receipt remain unchanged. The resumed run records its authorization and 83 original result hashes in `runs/robustness/primary-001/resume-001.json`.
 
-## Complete the authorized analysis after the jobs finish
+## Assessment and notebook reproduction
+
+The following records the completed workflow. Existing immutable output directories are not overwritten; use a new output directory for a deliberate assessment reproduction. Notebook rebuilding reads saved evidence and makes no model calls. No evaluation jobs need relaunching.
 
 1. Verify all 396 unique identities and the strict/assisted/terminal-failure counts. A `finish` action means the model submitted a report; it does not establish that it generated a valid DEG table.
 2. Run the final numerical assessment:
@@ -40,7 +53,7 @@ Do not start another launcher or timer while these are active. The recorded rest
 3. Give a separate review agent `review-index.json`, the cases and original run paths. Ask it to inspect source metadata, exact prompts, code, trace and numerical tables before prior investigator explanations, save initial findings, then investigate all failures, reporting mismatches, control differences and covariate justifications. Inspect leading-conclusion cases even if numerical checks pass. Configuration identities are visible in these records: describe this as independent review, not model-blinded review.
 4. Save the review in a new directory. Preserve `source-first.md` before controlled calculations. Write `decisions.json` as an object with a `decisions` array containing every 396 episode exactly once. Each entry needs `episode_id`, `classification`, `explanation` and a nonempty `evidence` list of source paths. Final classifications are `no_issue`, `agent_error`, `valid_method_difference`, `reference_numerical_effect`, `terminal_failure`, `not_assessable` or `unresolved`. An unresolved explanation is a final finding; a pending review is not. Do not replace evaluation outputs with diagnostic reruns.
 
-   Once review is finished, write its `completion.json` with `status: completed`, `assessment_sha256`, `decisions_sha256` and `source_first_sha256`. These hashes bind the exact completed assessment and review files. Keep the reviewer identity and any limitations in the review document. The notebook builder rejects pending, duplicate, missing or changed review evidence.
+   Once review is finished, write its `completion.json` with `status: completed`, `assessment_sha256`, `decisions_sha256`, `source_first_sha256` and an `artifacts` mapping of review-relative filenames to hashes. The mapping binds the execution, controlled-match, order-control, covariate and reporting reviews, the readable investigation and the two numerical supplements. These hashes bind the exact assessment and review files. Keep the reviewer identity and limitations in the review document. The notebook builder rejects pending, duplicate, missing or changed review evidence and checks the supplement's source tables, mappings, programs and wrapper hashes.
 
 5. Add the completed robustness section to Notebook 01 using the prepared builder:
 
