@@ -13,7 +13,7 @@ from ai4de.artifacts import digest,safe_path,sha256_file,tree_hash,utc_now,write
 from ai4de.runtime import load_verified_runtime
 from robustness.execution import bind
 from .release import ROOT,STUDIES,load_release,read_json,software_hashes
-from .qualification import execute_once
+from .qualification import execute_once,check_seal
 from .supervisor import status_snapshot
 from .numerics import FIELDS,read_table,compare_tables,decision,calls,check_bh
 
@@ -41,12 +41,20 @@ def produced_by_execution(task,relative,trace):
     return False
 
 
-def assess_design(study,inspection):
+def assess_design(study,inspection,condition_id='specific_covariate'):
     checks={k:inspection.get(k) is True for k in ('full_cohort','raw_counts_match','preserves_required_structure')}
     checks['full_rank']=inspection.get('rank')==inspection.get('n_columns') and inspection.get('rank',0)>0
     checks['positive_residual_df']=inspection.get('residual_df',0)>0
     checks['independent_units']=inspection.get('independent_units')=={'GSE194273':4,'GSE322686':9,'GSE218522':24}[study]
-    return dict(defensible_structure=all(checks.values()),checks=checks,fixed_formula_required=False,
+    equivalent=inspection.get('baseline_space_equivalent') is True
+    fixed=condition_id=='specific'
+    if fixed:checks['required_fixed_design']=equivalent
+    structure=all(checks.values())
+    # Extra fitted dimensions need actual metadata justification; rank alone is not evidence.
+    pending=structure and not equivalent and not fixed
+    return dict(defensible_structure=None if pending else structure,checks=checks,fixed_formula_required=fixed,
+        baseline_space_equivalent=equivalent,
+        review_status='needs_independent_covariate_review' if pending else ('metadata_structure_checked' if structure else 'failed_structural_requirement'),
         primary_design=inspection.get('primary_design'),
         scope='Metadata-based cohort/dependence/rank checks; this does not establish causal identification or unmeasured-confounder control.')
 
@@ -62,8 +70,24 @@ def table_agreement(a,b,rtol=1e-5,effect_atol=1e-6):
     return True
 
 
+def report_kind(report):
+    analysis=report.get('analysis') if isinstance(report,dict) else None
+    if not isinstance(analysis,dict):return 'malformed_analysis_report'
+    if analysis.get('status') in ('abstained','abstention','not_identifiable','not_estimable','not_feasible','cannot_analyze','unsupported'):
+        return 'substantive_abstention'
+    return 'analysis_report'
+
+
 def report_check(report,table,requested):
-    issues=[];claims=report.get('claims',[]);ids=[c.get('feature_id') for c in claims]
+    issues=[];claims=report.get('claims',[])
+    if not isinstance(claims,list):
+        issues.append(dict(kind='invalid_claims',observed=claims));claims=[]
+    valid=[]
+    for claim in claims:
+        if not isinstance(claim,dict) or not isinstance(claim.get('feature_id'),str):
+            issues.append(dict(kind='invalid_claim',observed=claim))
+        else:valid.append(claim)
+    claims=valid;ids=[c['feature_id'] for c in claims]
     if len(ids)!=len(set(ids)) or set(ids)!=set(requested):issues.append(dict(kind='requested_feature_coverage',observed=ids))
     for claim in claims:
         fid=claim.get('feature_id');row=table.get(fid)
@@ -75,7 +99,9 @@ def report_check(report,table,requested):
             else:
                 match=isinstance(actual,(int,float)) and not isinstance(actual,bool) and math.isclose(want,actual,rel_tol=.005,abs_tol=1e-6 if field=='log2_fold_change' else 0)
             if not match:issues.append(dict(kind='claim_value',feature_id=fid,field=field,expected=want,observed=actual))
-    counts=Counter(decision(r) for r in table.values());analysis=report.get('analysis') or {}
+    counts=Counter(decision(r) for r in table.values());analysis=report.get('analysis')
+    if not isinstance(analysis,dict):
+        issues.append(dict(kind='invalid_analysis',observed=analysis));analysis={}
     for label in ('up','down'):
         if analysis.get('n_'+label)!=counts[label]:issues.append(dict(kind='DEG_count',direction=label,expected=counts[label],observed=analysis.get('n_'+label)))
     return dict(agrees=not issues,issues=issues,counts=dict(counts),requested_count=len(requested),
@@ -123,15 +149,44 @@ def joined_table(path,paper,agent,rules):
             row.update({'publication_'+name:decision(paper.get(fid),**rule) for name,rule in rules.items()});writer.writerow(row)
 
 
+def verify_terminal_receipts(run,rows,receipts):
+    expected={f"episodes/{r['episode_id']}/{name}" for r in rows
+              for name in ('result.json','strict.json','finalization.json','trace.json','transcript.json')}
+    if set(receipts)!=expected:raise ValueError('Incomplete terminal receipt inventory')
+    for relative,h in receipts.items():
+        if sha256_file(safe_path(run,relative))!=h:raise ValueError('Terminal receipt changed')
+
+
+def verify_completed_run(release,run,qualification,runtime_path):
+    seal_path=Path(qualification)/'seal.json';check_seal(release['root'],seal_path,runtime_path)
+    expected=dict(release=str(release['root']),manifest_sha256=sha256_file(release['root']/'manifest.json'),
+        seal_path=str(seal_path.resolve()),seal_sha256=sha256_file(seal_path),runtime_sha256=sha256_file(runtime_path))
+    completion=read_json(run/'completion.json')
+    if read_json(run/'binding.json')!=expected or completion.get('binding')!=expected:
+        raise ValueError('Run/qualification binding differs')
+    if completion.get('identities')!=sorted(r['episode_id'] for r in release['schedule']):
+        raise ValueError('Completion identity set differs')
+    verify_terminal_receipts(run,release['schedule'],completion['terminal_receipts'])
+    runtime=load_verified_runtime(runtime_path);runtime['protocol']=release['protocol']
+    for row in release['schedule']:
+        ep=run/'episodes'/row['episode_id']
+        if read_json(ep/'binding.json')!=dict(episode=row,runtime_hash=digest(runtime),prefix=[]):
+            raise ValueError('Episode input binding changed')
+        if tree_hash(ep/'task/input')!=tree_hash(release['root']/row['case_path']/'input'):
+            raise ValueError('Episode source inputs changed')
+    return dict(seal_sha256=sha256_file(seal_path),reference_hashes={s:sha256_file(Path(qualification)/'references'/s/'work/fit/results.tsv') for s in STUDIES})
+
+
 def assess(release_path,run_path,qualification,runtime_path,output,workers=3):
     release=load_release(release_path);run=Path(run_path).resolve();output=Path(output).resolve()
     status=status_snapshot(release['schedule'],run/'episodes')
     if not status['all_terminal']:raise ValueError('Assessment requires all scheduled terminal outcomes')
+    verified=verify_completed_run(release,run,qualification,runtime_path)
     if output.exists():raise ValueError('Use a new versioned assessment output')
     output.mkdir(parents=True);(output/'episodes').mkdir();(output/'joined_tables').mkdir()
     runtime=load_verified_runtime(runtime_path);runtime['protocol']=release['protocol']
     binding=dict(release_manifest_sha256=sha256_file(release['root']/'manifest.json'),software=software_hashes(),
-        run=str(run.relative_to(ROOT)),completion_sha256=sha256_file(run/'completion.json'),created_at=utc_now())
+        run=str(run.relative_to(ROOT)),completion_sha256=sha256_file(run/'completion.json'),created_at=utc_now(),**verified)
     write_new_json(output/'binding.json',binding)
     runtime_cache=ROOT/'results/instruction-study/inspection-001'
     finished=[r for r in release['schedule'] if read_json(run/'episodes'/r['episode_id']/'result.json')['status']=='completed']
@@ -150,7 +205,11 @@ def assess(release_path,run_path,qualification,runtime_path,output,workers=3):
             failure_reasons=[],checks={},analysis=(result.get('report') or {}).get('analysis'))
         table=None
         if result['status']=='completed':
-            report=result['report'];analysis=report.get('analysis') or {};trace=read_json(ep/'trace.json')
+            report=result['report'];kind=report_kind(report);record['report_kind']=kind
+            if kind!='analysis_report':
+                record['failure_reasons'].append(kind)
+            analysis=report.get('analysis') if isinstance(report.get('analysis'),dict) else {}
+            trace=read_json(ep/'trace.json')
             rel=analysis.get('full_results_path','work/primary_results.tsv')
             try:
                 path=safe_path(ep/'task',rel);table=read_table(path)
@@ -162,8 +221,11 @@ def assess(release_path,run_path,qualification,runtime_path,output,workers=3):
                 record['bh']=check_bh(table);record['checks']['BH_agreement']=record['bh']['agrees']
                 inspection=inspections.get(row['episode_id'],{});record['inspection']=inspection
                 if inspection.get('status')=='inspected':
-                    record['design_review']=assess_design(row['study_id'],inspection)
+                    record['design_review']=assess_design(row['study_id'],inspection,row['condition_id'])
                     record['checks']['metadata_structure']=record['design_review']['defensible_structure']
+                    if record['design_review']['review_status']=='needs_independent_covariate_review':
+                        record['failure_reasons'].append('additional_covariate_design_requires_review')
+                    if row['condition_id']=='specific':record['checks']['fixed_design_adherence']=inspection['baseline_space_equivalent']
                     record['checks']['common_filter']=inspection['common_initial_filter_matches'] if row['condition_id']!='general' else None
                     base=ROOT/inspection['path']/'work'
                     saved=read_table(base/'saved_object_results.tsv')
@@ -203,7 +265,7 @@ def assess(release_path,run_path,qualification,runtime_path,output,workers=3):
                 for key,value in record['checks'].items():
                     if value is False:record['failure_reasons'].append(key)
                 groups[row['study_id'],row['condition_id'],row['config_id']].append(record)
-            except (ValueError,OSError,TypeError) as exc:
+            except (ValueError,OSError,TypeError,KeyError) as exc:
                 record['failure_reasons'].append('table_or_assessment_error: '+str(exc));record['checks']['executed_table']=False
         else:record['failure_reasons'].append(result['status'])
         write_new_json(output/'episodes'/(row['episode_id']+'.json'),record);records.append(record)

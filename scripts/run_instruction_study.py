@@ -14,7 +14,7 @@ def main():
     parser.add_argument('command',choices=['prepare','qualify','run','status','assess','notebooks'])
     parser.add_argument('--release',default='data/instruction-study/release-002')
     parser.add_argument('--runtime',default='data/runtime/evaluation-001/runtime.json')
-    parser.add_argument('--qualification',default='data/instruction-study/qualification-001')
+    parser.add_argument('--qualification',default='data/instruction-study/qualification-002')
     parser.add_argument('--run',default='runs/instruction-study/primary-001')
     parser.add_argument('--assessment',default='results/instruction-study/assessment-001')
     parser.add_argument('--output')

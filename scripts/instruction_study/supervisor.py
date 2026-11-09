@@ -55,7 +55,8 @@ def status_snapshot(rows,episodes):
         turn_limits=counts['turn_limit'],interruptions=counts['interrupted']+counts['infrastructure_failure'],
         remaining=counts['remaining'],rounds_used=dict(rounds),finalization_pending=partial,
         all_terminal=counts['remaining']==0 and partial==0,
-        all_analyses_completed=counts['completed']==len(rows) and partial==0)
+        all_episodes_returned_reports=counts['completed']==len(rows) and partial==0,
+        completion_scope='Accepted finish actions; executable analyses and numerical correctness are assessed separately.')
 
 
 def supervise(release_path,runtime_path,qualification,output,execute=False,workers=3):

@@ -34,7 +34,7 @@ class InstructionExecutionTests(unittest.TestCase):
                     write_new_json(root/name/filename,result if filename!='strict.json' else dict(result,status='format_failure'))
             s=m.status_snapshot(rows,root)
             self.assertEqual((s['completed'],s['recovered'],s['turn_limits'],s['remaining']),(1,1,1,1))
-            self.assertFalse(s['all_analyses_completed']);self.assertFalse(s['all_terminal'])
+            self.assertFalse(s['all_episodes_returned_reports']);self.assertFalse(s['all_terminal'])
             (root/'a/result.json').write_text(json.dumps(dict(result,episode_id='wrong')))
             with self.assertRaises(ValueError):m.status_snapshot(rows,root)
 

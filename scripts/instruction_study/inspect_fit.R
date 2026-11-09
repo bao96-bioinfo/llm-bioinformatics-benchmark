@@ -25,6 +25,7 @@ rank <- qr(X)$rank
 metadata <- samples[match(sample_ids,samples$sample_id),,drop=FALSE]
 required <- model.matrix(if(settings$study_id=='GSE194273') ~ pair + condition else ~ condition,metadata)
 structure_preserved <- nrow(X)==nrow(required) && qr(cbind(X,required))$rank==rank
+baseline_equivalent <- structure_preserved && rank==qr(required)$rank
 model_formula <- if(is.matrix(design_spec)) 'explicit model matrix' else paste(deparse(design_spec),collapse=' ')
 to_table <- function(r) data.frame(feature_id=rownames(r),log2_fold_change=r$log2FoldChange,p_value=r$pvalue,adjusted_p_value=r$padj)
 export <- function(r,name) write.table(to_table(r),paste0('/work/',name),sep='\t',quote=FALSE,row.names=FALSE,na='NA')
@@ -37,18 +38,30 @@ expected_ids <- source$feature_id[rowSums(source_matrix>=10)>=minimum]
 filter_matches <- setequal(feature_ids,expected_ids)
 target <- list(verified=FALSE,reason='No independently extractable standard target contrast')
 if (is.character(design_spec) || inherits(design_spec,'formula')) {
-  if ('condition' %in% all.vars(design_spec) && all(c(settings$condition_a,settings$condition_b) %in% cd$condition)) {
+  if ('condition' %in% all.vars(design_spec)) {
     target <- tryCatch({
-      rr <- results(dds,contrast=c('condition',settings$condition_b,settings$condition_a),alpha=.05,
+      # Derive fitted level names from source sample identities, never assume that
+      # a model's label still names the correct biological sample group.
+      level_a <- unique(as.character(cd$condition[metadata$condition==settings$condition_a]))
+      level_b <- unique(as.character(cd$condition[metadata$condition==settings$condition_b]))
+      if(length(level_a)!=1L || length(level_b)!=1L || is.na(level_a) || is.na(level_b) || level_a==level_b) stop('Source target groups do not map to distinct fitted levels')
+      contrast <- c('condition',level_b,level_a)
+      rr <- results(dds,contrast=contrast,alpha=.05,
         independentFiltering=TRUE,cooksCutoff=TRUE,pAdjustMethod='BH',parallel=FALSE)
       export(rr,'target_from_saved_fit.tsv')
-      list(verified=TRUE,contrast=c('condition',settings$condition_b,settings$condition_a),method='DESeq2 contrast from saved fit')
+      list(verified=TRUE,contrast=contrast,source_condition_a=settings$condition_a,source_condition_b=settings$condition_b,
+           method='Fitted levels mapped from original sample IDs and source group labels')
     },error=function(e) list(verified=FALSE,reason=conditionMessage(e)))
   } else if (all(c('oxygen','surgery') %in% all.vars(design_spec)) && settings$study_id=='GSE218522') {
     target <- tryCatch({
       a <- cd;b <- cd
-      a$oxygen <- factor('Normoxia',levels=levels(cd$oxygen));b$oxygen <- factor('Hypoxia',levels=levels(cd$oxygen))
-      a$surgery <- b$surgery <- factor('TAC',levels=levels(cd$surgery))
+      mapped <- function(field,group) {
+        value <- unique(as.character(cd[[field]][metadata$condition==group]))
+        if(length(value)!=1L || is.na(value)) stop('Source target groups do not map to fitted covariate values')
+        factor(value,levels=levels(cd[[field]]))
+      }
+      a$oxygen <- mapped('oxygen',settings$condition_a);b$oxygen <- mapped('oxygen',settings$condition_b)
+      a$surgery <- mapped('surgery',settings$condition_a);b$surgery <- mapped('surgery',settings$condition_b)
       delta <- colMeans(model.matrix(design_spec,b)-model.matrix(design_spec,a))
       if(length(delta)!=length(resultsNames(dds))) stop('Coefficient ordering cannot be verified')
       rr <- results(dds,contrast=unname(delta),alpha=.05,independentFiltering=TRUE,cooksCutoff=TRUE,pAdjustMethod='BH')
@@ -60,7 +73,9 @@ if (is.character(design_spec) || inherits(design_spec,'formula')) {
 replay <- list(executed=FALSE,scope='General settings require separate code review; saved-object and target extraction are checked.')
 if(settings$condition_id!='general' && full_cohort && raw_match && rank==ncol(X) && nrow(X)>ncol(X)) {
   replay <- tryCatch({
-    fresh <- DESeqDataSetFromMatrix(countData=counts(dds),colData=colData(dds),design=design_spec)
+    fresh_coldata <- colData(dds)
+    fresh_coldata$sizeFactor <- NULL
+    fresh <- DESeqDataSetFromMatrix(countData=counts(dds),colData=fresh_coldata,design=design_spec)
     fresh <- DESeq(fresh,test='Wald',fitType='parametric',sfType='ratio',betaPrior=FALSE,minReplicatesForReplace=7L,parallel=FALSE)
     if(!is.null(target$contrast) && isTRUE(target$verified)) {
       r <- results(fresh,contrast=unlist(target$contrast),alpha=.05,independentFiltering=TRUE,cooksCutoff=TRUE,pAdjustMethod='BH')
@@ -72,7 +87,9 @@ if(settings$condition_id!='general' && full_cohort && raw_match && rank==ncol(X)
 audit <- list(full_cohort=full_cohort,raw_counts_match=raw_match,features_known=features_known,
   sample_ids=sample_ids,feature_count=length(feature_ids),rank=rank,n_columns=ncol(X),residual_df=nrow(X)-rank,
   independent_units=length(unique(metadata$biological_unit)),primary_design=model_formula,
-  preserves_required_structure=structure_preserved,common_initial_filter_matches=filter_matches,
+  preserves_required_structure=structure_preserved,baseline_space_equivalent=baseline_equivalent,
+  fitted_design_variables=if(is.matrix(design_spec)) colnames(X) else all.vars(design_spec),
+  common_initial_filter_matches=filter_matches,
   common_filter_minimum=unname(minimum),common_filter_expected_rows=length(expected_ids),
   filter_extra_rows=sum(!feature_ids %in% expected_ids),filter_missing_rows=sum(!expected_ids %in% feature_ids),
   size_factors=setNames(as.list(sizeFactors(dds)),sample_ids),coefficient_names=resultsNames(dds),

@@ -1,7 +1,7 @@
 <!-- Approved by the user on 2026-11-08; implementation requested through completed notebooks. -->
 # Three instructions for agentic DE analysis and blind numerical comparison with publications
 
-Status: design draft for user review; no implementation or evaluation is authorized by this document alone. The methodological approach below was chosen by the user on 8 November 2026. The proposed scheduling and implementation decisions remain subject to review of this complete design.
+Status: approved by the user on 8 November 2026, with explicit instruction to implement the complete 270-analysis design and deliver the updated notebooks. The proposal language below records the design that was reviewed; the approved scope is now authorized.
 
 ## Intent and agreed decisions
 
