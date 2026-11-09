@@ -1,3 +1,4 @@
+<!-- Approved by the user on 2026-11-08; implementation requested through completed notebooks. -->
 # Three instructions for agentic DE analysis and blind numerical comparison with publications
 
 Status: design draft for user review; no implementation or evaluation is authorized by this document alone. The methodological approach below was chosen by the user on 8 November 2026. The proposed scheduling and implementation decisions remain subject to review of this complete design.
@@ -101,7 +102,7 @@ The additional condition is a package of audit, covariate-choice and sensitivity
 
 ## Proposed schedule and preservation
 
-Coordinator proposal: use the six existing model/effort settings (GPT-6.1 Sol low/medium/xhigh; Claude Opus 5.5 low/medium/xhigh) and five independent repeats, yielding **3 studies × 3 conditions × 6 settings × 5 repeats = 270 fresh primary episodes**. This repeats the previous core benchmark's model/repeat structure; the user's one-repeat choice applied to the separate stopped robustness experiment. The total remains a proposal in this design, not a launch instruction.
+Coordinator proposal: use the six existing model/effort settings (GPT-6.1 Sol low/medium/xhigh; Claude Opus 5.5 low/medium/xhigh) and five independent repeats, yielding **3 studies × 3 conditions × 6 settings × 5 repeats = 270 fresh primary episodes**. This repeats the previous core benchmark's model/repeat structure; the user's one-repeat choice applied to the separate stopped robustness experiment. The user approved this complete design and instructed execution on 8 November 2026; the 270-episode schedule is authorized.
 
 The 90 specific-plus-covariate primary outputs are also the publication-comparison outputs. Do not run a second duplicate batch or select the closest-to-publication repeat. Part 2 adds evaluation and investigation after outputs are frozen.
 

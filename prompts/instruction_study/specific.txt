@@ -1,0 +1,1 @@
+Implement the exact numerical specification below using its baseline design as your primary model. Treat the listed categorical variables as factors. Preserve all supplied condition levels. Any voluntary alternative analysis must remain separately labeled and must not replace the primary table.

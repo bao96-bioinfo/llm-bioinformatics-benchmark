@@ -1,0 +1,1 @@
+Choose the design, filtering and other DESeq2 settings that you consider appropriate for the supplied data. Record the choices and why you made them.
