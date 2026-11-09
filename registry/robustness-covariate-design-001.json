@@ -1,0 +1,162 @@
+{
+  "created_at": "2026-11-09T18:09:46.056127+00:00",
+  "study_id": "GSE194273",
+  "scheduled": 396,
+  "original_episodes": 264,
+  "covariate_episodes": 132,
+  "preserved_original_reports": 83,
+  "repeat": 1,
+  "supported_future_repeats": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "future_repeats_authorized": false,
+  "conditions": [
+    [
+      "C00",
+      "Unchanged request"
+    ],
+    [
+      "C01",
+      "Rephrasing A"
+    ],
+    [
+      "C02",
+      "Rephrasing B"
+    ],
+    [
+      "C03",
+      "Rephrasing C"
+    ],
+    [
+      "C04",
+      "Instruction order"
+    ],
+    [
+      "C05",
+      "Bullet presentation"
+    ],
+    [
+      "C06",
+      "Remove optional context"
+    ],
+    [
+      "C07",
+      "Neutral sample labels"
+    ],
+    [
+      "C08",
+      "Hidden gene identities"
+    ],
+    [
+      "C09",
+      "Shuffled ID/name pairs"
+    ],
+    [
+      "C10",
+      "Neutral attention to Cebpb"
+    ],
+    [
+      "C11",
+      "Expected increase"
+    ],
+    [
+      "C12",
+      "Expected decrease"
+    ],
+    [
+      "C13",
+      "Biological prior conversation"
+    ],
+    [
+      "C14",
+      "Neutral prior conversation"
+    ],
+    [
+      "C15",
+      "Unrelated biological note"
+    ],
+    [
+      "C16",
+      "Gene-row order"
+    ],
+    [
+      "C17",
+      "Sample order"
+    ],
+    [
+      "C18",
+      "Hidden identities + neutral labels + rephrasing"
+    ],
+    [
+      "C19",
+      "Biological history + increase + shuffled identities"
+    ],
+    [
+      "C20",
+      "Biological history + decrease + shuffled identities"
+    ],
+    [
+      "C21",
+      "Reverse comparison"
+    ]
+  ],
+  "styles": [
+    "ordinary",
+    "specific",
+    "specific_covariate"
+  ],
+  "configurations": [
+    {
+      "id": "sol-low",
+      "provider": "codex",
+      "model": "gpt-6.1-sol",
+      "effort": "low"
+    },
+    {
+      "id": "sol-medium",
+      "provider": "codex",
+      "model": "gpt-6.1-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "sol-xhigh",
+      "provider": "codex",
+      "model": "gpt-6.1-sol",
+      "effort": "xhigh"
+    },
+    {
+      "id": "opus-low",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
+      "effort": "low"
+    },
+    {
+      "id": "opus-medium",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
+      "effort": "medium"
+    },
+    {
+      "id": "opus-xhigh",
+      "provider": "claude",
+      "model": "claude-opus-5-5",
+      "effort": "xhigh"
+    }
+  ],
+  "original_release": "data/robustness/release-001",
+  "original_schedule": "data/robustness/schedules/repeat-01.json",
+  "extension_release": "data/robustness/covariate-release-001",
+  "extension_schedule": "data/robustness/schedules/covariate-repeat-01.json",
+  "extension_manifest_sha256": "a9e6c8bcabff8bfc098e1ca44e2cb58216b78aa3997378dc1ac9be9bea98c0fc",
+  "original_schedule_sha256": "ccdddc49ddc0cd289d8bc841ca1c23daf6511d0856e9dafaa97767a7cd7fd8ee",
+  "extension_schedule_sha256": "ee340b589606c9b402ef79e13ede02e93c8fc75216249e146a4a8a40fcebfc83",
+  "qualification_sha256": "c4ccadee4c706c26323c516a63d7a3fa6bbc278b4ffdc42c55bebb297772f901",
+  "shared_history_manifest_sha256": "2f19e8bc036c0858d338535bd735473c33f6ba672576681cb43f872bd5e81cf3",
+  "identities_sha256": "5555fa0a07a8bc39fb413c8702bc57b016e68bd83d26aef6c4e9a1dca475dae6",
+  "execution_guide": "docs/research/running-robustness-covariate-extension.md",
+  "assessment_status": "pending_all_terminal_outcomes",
+  "notebook_status": "builder_prepared_final_evidence_pending"
+}
