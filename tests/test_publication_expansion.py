@@ -142,7 +142,9 @@ class PublicationExpansionTests(unittest.TestCase):
             (a/'records.json').write_text(json.dumps(records));(a/'summary.json').write_text(json.dumps(dict(status=dict(strict_completed=10,recovered=0),check_pass_counts=dict(executed_table=10))))
             (a/'manifest.json').write_text(json.dumps({p.name:sha256_file(p) for p in a.iterdir()}))
             review=root/'results/publication-expansion/independent-review-001';review.mkdir(parents=True)
-            (review/'records.json').write_text(json.dumps([dict(study_id=x['study_id'],interpretation_markdown='Source-based review.',evidence_markdown='Original source.') for x in records]))
+            (root/'hypotheses.json').write_text('{}')
+            (review/'records.json').write_text(json.dumps([dict(study_id=x['study_id'],first_run_summary={'shared_rows':2},interpretation_markdown='Source-based review.',evidence_markdown='Original source.',
+                initial_hypotheses_path='hypotheses.json',source_hashes={'hypotheses.json':sha256_file(root/'hypotheses.json')}) for x in records]))
             (root/'build').mkdir()
             with patch.object(n,'ROOT',root),patch.object(n,'verify_notebook_evidence'):
                 n.build_notebook(root/'release',root/'run',a)
@@ -222,3 +224,27 @@ class PublicationExpansionTests(unittest.TestCase):
                     (work/changed).write_text('changed')
                     with self.assertRaisesRegex(ValueError,'changed after assessment'):
                         n.verify_notebook_evidence(dict(root=release,schedule=[{'episode_id':'one'}]),run,a,[record])
+
+    def test_review_hash_change_is_rejected_before_display(self):
+        from publication_expansion import notebook as n
+        from ai4de.artifacts import sha256_file
+        self.assertTrue(hasattr(n,'verify_reviews'),'Review evidence is not verified')
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);p=root/'hypotheses.json';p.write_text('{}')
+            table=root/'control.tsv';table.write_text('feature_id\tlog2_fold_change\tp_value\tadjusted_p_value\ng1\t1\t.01\t.02\n')
+            review=dict(study_id='one',initial_hypotheses_path=p.name,source_hashes={p.name:sha256_file(p)},
+                        diagnostics=[dict(table_path=table.name,sha256=sha256_file(table))])
+            n.verify_reviews([review],{'one'},root)
+            table.write_text(table.read_text().replace('.01','.04'))
+            with self.assertRaisesRegex(ValueError,'review evidence changed'):
+                n.verify_reviews([review],{'one'},root)
+
+    def test_review_summary_table_is_not_read_as_gene_results(self):
+        from publication_expansion import notebook as n
+        self.assertTrue(hasattr(n,'diagnostic_kind'),'Review table schema is not distinguished')
+        with tempfile.TemporaryDirectory() as tmp:
+            p=Path(tmp)/'review.tsv'
+            p.write_text('variant\tscope\tlog2_fold_change_mse\nfirst\tfixed\t.4\n')
+            self.assertEqual(n.diagnostic_kind(p),'summary')
+            p.write_text('feature_id\tlog2_fold_change\tp_value\tadjusted_p_value\ng1\t1\t.01\t.02\n')
+            self.assertEqual(n.diagnostic_kind(p),'gene_results')

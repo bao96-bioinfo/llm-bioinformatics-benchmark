@@ -1,0 +1,11 @@
+# Generated scientific evidence stays in the local evidence bundle.
+# Review programs, source manifests and calculation configurations are versioned.
+**/input/
+**/work/
+**/execution.json
+**/execution.reservation.json
+**/binding.json
+*.tsv
+*.rds
+*.RDS
+__pycache__/

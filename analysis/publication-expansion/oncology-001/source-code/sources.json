@@ -1,0 +1,26 @@
+{
+  "retrieved_utc": "2026-11-11T22:13:28.068662+00:00",
+  "purpose": "Historical implementation source, not the authors' missing Galaxy history.",
+  "files": [
+    {
+      "filename": "galaxy-2.11.40.2-deseq2.xml",
+      "url": "https://github.com/galaxyproject/tools-iuc/blob/00133319c47da38d52a1da0bfa5e98e99a0673c4/tools/deseq2/deseq2.xml",
+      "sha256": "7a21926da5159ea9f224edd988c89a8d38945789062f67a544579ce669066536"
+    },
+    {
+      "filename": "galaxy-2.11.40.2-deseq2.R",
+      "url": "https://github.com/galaxyproject/tools-iuc/blob/00133319c47da38d52a1da0bfa5e98e99a0673c4/tools/deseq2/deseq2.R",
+      "sha256": "0bdc94b7e0f8ed26f496a21db07a15f45bd369e74d52512a0c50c9474836237f"
+    },
+    {
+      "filename": "galaxy-2.11.40.6-deseq2.xml",
+      "url": "https://github.com/galaxyproject/tools-iuc/blob/6a62f6c27c4ee66af6fec888690bd5112fc5d80b/tools/deseq2/deseq2.xml",
+      "sha256": "5b239b874e2a7fc9fa7753c8fe8010cbdadb30b1feb2473408860d130f175017"
+    },
+    {
+      "filename": "galaxy-2.11.40.6-deseq2.R",
+      "url": "https://github.com/galaxyproject/tools-iuc/blob/6a62f6c27c4ee66af6fec888690bd5112fc5d80b/tools/deseq2/deseq2.R",
+      "sha256": "7d6bafbde043ff64b4b4376a512426441a20c08380aa3fc2d10bcacb04bdabdf"
+    }
+  ]
+}

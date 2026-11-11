@@ -1,0 +1,36 @@
+[
+  {
+    "id": "cohort10_full_mle",
+    "filter": "all",
+    "design": "~condition",
+    "betaPrior": false,
+    "alpha": [
+      0.05,
+      0.1
+    ]
+  },
+  {
+    "id": "cohort20_full_mle",
+    "filter": "all",
+    "design": "~condition",
+    "betaPrior": false,
+    "alpha": [
+      0.05,
+      0.1
+    ],
+    "counts_file": "source20_counts.tsv",
+    "samples_file": "source20_samples.tsv"
+  },
+  {
+    "id": "cohort20_full_prior",
+    "filter": "all",
+    "design": "~condition",
+    "betaPrior": true,
+    "alpha": [
+      0.05,
+      0.1
+    ],
+    "counts_file": "source20_counts.tsv",
+    "samples_file": "source20_samples.tsv"
+  }
+]

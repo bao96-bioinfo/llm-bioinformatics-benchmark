@@ -1,0 +1,47 @@
+{
+  "recorded_utc": "2026-11-11T22:18:11.788427+00:00",
+  "files": {
+    "galaxy_2.11.40.2_deseq2.xml": {
+      "url": "https://github.com/galaxyproject/tools-iuc/blob/00133319c47da38d52a1da0bfa5e98e99a0673c4/tools/deseq2/deseq2.xml",
+      "sha256": "98f8cceb690c429cd1455d02f33603f5bfd146991611c6bcda8e2fa0edd2f854"
+    },
+    "galaxy_2.11.40.2_deseq2.R": {
+      "url": "https://github.com/galaxyproject/tools-iuc/blob/00133319c47da38d52a1da0bfa5e98e99a0673c4/tools/deseq2/deseq2.R",
+      "sha256": "706e964108889da489c51886fe1759aca3422c2b1dee9ec29164e1f9c1afce99"
+    },
+    "galaxy_6a62f6c_deseq2.xml": {
+      "url": "https://github.com/galaxyproject/tools-iuc/blob/6a62f6c27c4ee66af6fec888690bd5112fc5d80b/tools/deseq2/deseq2.xml",
+      "sha256": "afbf6fc0c2fe41771c6a452d3e2a7c319f0e88d2b18e0715d09e1333a4243014"
+    },
+    "galaxy_commits_before_2022.json": {
+      "url": "https://api.github.com/repos/galaxyproject/tools-iuc/commits?path=tools/deseq2/deseq2.xml&per_page=100&until=2022-01-01T00:00:00Z",
+      "sha256": "7ecc50b1f5d17469ac4c3076ecd3703c038a528ec1d19beb33bb1aeb9c08e206"
+    },
+    "homer_config.txt": {
+      "url": "http://homer.ucsd.edu/homer/update.txt",
+      "sha256": "098e932c565ab5ec323f02742daafc819123c49d2cac3a7ea91dcd98c7564f98"
+    },
+    "homer.v4.10.zip": {
+      "url": "http://homer.ucsd.edu/homer/data/software/homer.v4.10.zip",
+      "sha256": "f817348ea3b2741be919cea932c3bdb54e0cf4c9bcd6c959fda893b9f7240c16"
+    },
+    "homer_v4.10_getDiffExpression.pl": {
+      "url": "http://homer.ucsd.edu/homer/data/software/homer.v4.10.zip#bin/getDiffExpression.pl",
+      "sha256": "9ee635df437a1a183328179af9d15963683c65739a1cbc69de8f1937a2eff864"
+    },
+    "homer.v4.11.zip": {
+      "url": "http://homer.ucsd.edu/homer/data/software/homer.v4.11.zip",
+      "sha256": "7a86da101930b2bce1a69855a1a8181c6c886cebf7f5cc09dc7e5a7b957bac42"
+    },
+    "homer_v4.11_getDiffExpression.pl": {
+      "url": "http://homer.ucsd.edu/homer/data/software/homer.v4.11.zip#bin/getDiffExpression.pl",
+      "sha256": "a67c405d3f87fa9a78ee4095f8ddbd3e52d372efaed0d3e4a6de49c787ba3398"
+    }
+  },
+  "failed_downloads": [
+    {
+      "url": "https://homer.ucsd.edu/homer/update.txt",
+      "reason": "Connection refused; HTTP official source succeeded"
+    }
+  ]
+}

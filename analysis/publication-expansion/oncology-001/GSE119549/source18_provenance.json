@@ -1,0 +1,143 @@
+{
+  "created_utc": "2026-11-11T22:33:17.562218+00:00",
+  "source_hashes": {
+    "data/publication-expansion/screening-oncology-001/GSE119549/GSE119549_control_1hr_all.xls.gz": "5c18ab0d416ecbe1f753f3d08ba5c124e8f2899d85e65edf8ffadb691ad5a3a2",
+    "data/publication-expansion/screening-oncology-001/GSE119549/GSE119549_control_6hr_all.xls.gz": "972a3be9eed20a6867ddf354f44af4c465ae39ed61306f90e2abcffcb37dd1e9",
+    "data/publication-expansion/screening-oncology-001/GSE119549/GSE119549_control_24hr_all.xls.gz": "3fcb6beabb56befeaf2e960e76825fc544120135fde7a4ecc69e1c3c81b92bb7"
+  },
+  "n_rows_complete_intersection": 12487,
+  "n_countcolumns": 18,
+  "target6h_count_universe_retained": 13212,
+  "target6h_source_rows_without_counts_retained_as_missing": 16782,
+  "baseMean_max_absolute_error": 4.0745362639427185e-10,
+  "normalization_scalar_checks": [
+    {
+      "sample_id": "X1hr_1",
+      "size_factor": 0.9880188995541617,
+      "min_ratio": 0.988018899554157,
+      "max_ratio": 0.9880188995541661,
+      "n": 11679
+    },
+    {
+      "sample_id": "X1hr_2",
+      "size_factor": 0.8127272929170821,
+      "min_ratio": 0.8127272929170785,
+      "max_ratio": 0.8127272929170859,
+      "n": 9971
+    },
+    {
+      "sample_id": "X1hr_3",
+      "size_factor": 1.0361755384473705,
+      "min_ratio": 1.0361755384473657,
+      "max_ratio": 1.0361755384473756,
+      "n": 10908
+    },
+    {
+      "sample_id": "X1hr_4",
+      "size_factor": 1.0417917890416075,
+      "min_ratio": 1.0417917890416026,
+      "max_ratio": 1.0417917890416122,
+      "n": 10827
+    },
+    {
+      "sample_id": "control_1",
+      "size_factor": 1.2137033530914045,
+      "min_ratio": 1.2137033530913983,
+      "max_ratio": 1.2137033530914099,
+      "n": 11059
+    },
+    {
+      "sample_id": "control_2",
+      "size_factor": 1.198449088795602,
+      "min_ratio": 1.1984490887955965,
+      "max_ratio": 1.1984490887956079,
+      "n": 10816
+    },
+    {
+      "sample_id": "control_3",
+      "size_factor": 1.0390975559912312,
+      "min_ratio": 1.0390975559912266,
+      "max_ratio": 1.039097555991236,
+      "n": 10755
+    },
+    {
+      "sample_id": "control_4",
+      "size_factor": 1.504102777416846,
+      "min_ratio": 1.5041027774168387,
+      "max_ratio": 1.5041027774168532,
+      "n": 11456
+    },
+    {
+      "sample_id": "X6hr_1",
+      "size_factor": 1.207842900509358,
+      "min_ratio": 1.2078429005093523,
+      "max_ratio": 1.207842900509364,
+      "n": 11771
+    },
+    {
+      "sample_id": "X6hr_2",
+      "size_factor": 1.294664894706001,
+      "min_ratio": 1.294664894705995,
+      "max_ratio": 1.2946648947060075,
+      "n": 11479
+    },
+    {
+      "sample_id": "X6hr_3",
+      "size_factor": 0.9902966684297786,
+      "min_ratio": 0.990296668429774,
+      "max_ratio": 0.9902966684297831,
+      "n": 11288
+    },
+    {
+      "sample_id": "X6hr_4",
+      "size_factor": 1.1337364411132829,
+      "min_ratio": 1.1337364411132773,
+      "max_ratio": 1.1337364411132884,
+      "n": 10921
+    },
+    {
+      "sample_id": "X6hr_5",
+      "size_factor": 0.9692821179483744,
+      "min_ratio": 0.9692821179483699,
+      "max_ratio": 0.969282117948379,
+      "n": 10352
+    },
+    {
+      "sample_id": "X24hr_1",
+      "size_factor": 1.1600398860462322,
+      "min_ratio": 1.1600398860462264,
+      "max_ratio": 1.1600398860462373,
+      "n": 10806
+    },
+    {
+      "sample_id": "X24hr_2",
+      "size_factor": 1.2027672907462283,
+      "min_ratio": 1.2027672907462228,
+      "max_ratio": 1.2027672907462341,
+      "n": 10962
+    },
+    {
+      "sample_id": "X24hr_3",
+      "size_factor": 2.6330710001488087,
+      "min_ratio": 2.633071000148796,
+      "max_ratio": 2.6330710001488216,
+      "n": 11449
+    },
+    {
+      "sample_id": "X24hr_4",
+      "size_factor": 0.9862249051351173,
+      "min_ratio": 0.9862249051351125,
+      "max_ratio": 0.9862249051351217,
+      "n": 10935
+    },
+    {
+      "sample_id": "X24hr_5",
+      "size_factor": 0.48116274832393874,
+      "min_ratio": 0.48116274832393646,
+      "max_ratio": 0.481162748323941,
+      "n": 10870
+    }
+  ],
+  "mapping": "Originalauthorcountcolumns only; noGSMor donor mapping inferred. Fourcontrol,four1hour,five6hour,five24hour countcolumns. The24hsourcecountlabels exceed GEO24hcount byone; reviewercontrol usesauthorlabels asdata provenance, not invented accessions.",
+  "scope": "This12,487gene complete-case intersection only reduces targetcountcoverage; no missingcountisfilled. It is a reviewer control and doesnotchange the sealed9library input or its16,782 unavailablepublication rows."
+}

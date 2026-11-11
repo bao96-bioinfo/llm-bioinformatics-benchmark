@@ -1,0 +1,19 @@
+{
+  "created_utc": "2026-11-11T22:21:06.944442+00:00",
+  "role": "Reviewer-only original column IDs; source GSM mapping is intentionally not inferred for additional groups. No donor pairing asserted.",
+  "source": "data/publication-expansion/screening-oncology-001/GSE189104/GSE189104_de_summary.tsv.gz",
+  "source_sha256": "d6fdd80d89bf92ab5a2080b867fa3a99699484b39c152d87297ffcf7466d0ea5",
+  "group_mapping": {
+    "1": "CTRL",
+    "2": "IFNg",
+    "3": "eNAMPT",
+    "4": "IFNgeNAMPT"
+  },
+  "verification": "Each group count sum is checked on all52,649 original feature rows against the author group-total column.",
+  "checks": {
+    "CTRL": true,
+    "IFNg": true,
+    "eNAMPT": true,
+    "IFNgeNAMPT": true
+  }
+}

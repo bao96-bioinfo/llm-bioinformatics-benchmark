@@ -1,0 +1,4 @@
+# Original software sources are retained byte-for-byte for numerical provenance.
+# Preserve their upstream line endings and whitespace; hashes are in source manifests.
+analysis/publication-expansion/metabolic-001/software_sources/** -text -whitespace linguist-vendored
+analysis/publication-expansion/oncology-001/source-code/** -text -whitespace linguist-vendored

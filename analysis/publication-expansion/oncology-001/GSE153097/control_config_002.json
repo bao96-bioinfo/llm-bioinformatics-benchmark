@@ -1,0 +1,23 @@
+[
+  {
+    "id": "cohort8_full_prior",
+    "filter": "all",
+    "design": "~condition",
+    "sample_ids": [
+      "GSM4634048",
+      "GSM4634049",
+      "GSM4634050",
+      "GSM4634051",
+      "GSM4634052",
+      "GSM4634053",
+      "GSM4634054",
+      "GSM4634055"
+    ],
+    "betaPrior": true,
+    "alpha": [
+      0.05,
+      0.1
+    ],
+    "export_no_cooks": true
+  }
+]

@@ -2,6 +2,14 @@
 
 **Agentic AI for differential-expression analysis, evaluated through executed workflows and comparison with published numerical results.** The studies demonstrate agent capability; new biological discoveries are not the central contribution.
 
+## Ten additional publication comparisons
+
+Notebook02 now includes **ten new publications**, each analyzed once by **Claude Opus 5.5 xhigh with the specific-plus-covariate request**. All ten produced independently checked, reproducible DEG tables. Four reports finished without formatting assistance; six required one format-only reminder. The evaluated agents could not access the publication methods, result tables or author code.
+
+The extension adds twenty figures and a separate investigation for every study. It compares effect sizes, raw p-values and adjusted p-values, then explains differences through controlled changes to sample inclusion, patient adjustment, normalization, gene filtering and effect-size estimation. Some reconstructions closely recover the deposited numbers; others retain substantial unexplained differences or unavailable count rows. Publication-informed calculations never replace the original agent outputs. See the [results and evidence guide](docs/research/publication-expansion.md) and [completion record](registry/publication-expansion-completion-001.json).
+
+The original Notebook02 sections remain intact, and Notebook01 is unchanged. This one-run extension is separate from the repeated multi-model studies below.
+
 ## Current study
 
 The approved three-study comparison is complete: **270 fresh analyses**, comprising three studies × three instructions × six model/effort settings × five repeats. All 270 returned executed numerical tables and passed the source-count, cohort/model-structure, BH-adjustment and checked-reporting tests. There were 252 strict-interface reports and 18 reports completed after one format-only reminder. This experiment and its publication comparisons have 35 explained figures across the two notebooks, followed by the six robustness figures described below. See the [three-study guide](docs/research/three-instruction-study.md) for detailed counts, evidence and commands.
@@ -68,6 +76,7 @@ External analyst recruitment and the earlier human-supervision workflow remain o
 | Directory | Contents |
 |---|---|
 | `scripts/instruction_study/` | Versioned inputs, release, qualification, execution, assessment and notebook functions |
+| `scripts/publication_expansion/`, `analysis/publication-expansion/` | Ten additional Opus analyses, publication comparisons and independent controlled investigations |
 | `prompts/instruction_study/`, `configs/instruction_study.json` | Exact three-instruction texts and protocol |
 | `analysis/independent_review/instruction_v2/` | Separate source audits and diagnostic calculations |
 | `src/ai4de/` | Shared providers, bounded tools, runtime and artifact utilities |

@@ -1,0 +1,138 @@
+{
+  "created_utc": "2026-11-11T22:54:39.209698+00:00",
+  "role": "Compact artifacts recommended for source control; large generated input/work/RDS/TSV artifacts remain hash-bound in individual review records",
+  "files": {
+    "analysis/publication-expansion/oncology-001/GSE119549/control_config.json": {
+      "sha256": "5bb38df9d203ccde0361976f2aecfbb6f73ee144d1e972bd9d177b1e24a65fc9",
+      "bytes": 1424
+    },
+    "analysis/publication-expansion/oncology-001/GSE119549/control_config_002.json": {
+      "sha256": "950ed2312bdec6242c65ff9b14730c3015c84b3d779ca0f37e65ce29720059d2",
+      "bytes": 619
+    },
+    "analysis/publication-expansion/oncology-001/GSE119549/source18_available_provenance.json": {
+      "sha256": "c12358b95f9fce8d6012b63e0ccdee2843ecc2d72f818ec58f9fcbef0e6a629a",
+      "bytes": 711
+    },
+    "analysis/publication-expansion/oncology-001/GSE119549/source18_provenance.json": {
+      "sha256": "1bcc4906928b3fb1087c1a493003b578252e6fe48849e62ca53ba4b0256aee9f",
+      "bytes": 4560
+    },
+    "analysis/publication-expansion/oncology-001/GSE136630/control_config.json": {
+      "sha256": "e14424de0b88c250e0d07c3a094eca655f09c2dcccc0d5d1ea8eef8bf675e69d",
+      "bytes": 318
+    },
+    "analysis/publication-expansion/oncology-001/GSE152237/control_config.json": {
+      "sha256": "9a480461208a805aae270c4ffa303aadc4c404108ad505d17a9044de89d44c06",
+      "bytes": 453
+    },
+    "analysis/publication-expansion/oncology-001/GSE152237/extract_full_prior.R": {
+      "sha256": "e11cc7a1457a8be15b7c166e160a61359c853dc40aa5dcfd66a9ad1f96d3c48d",
+      "bytes": 683
+    },
+    "analysis/publication-expansion/oncology-001/GSE153097/control_config.json": {
+      "sha256": "58125506677413056caa0a2e5422be0f2a6eb9487473d2d493d7a69bcec03bbb",
+      "bytes": 881
+    },
+    "analysis/publication-expansion/oncology-001/GSE153097/control_config_002.json": {
+      "sha256": "2820c5818ea5489328a22494c883864192f0c8e9ec40d49ca8ed718d408c5ef5",
+      "bytes": 374
+    },
+    "analysis/publication-expansion/oncology-001/GSE189104/control_config.json": {
+      "sha256": "3a347120afb012552c5bc193a7eb531b796dab0719333f8fe7fcc4e5921175ff",
+      "bytes": 644
+    },
+    "analysis/publication-expansion/oncology-001/GSE189104/extract_contrasts.R": {
+      "sha256": "c68f6e98e01129797a87f10b82c5d81f06ffac863e788b850ae474378d9729b0",
+      "bytes": 1208
+    },
+    "analysis/publication-expansion/oncology-001/GSE189104/extract_unforced_contrast.R": {
+      "sha256": "5ed33a134786d2fd6ee0e20879b8abb8a9d1c745681eccaf9ea49d0981c90462",
+      "bytes": 1855
+    },
+    "analysis/publication-expansion/oncology-001/GSE189104/source20_mapping.json": {
+      "sha256": "b8a1e0bf7b82506dbd092bfca1d16a02b366679fbb9ff2605f72943722c7abca",
+      "bytes": 719
+    },
+    "analysis/publication-expansion/oncology-001/bh_source_family.py": {
+      "sha256": "27686a4aba060c279c96a8d1be89e7ab9053345a98dc662fe5350e9a7563a7e3",
+      "bytes": 1970
+    },
+    "analysis/publication-expansion/oncology-001/build_diagnostics.py": {
+      "sha256": "1788630050f8c51b768f29c9e1a4d62aff2dd551afb11be1b5b2cc821b288ba2",
+      "bytes": 4820
+    },
+    "analysis/publication-expansion/oncology-001/controlled_fits.R": {
+      "sha256": "94a89bd35245d0ceb8f1c76f94decbee972e3601badb4fef63a224cd4e51586b",
+      "bytes": 3791
+    },
+    "analysis/publication-expansion/oncology-001/executed-code/controlled_fits-1783ceb2ee1c.R": {
+      "sha256": "1783ceb2ee1ce9917357a9e9631d3bb3a94174136ff2a0d3a7ab6a135fdfe4ad",
+      "bytes": 3698
+    },
+    "analysis/publication-expansion/oncology-001/executed-code/controlled_fits-94a89bd35245.R": {
+      "sha256": "94a89bd35245d0ceb8f1c76f94decbee972e3601badb4fef63a224cd4e51586b",
+      "bytes": 3791
+    },
+    "analysis/publication-expansion/oncology-001/executed-code/extract_contrasts-c68f6e98e011.R": {
+      "sha256": "c68f6e98e01129797a87f10b82c5d81f06ffac863e788b850ae474378d9729b0",
+      "bytes": 1208
+    },
+    "analysis/publication-expansion/oncology-001/executed-code/extract_full_prior-e11cc7a1457a.R": {
+      "sha256": "e11cc7a1457a8be15b7c166e160a61359c853dc40aa5dcfd66a9ad1f96d3c48d",
+      "bytes": 683
+    },
+    "analysis/publication-expansion/oncology-001/executed-code/extract_primary-5e3d30a0e42f.R": {
+      "sha256": "5e3d30a0e42fa51e15d934b9c7c8c02da7f2a358aa850ce90e2e8d3876d5d79a",
+      "bytes": 916
+    },
+    "analysis/publication-expansion/oncology-001/executed-code/extract_unforced_contrast-5ed33a134786.R": {
+      "sha256": "5ed33a134786d2fd6ee0e20879b8abb8a9d1c745681eccaf9ea49d0981c90462",
+      "bytes": 1855
+    },
+    "analysis/publication-expansion/oncology-001/executed-code/inspect_fit-9a27c354e962.R": {
+      "sha256": "9a27c354e96249a82a72d5fc41c4b4dd3868bc2635dfff10790701d2abbe4b0f",
+      "bytes": 7288
+    },
+    "analysis/publication-expansion/oncology-001/extract_primary.R": {
+      "sha256": "5e3d30a0e42fa51e15d934b9c7c8c02da7f2a358aa850ce90e2e8d3876d5d79a",
+      "bytes": 916
+    },
+    "analysis/publication-expansion/oncology-001/rebuild_review_inputs.py": {
+      "sha256": "d82b342601b912b814151ca69cf2bda8f8c14e7560572808c0538be52cb88ae7",
+      "bytes": 6983
+    },
+    "analysis/publication-expansion/oncology-001/replay_manifest.json": {
+      "sha256": "058c91587844b5f07630cb17b780457edc90fdea193bebcbdbfa2a1301faddf3",
+      "bytes": 50300
+    },
+    "analysis/publication-expansion/oncology-001/reviewlib.py": {
+      "sha256": "bc170386504c6f0f206088ff2dadf8aeff0cc59075d9fafa142f367bce051d70",
+      "bytes": 5978
+    },
+    "analysis/publication-expansion/oncology-001/run_private.py": {
+      "sha256": "5f930616f4d0ea4fbd02dfe3979628fbed814097fb73f8a0927f698861a1a5e4",
+      "bytes": 2800
+    },
+    "analysis/publication-expansion/oncology-001/source-code/galaxy-2.11.40.2-deseq2.R": {
+      "sha256": "0bdc94b7e0f8ed26f496a21db07a15f45bd369e74d52512a0c50c9474836237f",
+      "bytes": 12988
+    },
+    "analysis/publication-expansion/oncology-001/source-code/galaxy-2.11.40.2-deseq2.xml": {
+      "sha256": "7a21926da5159ea9f224edd988c89a8d38945789062f67a544579ce669066536",
+      "bytes": 19441
+    },
+    "analysis/publication-expansion/oncology-001/source-code/galaxy-2.11.40.6-deseq2.R": {
+      "sha256": "7d6bafbde043ff64b4b4376a512426441a20c08380aa3fc2d10bcacb04bdabdf",
+      "bytes": 12976
+    },
+    "analysis/publication-expansion/oncology-001/source-code/galaxy-2.11.40.6-deseq2.xml": {
+      "sha256": "5b239b874e2a7fc9fa7753c8fe8010cbdadb30b1feb2473408860d130f175017",
+      "bytes": 31457
+    },
+    "analysis/publication-expansion/oncology-001/source-code/sources.json": {
+      "sha256": "812850278444b7c8beb40df8cb20526ace3a1b635ce27182ae2ae4aa81d97f20",
+      "bytes": 1254
+    }
+  }
+}

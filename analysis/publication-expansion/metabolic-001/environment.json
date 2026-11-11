@@ -1,0 +1,11 @@
+{
+  "python": "3.12.15 (main, Oct  3 2026, 00:54:33) [Clang 22.1.3 ]",
+  "executable": ".venv/bin/python",
+  "numpy": "2.5.4",
+  "R": "4.5.2",
+  "DESeq2": "1.50.2",
+  "container_image": "sha256:ee253eae41b098542cb2974856a562e78a1ab93cd9a3aaaf908a797d03546cdc",
+  "runtime_path": "data/runtime/evaluation-001/runtime.json",
+  "runtime_sha256": "eed3a2259b0d0158c2962e4cbd9f72a96f5714f5edce84281b9588a90e2f34d6",
+  "dependency_scope": "Python standard library plus existing project NumPy; existing lossless XLSX helper imported from scripts/publication_expansion/staging_metabolic.py. All statistical fits in the immutable container, no package installation."
+}

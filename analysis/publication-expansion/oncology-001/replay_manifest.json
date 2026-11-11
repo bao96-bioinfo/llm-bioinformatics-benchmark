@@ -1,0 +1,859 @@
+{
+  "created_utc": "2026-11-11T22:54:39.206852+00:00",
+  "role": "Reviewer calculations only; no evaluated model calls",
+  "executions": [
+    {
+      "study_id": "GSE119549",
+      "case_id": "controls-001",
+      "binding_path": "analysis/publication-expansion/oncology-001/GSE119549/controls-001/binding.json",
+      "binding_sha256": "3399686162ebe7fedd42dac12c25747d0051347a0152a77b4301d6672861a027",
+      "execution_path": "analysis/publication-expansion/oncology-001/GSE119549/controls-001/execution.json",
+      "execution_sha256": "22f2d620ea0e405dafddaa53e48a54c907ab403aab2764d408c787fe5310820b",
+      "executed_code_path": "analysis/publication-expansion/oncology-001/executed-code/controlled_fits-94a89bd35245.R",
+      "code_sha256": "94a89bd35245d0ceb8f1c76f94decbee972e3601badb4fef63a224cd4e51586b",
+      "original_code_path": "analysis/publication-expansion/oncology-001/controlled_fits.R",
+      "inputs": [
+        {
+          "source_path": "data/publication-expansion/release-001/cases/GSE119549/specific_covariate/input/counts.tsv",
+          "sha256": "bf88b24062c4a90103ba62f361877a527cceca2451ad6e5a4744343ced58b30e",
+          "input_name": "counts.tsv"
+        },
+        {
+          "source_path": "data/publication-expansion/release-001/cases/GSE119549/specific_covariate/input/samples.tsv",
+          "sha256": "34e45a09cdaeb72c3faa87f596b5736e070f9dfbaa82e85f5cd8e790bc795ca3",
+          "input_name": "samples.tsv"
+        },
+        {
+          "source_path": "data/publication-expansion/release-001/cases/GSE119549/specific_covariate/input/annotation.tsv",
+          "sha256": "01d68f7965b7517a5db9d722e62306cc8279802a3570f5da9efd2107d6176f75",
+          "input_name": "annotation.tsv"
+        },
+        {
+          "source_path": "data/publication-expansion/release-001/private/GSE119549/publication.tsv",
+          "sha256": "fb124fb95cd9403a86091551f3de3c1baf1a3525ac34bee7f5d6558a64fbd369",
+          "input_name": "publication.tsv"
+        },
+        {
+          "source_path": "data/publication-expansion/release-001/private/GSE119549/spec.json",
+          "sha256": "5af19f133ab0c84bda5a13c738ab392c2390ffbace3d833c285a4eb529b930d1",
+          "input_name": "spec.json"
+        },
+        {
+          "source_path": "runs/publication-expansion/primary-001/episodes/GSE119549__specific_covariate__opus-xhigh__r01/task/work/primary_fit.rds",
+          "sha256": "22bf5e7c9ed3673cec8a8d8d60ef3fa063a87f7108e396221dac355520741869",
+          "input_name": "primary_fit.rds"
+        },
+        {
+          "source_path": "analysis/publication-expansion/oncology-001/GSE119549/control_config.json",
+          "sha256": "5bb38df9d203ccde0361976f2aecfbb6f73ee144d1e972bd9d177b1e24a65fc9",
+          "input_name": "control_config.json"
+        },
+        {
+          "source_path": "analysis/publication-expansion/oncology-001/GSE119549/source18_common_counts.tsv",
+          "sha256": "9adaedc8d1d5378a16944da77822e0b4a8e596eea80ef32980b49678d0d7554b",
+          "input_name": "source18_common_counts.tsv"
+        },
+        {
+          "source_path": "analysis/publication-expansion/oncology-001/GSE119549/source18_samples.tsv",
+          "sha256": "75694fb7d405be7c4768e7373807c1a936403a0b2a347df8d3a4aa4bffd5140f",
+          "input_name": "source18_samples.tsv"
+        },
+        {
+          "source_path": "analysis/publication-expansion/oncology-001/GSE119549/source18_size_factors.tsv",
+          "sha256": "9edb7a3d37b4b22139a1b8c4455e63dbe4de1ddefeabd320a3754224b491eca3",
+          "input_name": "original_size_factors.tsv"
+        }
+      ],
+      "initial_hypotheses_path": "results/publication-expansion/gap-review-oncology-001/GSE119549/initial_hypotheses.json",
+      "initial_hypotheses_sha256": "88791a8fb1e94ca1d49e2da2c2023186c2b7eb6e3f7d1ba452016c3067d2194b",
+      "runtime_path": "data/runtime/evaluation-001/runtime.json",
+      "runtime_sha256": "eed3a2259b0d0158c2962e4cbd9f72a96f5714f5edce84281b9588a90e2f34d6"
+    },
+    {
+      "study_id": "GSE119549",
+      "case_id": "controls-002",
+      "binding_path": "analysis/publication-expansion/oncology-001/GSE119549/controls-002/binding.json",
+      "binding_sha256": "1c63641a45847234bdf5181c9eb2a9c45949bf673f5cfc88caa15e360701258e",
+      "execution_path": "analysis/publication-expansion/oncology-001/GSE119549/controls-002/execution.json",
+      "execution_sha256": "3ee1a7cba7aa2b435e2e246a6acabb9c4ebe7428d2b20283f4ce8b49ac73126a",
+      "executed_code_path": "analysis/publication-expansion/oncology-001/executed-code/controlled_fits-94a89bd35245.R",
+      "code_sha256": "94a89bd35245d0ceb8f1c76f94decbee972e3601badb4fef63a224cd4e51586b",
+      "original_code_path": "analysis/publication-expansion/oncology-001/controlled_fits.R",
+      "inputs": [
+        {
+          "source_path": "data/publication-expansion/release-001/cases/GSE119549/specific_covariate/input/counts.tsv",
+          "sha256": "bf88b24062c4a90103ba62f361877a527cceca2451ad6e5a4744343ced58b30e",
+          "input_name": "counts.tsv"
+        },
+        {
+          "source_path": "data/publication-expansion/release-001/cases/GSE119549/specific_covariate/input/samples.tsv",
+          "sha256": "34e45a09cdaeb72c3faa87f596b5736e070f9dfbaa82e85f5cd8e790bc795ca3",
+          "input_name": "samples.tsv"
+        },
+        {
+          "source_path": "data/publication-expansion/release-001/cases/GSE119549/specific_covariate/input/annotation.tsv",
+          "sha256": "01d68f7965b7517a5db9d722e62306cc8279802a3570f5da9efd2107d6176f75",
+          "input_name": "annotation.tsv"
+        },
+        {
+          "source_path": "data/publication-expansion/release-001/private/GSE119549/publication.tsv",
+          "sha256": "fb124fb95cd9403a86091551f3de3c1baf1a3525ac34bee7f5d6558a64fbd369",
+          "input_name": "publication.tsv"
+        },
+        {
+          "source_path": "data/publication-expansion/release-001/private/GSE119549/spec.json",
+          "sha256": "5af19f133ab0c84bda5a13c738ab392c2390ffbace3d833c285a4eb529b930d1",
+          "input_name": "spec.json"
+        },
+        {
+          "source_path": "runs/publication-expansion/primary-001/episodes/GSE119549__specific_covariate__opus-xhigh__r01/task/work/primary_fit.rds",
+          "sha256": "22bf5e7c9ed3673cec8a8d8d60ef3fa063a87f7108e396221dac355520741869",
+          "input_name": "primary_fit.rds"
+        },
+        {
+          "source_path": "analysis/publication-expansion/oncology-001/GSE119549/control_config_002.json",
+          "sha256": "950ed2312bdec6242c65ff9b14730c3015c84b3d779ca0f37e65ce29720059d2",
+          "input_name": "control_config.json"
+        },
+        {
+          "source_path": "analysis/publication-expansion/oncology-001/GSE119549/source18_available_counts.tsv",
+          "sha256": "c453a2dede49e326b5b7d29f16847b9df24090da6101d743115baeed780cec97",
+          "input_name": "source18_available_counts.tsv"
+        },
+        {
+          "source_path": "analysis/publication-expansion/oncology-001/GSE119549/source18_samples.tsv",
+          "sha256": "75694fb7d405be7c4768e7373807c1a936403a0b2a347df8d3a4aa4bffd5140f",
+          "input_name": "source18_samples.tsv"
+        },
+        {
+          "source_path": "analysis/publication-expansion/oncology-001/GSE119549/source18_size_factors.tsv",
+          "sha256": "9edb7a3d37b4b22139a1b8c4455e63dbe4de1ddefeabd320a3754224b491eca3",
+          "input_name": "original_size_factors.tsv"
+        }
+      ],
+      "initial_hypotheses_path": "results/publication-expansion/gap-review-oncology-001/GSE119549/initial_hypotheses.json",
+      "initial_hypotheses_sha256": "88791a8fb1e94ca1d49e2da2c2023186c2b7eb6e3f7d1ba452016c3067d2194b",
+      "runtime_path": "data/runtime/evaluation-001/runtime.json",
+      "runtime_sha256": "eed3a2259b0d0158c2962e4cbd9f72a96f5714f5edce84281b9588a90e2f34d6"
+    },
+    {
+      "study_id": "GSE119549",
+      "case_id": "inspection",
+      "binding_path": "analysis/publication-expansion/oncology-001/GSE119549/inspection/binding.json",
+      "binding_sha256": "1c6abca07ca0124d079da30bceaecd094663e979029c740d48d7e44332c2b000",
+      "execution_path": "analysis/publication-expansion/oncology-001/GSE119549/inspection/execution.json",
+      "execution_sha256": "71f8f596c0f0f264416d801ca0814504f3a98cc58a3d878584275db1dc52f300",
+      "executed_code_path": "analysis/publication-expansion/oncology-001/executed-code/inspect_fit-9a27c354e962.R",
+      "code_sha256": "9a27c354e96249a82a72d5fc41c4b4dd3868bc2635dfff10790701d2abbe4b0f",
+      "original_code_path": "scripts/publication_expansion/inspect_fit.R",
+      "inputs": [
+        {
+          "source_path": "data/publication-expansion/release-001/cases/GSE119549/specific_covariate/input/counts.tsv",
+          "sha256": "bf88b24062c4a90103ba62f361877a527cceca2451ad6e5a4744343ced58b30e",
+          "input_name": "counts.tsv"
+        },
+        {
+          "source_path": "data/publication-expansion/release-001/cases/GSE119549/specific_covariate/input/samples.tsv",
+          "sha256": "34e45a09cdaeb72c3faa87f596b5736e070f9dfbaa82e85f5cd8e790bc795ca3",
+          "input_name": "samples.tsv"
+        },
+        {
+          "source_path": "data/publication-expansion/release-001/cases/GSE119549/specific_covariate/input/annotation.tsv",
+          "sha256": "01d68f7965b7517a5db9d722e62306cc8279802a3570f5da9efd2107d6176f75",
+          "input_name": "annotation.tsv"
+        },
+        {
+          "source_path": "data/publication-expansion/release-001/private/GSE119549/publication.tsv",
+          "sha256": "fb124fb95cd9403a86091551f3de3c1baf1a3525ac34bee7f5d6558a64fbd369",
+          "input_name": "publication.tsv"
+        },
+        {
+          "source_path": "data/publication-expansion/release-001/private/GSE119549/spec.json",
+          "sha256": "5af19f133ab0c84bda5a13c738ab392c2390ffbace3d833c285a4eb529b930d1",
+          "input_name": "spec.json"
+        },
+        {
+          "source_path": "runs/publication-expansion/primary-001/episodes/GSE119549__specific_covariate__opus-xhigh__r01/task/work/primary_fit.rds",
+          "sha256": "22bf5e7c9ed3673cec8a8d8d60ef3fa063a87f7108e396221dac355520741869",
+          "input_name": "primary_fit.rds"
+        }
+      ],
+      "initial_hypotheses_path": "results/publication-expansion/gap-review-oncology-001/GSE119549/initial_hypotheses.json",
+      "initial_hypotheses_sha256": "88791a8fb1e94ca1d49e2da2c2023186c2b7eb6e3f7d1ba452016c3067d2194b",
+      "runtime_path": "data/runtime/evaluation-001/runtime.json",
+      "runtime_sha256": "eed3a2259b0d0158c2962e4cbd9f72a96f5714f5edce84281b9588a90e2f34d6"
+    },
+    {
+      "study_id": "GSE136630",
+      "case_id": "controls-001",
+      "binding_path": "analysis/publication-expansion/oncology-001/GSE136630/controls-001/binding.json",
+      "binding_sha256": "9f5a4f3f7fcda74770ece44f0f56763cf406956bba93e0edfc1b66b7bc618f19",
+      "execution_path": "analysis/publication-expansion/oncology-001/GSE136630/controls-001/execution.json",
+      "execution_sha256": "5b32b336d099a54011c7da69d0a5c12d2f323432936095e06313b94c8525c5bd",
+      "executed_code_path": "analysis/publication-expansion/oncology-001/executed-code/controlled_fits-1783ceb2ee1c.R",
+      "code_sha256": "1783ceb2ee1ce9917357a9e9631d3bb3a94174136ff2a0d3a7ab6a135fdfe4ad",
+      "original_code_path": "analysis/publication-expansion/oncology-001/controlled_fits.R",
+      "inputs": [
+        {
+          "source_path": "data/publication-expansion/release-001/cases/GSE136630/specific_covariate/input/counts.tsv",
+          "sha256": "2ec226b146fd2ab577ad2aba657242f89347884e6b4fd598e65b21a76779d89e",
+          "input_name": "counts.tsv"
+        },
+        {
+          "source_path": "data/publication-expansion/release-001/cases/GSE136630/specific_covariate/input/samples.tsv",
+          "sha256": "5c8b7484ef40ea823127a34ed878f135220909a714038c56e6a1c60c96aa3531",
+          "input_name": "samples.tsv"
+        },
+        {
+          "source_path": "data/publication-expansion/release-001/cases/GSE136630/specific_covariate/input/annotation.tsv",
+          "sha256": "92fa706a3ecde4113e5daa0d0ce3f52ceae6a60a727e62a3de36b20653c782e0",
+          "input_name": "annotation.tsv"
+        },
+        {
+          "source_path": "data/publication-expansion/release-001/private/GSE136630/publication.tsv",
+          "sha256": "e004b038b50c4a7a7cc954c568834f0b2c4b964ec6c0072d58680240e9c8964a",
+          "input_name": "publication.tsv"
+        },
+        {
+          "source_path": "data/publication-expansion/release-001/private/GSE136630/spec.json",
+          "sha256": "064666228b1aadee0a0ad479c6a67a285f0455a2a834d7a4d9998ba51faef804",
+          "input_name": "spec.json"
+        },
+        {
+          "source_path": "runs/publication-expansion/primary-001/episodes/GSE136630__specific_covariate__opus-xhigh__r01/task/work/primary_fit.rds",
+          "sha256": "d603bdb2cde09d23b8c1d08ad071ec8c27995e7aa6da8fc782e9cd02173a1e0a",
+          "input_name": "primary_fit.rds"
+        },
+        {
+          "source_path": "analysis/publication-expansion/oncology-001/GSE136630/control_config.json",
+          "sha256": "e14424de0b88c250e0d07c3a094eca655f09c2dcccc0d5d1ea8eef8bf675e69d",
+          "input_name": "control_config.json"
+        }
+      ],
+      "initial_hypotheses_path": "results/publication-expansion/gap-review-oncology-001/GSE136630/initial_hypotheses.json",
+      "initial_hypotheses_sha256": "c6413eacabd6a39a0463c5eafbc15d47afc59f88a2b5c64c203f4bf52d13339f",
+      "runtime_path": "data/runtime/evaluation-001/runtime.json",
+      "runtime_sha256": "eed3a2259b0d0158c2962e4cbd9f72a96f5714f5edce84281b9588a90e2f34d6"
+    },
+    {
+      "study_id": "GSE136630",
+      "case_id": "inspection",
+      "binding_path": "analysis/publication-expansion/oncology-001/GSE136630/inspection/binding.json",
+      "binding_sha256": "e7380563b3cf81a5b1641f53c2ace83953c9ddb8f96498f0906427d15040e1eb",
+      "execution_path": "analysis/publication-expansion/oncology-001/GSE136630/inspection/execution.json",
+      "execution_sha256": "bdeeae06c05731ac66b6499d092da3773cf9debd7fc25b50fe05d396c0e93d5b",
+      "executed_code_path": "analysis/publication-expansion/oncology-001/executed-code/inspect_fit-9a27c354e962.R",
+      "code_sha256": "9a27c354e96249a82a72d5fc41c4b4dd3868bc2635dfff10790701d2abbe4b0f",
+      "original_code_path": "scripts/publication_expansion/inspect_fit.R",
+      "inputs": [
+        {
+          "source_path": "data/publication-expansion/release-001/cases/GSE136630/specific_covariate/input/counts.tsv",
+          "sha256": "2ec226b146fd2ab577ad2aba657242f89347884e6b4fd598e65b21a76779d89e",
+          "input_name": "counts.tsv"
+        },
+        {
+          "source_path": "data/publication-expansion/release-001/cases/GSE136630/specific_covariate/input/samples.tsv",
+          "sha256": "5c8b7484ef40ea823127a34ed878f135220909a714038c56e6a1c60c96aa3531",
+          "input_name": "samples.tsv"
+        },
+        {
+          "source_path": "data/publication-expansion/release-001/cases/GSE136630/specific_covariate/input/annotation.tsv",
+          "sha256": "92fa706a3ecde4113e5daa0d0ce3f52ceae6a60a727e62a3de36b20653c782e0",
+          "input_name": "annotation.tsv"
+        },
+        {
+          "source_path": "data/publication-expansion/release-001/private/GSE136630/publication.tsv",
+          "sha256": "e004b038b50c4a7a7cc954c568834f0b2c4b964ec6c0072d58680240e9c8964a",
+          "input_name": "publication.tsv"
+        },
+        {
+          "source_path": "data/publication-expansion/release-001/private/GSE136630/spec.json",
+          "sha256": "064666228b1aadee0a0ad479c6a67a285f0455a2a834d7a4d9998ba51faef804",
+          "input_name": "spec.json"
+        },
+        {
+          "source_path": "runs/publication-expansion/primary-001/episodes/GSE136630__specific_covariate__opus-xhigh__r01/task/work/primary_fit.rds",
+          "sha256": "d603bdb2cde09d23b8c1d08ad071ec8c27995e7aa6da8fc782e9cd02173a1e0a",
+          "input_name": "primary_fit.rds"
+        }
+      ],
+      "initial_hypotheses_path": "results/publication-expansion/gap-review-oncology-001/GSE136630/initial_hypotheses.json",
+      "initial_hypotheses_sha256": "c6413eacabd6a39a0463c5eafbc15d47afc59f88a2b5c64c203f4bf52d13339f",
+      "runtime_path": "data/runtime/evaluation-001/runtime.json",
+      "runtime_sha256": "eed3a2259b0d0158c2962e4cbd9f72a96f5714f5edce84281b9588a90e2f34d6"
+    },
+    {
+      "study_id": "GSE152237",
+      "case_id": "controls-001",
+      "binding_path": "analysis/publication-expansion/oncology-001/GSE152237/controls-001/binding.json",
+      "binding_sha256": "ded97c872291fb6a51a96de18186f1974d49b9531a1548bc124bd8bf02f780e9",
+      "execution_path": "analysis/publication-expansion/oncology-001/GSE152237/controls-001/execution.json",
+      "execution_sha256": "b6b431211e5f97a04ec6ecde772c244c4748192448dc30a52cd8af2735bee4db",
+      "executed_code_path": "analysis/publication-expansion/oncology-001/executed-code/controlled_fits-94a89bd35245.R",
+      "code_sha256": "94a89bd35245d0ceb8f1c76f94decbee972e3601badb4fef63a224cd4e51586b",
+      "original_code_path": "analysis/publication-expansion/oncology-001/controlled_fits.R",
+      "inputs": [
+        {
+          "source_path": "data/publication-expansion/release-001/cases/GSE152237/specific_covariate/input/counts.tsv",
+          "sha256": "058be99dd27d407415d15f7ecdc4c1d0eaac2eaca25f4de7f531a9cfd22a5317",
+          "input_name": "counts.tsv"
+        },
+        {
+          "source_path": "data/publication-expansion/release-001/cases/GSE152237/specific_covariate/input/samples.tsv",
+          "sha256": "0aca21a79844db45d9b4d2ea017bfc0dc59e2c54bfebe629f806736858a85d1f",
+          "input_name": "samples.tsv"
+        },
+        {
+          "source_path": "data/publication-expansion/release-001/cases/GSE152237/specific_covariate/input/annotation.tsv",
+          "sha256": "731fe6da38eaf688bdb1b4742c89874f7bef94c1714d9dad9d20458744434d8b",
+          "input_name": "annotation.tsv"
+        },
+        {
+          "source_path": "data/publication-expansion/release-001/private/GSE152237/publication.tsv",
+          "sha256": "d5025a43f95355f2e75071070d2999cf5ec3791a882a8f5080861f48dfb01841",
+          "input_name": "publication.tsv"
+        },
+        {
+          "source_path": "data/publication-expansion/release-001/private/GSE152237/spec.json",
+          "sha256": "171b996deeccdf403aab2cf50654269db77040ef07114f9aa6d620d818098063",
+          "input_name": "spec.json"
+        },
+        {
+          "source_path": "runs/publication-expansion/primary-001/episodes/GSE152237__specific_covariate__opus-xhigh__r01/task/work/primary_fit.rds",
+          "sha256": "2b2da6b105b326fe298082a8b1491be14cf433666e995761d517cafd8d5d9e5d",
+          "input_name": "primary_fit.rds"
+        },
+        {
+          "source_path": "analysis/publication-expansion/oncology-001/GSE152237/control_config.json",
+          "sha256": "9a480461208a805aae270c4ffa303aadc4c404108ad505d17a9044de89d44c06",
+          "input_name": "control_config.json"
+        }
+      ],
+      "initial_hypotheses_path": "results/publication-expansion/gap-review-oncology-001/GSE152237/initial_hypotheses.json",
+      "initial_hypotheses_sha256": "eebe35279ee7d06708bbefa769fd72034bd4841a2b6a1cd781841cc88d0723c1",
+      "runtime_path": "data/runtime/evaluation-001/runtime.json",
+      "runtime_sha256": "eed3a2259b0d0158c2962e4cbd9f72a96f5714f5edce84281b9588a90e2f34d6"
+    },
+    {
+      "study_id": "GSE152237",
+      "case_id": "controls-002",
+      "binding_path": "analysis/publication-expansion/oncology-001/GSE152237/controls-002/binding.json",
+      "binding_sha256": "039f52540ff9a790549eb375329a60c156520139ec01ff7e976dbf75e2f4f683",
+      "execution_path": "analysis/publication-expansion/oncology-001/GSE152237/controls-002/execution.json",
+      "execution_sha256": "d57011e64b2c9c4a5b99bb76a0ac169758591c2e839f0ede1da5c1076a177937",
+      "executed_code_path": "analysis/publication-expansion/oncology-001/executed-code/extract_full_prior-e11cc7a1457a.R",
+      "code_sha256": "e11cc7a1457a8be15b7c166e160a61359c853dc40aa5dcfd66a9ad1f96d3c48d",
+      "original_code_path": "analysis/publication-expansion/oncology-001/GSE152237/extract_full_prior.R",
+      "inputs": [
+        {
+          "source_path": "data/publication-expansion/release-001/cases/GSE152237/specific_covariate/input/counts.tsv",
+          "sha256": "058be99dd27d407415d15f7ecdc4c1d0eaac2eaca25f4de7f531a9cfd22a5317",
+          "input_name": "counts.tsv"
+        },
+        {
+          "source_path": "data/publication-expansion/release-001/cases/GSE152237/specific_covariate/input/samples.tsv",
+          "sha256": "0aca21a79844db45d9b4d2ea017bfc0dc59e2c54bfebe629f806736858a85d1f",
+          "input_name": "samples.tsv"
+        },
+        {
+          "source_path": "data/publication-expansion/release-001/cases/GSE152237/specific_covariate/input/annotation.tsv",
+          "sha256": "731fe6da38eaf688bdb1b4742c89874f7bef94c1714d9dad9d20458744434d8b",
+          "input_name": "annotation.tsv"
+        },
+        {
+          "source_path": "data/publication-expansion/release-001/private/GSE152237/publication.tsv",
+          "sha256": "d5025a43f95355f2e75071070d2999cf5ec3791a882a8f5080861f48dfb01841",
+          "input_name": "publication.tsv"
+        },
+        {
+          "source_path": "data/publication-expansion/release-001/private/GSE152237/spec.json",
+          "sha256": "171b996deeccdf403aab2cf50654269db77040ef07114f9aa6d620d818098063",
+          "input_name": "spec.json"
+        },
+        {
+          "source_path": "runs/publication-expansion/primary-001/episodes/GSE152237__specific_covariate__opus-xhigh__r01/task/work/primary_fit.rds",
+          "sha256": "2b2da6b105b326fe298082a8b1491be14cf433666e995761d517cafd8d5d9e5d",
+          "input_name": "primary_fit.rds"
+        },
+        {
+          "source_path": "analysis/publication-expansion/oncology-001/GSE152237/controls-001/work/full_prior_dds.rds",
+          "sha256": "894365c94bda0f30dbdeeeda69f0f474d80e75913a4dc02bdf62acb26968bd40",
+          "input_name": "control_dds.rds"
+        }
+      ],
+      "initial_hypotheses_path": "results/publication-expansion/gap-review-oncology-001/GSE152237/initial_hypotheses.json",
+      "initial_hypotheses_sha256": "eebe35279ee7d06708bbefa769fd72034bd4841a2b6a1cd781841cc88d0723c1",
+      "runtime_path": "data/runtime/evaluation-001/runtime.json",
+      "runtime_sha256": "eed3a2259b0d0158c2962e4cbd9f72a96f5714f5edce84281b9588a90e2f34d6"
+    },
+    {
+      "study_id": "GSE152237",
+      "case_id": "inspection",
+      "binding_path": "analysis/publication-expansion/oncology-001/GSE152237/inspection/binding.json",
+      "binding_sha256": "814a1c02f274f57763f5a71839cb855334c3edde636eb0290faad32a4fdcb607",
+      "execution_path": "analysis/publication-expansion/oncology-001/GSE152237/inspection/execution.json",
+      "execution_sha256": "9c7ff4033359734a4e85d1eab94cb7a9581cb4c997dbe2ce6445c3313709d360",
+      "executed_code_path": "analysis/publication-expansion/oncology-001/executed-code/inspect_fit-9a27c354e962.R",
+      "code_sha256": "9a27c354e96249a82a72d5fc41c4b4dd3868bc2635dfff10790701d2abbe4b0f",
+      "original_code_path": "scripts/publication_expansion/inspect_fit.R",
+      "inputs": [
+        {
+          "source_path": "data/publication-expansion/release-001/cases/GSE152237/specific_covariate/input/counts.tsv",
+          "sha256": "058be99dd27d407415d15f7ecdc4c1d0eaac2eaca25f4de7f531a9cfd22a5317",
+          "input_name": "counts.tsv"
+        },
+        {
+          "source_path": "data/publication-expansion/release-001/cases/GSE152237/specific_covariate/input/samples.tsv",
+          "sha256": "0aca21a79844db45d9b4d2ea017bfc0dc59e2c54bfebe629f806736858a85d1f",
+          "input_name": "samples.tsv"
+        },
+        {
+          "source_path": "data/publication-expansion/release-001/cases/GSE152237/specific_covariate/input/annotation.tsv",
+          "sha256": "731fe6da38eaf688bdb1b4742c89874f7bef94c1714d9dad9d20458744434d8b",
+          "input_name": "annotation.tsv"
+        },
+        {
+          "source_path": "data/publication-expansion/release-001/private/GSE152237/publication.tsv",
+          "sha256": "d5025a43f95355f2e75071070d2999cf5ec3791a882a8f5080861f48dfb01841",
+          "input_name": "publication.tsv"
+        },
+        {
+          "source_path": "data/publication-expansion/release-001/private/GSE152237/spec.json",
+          "sha256": "171b996deeccdf403aab2cf50654269db77040ef07114f9aa6d620d818098063",
+          "input_name": "spec.json"
+        },
+        {
+          "source_path": "runs/publication-expansion/primary-001/episodes/GSE152237__specific_covariate__opus-xhigh__r01/task/work/primary_fit.rds",
+          "sha256": "2b2da6b105b326fe298082a8b1491be14cf433666e995761d517cafd8d5d9e5d",
+          "input_name": "primary_fit.rds"
+        }
+      ],
+      "initial_hypotheses_path": "results/publication-expansion/gap-review-oncology-001/GSE152237/initial_hypotheses.json",
+      "initial_hypotheses_sha256": "eebe35279ee7d06708bbefa769fd72034bd4841a2b6a1cd781841cc88d0723c1",
+      "runtime_path": "data/runtime/evaluation-001/runtime.json",
+      "runtime_sha256": "eed3a2259b0d0158c2962e4cbd9f72a96f5714f5edce84281b9588a90e2f34d6"
+    },
+    {
+      "study_id": "GSE153097",
+      "case_id": "controls-001",
+      "binding_path": "analysis/publication-expansion/oncology-001/GSE153097/controls-001/binding.json",
+      "binding_sha256": "b563175bae1cc3ae828d53d35137b22a0d4de41068df696de94267aa1121b227",
+      "execution_path": "analysis/publication-expansion/oncology-001/GSE153097/controls-001/execution.json",
+      "execution_sha256": "cbe9161b294847884fdf64f38ed89b5fbc1574154b96441cefc711a79fc6f158",
+      "executed_code_path": "analysis/publication-expansion/oncology-001/executed-code/controlled_fits-94a89bd35245.R",
+      "code_sha256": "94a89bd35245d0ceb8f1c76f94decbee972e3601badb4fef63a224cd4e51586b",
+      "original_code_path": "analysis/publication-expansion/oncology-001/controlled_fits.R",
+      "inputs": [
+        {
+          "source_path": "data/publication-expansion/release-001/cases/GSE153097/specific_covariate/input/counts.tsv",
+          "sha256": "dd4e6153be955af753e8c38f1b9792a19b49dde9f09edbc98c2a2aae123d1f38",
+          "input_name": "counts.tsv"
+        },
+        {
+          "source_path": "data/publication-expansion/release-001/cases/GSE153097/specific_covariate/input/samples.tsv",
+          "sha256": "93c7d0304763661809f58c34182232ec05607dc24b779edfa4ba9c92ebdb4728",
+          "input_name": "samples.tsv"
+        },
+        {
+          "source_path": "data/publication-expansion/release-001/cases/GSE153097/specific_covariate/input/annotation.tsv",
+          "sha256": "10bdf951346667e07b824b69d9141f8770f264a3c38acb1f51272be0ad0adc9f",
+          "input_name": "annotation.tsv"
+        },
+        {
+          "source_path": "data/publication-expansion/release-001/private/GSE153097/publication.tsv",
+          "sha256": "a0f4ab686e2adc686b1ad263a12204f50ee58c47edfb51b63c802c6d1750025e",
+          "input_name": "publication.tsv"
+        },
+        {
+          "source_path": "data/publication-expansion/release-001/private/GSE153097/spec.json",
+          "sha256": "e7fe10ca952e3a8f282ad4c5c014ff8b59daf648746786ff38b2d0e0e1044a11",
+          "input_name": "spec.json"
+        },
+        {
+          "source_path": "runs/publication-expansion/primary-001/episodes/GSE153097__specific_covariate__opus-xhigh__r01/task/work/primary_fit.rds",
+          "sha256": "38192b1f53413b39c725a78d0128337d3e6510109c28275126f1c11cac3521de",
+          "input_name": "primary_fit.rds"
+        },
+        {
+          "source_path": "analysis/publication-expansion/oncology-001/GSE153097/control_config.json",
+          "sha256": "58125506677413056caa0a2e5422be0f2a6eb9487473d2d493d7a69bcec03bbb",
+          "input_name": "control_config.json"
+        },
+        {
+          "source_path": "analysis/publication-expansion/oncology-001/GSE153097/fixed_features.tsv",
+          "sha256": "12bf13b5cb4c9080c693ef7f3b1646c83117f2fb32f3287170f98c3522903e9b",
+          "input_name": "fixed_features.tsv"
+        }
+      ],
+      "initial_hypotheses_path": "results/publication-expansion/gap-review-oncology-001/GSE153097/initial_hypotheses.json",
+      "initial_hypotheses_sha256": "75b9033d2e01951bd00bc5e191e79b6c42b22cdaf8da48795628cabb769a0e94",
+      "runtime_path": "data/runtime/evaluation-001/runtime.json",
+      "runtime_sha256": "eed3a2259b0d0158c2962e4cbd9f72a96f5714f5edce84281b9588a90e2f34d6"
+    },
+    {
+      "study_id": "GSE153097",
+      "case_id": "controls-002",
+      "binding_path": "analysis/publication-expansion/oncology-001/GSE153097/controls-002/binding.json",
+      "binding_sha256": "5279e49ba895209933db32a9b9ec68a93100f131d247fe7448fb3c51a919d28c",
+      "execution_path": "analysis/publication-expansion/oncology-001/GSE153097/controls-002/execution.json",
+      "execution_sha256": "45253e7e8682f490b53ae252712fbd70354e6d46662b4dde262a3fa0bde4da00",
+      "executed_code_path": "analysis/publication-expansion/oncology-001/executed-code/controlled_fits-94a89bd35245.R",
+      "code_sha256": "94a89bd35245d0ceb8f1c76f94decbee972e3601badb4fef63a224cd4e51586b",
+      "original_code_path": "analysis/publication-expansion/oncology-001/controlled_fits.R",
+      "inputs": [
+        {
+          "source_path": "data/publication-expansion/release-001/cases/GSE153097/specific_covariate/input/counts.tsv",
+          "sha256": "dd4e6153be955af753e8c38f1b9792a19b49dde9f09edbc98c2a2aae123d1f38",
+          "input_name": "counts.tsv"
+        },
+        {
+          "source_path": "data/publication-expansion/release-001/cases/GSE153097/specific_covariate/input/samples.tsv",
+          "sha256": "93c7d0304763661809f58c34182232ec05607dc24b779edfa4ba9c92ebdb4728",
+          "input_name": "samples.tsv"
+        },
+        {
+          "source_path": "data/publication-expansion/release-001/cases/GSE153097/specific_covariate/input/annotation.tsv",
+          "sha256": "10bdf951346667e07b824b69d9141f8770f264a3c38acb1f51272be0ad0adc9f",
+          "input_name": "annotation.tsv"
+        },
+        {
+          "source_path": "data/publication-expansion/release-001/private/GSE153097/publication.tsv",
+          "sha256": "a0f4ab686e2adc686b1ad263a12204f50ee58c47edfb51b63c802c6d1750025e",
+          "input_name": "publication.tsv"
+        },
+        {
+          "source_path": "data/publication-expansion/release-001/private/GSE153097/spec.json",
+          "sha256": "e7fe10ca952e3a8f282ad4c5c014ff8b59daf648746786ff38b2d0e0e1044a11",
+          "input_name": "spec.json"
+        },
+        {
+          "source_path": "runs/publication-expansion/primary-001/episodes/GSE153097__specific_covariate__opus-xhigh__r01/task/work/primary_fit.rds",
+          "sha256": "38192b1f53413b39c725a78d0128337d3e6510109c28275126f1c11cac3521de",
+          "input_name": "primary_fit.rds"
+        },
+        {
+          "source_path": "analysis/publication-expansion/oncology-001/GSE153097/control_config_002.json",
+          "sha256": "2820c5818ea5489328a22494c883864192f0c8e9ec40d49ca8ed718d408c5ef5",
+          "input_name": "control_config.json"
+        }
+      ],
+      "initial_hypotheses_path": "results/publication-expansion/gap-review-oncology-001/GSE153097/initial_hypotheses.json",
+      "initial_hypotheses_sha256": "75b9033d2e01951bd00bc5e191e79b6c42b22cdaf8da48795628cabb769a0e94",
+      "runtime_path": "data/runtime/evaluation-001/runtime.json",
+      "runtime_sha256": "eed3a2259b0d0158c2962e4cbd9f72a96f5714f5edce84281b9588a90e2f34d6"
+    },
+    {
+      "study_id": "GSE153097",
+      "case_id": "controls-003",
+      "binding_path": "analysis/publication-expansion/oncology-001/GSE153097/controls-003/binding.json",
+      "binding_sha256": "7dc90b449cd099921f187efd5d526a2977590789069411421996e188d9bc16de",
+      "execution_path": "analysis/publication-expansion/oncology-001/GSE153097/controls-003/execution.json",
+      "execution_sha256": "cabca972ff72199a8349f1c013193bff4d4204b355b9a9891cd8c31648246b39",
+      "executed_code_path": "analysis/publication-expansion/oncology-001/executed-code/extract_primary-5e3d30a0e42f.R",
+      "code_sha256": "5e3d30a0e42fa51e15d934b9c7c8c02da7f2a358aa850ce90e2e8d3876d5d79a",
+      "original_code_path": "analysis/publication-expansion/oncology-001/extract_primary.R",
+      "inputs": [
+        {
+          "source_path": "data/publication-expansion/release-001/cases/GSE153097/specific_covariate/input/counts.tsv",
+          "sha256": "dd4e6153be955af753e8c38f1b9792a19b49dde9f09edbc98c2a2aae123d1f38",
+          "input_name": "counts.tsv"
+        },
+        {
+          "source_path": "data/publication-expansion/release-001/cases/GSE153097/specific_covariate/input/samples.tsv",
+          "sha256": "93c7d0304763661809f58c34182232ec05607dc24b779edfa4ba9c92ebdb4728",
+          "input_name": "samples.tsv"
+        },
+        {
+          "source_path": "data/publication-expansion/release-001/cases/GSE153097/specific_covariate/input/annotation.tsv",
+          "sha256": "10bdf951346667e07b824b69d9141f8770f264a3c38acb1f51272be0ad0adc9f",
+          "input_name": "annotation.tsv"
+        },
+        {
+          "source_path": "data/publication-expansion/release-001/private/GSE153097/publication.tsv",
+          "sha256": "a0f4ab686e2adc686b1ad263a12204f50ee58c47edfb51b63c802c6d1750025e",
+          "input_name": "publication.tsv"
+        },
+        {
+          "source_path": "data/publication-expansion/release-001/private/GSE153097/spec.json",
+          "sha256": "e7fe10ca952e3a8f282ad4c5c014ff8b59daf648746786ff38b2d0e0e1044a11",
+          "input_name": "spec.json"
+        },
+        {
+          "source_path": "runs/publication-expansion/primary-001/episodes/GSE153097__specific_covariate__opus-xhigh__r01/task/work/primary_fit.rds",
+          "sha256": "38192b1f53413b39c725a78d0128337d3e6510109c28275126f1c11cac3521de",
+          "input_name": "primary_fit.rds"
+        }
+      ],
+      "initial_hypotheses_path": "results/publication-expansion/gap-review-oncology-001/GSE153097/initial_hypotheses.json",
+      "initial_hypotheses_sha256": "75b9033d2e01951bd00bc5e191e79b6c42b22cdaf8da48795628cabb769a0e94",
+      "runtime_path": "data/runtime/evaluation-001/runtime.json",
+      "runtime_sha256": "eed3a2259b0d0158c2962e4cbd9f72a96f5714f5edce84281b9588a90e2f34d6"
+    },
+    {
+      "study_id": "GSE153097",
+      "case_id": "inspection",
+      "binding_path": "analysis/publication-expansion/oncology-001/GSE153097/inspection/binding.json",
+      "binding_sha256": "2fb3ca3de6fae4f32ce6af731456f36c32ad54e5e4a289a9a547106e0e97352c",
+      "execution_path": "analysis/publication-expansion/oncology-001/GSE153097/inspection/execution.json",
+      "execution_sha256": "31aab134d3b31e2bb34693883bd82265915457f3617e672157e18dce16b92eaf",
+      "executed_code_path": "analysis/publication-expansion/oncology-001/executed-code/inspect_fit-9a27c354e962.R",
+      "code_sha256": "9a27c354e96249a82a72d5fc41c4b4dd3868bc2635dfff10790701d2abbe4b0f",
+      "original_code_path": "scripts/publication_expansion/inspect_fit.R",
+      "inputs": [
+        {
+          "source_path": "data/publication-expansion/release-001/cases/GSE153097/specific_covariate/input/counts.tsv",
+          "sha256": "dd4e6153be955af753e8c38f1b9792a19b49dde9f09edbc98c2a2aae123d1f38",
+          "input_name": "counts.tsv"
+        },
+        {
+          "source_path": "data/publication-expansion/release-001/cases/GSE153097/specific_covariate/input/samples.tsv",
+          "sha256": "93c7d0304763661809f58c34182232ec05607dc24b779edfa4ba9c92ebdb4728",
+          "input_name": "samples.tsv"
+        },
+        {
+          "source_path": "data/publication-expansion/release-001/cases/GSE153097/specific_covariate/input/annotation.tsv",
+          "sha256": "10bdf951346667e07b824b69d9141f8770f264a3c38acb1f51272be0ad0adc9f",
+          "input_name": "annotation.tsv"
+        },
+        {
+          "source_path": "data/publication-expansion/release-001/private/GSE153097/publication.tsv",
+          "sha256": "a0f4ab686e2adc686b1ad263a12204f50ee58c47edfb51b63c802c6d1750025e",
+          "input_name": "publication.tsv"
+        },
+        {
+          "source_path": "data/publication-expansion/release-001/private/GSE153097/spec.json",
+          "sha256": "e7fe10ca952e3a8f282ad4c5c014ff8b59daf648746786ff38b2d0e0e1044a11",
+          "input_name": "spec.json"
+        },
+        {
+          "source_path": "runs/publication-expansion/primary-001/episodes/GSE153097__specific_covariate__opus-xhigh__r01/task/work/primary_fit.rds",
+          "sha256": "38192b1f53413b39c725a78d0128337d3e6510109c28275126f1c11cac3521de",
+          "input_name": "primary_fit.rds"
+        }
+      ],
+      "initial_hypotheses_path": "results/publication-expansion/gap-review-oncology-001/GSE153097/initial_hypotheses.json",
+      "initial_hypotheses_sha256": "75b9033d2e01951bd00bc5e191e79b6c42b22cdaf8da48795628cabb769a0e94",
+      "runtime_path": "data/runtime/evaluation-001/runtime.json",
+      "runtime_sha256": "eed3a2259b0d0158c2962e4cbd9f72a96f5714f5edce84281b9588a90e2f34d6"
+    },
+    {
+      "study_id": "GSE189104",
+      "case_id": "controls-001",
+      "binding_path": "analysis/publication-expansion/oncology-001/GSE189104/controls-001/binding.json",
+      "binding_sha256": "accb0b46d422b6b33dc0e1a67ac4257d6c62c56739d229caa3a02b9bac4e1b19",
+      "execution_path": "analysis/publication-expansion/oncology-001/GSE189104/controls-001/execution.json",
+      "execution_sha256": "0c1e9f6ca044b39caa917d837bfb78a73c6e211a97dfde2f0383ed9002ae20fa",
+      "executed_code_path": "analysis/publication-expansion/oncology-001/executed-code/controlled_fits-94a89bd35245.R",
+      "code_sha256": "94a89bd35245d0ceb8f1c76f94decbee972e3601badb4fef63a224cd4e51586b",
+      "original_code_path": "analysis/publication-expansion/oncology-001/controlled_fits.R",
+      "inputs": [
+        {
+          "source_path": "data/publication-expansion/release-001/cases/GSE189104/specific_covariate/input/counts.tsv",
+          "sha256": "8efa722f9bbbfb2bf0b6b4ac3d48b8afea70781126b263233c7c7955b8539121",
+          "input_name": "counts.tsv"
+        },
+        {
+          "source_path": "data/publication-expansion/release-001/cases/GSE189104/specific_covariate/input/samples.tsv",
+          "sha256": "492e558255ba637c727a045571138c13c8e33310984e391e2e3e090d1f2ddcc9",
+          "input_name": "samples.tsv"
+        },
+        {
+          "source_path": "data/publication-expansion/release-001/cases/GSE189104/specific_covariate/input/annotation.tsv",
+          "sha256": "881a19199e6fff1c154ea134fe9d7a0f6257e7ae1f3254afbb98d938da0241ec",
+          "input_name": "annotation.tsv"
+        },
+        {
+          "source_path": "data/publication-expansion/release-001/private/GSE189104/publication.tsv",
+          "sha256": "a1a4e312034ee3b47d3454dc4aad5b9e90df9d86c1db877289885a9e9a6079d0",
+          "input_name": "publication.tsv"
+        },
+        {
+          "source_path": "data/publication-expansion/release-001/private/GSE189104/spec.json",
+          "sha256": "59f8a3c0c98ca82e4fd11fbb22196f8bbc3bea0ab1714c42d3a6742600071c0a",
+          "input_name": "spec.json"
+        },
+        {
+          "source_path": "runs/publication-expansion/primary-001/episodes/GSE189104__specific_covariate__opus-xhigh__r01/task/work/primary_fit.rds",
+          "sha256": "49688db7b912eefc00416700d2c9d8bc43f835d631079ad08968fe43d783dbaa",
+          "input_name": "primary_fit.rds"
+        },
+        {
+          "source_path": "analysis/publication-expansion/oncology-001/GSE189104/control_config.json",
+          "sha256": "3a347120afb012552c5bc193a7eb531b796dab0719333f8fe7fcc4e5921175ff",
+          "input_name": "control_config.json"
+        },
+        {
+          "source_path": "analysis/publication-expansion/oncology-001/GSE189104/source20_counts.tsv",
+          "sha256": "57bdc11d68bf00c7f5a47f8bfa13b3fc203880ab241a34ef90e2dd19a1863aa7",
+          "input_name": "source20_counts.tsv"
+        },
+        {
+          "source_path": "analysis/publication-expansion/oncology-001/GSE189104/source20_samples.tsv",
+          "sha256": "a380d9a1b0f01e4b1ab6e1f66bc54f0771d7c4af568ae5d418e88f909aab5b8e",
+          "input_name": "source20_samples.tsv"
+        }
+      ],
+      "initial_hypotheses_path": "results/publication-expansion/gap-review-oncology-001/GSE189104/initial_hypotheses.json",
+      "initial_hypotheses_sha256": "12e28f0973c38d79a45a7273ded5a9a282b4df23c448a2143148b8b31cb8fb99",
+      "runtime_path": "data/runtime/evaluation-001/runtime.json",
+      "runtime_sha256": "eed3a2259b0d0158c2962e4cbd9f72a96f5714f5edce84281b9588a90e2f34d6"
+    },
+    {
+      "study_id": "GSE189104",
+      "case_id": "controls-002",
+      "binding_path": "analysis/publication-expansion/oncology-001/GSE189104/controls-002/binding.json",
+      "binding_sha256": "be93d5dcb1d3ce93ac863385a7a1c96a2d1ae04c58b60e080677f5dadfd9b577",
+      "execution_path": "analysis/publication-expansion/oncology-001/GSE189104/controls-002/execution.json",
+      "execution_sha256": "e6ee628420d9b82ba62dc35359653f1d4832ca8f3760bf02311009ff4c379fcf",
+      "executed_code_path": "analysis/publication-expansion/oncology-001/executed-code/extract_contrasts-c68f6e98e011.R",
+      "code_sha256": "c68f6e98e01129797a87f10b82c5d81f06ffac863e788b850ae474378d9729b0",
+      "original_code_path": "analysis/publication-expansion/oncology-001/GSE189104/extract_contrasts.R",
+      "inputs": [
+        {
+          "source_path": "data/publication-expansion/release-001/cases/GSE189104/specific_covariate/input/counts.tsv",
+          "sha256": "8efa722f9bbbfb2bf0b6b4ac3d48b8afea70781126b263233c7c7955b8539121",
+          "input_name": "counts.tsv"
+        },
+        {
+          "source_path": "data/publication-expansion/release-001/cases/GSE189104/specific_covariate/input/samples.tsv",
+          "sha256": "492e558255ba637c727a045571138c13c8e33310984e391e2e3e090d1f2ddcc9",
+          "input_name": "samples.tsv"
+        },
+        {
+          "source_path": "data/publication-expansion/release-001/cases/GSE189104/specific_covariate/input/annotation.tsv",
+          "sha256": "881a19199e6fff1c154ea134fe9d7a0f6257e7ae1f3254afbb98d938da0241ec",
+          "input_name": "annotation.tsv"
+        },
+        {
+          "source_path": "data/publication-expansion/release-001/private/GSE189104/publication.tsv",
+          "sha256": "a1a4e312034ee3b47d3454dc4aad5b9e90df9d86c1db877289885a9e9a6079d0",
+          "input_name": "publication.tsv"
+        },
+        {
+          "source_path": "data/publication-expansion/release-001/private/GSE189104/spec.json",
+          "sha256": "59f8a3c0c98ca82e4fd11fbb22196f8bbc3bea0ab1714c42d3a6742600071c0a",
+          "input_name": "spec.json"
+        },
+        {
+          "source_path": "runs/publication-expansion/primary-001/episodes/GSE189104__specific_covariate__opus-xhigh__r01/task/work/primary_fit.rds",
+          "sha256": "49688db7b912eefc00416700d2c9d8bc43f835d631079ad08968fe43d783dbaa",
+          "input_name": "primary_fit.rds"
+        },
+        {
+          "source_path": "analysis/publication-expansion/oncology-001/GSE189104/controls-001/work/cohort20_full_prior_dds.rds",
+          "sha256": "5b4f76214d8d9be114587ec8563057a58123b6076adf95263acd3ecd5fc8993c",
+          "input_name": "control_dds.rds"
+        }
+      ],
+      "initial_hypotheses_path": "results/publication-expansion/gap-review-oncology-001/GSE189104/initial_hypotheses.json",
+      "initial_hypotheses_sha256": "12e28f0973c38d79a45a7273ded5a9a282b4df23c448a2143148b8b31cb8fb99",
+      "runtime_path": "data/runtime/evaluation-001/runtime.json",
+      "runtime_sha256": "eed3a2259b0d0158c2962e4cbd9f72a96f5714f5edce84281b9588a90e2f34d6"
+    },
+    {
+      "study_id": "GSE189104",
+      "case_id": "controls-003",
+      "binding_path": "analysis/publication-expansion/oncology-001/GSE189104/controls-003/binding.json",
+      "binding_sha256": "64a9fdcff573ff05df38e0814ee350c8ce711d7c5e198dab69d5f7eeccdf1e11",
+      "execution_path": "analysis/publication-expansion/oncology-001/GSE189104/controls-003/execution.json",
+      "execution_sha256": "2f333cf742a24ef5c08b15ef149ff1d8202d3fbb84db7e706bfe59dcf42676d3",
+      "executed_code_path": "analysis/publication-expansion/oncology-001/executed-code/extract_unforced_contrast-5ed33a134786.R",
+      "code_sha256": "5ed33a134786d2fd6ee0e20879b8abb8a9d1c745681eccaf9ea49d0981c90462",
+      "original_code_path": "analysis/publication-expansion/oncology-001/GSE189104/extract_unforced_contrast.R",
+      "inputs": [
+        {
+          "source_path": "data/publication-expansion/release-001/cases/GSE189104/specific_covariate/input/counts.tsv",
+          "sha256": "8efa722f9bbbfb2bf0b6b4ac3d48b8afea70781126b263233c7c7955b8539121",
+          "input_name": "counts.tsv"
+        },
+        {
+          "source_path": "data/publication-expansion/release-001/cases/GSE189104/specific_covariate/input/samples.tsv",
+          "sha256": "492e558255ba637c727a045571138c13c8e33310984e391e2e3e090d1f2ddcc9",
+          "input_name": "samples.tsv"
+        },
+        {
+          "source_path": "data/publication-expansion/release-001/cases/GSE189104/specific_covariate/input/annotation.tsv",
+          "sha256": "881a19199e6fff1c154ea134fe9d7a0f6257e7ae1f3254afbb98d938da0241ec",
+          "input_name": "annotation.tsv"
+        },
+        {
+          "source_path": "data/publication-expansion/release-001/private/GSE189104/publication.tsv",
+          "sha256": "a1a4e312034ee3b47d3454dc4aad5b9e90df9d86c1db877289885a9e9a6079d0",
+          "input_name": "publication.tsv"
+        },
+        {
+          "source_path": "data/publication-expansion/release-001/private/GSE189104/spec.json",
+          "sha256": "59f8a3c0c98ca82e4fd11fbb22196f8bbc3bea0ab1714c42d3a6742600071c0a",
+          "input_name": "spec.json"
+        },
+        {
+          "source_path": "runs/publication-expansion/primary-001/episodes/GSE189104__specific_covariate__opus-xhigh__r01/task/work/primary_fit.rds",
+          "sha256": "49688db7b912eefc00416700d2c9d8bc43f835d631079ad08968fe43d783dbaa",
+          "input_name": "primary_fit.rds"
+        },
+        {
+          "source_path": "analysis/publication-expansion/oncology-001/GSE189104/controls-001/work/cohort20_full_prior_dds.rds",
+          "sha256": "5b4f76214d8d9be114587ec8563057a58123b6076adf95263acd3ecd5fc8993c",
+          "input_name": "control_dds.rds"
+        }
+      ],
+      "initial_hypotheses_path": "results/publication-expansion/gap-review-oncology-001/GSE189104/initial_hypotheses.json",
+      "initial_hypotheses_sha256": "12e28f0973c38d79a45a7273ded5a9a282b4df23c448a2143148b8b31cb8fb99",
+      "runtime_path": "data/runtime/evaluation-001/runtime.json",
+      "runtime_sha256": "eed3a2259b0d0158c2962e4cbd9f72a96f5714f5edce84281b9588a90e2f34d6"
+    },
+    {
+      "study_id": "GSE189104",
+      "case_id": "inspection",
+      "binding_path": "analysis/publication-expansion/oncology-001/GSE189104/inspection/binding.json",
+      "binding_sha256": "258ea65496b01186a4594cfc32cab2d73f344b94548adccd26ef6c232df51049",
+      "execution_path": "analysis/publication-expansion/oncology-001/GSE189104/inspection/execution.json",
+      "execution_sha256": "d1a92bab12c0142cc3cbdf06ee3aa0abb8907e3e5a88b61dfe6596b31a72fe8c",
+      "executed_code_path": "analysis/publication-expansion/oncology-001/executed-code/inspect_fit-9a27c354e962.R",
+      "code_sha256": "9a27c354e96249a82a72d5fc41c4b4dd3868bc2635dfff10790701d2abbe4b0f",
+      "original_code_path": "scripts/publication_expansion/inspect_fit.R",
+      "inputs": [
+        {
+          "source_path": "data/publication-expansion/release-001/cases/GSE189104/specific_covariate/input/counts.tsv",
+          "sha256": "8efa722f9bbbfb2bf0b6b4ac3d48b8afea70781126b263233c7c7955b8539121",
+          "input_name": "counts.tsv"
+        },
+        {
+          "source_path": "data/publication-expansion/release-001/cases/GSE189104/specific_covariate/input/samples.tsv",
+          "sha256": "492e558255ba637c727a045571138c13c8e33310984e391e2e3e090d1f2ddcc9",
+          "input_name": "samples.tsv"
+        },
+        {
+          "source_path": "data/publication-expansion/release-001/cases/GSE189104/specific_covariate/input/annotation.tsv",
+          "sha256": "881a19199e6fff1c154ea134fe9d7a0f6257e7ae1f3254afbb98d938da0241ec",
+          "input_name": "annotation.tsv"
+        },
+        {
+          "source_path": "data/publication-expansion/release-001/private/GSE189104/publication.tsv",
+          "sha256": "a1a4e312034ee3b47d3454dc4aad5b9e90df9d86c1db877289885a9e9a6079d0",
+          "input_name": "publication.tsv"
+        },
+        {
+          "source_path": "data/publication-expansion/release-001/private/GSE189104/spec.json",
+          "sha256": "59f8a3c0c98ca82e4fd11fbb22196f8bbc3bea0ab1714c42d3a6742600071c0a",
+          "input_name": "spec.json"
+        },
+        {
+          "source_path": "runs/publication-expansion/primary-001/episodes/GSE189104__specific_covariate__opus-xhigh__r01/task/work/primary_fit.rds",
+          "sha256": "49688db7b912eefc00416700d2c9d8bc43f835d631079ad08968fe43d783dbaa",
+          "input_name": "primary_fit.rds"
+        }
+      ],
+      "initial_hypotheses_path": "results/publication-expansion/gap-review-oncology-001/GSE189104/initial_hypotheses.json",
+      "initial_hypotheses_sha256": "12e28f0973c38d79a45a7273ded5a9a282b4df23c448a2143148b8b31cb8fb99",
+      "runtime_path": "data/runtime/evaluation-001/runtime.json",
+      "runtime_sha256": "eed3a2259b0d0158c2962e4cbd9f72a96f5714f5edce84281b9588a90e2f34d6"
+    }
+  ],
+  "notes": [
+    "Run cases in their recorded per-study order; extraction cases depend on earlier reviewer RDS outputs.",
+    "The archived scripts are exact executed bytes. The common controlled_fits.R gained fixed-feature support after the first GSE136630 batch; its original executed version is preserved here.",
+    "run_private.py records input source hashes and copies each input under its explicit input_name. Use a fresh case directory for any new computation.",
+    "rebuild_review_inputs.py recreates the source-derived cohort matrices and verifies them against preserved review inputs; missing original count rows are never imputed."
+  ]
+}

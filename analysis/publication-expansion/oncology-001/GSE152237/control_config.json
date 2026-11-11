@@ -1,0 +1,32 @@
+[
+  {
+    "id": "fixed_prior",
+    "filter": "benchmark",
+    "design": "~condition",
+    "betaPrior": true,
+    "alpha": [
+      0.05,
+      0.1
+    ]
+  },
+  {
+    "id": "full_mle",
+    "filter": "all",
+    "design": "~condition",
+    "betaPrior": false,
+    "alpha": [
+      0.05,
+      0.1
+    ]
+  },
+  {
+    "id": "full_prior",
+    "filter": "all",
+    "design": "~condition",
+    "betaPrior": true,
+    "alpha": [
+      0.05,
+      0.1
+    ]
+  }
+]

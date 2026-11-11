@@ -1,0 +1,40 @@
+{
+  "sources": [
+    {
+      "version": "1.18.1",
+      "source_url": "https://ftp.gwdg.de/pub/misc/bioconductor/packages/3.6/bioc/src/contrib/DESeq2_1.18.1.tar.gz",
+      "archive_path": "analysis/publication-expansion/metabolic-001/software_sources/DESeq2_1.18.1.tar.gz",
+      "archive_sha256": "bb6a175217f3aea72003457f092df029800d20d2087444776db774a0c3abd1c7",
+      "extracted_files": {
+        "analysis/publication-expansion/metabolic-001/software_sources/DESeq2_1.18.1_NEWS": "984e09725b8b318daf800512e7548a6ab54c2395c5d90a48a74b2b62f02e77d8",
+        "analysis/publication-expansion/metabolic-001/software_sources/DESeq2_1.18.1_R_AllClasses.R": "67348bffeadfe07f901b6ab9c97177e28b02cc3a048d8a23bc6a717d43eac3ab",
+        "analysis/publication-expansion/metabolic-001/software_sources/DESeq2_1.18.1_R_AllGenerics.R": "051af2a001d6229fdde5b94375f9408d476c26805153d56dd44588c089af5f5c",
+        "analysis/publication-expansion/metabolic-001/software_sources/DESeq2_1.18.1_R_core.R": "1bc5b5c5541768587c5dabf917202b6b93b913e6bd7800183ad0a4fafabc51a1",
+        "analysis/publication-expansion/metabolic-001/software_sources/DESeq2_1.18.1_R_helper.R": "1a607986fdd435cc68fd0f16ad6b28445b5b4abf464bce45186fc35802d3ef78",
+        "analysis/publication-expansion/metabolic-001/software_sources/DESeq2_1.18.1_R_methods.R": "a9f48a7e57c8007f9011dd9baa3869e89c0917bfb29e4a46fe56af63d48fd778"
+      },
+      "use": "Code inspection only for 1.18.1; the analysis runtime remains pinned to 1.50.2."
+    },
+    {
+      "version": "1.50.2",
+      "source_url": "https://bioconductor.org/packages/3.22/bioc/src/contrib/DESeq2_1.50.2.tar.gz",
+      "archive_path": "data/runtime/sources/DESeq2_1.50.2.tar.gz",
+      "archive_sha256": "514f23ae8d274623d80978c30bfa1c6566acd98188bf1aa563970959ea59522f",
+      "extracted_files": {
+        "analysis/publication-expansion/metabolic-001/software_sources/DESeq2_1.50.2_NEWS": "b1df26818db42cf9e76d92256341d008322315494ed3851132dc3f492fb59973",
+        "analysis/publication-expansion/metabolic-001/software_sources/DESeq2_1.50.2_R_AllClasses.R": "63c4d06f34b27dd56898fb67b827686f8087382787a0a142e9e38e01d2110e8a",
+        "analysis/publication-expansion/metabolic-001/software_sources/DESeq2_1.50.2_R_AllGenerics.R": "051af2a001d6229fdde5b94375f9408d476c26805153d56dd44588c089af5f5c",
+        "analysis/publication-expansion/metabolic-001/software_sources/DESeq2_1.50.2_R_core.R": "172c3b5fa1f38a188b55ef56c8627ffb77a0535943733f6af56e312a7646be0c",
+        "analysis/publication-expansion/metabolic-001/software_sources/DESeq2_1.50.2_R_helper.R": "bf71f9436a7ae060654af839cfda188684458c4151f78f82062d58d4546f26f2",
+        "analysis/publication-expansion/metabolic-001/software_sources/DESeq2_1.50.2_R_methods.R": "68d8b4eb8ac4c303bbfcf0637c0c5b6248212156694fa3845f7849540ce61697"
+      },
+      "use": "Code inspection only for 1.18.1; the analysis runtime remains pinned to 1.50.2."
+    }
+  ],
+  "failed_source_requests": [
+    {
+      "url": "https://bioconductor.posit.co/packages/3.6/bioc/src/contrib/DESeq2_1.18.1.tar.gz",
+      "outcome": "HTTP non-200; GWDG mirror succeeded"
+    }
+  ]
+}

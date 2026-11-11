@@ -1,0 +1,11 @@
+{
+  "created_utc": "2026-11-11T22:40:30.532786+00:00",
+  "new_source_file": "data/publication-expansion/screening-oncology-001/GSE119549/GSE119549_24hr_1hr_all.xls.gz",
+  "new_source_sha256": "4e86089e46ed76375ffddb2769666d78334ee4a99f2cbbcbee5ee38cecd6e31b",
+  "additional_1h_rows": 725,
+  "available_target_gene_count": 13212,
+  "missing_target_publication_rows_still_missing": 16782,
+  "shared12487_raw_cells_match": true,
+  "baseMean_max_absolute_error": 4.0745362639427185e-10,
+  "description": "Another author pairwise workbook supplies the725 previouslymissing1hrows foralready-availabletargetgenes. Thisdoesnotrecover anynewcontrolcountrows or anyof16,782missingtargetpublicationgenes. Noimputation."
+}

@@ -1,0 +1,29 @@
+[
+  {
+    "id": "available18_source_sf_mle",
+    "filter": "all",
+    "design": "~condition",
+    "betaPrior": false,
+    "source_size_factors": true,
+    "counts_file": "source18_available_counts.tsv",
+    "samples_file": "source18_samples.tsv",
+    "alpha": [
+      0.05,
+      0.1
+    ]
+  },
+  {
+    "id": "available18_source_sf_prior",
+    "filter": "all",
+    "design": "~condition",
+    "betaPrior": true,
+    "source_size_factors": true,
+    "counts_file": "source18_available_counts.tsv",
+    "samples_file": "source18_samples.tsv",
+    "alpha": [
+      0.05,
+      0.1
+    ],
+    "export_no_cooks": true
+  }
+]

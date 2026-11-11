@@ -30,9 +30,9 @@
 
 **Files:** data/publication-expansion/screening-{oncology,metabolic}-001/<study>/; docs/research/publication-expansion-*.md
 
-- [ ] Retrieve original article/deposit metadata, counts and full result files from primary sources; retain URLs and hashes.
-- [ ] Stage counts.tsv, samples.tsv, annotation.tsv, publication.tsv and private spec.json, with exact field mappings and eligibility evidence. Reject ambiguous units, absent raw counts or selected-only tables.
-- [ ] Freeze a ten-study manifest, verify no repeated publication/GEO among new or existing cases, and document cohort/contrast before calls.
+- [x] Retrieve original article/deposit metadata, counts and full result files from primary sources; retain URLs and hashes.
+- [x] Stage counts.tsv, samples.tsv, annotation.tsv, publication.tsv and private spec.json, with exact field mappings and eligibility evidence. Reject ambiguous units, absent raw counts or selected-only tables.
+- [x] Freeze a ten-study manifest, verify no repeated publication/GEO among new or existing cases, and document cohort/contrast before calls.
 
 ### Task 2: Prepare and execute the additive release
 
@@ -40,10 +40,10 @@
 
 **Interfaces:** prepare_release(source_manifest: Path, output: Path) -> dict; load_release(root: Path) -> dict; supervise(release_path: Path, runtime_path: Path, output: Path, execute=False, workers=3) -> dict. Source manifest holds ten packet paths; each packet has the files listed in Task1. Existing run_episode remains unchanged.
 
-- [ ] Write tests for duplicate study/publication rejection, mismatched sample mapping, negative/noninteger counts, full-table evidence, immutable hashes, private-file exclusion and exact ten identities.
-- [ ] Run tests and confirm the intended missing-function failures, then implement source validation, prompt formatting, deterministic reporting panels and immutable schedules.
-- [ ] Bind software/runtime/source hashes, probe the existing container and Claude access, and implement locked receipt-preserving execution/resume. Unit-test no duplicate execution and changed-source rejection.
-- [ ] Run the ten fresh episodes with saved strict/assisted receipts and periodic status. Do not resample scientific failures.
+- [x] Write tests for duplicate study/publication rejection, mismatched sample mapping, negative/noninteger counts, full-table evidence, immutable hashes, private-file exclusion and exact ten identities.
+- [x] Run tests and confirm the intended missing-function failures, then implement source validation, prompt formatting, deterministic reporting panels and immutable schedules.
+- [x] Bind software/runtime/source hashes, probe the existing container and Claude access, and implement locked receipt-preserving execution/resume. Unit-test no duplicate execution and changed-source rejection.
+- [x] Run the ten fresh episodes with saved strict/assisted receipts and periodic status. Do not resample scientific failures.
 
 ### Task 3: Verify numerical outputs and investigate discrepancies
 
@@ -51,16 +51,16 @@
 
 **Interfaces:** assess(release_path, run_path, runtime_path, output) -> dict, using instruction_study.numerics.compare_tables; output records bind every source table and executed artifact.
 
-- [ ] Test fieldwise missingness, zero p handling, explicit contrast orientation, duplicate joins and completion identity validation using small fixtures.
-- [ ] Inspect saved DESeqDataSet/results objects, executed input counts/design and exported table; record reporting/covariate-audit checks separately.
-- [ ] Compute all prespecified numerical metrics, tolerances, coverage and common/original-rule DEG overlaps for each first evaluated output.
-- [ ] Obtain independent source-first findings for every substantive gap; run source-justified controlled calculations as separate review artifacts. Record demonstrated versus unresolved causes.
+- [x] Test fieldwise missingness, zero p handling, explicit contrast orientation, duplicate joins and completion identity validation using small fixtures.
+- [x] Inspect saved DESeqDataSet/results objects, executed input counts/design and exported table; record reporting/covariate-audit checks separately.
+- [x] Compute all prespecified numerical metrics, tolerances, coverage and common/original-rule DEG overlaps for each first evaluated output.
+- [x] Obtain independent source-first findings for every substantive gap; run source-justified controlled calculations as separate review artifacts. Record demonstrated versus unresolved causes.
 
 ### Task 4: Expand Notebook02 and verify delivery
 
 **Files:** scripts/publication_expansion/notebook.py; notebooks/02_published_studies.ipynb; notebooks/archive/02_published_studies.before-publication-expansion-<hash>.ipynb; registry/publication-expansion-completion-001.json
 
-- [ ] Archive exact prior Notebook02 bytes; record Notebook01 and old section hashes.
-- [ ] Append ten study sections with source links, cohort/prompt, first output numbers, numerical scatter/metric panels and investigation results. Precede every figure with design and follow with axis/denominator/result explanations.
-- [ ] Execute added cells, inspect rendered figures, verify no errors and all ten identities/source hashes. Preserve all prior notebook content.
-- [ ] Run targeted tests, obtain final independent review, commit only new work and report actual completed/failed counts and numerical findings.
+- [x] Archive exact prior Notebook02 bytes; record Notebook01 and old section hashes.
+- [x] Append ten study sections with source links, cohort/prompt, first output numbers, numerical scatter/metric panels and investigation results. Precede every figure with design and follow with axis/denominator/result explanations.
+- [x] Execute added cells, inspect rendered figures, verify no errors and all ten identities/source hashes. Preserve all prior notebook content.
+- [x] Run targeted tests, obtain final independent review, commit only new work and report actual completed/failed counts and numerical findings.
