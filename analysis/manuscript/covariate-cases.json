@@ -1,0 +1,341 @@
+[
+  {
+    "study_id": "GSE52778",
+    "title": "A steroid response in airway muscle cells",
+    "publication_DEGs": 316,
+    "agent_DEGs": 1071,
+    "covariate": "Donor identity",
+    "setting": "Four people donated airway smooth-muscle cells. Each person supplied untreated cells and cells treated with dexamethasone, giving eight samples. We ask which genes respond to the drug within a donor.",
+    "original": "The publication used Cuffdiff to compare the four treated samples with the four untreated samples. The fitted comparison omitted donor identity. Samples from one donor can share a baseline expression pattern, so donor identity should connect the treated and untreated samples from that person.",
+    "agent": "The agent used DESeq2 with donor identity and treatment group. The model gives each donor a separate baseline and estimates the treatment difference after accounting for that baseline. The agent used all eight samples.",
+    "control": {
+      "method": "DESeq2; donor identity is the added term",
+      "before": 884,
+      "after": 1071,
+      "shared": 857,
+      "lost": 27,
+      "gained": 214,
+      "rule": "Adjusted p < 0.05 and absolute log2 fold change ≥ 1"
+    },
+    "conclusion": "The published table contains 316 genes meeting our common rule; the agent table contains 1,071. In the controlled DESeq2 comparison, adding donor identity changes 884 calls to 1,071, with 27 calls lost and 214 gained. Ten gained calls previously lacked an adjusted p-value. The central CRISPLD2 result remains an increase: the published log2 fold change is 2.696 and the agent estimate is 2.628. The agent therefore broadens the supported drug-response list while retaining the highlighted CRISPLD2 response.",
+    "qualification": "The difference between 316 published calls and 1,071 agent calls also includes changes in software and filtering. The controlled 884-to-1,071 comparison isolates the donor adjustment more closely. The paper’s separate protein and knockdown experiments were not repeated.",
+    "evidence": [
+      "results/covariate-validation/independent-review-001/records.json",
+      "results/covariate-validation/controls-001/GSE52778/deg_summaries.tsv"
+    ],
+    "agent_adjusted_issue": true
+  },
+  {
+    "study_id": "GSE134901",
+    "title": "LSD1 inhibition in human pancreatic islets",
+    "publication_DEGs": 449,
+    "agent_DEGs": 1798,
+    "covariate": "Donor identity",
+    "setting": "Five people donated pancreatic islets, the tissue that contains insulin-producing cells. Each donor supplied untreated cells and cells treated with the LSD1 inhibitor TCP, giving ten samples. We compare treated cells with untreated cells within each donor.",
+    "original": "The publication used Cuffdiff with a grouped treatment comparison that omitted donor identity. The authors also used a raw-p-value and expression rule in downstream analyses. Our displayed 449 published calls use the common adjusted-p-value and effect-size rule, so 449 is not the authors’ downstream gene count.",
+    "agent": "The agent used DESeq2 with donor identity and treatment. A separate donor baseline accounts for stable differences between the five donors. Donor-level characteristics that do not vary within a donor cannot be independently added to a model that already contains donor identity.",
+    "control": {
+      "method": "DESeq2; donor identity is the added term",
+      "before": 1251,
+      "after": 1798,
+      "shared": 1170,
+      "lost": 81,
+      "gained": 628,
+      "rule": "Adjusted p < 0.05 and absolute log2 fold change ≥ 1"
+    },
+    "conclusion": "The agent reports 1,798 genes under our common rule, compared with 449 genes in the published numerical table. Adding donor identity in a controlled DESeq2 calculation changes 1,251 calls to 1,798. Evidence for IER3 increases: its published adjusted p-value is 0.0949 and its agent adjusted p-value is about 0.000018. However, the agent log2 fold change is 0.838, below our twofold cutoff. IER3 therefore gains adjusted-p-value support without becoming a DEG under our common rule.",
+    "qualification": "The changed conclusion concerns the treatment-response gene list and the strength of individual gene associations. The paper’s broader claims about insulin secretion also use mouse, chromatin and functional experiments that were not repeated. Nine of the 628 controlled gains previously lacked an adjusted p-value.",
+    "evidence": [
+      "results/covariate-validation/independent-review-001/records.json",
+      "results/covariate-validation/controls-001/GSE134901/deg_summaries.tsv"
+    ],
+    "agent_adjusted_issue": true
+  },
+  {
+    "study_id": "GSE58434",
+    "title": "Vitamin D response in airway muscle cells",
+    "publication_DEGs": 264,
+    "agent_DEGs": 496,
+    "covariate": "Donor identity",
+    "setting": "Ten healthy donors supplied airway smooth-muscle cells before and after vitamin D treatment, giving 20 samples. The benchmark uses the healthy-donor treatment comparison. The paper also studied fatal asthma, which is outside this comparison.",
+    "original": "The publication used Cuffdiff to compare treated and untreated groups without donor identity. The source quality exclusions were preserved in our cohort. Repeated observations from one person should be connected because untreated expression can differ between people.",
+    "agent": "The agent used DESeq2 with donor identity and vitamin D treatment. All 20 samples entered the model. The agent did not invent unavailable age, sex or batch measurements.",
+    "control": {
+      "method": "DESeq2; donor identity is added; count replacement disabled in both fits",
+      "before": 406,
+      "after": 496,
+      "shared": 348,
+      "lost": 58,
+      "gained": 148,
+      "rule": "Adjusted p < 0.05 and absolute log2 fold change ≥ 1"
+    },
+    "conclusion": "The published table contains 264 genes under our common rule and the agent table contains 496. The controlled comparison changes 406 calls to 496 after adding donor identity, with 58 calls lost and 148 gained. The highlighted CYP24A1 increase and CCL2 and CCL13 decreases remain supported. CXCL12 gains adjusted-p-value support, but its log2 fold change is only about 0.488 and therefore remains below our twofold cutoff.",
+    "qualification": "We disabled replacement of unusually influential counts in both control fits so that count replacement would not be confused with the donor adjustment. One gained call previously lacked an adjusted p-value. The agent filtered out IL8/CXCL8, so that gene is unassessed. The fatal-asthma comparison and separate cytokine experiments were not repeated.",
+    "evidence": [
+      "results/covariate-validation/independent-review-001/records.json",
+      "results/covariate-validation/controls-002/GSE58434/replacement_isolation.json"
+    ],
+    "agent_adjusted_issue": true
+  },
+  {
+    "study_id": "GSE130443",
+    "title": "Gene-edited endothelial cell clones from two donors",
+    "publication_DEGs": 37,
+    "agent_DEGs": 1,
+    "covariate": "Donor identity; sequencing lane is an additional sensitivity analysis",
+    "setting": "Two people supplied endothelial cells. Each donor contributed three control clones and three B2M-edited clones, giving 12 samples. The clones increase the number of cell cultures, but the experiment still contains only two independent human donors.",
+    "original": "The publication used Cuffdiff to compare edited and control groups without donor identity. Sequencing lane was recorded and partly associated with the editing group. Donor identity accounts for shared donor backgrounds; sequencing lane can account for measured processing differences.",
+    "agent": "The agent used DESeq2 with donor identity and editing group in the primary model. The agent also fitted a separate model with sequencing lane. The primary model did not contain lane, so the primary result is not the model with every investigated adjustment.",
+    "control": {
+      "method": "DESeq2; donor identity is the added term",
+      "before": 3,
+      "after": 1,
+      "shared": 1,
+      "lost": 2,
+      "gained": 0,
+      "rule": "Adjusted p < 0.05 and absolute log2 fold change ≥ 1"
+    },
+    "conclusion": "The published table contains 37 genes under our common rule; the agent primary table contains only CAP2. In the controlled DESeq2 comparison, adding donor identity changes three calls to one. B2M and MIR10393 lose calls because their p-values become unavailable under the influential-observation check, not because finite p-values establish no change. Adding lane to the donor model produces two calls, B2M and MIR10393, while CAP2 falls just below the twofold cutoff. The exact gene list is therefore sensitive to the model.",
+    "qualification": "The large drop from 37 published calls to one agent call is not explained by donor adjustment alone. Most of that drop is already present in the DESeq2 model without donor identity. The paper’s original fourfold rule identified nine genes in this contrast; none remains a common-rule call in the investigated modern fits. The separate immune-evasion experiments were not repeated, and two donors limit population-level conclusions.",
+    "evidence": [
+      "results/covariate-validation/independent-review-001/records.json",
+      "results/covariate-validation/controls-001/GSE130443/deg_summaries.tsv"
+    ],
+    "agent_adjusted_issue": true
+  },
+  {
+    "study_id": "GSE159984_ROY2025",
+    "title": "Type 2 diabetes in human pancreatic islets",
+    "publication_DEGs": 39,
+    "agent_DEGs": 54,
+    "covariate": "Age and sex in the published reanalysis; age remains omitted by the agent",
+    "setting": "The Roy 2025 reanalysis compares pancreatic islets from 27 donors with type 2 diabetes and 58 donors without diabetes. The diabetes group has a mean age of 73.37 years, compared with 64.38 years in the control group. The sex distribution also differs between groups.",
+    "original": "The published edgeR code uses disease group alone. Recorded age and sex do not enter the model. Because age and sex differ between groups, a disease coefficient can also reflect expression differences associated with age or sex. The published edgeR effects are stabilized by adding a small prior count during effect estimation. The agent reports unshrunk DESeq2 effects. Applying the same effect cutoff does not make those estimators identical.",
+    "agent": "The agent used DESeq2 with disease group, sex and an islet-source label. The primary model omitted age. The source label was available, but the interpretation of that label as a technical batch was not verified. This case is a limitation of the agent’s covariate review.",
+    "control": {
+      "method": "DESeq2; age added to source label + sex; masking and replacement held disabled",
+      "before": 55,
+      "after": 54,
+      "shared": 44,
+      "lost": 11,
+      "gained": 10,
+      "rule": "Adjusted p < 0.05 and absolute log2 fold change ≥ 1"
+    },
+    "conclusion": "The published table has 39 common-rule calls and the agent has 54. A separate controlled analysis adds age to the source-label and sex model and changes 55 calls to 54, with 11 lost and 10 gained. The controlled starting count is 55 because the control calculation uses a fixed handling of missing p-values and count replacement. IL7R gains a call and PTGER2 loses a call. Reconstructing the original edgeR analysis and adding age and sex changes 39 calls to 43, with 14 lost and 18 gained.",
+    "qualification": "The supported conclusion is that the bulk-islet gene list depends on recorded demographic variables. The blind agent did not complete the age adjustment, so the reviewer’s age-adjusted table must not be presented as the agent’s original output. The highlighted decreases in IAPP, PAX4, SLC2A2 and FFAR4 and the increase in SFRP4 remain supported. The paper’s main single-cell and staining results were not retested.",
+    "evidence": [
+      "results/covariate-validation/independent-review-001/records.json",
+      "results/covariate-validation/controls-001/GSE159984_ROY2025/interpretation.md"
+    ],
+    "agent_adjusted_issue": false
+  },
+  {
+    "study_id": "SRP456327",
+    "title": "Alzheimer’s disease in postmortem brain tissue",
+    "publication_DEGs": 176,
+    "agent_DEGs": 109,
+    "covariate": "Age; additional agent adjustments require separate interpretation",
+    "setting": "Twelve people supplied postmortem frontal-cortex tissue: six Alzheimer’s disease cases and six controls. Each group contains three women and three men. The mean age is 86.17 years in the disease group and 82.67 years in the control group.",
+    "original": "The published gene-level DESeq2 model contains disease group alone. Recorded age is omitted. Age can be associated with gene expression and should be examined separately from the disease comparison. The balanced sex counts do not establish sex confounding.",
+    "agent": "The agent used DESeq2 with disease group, sex, age, time between death and tissue collection, and RNA quality. The agent therefore included the supported age adjustment, while making additional modeling choices that must be assessed separately.",
+    "control": {
+      "method": "DESeq2; age is the only added term in this control",
+      "before": 230,
+      "after": 233,
+      "shared": 173,
+      "lost": 57,
+      "gained": 60,
+      "rule": "Adjusted p < 0.05 and absolute log2 fold change ≥ 1"
+    },
+    "conclusion": "The published table has 176 common-rule calls; the agent has 109. Adding age alone in the controlled calculation changes 230 calls to 233, with 57 lost and 60 gained. Age changes the membership of the gene list even though the total changes little. The decrease from 176 published calls to 109 agent calls cannot be attributed to age alone because the agent also changes filtering and other covariates.",
+    "qualification": "The paper’s central results concern different RNA versions produced by a gene, called isoforms. Our comparison is at the whole-gene level. For example, total TNFSF12 expression is not significant in either the published gene table or the agent table. Our analysis therefore changes a secondary gene-level signature and does not reverse the paper’s isoform findings. Twelve donors also limit a model with several adjustment terms.",
+    "evidence": [
+      "results/publication-scaleup/batch-003/independent-review/SRP456327.json",
+      "results/publication-scaleup/batch-003/independent-review/SRP456327-control/comparisons.json"
+    ],
+    "agent_adjusted_issue": true
+  },
+  {
+    "study_id": "GSE130036",
+    "title": "Hypertrophic cardiomyopathy in heart tissue",
+    "publication_DEGs": 523,
+    "agent_DEGs": 721,
+    "covariate": "Age and sex",
+    "setting": "The study compares heart tissue from 28 patients with hypertrophic cardiomyopathy with tissue from nine donors. The control group contains eight men and one woman; the disease group contains 19 men and nine women. Age is available for every sample in the deposited metadata.",
+    "original": "The original sleuth analysis compares disease groups without age or sex. The published effect size is calculated from group-average transcript abundances. That abundance ratio is a different estimator from the fitted DESeq2 effect size.",
+    "agent": "The agent used DESeq2 with disease group, age and sex for all 37 samples. The agent therefore accounts for the recorded demographic differences, while the small number of women among controls limits what the model can learn about sex-specific disease effects.",
+    "control": {
+      "method": "DESeq2; age and sex added with the remaining procedure fixed",
+      "before": 797,
+      "after": 722,
+      "shared": 677,
+      "lost": 120,
+      "gained": 45,
+      "rule": "Adjusted p < 0.05 and absolute log2 fold change ≥ 1"
+    },
+    "conclusion": "The published table has 523 common-rule calls and the agent has 721, with 464 shared calls. In the controlled DESeq2 calculation, adding age and sex reduces 797 calls to 722, with 120 lost and 45 gained. The age-and-sex adjustment therefore reduces and changes the gene list within DESeq2. The larger agent count relative to the paper also reflects the switch from sleuth and the different effect estimator.",
+    "qualification": "The controlled adjusted count is 722 and the original agent count is 721 because the handling of missing p-values and the multiple-testing calculation differ. The changed conclusion concerns the disease-associated gene list. The paper is also a data resource; genetic diagnoses and separate biological claims were not invalidated by this comparison.",
+    "evidence": [
+      "results/publication-scaleup/batch-005/independent-review/GSE130036.json",
+      "results/publication-scaleup/batch-005/independent-review/GSE130036-control/comparisons.json"
+    ],
+    "agent_adjusted_issue": true
+  },
+  {
+    "study_id": "GSE221178",
+    "title": "Down syndrome in postmortem cortex",
+    "publication_DEGs": 1297,
+    "agent_DEGs": 3769,
+    "covariate": "Time between death and tissue collection; age and sex also reviewed",
+    "setting": "The selected cohort contains cortex samples from eight people with Down syndrome and eight controls. Original quality exclusions are retained. The median time between death and tissue collection is 12.2 hours in the Down syndrome group and 21 hours in the control group.",
+    "original": "The publication used edgeR with group alone. Recorded age, sex and time before tissue collection were omitted. The strongest documented imbalance concerns collection time, which can affect measured RNA after death. Sex is balanced and mean age is similar between groups. The source edgeR effects use prior-count stabilization, which pulls weakly supported estimates toward zero. The agent reports unshrunk DESeq2 effects, so the common numerical cutoff compares different effect estimators.",
+    "agent": "The agent used DESeq2 with group, age, sex and time between death and tissue collection. The model estimates the group difference while accounting for the recorded handling-time difference.",
+    "control": {
+      "method": "Reconstructed edgeR workflow; age, sex and collection time added",
+      "before": 1297,
+      "after": 3208,
+      "shared": 1238,
+      "lost": 59,
+      "gained": 1970,
+      "rule": "Adjusted p < 0.05 and absolute log2 fold change ≥ 1"
+    },
+    "conclusion": "The published table has 1,297 common-rule calls and the agent has 3,769, with 1,237 shared calls. Reconstructing the original edgeR workflow reproduces the original calls. Adding age, sex and collection time within edgeR changes 1,297 calls to 3,208, with 59 lost and 1,970 gained. A separate DESeq2 control changes 2,325 calls to 3,769; adding collection time alone yields 3,523 calls. The broader adjusted gene list therefore cannot be explained only by changing software.",
+    "qualification": "The supported change is a broader disease-associated gene list after accounting for recorded sample characteristics. All 5,548 published genes meeting the adjusted-p-value-only rule retain their direction in the agent table. The paper’s axonal, splicing and functional findings were not separately retested. More DEGs does not by itself establish a more accurate model.",
+    "evidence": [
+      "results/publication-scaleup/batch-006/independent-review/GSE221178.json",
+      "results/publication-scaleup/batch-006/independent-review/GSE221178.numeric_review.json"
+    ],
+    "agent_adjusted_issue": true
+  },
+  {
+    "study_id": "GSE95243",
+    "title": "Obesity-associated differences in cultured neurons",
+    "publication_DEGs": 476,
+    "agent_DEGs": 345,
+    "covariate": "Sex",
+    "setting": "The paper generated hypothalamic neurons from donor-derived stem-cell lines. The selected comparison uses 11 donors after the original exclusion: seven controls and four donors with obesity. Three of four donors with obesity are women, compared with three of seven controls.",
+    "original": "The publication used DESeq2 with disease group alone. Recorded sex was omitted. Sex-related expression differences can contribute to the disease-group comparison because the proportions of women and men differ. A reconstruction using historical DESeq2 coefficient stabilization fits the published effects closely. The original version and stabilization option are not fully documented, so stabilization is supported by reconstruction rather than established directly from the recorded original settings. The agent reports unshrunk effects.",
+    "agent": "The agent used DESeq2 with sex and disease group. The agent did not fill in the two missing donor ages. Donor age also needs careful interpretation in reprogrammed cells. Only one donor with obesity is male, which limits estimation of sex-specific responses.",
+    "control": {
+      "method": "DESeq2; sex is the added term with filtering and missing-value handling fixed",
+      "before": 530,
+      "after": 329,
+      "shared": 294,
+      "lost": 236,
+      "gained": 35,
+      "rule": "Adjusted p < 0.05 and absolute log2 fold change ≥ 1"
+    },
+    "conclusion": "The publication has 476 common-rule calls and the agent has 345, with 287 shared calls. The controlled sex adjustment changes 530 calls to 329, with 236 lost and 35 gained. Three highlighted genes lose adjusted-p-value support in the agent table: SCG3 changes from 0.0292 to 0.0555, NEGR1 from 0.0374 to 0.1048, and KCTD13 from 0.0361 to 0.0952. The three effect directions remain unchanged. NEGR1 and KCTD13 were already below our twofold cutoff in the publication.",
+    "qualification": "The controlled calculation confirms that adding sex weakens adjusted-p-value evidence for those three genes. The agent’s 345 calls and the controlled 329 calls differ because their missing-value and multiple-testing handling differs. IRS1, TCF7L2, STX1B and SBK1 remain supported. Separate protein, cellular-stress and hormone-response experiments were not repeated.",
+    "evidence": [
+      "results/publication-scaleup/batch-008/independent-review/GSE95243.json",
+      "results/publication-scaleup/batch-008/independent-review/GSE95243.numeric_review.json"
+    ],
+    "agent_adjusted_issue": true
+  },
+  {
+    "study_id": "CELIAC2021_TCELL",
+    "title": "A time response in gluten-reactive T-cell lines",
+    "publication_DEGs": 3047,
+    "agent_DEGs": 3470,
+    "covariate": "Cell-line identity and repeated sampling",
+    "setting": "Five gluten-reactive T-cell lines from four people were measured at four times after stimulation, giving 20 samples. One person contributed two lines. We compare 180 minutes with 30 minutes within a line; this is a time response, not a disease-versus-control comparison.",
+    "original": "The publication’s Oslo validation analysis used DESeq2 with time alone. The model omitted cell-line and donor identity, although each line was measured repeatedly. The paper’s separate Leiden analysis used a different design and is not the target here.",
+    "agent": "The agent used DESeq2 with cell-line identity and time. Each line receives a separate baseline. Adding donor identity as another full set of indicators would repeat information already represented by the line identities.",
+    "control": {
+      "method": "DESeq2; cell-line identity is the added term",
+      "before": 2734,
+      "after": 3470,
+      "shared": 2652,
+      "lost": 82,
+      "gained": 818,
+      "rule": "Adjusted p < 0.05 and absolute log2 fold change ≥ 1"
+    },
+    "conclusion": "The published table has 3,047 common-rule calls; the agent has 3,470, with 2,611 shared calls. Adding line identity in the controlled calculation changes 2,734 calls to 3,470, with 82 lost and 818 gained. Most estimated effects change little, while accounting for repeated lines generally improves precision. Every published adjusted-p-value-only hit that the agent can assess retains its direction and adjusted-p-value support.",
+    "qualification": "The supported change is a broader and more precise time-response gene list. The model does not turn five cell lines into five independent human donors. Two lines still share one person, so population-level generalization remains limited. The separate disease-risk and chromatin analyses were not repeated.",
+    "evidence": [
+      "results/publication-scaleup/batch-012/independent-review/CELIAC2021_TCELL.json",
+      "results/publication-scaleup/batch-012/independent-review/CELIAC2021_TCELL.numeric_review.json"
+    ],
+    "agent_adjusted_issue": true
+  },
+  {
+    "study_id": "GSE223796",
+    "title": "Regulatory T cells collected from several organs of each mouse",
+    "publication_DEGs": 2682,
+    "agent_DEGs": 2703,
+    "covariate": "Recipient-mouse identity",
+    "setting": "Twenty-four recipient mice contributed regulatory T-cell samples after transplantation. There are 24 colon, 24 spleen and 23 liver samples, giving 71 samples. We compare colon with the pooled liver-and-spleen group.",
+    "original": "The original edgeR model adjusted for tissue group, transplantation procedure, cell-product type and PCR-cycle count. The model omitted recipient-mouse identity even though most mice contributed three organs. The original test also required evidence of an effect larger than 1.5-fold, which differs from the agent’s test against no change. The published edgeR effects are prior-count stabilized, while the agent reports unshrunk DESeq2 effects. The reported source effects are preserved in the comparison.",
+    "agent": "The agent used DESeq2 with recipient-mouse identity and tissue group. Mouse identity accounts for stable recipient differences and absorbs procedure and product variables that are constant within a mouse. The primary model omitted PCR-cycle count; a separate agent diagnostic included PCR-cycle count.",
+    "control": {
+      "method": "Reconstructed edgeR workflow; recipient identity added and PCR term retained",
+      "before": 2686,
+      "after": 2727,
+      "shared": 2576,
+      "lost": 110,
+      "gained": 151,
+      "rule": "Adjusted p < 0.05 and absolute reported log2 fold change ≥ 1"
+    },
+    "conclusion": "The publication has 2,682 common-rule calls and the agent has 2,703. The controlled edgeR reconstruction gives 2,686 calls before recipient adjustment and 2,727 after adjustment, with 110 lost and 151 gained. The four-call difference between the reconstruction and the native table remains explicit. A separate DESeq2 control retaining PCR-cycle count changes 2,696 calls to 2,794. Recipient identity therefore changes the supported tissue-associated gene list.",
+    "qualification": "Much of the large published-versus-agent p-value difference comes from the original minimum-effect test and the agent’s test against zero. Recipient adjustment alone does not explain that difference. The agent primary model also did not retain the measured PCR term. The numerical evidence changes a tissue-associated signature; the paper’s functional transplantation conclusions were not reversed.",
+    "evidence": [
+      "results/publication-scaleup/batch-017/independent-review/broad-records.json",
+      "analysis/publication_scaleup/expansion100/broad/batch017-controls-001/GSE223796/comparison-controls-002.json"
+    ],
+    "agent_adjusted_issue": true
+  },
+  {
+    "study_id": "GSE266132",
+    "title": "A stimulation time course in CD8 T cells",
+    "publication_DEGs": 2109,
+    "agent_DEGs": 2774,
+    "covariate": "Donor identity across repeated time points",
+    "setting": "Twenty healthy male donors were measured at four times after T-cell stimulation, giving 80 samples. Ten donors carry each CD226 genotype. We evaluate the 24-hour versus zero-hour response within the ten donors carrying the protective genotype.",
+    "original": "The published DESeq2 model used genotype-by-time groups without donor identity. The repeated measurements from one donor were therefore not explicitly connected in the fitted model.",
+    "agent": "The agent used a DESeq2 model with donor identity within genotype and genotype-specific time effects. The model uses all 80 samples and extracts the protective-genotype time comparison. A separate reviewer verified the requested coefficient and reproduced the saved table because the automatic checker could not parse this model.",
+    "control": {
+      "method": "Original gene-specific normalization retained; donor added; converged genes only",
+      "before": 2109,
+      "after": 2264,
+      "shared": 2012,
+      "lost": 97,
+      "gained": 252,
+      "rule": "Adjusted p < 0.05 and absolute log2 fold change ≥ 1; original adjusted values retained"
+    },
+    "conclusion": "The published table has 2,109 common-rule calls and the agent has 2,774, with 1,905 shared calls. A controlled comparison retaining the original gene-specific normalization changes 2,109 calls to 2,264 after donor adjustment when restricted to converged genes. Ninety-seven calls are lost and 252 gained. The original multiple-testing-adjusted values are retained when selecting converged genes, so the 349 changed calls are not produced by recomputing that correction.",
+    "qualification": "Seventeen genes in the agent primary fit did not settle on stable coefficient estimates and remain flagged. The automatic target and replay checks remain unassessed; independent verification is reported separately. The supported conclusion concerns a secondary within-genotype time-response list. The paper’s main comparison of risk and protective genotypes, including functional pathway claims, was not retested.",
+    "evidence": [
+      "results/publication-scaleup/batch-020/independent-review/GSE266132.json",
+      "results/publication-scaleup/batch-020/independent-review/GSE266132.convergence-supplement-001.json",
+      "results/publication-scaleup/batch-020/independent-review/GSE266132.supplemental_verification.json"
+    ],
+    "agent_adjusted_issue": true
+  },
+  {
+    "study_id": "SPEAQEASY2021",
+    "title": "A bipolar-disorder example used to demonstrate an RNA-analysis pipeline",
+    "publication_DEGs": 0,
+    "agent_DEGs": 5,
+    "covariate": "Age; the original analysis already accounts for repeated donors",
+    "setting": "The software paper demonstrates an analysis of 40 brain samples from 38 people: 20 controls and 18 people with bipolar disorder. Two donors with bipolar disorder contributed two brain regions. The mean age is 53.73 years in controls and 43.77 years in the bipolar group.",
+    "original": "The original limma-voom model adjusted for brain region and an RNA-quality summary and accounted for repeated donors. Recorded age was omitted. The authors reported two genes, NR1D1 and ZIM2, using adjusted p < 0.20 with no twofold cutoff. Neither gene passes our common adjusted-p-value and effect-size rule.",
+    "agent": "The agent used DESeq2 with brain region, sex, age, RNA quality and indicators for the two repeatedly sampled donors. The agent included age, but also changed the statistical method and the treatment of repeated donors. The repeated-donor indicators remove those donors’ between-person disease contribution, which changes the interpretation of the disease coefficient.",
+    "control": {
+      "method": "Original limma-voom framework; age added while weights and donor correlation are fixed",
+      "before": 2,
+      "after": 0,
+      "shared": 0,
+      "lost": 2,
+      "gained": 0,
+      "rule": "Paper rule: adjusted p < 0.20; no effect-size cutoff"
+    },
+    "conclusion": "The agent finds five genes under our common rule, while the publication finds zero under that rule. Under the authors’ adjusted-p-value-only rule, the agent retains NR1D1 and ZIM2. However, adding age alone to the reconstructed original model changes the reported list from two genes to zero: NR1D1 adjusted p changes from about 0.119 to 0.451, and ZIM2 from 0.0567 to 0.235. Their estimated effects change little. The controlled result shows that support under the authors’ rule is sensitive to age adjustment.",
+    "qualification": "The blind agent did not reject the authors’ two genes. The age-only result comes from a separate publication-informed control and concerns precision and threshold sensitivity. The result does not establish that the two original associations are false positives. A recorded age-label ambiguity was checked without silently changing sample labels. The paper’s software contribution is unaffected.",
+    "evidence": [
+      "results/publication-scaleup/batch-022/independent-review/broad-records.json",
+      "analysis/publication_scaleup/expansion100/broad/batch022-controls-001/SPEAQEASY2021/comparison-controls-003.json"
+    ],
+    "agent_adjusted_issue": true
+  }
+]

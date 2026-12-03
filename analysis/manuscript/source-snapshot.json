@@ -1,0 +1,9 @@
+{
+  "archive": "notebooks/archive/02_published_studies.evidence-100-c5c9a8a03339.ipynb",
+  "source_hashes": {
+    "notebooks/01_agent_analysis.ipynb": "18c53842695308399bd42ec24b8a2f211bea1ede25bdcc57784f9d2c55b4c5af",
+    "notebooks/02_published_studies.ipynb": "c5c9a8a0333935c7dbc79cf765e81ac9d200233ab83d45b3c1696a5d3f28728a",
+    "results/publication-scaleup/summary.json": "82bf8b5a67edf62fd13516dfe250f8f7dec621799837d2cb24331cc09e214edc",
+    "build/publication-scaleup100-completion.json": "ccc886841e0021caa8129da1aa2bf7700850c77912a9a1454861b13440bd2e97"
+  }
+}

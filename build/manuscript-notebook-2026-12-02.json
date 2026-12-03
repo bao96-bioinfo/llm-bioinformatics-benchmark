@@ -1,0 +1,16 @@
+{
+  "notebook": "notebooks/02_published_studies.ipynb",
+  "sha256": "41726f7a77c572f3ada2cc68a6936ba67e02bb8bd37896e844d184193144a0dc",
+  "cells": 108,
+  "code_cells": 40,
+  "executed_code_cells": 40,
+  "errors": 0,
+  "execution_requested": true,
+  "source_snapshot": "analysis/manuscript/source-snapshot.json",
+  "presentation_source_hashes": {
+    "scripts/build_manuscript_notebook.py": "12a59f0d0a7a72fc19124262af1b8076947f67336c5135445b9085513809e066",
+    "scripts/manuscript_notebook.py": "3bc60ac7864d29779381cafc5c1319b0bf7fa9c84236092560124f8905c8fe9b",
+    "analysis/manuscript/covariate-cases.json": "4a243ee72e59a93c5f92e9d628206fbf5d25b6762464dd63639c9c8a49ce6cdd",
+    "analysis/manuscript/source-snapshot.json": "fac18932cbab8fc994ff496915ec3960e7aff9edd0316058abb9d84c72f2b5e5"
+  }
+}

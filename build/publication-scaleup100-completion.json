@@ -1,0 +1,69 @@
+{
+  "status": "complete_verified_100_publications",
+  "created_at": "2026-11-13T00:24:54.031090+00:00",
+  "distinct_publications": 100,
+  "verified_publications": 100,
+  "scientific_review_complete": true,
+  "notebook_complete": true,
+  "analyses": 187,
+  "executed_tables": 187,
+  "analyses_passing_all_automated_checks": 184,
+  "publications_passing_all_automated_checks": 99,
+  "supplementary_verified_analyses": 1,
+  "automated_nonpass_ids": [
+    "GSE194273__specific_covariate__opus-low__r02",
+    "GSE194273__specific_covariate__opus-low__r03",
+    "GSE266132__specific_covariate__opus-xhigh__r01"
+  ],
+  "strict_reports": 123,
+  "format_assisted_reports": 64,
+  "new_run_counts": {
+    "scheduled": 49,
+    "completed": 49,
+    "strict_completed": 18,
+    "recovered": 31,
+    "format_failures": 0,
+    "turn_limits": 0,
+    "interruptions": 0
+  },
+  "confirmed_covariate_issues": 13,
+  "agent_adjusted_issues": 12,
+  "confirmed_issue_studies": [
+    "GSE130443",
+    "GSE134901",
+    "GSE159984_ROY2025",
+    "GSE52778",
+    "GSE58434",
+    "SRP456327",
+    "GSE130036",
+    "GSE221178",
+    "GSE95243",
+    "CELIAC2021_TCELL",
+    "GSE223796",
+    "GSE266132",
+    "SPEAQEASY2021"
+  ],
+  "target_publications": 100,
+  "aspirational_covariate_issue_target": 20,
+  "aspirational_issue_shortfall": 7,
+  "exact_full_tables": 0,
+  "identical_signed_DEG_sets": 5,
+  "terminal_audit": "build/publication-scaleup100-terminal-audit-001.json",
+  "limitations": [
+    "Twenty covariate issues is aspirational; this evidence records the observed count without a prevalence claim.",
+    "The supplemental nested-target verification is separate from unchanged automated scores;17nonconverged genes remain a limitation.",
+    "Culture-unit and shared-donor limitations are reported per study; distinct DOIs do not mean independent cohorts.",
+    "Original two Opus-low failures and the historical mutable-helper limitation remain preserved."
+  ],
+  "source_hashes": {
+    "build/publication-scaleup100-terminal-audit-001.json": "bcd4c0c26acc3ed94e92988c9c2f3b3e0f643fc72681faf3fb7be385aa13c642",
+    "build/publication-scaleup100-final-review.json": "f6625bab97d335acd988b171bf2a0e9a1f01ad95226c648b6ae3767ab4049d4a",
+    "notebooks/02_published_studies.ipynb": "c5c9a8a0333935c7dbc79cf765e81ac9d200233ab83d45b3c1696a5d3f28728a",
+    "notebooks/01_agent_analysis.ipynb": "18c53842695308399bd42ec24b8a2f211bea1ede25bdcc57784f9d2c55b4c5af",
+    "notebooks/README.md": "a550cf2af15ddbe32e02539cf8470811f85516f221e720b0c22924beef6e7cba",
+    "results/publication-scaleup/summary.json": "82bf8b5a67edf62fd13516dfe250f8f7dec621799837d2cb24331cc09e214edc",
+    "docs/superpowers/plans/2026-11-12-publication-scaleup100.md": "676bb4a57febb243670b55c31e7673271144cf77b96c199bbe6f892f4b25052d",
+    "analysis/publication_scaleup/expansion100/exploration-catalog.json": "309ccdf00af60b4a2d2320c428406d24a48448cc5bbc78fa848e4810259eb63f",
+    "analysis/publication_scaleup/expansion100/exploration-records.tsv": "f00d5ef2d2d16a4e593ac502195a206c2d66a88147d50b632aa9aa4cf96dd8c9"
+  }
+}

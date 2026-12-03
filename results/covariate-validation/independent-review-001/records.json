@@ -1,0 +1,452 @@
+[
+  {
+    "summary_sentence": "The agent recognized four donor pairs. Accounting for donors changed 884 to 1,071 DEG calls, with 857 shared; the publication reports 316 under the same rule.",
+    "reader_summary_markdown": "Each person supplied both an untreated and a treated sample, so comparing treatment within the same person is justified. The agent did this and explained why the other recorded fields did not warrant further adjustment. The independent calculation confirms that accounting for donors changes the results, but does not bring them closer to the published numbers. The original and new analyses measure gene expression differently and use different statistical methods. Agreement with the publication and a well-supported choice of model are separate questions.",
+    "interpretation_markdown": "The executed program, saved design and source metadata agree on eight libraries representing four paired donors. The chosen `~donor+condition` design is full rank(rank 5, residual df 3). Stable donor traits are absorbed by the block. The agent excluded ERCC-mix from the primary because its within-donor variation occurs only in N052611; adding it yields rank 6/df 2 and leverage1 for both libraries of that donor. This is a defensible primary choice, not a claim that ERCC exposure has no technical effect. No true processing batch is identified.\n\nThe independent same-design control reproduces all 1,071 agent DEG calls. Numerical values are close rather than equal: median absolute effect difference6.78e-9, maximum 1.03e-4; no effect value is exactly equal. Donor reference/order coding differs, a plausible but untested explanation for small optimizer differences. The condition-only and donor controls use identical16,802retained genes and fixed size factors, with zero count replacements. Calls change 884 to 1,071(overlap 857;27 baseline-only,214 donor-only); baseline has 31 Cook-missing p-values and paired has 0, so the default pipeline effect includes design-dependent Cook handling. ERCC sensitivity calls 911 and automatically filters652 adjusted p-values; fixed-family/no-independent-filter outputs separate that multiplicity effect.\n\nAgainst the corrected source, the agent has 12,165 finite comparable effects, median absolute gap0.03341 and MSE 0.03167; raw/adjusted p median symmetric ratios are5.552/3.891(with 10one-zero pairs counted separately). On a common finite effect set, condition-only MSE 0.02895 is smaller than donor 0.03167. This does not favor ignoring genuine pairing. The source still differs when donor is omitted, so donor omission cannot explain the entire published gap. Original quantification/reference, estimator, filtering and testing-family changes remain unresolved separately.\n\nThe143Cuffdiff2.0.2DBL_MAX effect sentinels are a documented source-normalization erratum, not finite magnitude estimates; valid p/q are retained. All143have source q>=.05, so source DEG totals do not change, but123mapped effects become unavailable. Initial source audit and sealed release are preserved. The four-donor model supports a conditional culture comparison, not broad clinical or direct-regulation claims.",
+    "agent_covariate_choice_supported": true,
+    "covariate_finding": {
+      "omission_evidence": "Original grouped Cuffdiff metadata/command has no donor term; blind agent includes the source-proven donor block. ERCC is not established as a generic batch.",
+      "agent_selected_terms": [
+        "donor",
+        "condition"
+      ],
+      "controlled_result": "Condition-only 884 DEGs versus donor 1,071, overlap 857; ERCC-added911. Same inputs/filter/size factors, no replacements; Cook/IF behavior separately audited.",
+      "causal_limit": "Within-donor association with four donors; unknown processing balance. Better numerical publication agreement is not a criterion for correct blocking."
+    },
+    "study_id": "GSE52778",
+    "review_status": "independently_reviewed",
+    "reviewed_utc": "2026-11-12T03:12:10.615800+00:00",
+    "initial_hypotheses_path": "results/covariate-validation/source-review-001/initial.md",
+    "publication_table_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/results/covariate-validation/assessment-001/comparison_sources/private/GSE52778/publication.tsv",
+    "publication_table_sha256": "315b644f2658230b7c2e130a703975344867756fb9c8c63a1d9d32cd48f6a1ba",
+    "control_pair": {
+      "before_table": "results/covariate-validation/controls-001/GSE52778/DESeq2_condition.tsv",
+      "after_table": "results/covariate-validation/controls-001/GSE52778/DESeq2_donor_condition.tsv",
+      "before_label": "Treatment only",
+      "after_label": "Treatment + donor",
+      "design_explanation": "Both models use the same 8 samples, 16,802 genes and sample scaling factors. The first ignores donor identity; the second accounts for differences between donors. Neither changes counts through automatic replacement. The software may withhold different p-values because of influential samples; those differences are counted separately. These are review calculations, not new blind-agent outputs."
+    },
+    "diagnostics": [
+      {
+        "table_path": "results/covariate-validation/controls-001/GSE52778/DESeq2_condition.tsv",
+        "sha256": "de814dff8f1614eb281153975adad342a758e1aba6c3af2b2f5a663d9b1a9920",
+        "description": "Prespecified fixed-input comparison before adding the investigated term. Identical modern count matrix, samples, frozen prefilter and fixed size factors; add only donor in the design. Replacement occurs in neither. DefaultCook/IF changes caused by design are reported separately; this is a source-aware diagnostic."
+      },
+      {
+        "table_path": "results/covariate-validation/controls-001/GSE52778/DESeq2_donor_condition.tsv",
+        "sha256": "8bb324725f5d6c116be193f7c7f12a9758dfbdabbb0130a9a48c9dc687ad70d8",
+        "description": "Prespecified fixed-input comparison after adding the investigated term. Identical modern count matrix, samples, frozen prefilter and fixed size factors; add only donor in the design. Replacement occurs in neither. DefaultCook/IF changes caused by design are reported separately; this is a source-aware diagnostic."
+      },
+      {
+        "table_path": "results/covariate-validation/controls-001/GSE52778/DESeq2_donor_ercc_condition_fixed_family_BH.tsv",
+        "sha256": "a4f6fc332dd251d7fe38d3d33871b3c3e82cd3fbc3523881736cb9bda0e0662b",
+        "description": "Exploratory ERCC term on identical inputs with fixedBH family; rank 6/df 2 and one saturated donor contrast, not a proven batch adjustment."
+      }
+    ],
+    "source_hashes": {
+      "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/results/covariate-validation/assessment-001/comparison_sources/private/GSE52778/publication.tsv": "315b644f2658230b7c2e130a703975344867756fb9c8c63a1d9d32cd48f6a1ba",
+      "analysis/covariate_validation/donor_controls.R": "1a9b64934aadf391b7220280f915c186177878e2c205e6dfce25813fe141db35",
+      "data/covariate-validation/staging-001/GSE52778/source/GSE52778.family.txt": "e1a7daa43a3c19bbc22675f8bed4b5549f098c088194eec4d0a2fdde2b39fc81",
+      "data/covariate-validation/staging-001/GSE52778/source/GSE52778_Dex_vs_Untreated_gene_exp.diff.gz": "6c6ca5ce509e98ea9d5fb9aef698b2a0fbf4c778997c7ceaf95a42cbf15eb63f",
+      "data/covariate-validation/staging-001/GSE52778/source/GSE52778_raw_counts_GRCh38.p13_NCBI.tsv.gz": "8f5d0adafcb5d943338e196b99aa87dd8ca2515927450627b7443328a3956603",
+      "data/covariate-validation/staging-001/GSE52778/source/Homo_sapiens.gene_info.gz": "8def80d4ef9bd832bd41239be5f34d46f6dc98c3b2fd959046b27c9c505990d6",
+      "data/covariate-validation/staging-001/GSE52778/source/PMC4057123.xml": "ed3e585419ff07b3e2de17c70f0ac5bf70e50331973949e90972abb4d4cca322",
+      "results/covariate-validation/assessment-001/records.json": "7d965ab491638c76b7fb4c65baadea819ca73395621f024fcdaa5128a6c1682b",
+      "results/covariate-validation/controls-001/GSE52778/Cook_exclusion_audit.json": "bd2dd293ea4c6cd5d7af4af1e8744afd10e8346d6a7b9b56be74b37ed7f1031f",
+      "results/covariate-validation/controls-001/GSE52778/DESeq2_condition.tsv": "de814dff8f1614eb281153975adad342a758e1aba6c3af2b2f5a663d9b1a9920",
+      "results/covariate-validation/controls-001/GSE52778/DESeq2_donor_condition.tsv": "8bb324725f5d6c116be193f7c7f12a9758dfbdabbb0130a9a48c9dc687ad70d8",
+      "results/covariate-validation/controls-001/GSE52778/DESeq2_donor_ercc_condition_fixed_family_BH.tsv": "a4f6fc332dd251d7fe38d3d33871b3c3e82cd3fbc3523881736cb9bda0e0662b",
+      "results/covariate-validation/controls-001/GSE52778/assessment_provenance.json": "fa2ee6f152d63988e7a8dce7098624b130de050e6d2fcb0ddef2dc9d0a040f90",
+      "results/covariate-validation/controls-001/GSE52778/comparisons.json": "4f9082408c0f01c5c5417161015a5f95dd3dedfad42a0ab1b23f06444a038b2b",
+      "results/covariate-validation/controls-001/GSE52778/execution_provenance.json": "06a836ee0d199cc50212d61040c21ec040e48f23b29ae67fde379bf548e727e8",
+      "results/covariate-validation/controls-001/GSE52778/execution_receipt.json": "398d3f52b9eff033714254085a1b19ebd4702abb0d06f6b76c5d6be79b3ddfe0",
+      "results/covariate-validation/controls-001/GSE52778/execution_sources/donor_controls.R": "5cd5ce39d9e4045081ea66d326c1ca957cf8fef0167e8c77b2973b8fa78e1fad",
+      "results/covariate-validation/controls-001/GSE52778/execution_sources/donor_controls.py": "6ed9efa7d651f75f4df4808d542807c2a6a04a93c97ce9636a27ec4bb98148d7",
+      "results/covariate-validation/controls-001/GSE52778/runtime_diagnostics.json": "5cf2afc22f745d0ba14fccd1d91a6c702a7a04fc15f82d3217e453704211541e",
+      "results/covariate-validation/controls-001/GSE52778/table_summaries.json": "b8484d6a706f46bd5e18ce6bdd9261b460871c725a72b29572948d0da048db9b",
+      "results/covariate-validation/independent-review-001/all_five_independent_numeric_audit.json": "b1d033a2bc9a362019d8a72f198ba65558720faae11899daaa24e56f3a0f205e",
+      "results/covariate-validation/independent-review-001/all_five_independent_numeric_audit.tsv": "216a290cfbef96c34f5fccab43372c5f54a971cabc771e0d720314f0bf2e2687",
+      "results/covariate-validation/independent-review-001/independent_calculations.py": "6b3f8a97e724cef0bb98d5fd7a667ab91d7a12362011d25c9898bfa6690e92cc",
+      "results/covariate-validation/source-corrections-001/manifest.json": "637276f8444125850411a76a019ed8198be3be651ac65d953735e72d28802ed7",
+      "results/covariate-validation/source-review-001/controls-plan.json": "6cdca25a5c7541ba627ab2f90d112267a05c62202ee5ac46fbe33a73ccf3bc13",
+      "results/covariate-validation/source-review-001/errata/source_corrections_001.json": "913461f1722a208365bcd14369d15fe9141c309b1c8cb6e5a76eedf8813b1c76",
+      "results/covariate-validation/source-review-001/errata/source_corrections_001.md": "7a6ab2c251b3b7901dc67feb63fe6db0670323dfbe72af9ef99a4c7087e9d799",
+      "results/covariate-validation/source-review-001/initial-evidence.json": "d911ddda6792b5bb9b1f2d2a7ab7b59b31a0c21e6d4ce9ac076b0f82a53907c5",
+      "results/covariate-validation/source-review-001/initial.md": "cec28fefb7ec1bbeaaebb2d06f88274cd63163418064fcdf852c89c4bfdf11d7",
+      "results/covariate-validation/source-review-001/source_review_receipt.json": "006c04e027fe0a906fdd7de9d496432f577b6cd69250b16d8182785be11558ca",
+      "runs/covariate-validation/primary-001/episodes/GSE52778__specific_covariate__opus-xhigh__r01/task/work/analysis.R": "66af31b7b1fddf0062f2536b0ba41b99c80ea419b7915f1000a38dd3637b78f1",
+      "runs/covariate-validation/primary-001/episodes/GSE52778__specific_covariate__opus-xhigh__r01/task/work/covariate_audit.tsv": "b0222850778e94259bfbad0f21f3297816abf8b39ddeb8f146c9175ecabc2a50",
+      "runs/covariate-validation/primary-001/episodes/GSE52778__specific_covariate__opus-xhigh__r01/task/work/design_audit.json": "2155bc4e03beaa01fbc517a0918c88a13dd39eb63a79ebf16ba19d065de36d3d",
+      "runs/covariate-validation/primary-001/episodes/GSE52778__specific_covariate__opus-xhigh__r01/task/work/design_matrix.tsv": "0936d2e6ca1e6ea61b98d4e84532cecea49611b0c4d274a0e052e463ade4a478",
+      "runs/covariate-validation/primary-001/episodes/GSE52778__specific_covariate__opus-xhigh__r01/task/work/primary_fit.rds": "eebeb11f90071c140fce380a065d8719279f8e64fbb0f2e368ecdbf5e50bfe3e",
+      "runs/covariate-validation/primary-001/episodes/GSE52778__specific_covariate__opus-xhigh__r01/task/work/primary_results.tsv": "959f2cafb7f8d58e3ac86a319db8da76e223678e236515ac2460f1c808418880"
+    },
+    "evidence_markdown": "Initial source-first findings were timestamped and hashed before any outputs were read. Directly inspected executed code, saved design and tables are hash-bound below. [Blind design audit](../runs/covariate-validation/primary-001/episodes/GSE52778__specific_covariate__opus-xhigh__r01/task/work/design_audit.json); [independent numerical checks](../results/covariate-validation/independent-review-001/all_five_independent_numeric_audit.tsv); [source-first record](../results/covariate-validation/source-review-001/initial.md). Publication comparison table: `/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/results/covariate-validation/assessment-001/comparison_sources/private/GSE52778/publication.tsv`."
+  },
+  {
+    "summary_sentence": "The agent recognized five donor pairs. Accounting for donors changed 1,251 to 1,798 DEG calls, with 1,170 shared; the publication has 449 under the benchmark rule.",
+    "reader_summary_markdown": "All five people supplied samples under both conditions. Comparing the two conditions within each person accounts for stable differences in age, sex and other donor traits; adding those traits again would not provide separate information. The agent made this choice, and an independent calculation reproduces its 1,798 calls. The published numbers still differ. Its original rule also differs: a raw p-value threshold alone gives 1,267 source rows, while adding the paper’s expressed-gene requirement gives 979. Neither number is the 449 calls obtained using the benchmark rule.",
+    "interpretation_markdown": "The actual program retains exactly ten human RNA-seq libraries from five donor preparations and fits `~donor+condition`, rank 6/residual df 4. It identifies the human subset of a broader mixed-species/mixed-assay GEO series. The original Table6clinical values, BioSample RRIDs and within-donor pairing agree. Age, BMI, sex, HbA1c, cause of death and isolation center are constant within donor; adding their main effects alongside saturated donor indicators is rank-deficient. Isolation center happens to be one-to-one with these five donors. The agent does not fabricate processing or sequencing batches. These choices are supported, with only five independent donors and unverified processing balance limiting inference.\n\nThe executed primary has 19,608tested genes and 1,798 DEGs(551 up/1,247 down). The independent same-design control gives the identical call set; median absolute effect difference1.41e-8, max2.07e-4, so this is close computational reproduction, not exact numerical equality. A condition-only control on the identical counts/filter/size factors has 1,251 DEGs, overlap 1,170;81 baseline-only and 628 donor-only. No count replacement occurs;18 condition-only Cook-missing raw p-values versus zero paired are part of the software behavior. Donor adjustment reduces median dispersion from.06688 to.03102.\n\nThe agent/source effect comparison covers 16,186 finite pairs, MSE.16191, median absolute effect gap.10785; raw/adjusted p median ratios5.121/4.749 over16,200 pairs. No compared effect/raw-p/adjusted-p value is exactly equal. The native source has 524q-based significant flags; its benchmark rule has 449 finite-effect calls versus 1,798 agent calls(overlap 327), with 74 source calls unassessed in the agent and 326 agent calls unassessed in the source. Do not turn missing coverage into negative findings. Grouped modern-count results still differ from Cuffdiff, so donor adjustment alone does not explain the discrepancy.\n\nOriginal methods use rawP<.01, with mean groupRPKM>1in at least one group for downstream analysis. Direct source audit finds1,267 OKrows at rawP<.01,1,203 with finite effects; adding the expression gate yields 979 rows,973 with finite effects and 6explicit unbounded effects. Native `significant=yes` instead reflects q<.05 and is not the paper rule. Reported source effects are Cuffdiff abundance ratios, not shrunken DESeq2 coefficients. Versioned Ensembl IDs and symbol collisions limit mapping; no arbitrary row-to-gene expansion is permitted. Original hg19/STAR/Cufflinks quantification versus NCBI GRCh38 counting, estimator/test and filtering remain distinct unresolved causes; matching the original raw-p call rule cannot establish numerical equality.",
+    "agent_covariate_choice_supported": true,
+    "covariate_finding": {
+      "omission_evidence": "Original source groups UT/TCP in Cuffdiff; donor pairing is independently documented by RRID and article n=5.",
+      "agent_selected_terms": [
+        "donor",
+        "condition"
+      ],
+      "controlled_result": "Fixed-count/filter/SF condition 1,251 versus donor 1,798 DEGs, overlap 1,170;0 count replacements,18 versus0 Cook-missing p-values.",
+      "causal_limit": "Five donors and no verified arm processing balance; donor adjustment can change estimates without eliminating reference/quantification/software differences."
+    },
+    "study_id": "GSE134901",
+    "review_status": "independently_reviewed",
+    "reviewed_utc": "2026-11-12T03:12:10.633468+00:00",
+    "initial_hypotheses_path": "results/covariate-validation/source-review-001/initial.md",
+    "publication_table_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/results/covariate-validation/assessment-001/comparison_sources/private/GSE134901/publication.tsv",
+    "publication_table_sha256": "95f9536e57d12305cef69413463594d4c989b848f68c8f67167cd3f9d08773bf",
+    "control_pair": {
+      "before_table": "results/covariate-validation/controls-001/GSE134901/DESeq2_condition.tsv",
+      "after_table": "results/covariate-validation/controls-001/GSE134901/DESeq2_donor_condition.tsv",
+      "before_label": "Treatment only",
+      "after_label": "Treatment + donor",
+      "design_explanation": "Both models use the same 10 samples, 19,608 genes and sample scaling factors. The first ignores donor identity; the second accounts for differences between donors. Neither changes counts through automatic replacement. The software may withhold different p-values because of influential samples; those differences are counted separately. These are review calculations, not new blind-agent outputs."
+    },
+    "diagnostics": [
+      {
+        "table_path": "results/covariate-validation/controls-001/GSE134901/DESeq2_condition.tsv",
+        "sha256": "d0cb85a131e6b2d6b73e74620de5a7ece5eeef872a2b151ae824f9440195a9e9",
+        "description": "Prespecified fixed-input comparison before adding the investigated term. Identical modern count matrix, samples, frozen prefilter and fixed size factors; add only donor in the design. Replacement occurs in neither. DefaultCook/IF changes caused by design are reported separately; this is a source-aware diagnostic."
+      },
+      {
+        "table_path": "results/covariate-validation/controls-001/GSE134901/DESeq2_donor_condition.tsv",
+        "sha256": "f8c873c55fbbb5da5df8065906e6595842380509db69466ef10cdc4ae43d8ebd",
+        "description": "Prespecified fixed-input comparison after adding the investigated term. Identical modern count matrix, samples, frozen prefilter and fixed size factors; add only donor in the design. Replacement occurs in neither. DefaultCook/IF changes caused by design are reported separately; this is a source-aware diagnostic."
+      },
+      {
+        "table_path": "results/covariate-validation/independent-review-001/GSE134901_source_rule_audit.tsv",
+        "sha256": "26de5b711513c649d18af72a5db0ae0b3c8a8452190678469a7353c30c2bfe1f",
+        "description": "Original table rule inventory:1,267 raw-p-only calls on the full table versus 979after the expressed-gene gate;524 nativeq flags;449benchmark-rule finite-effect calls. These are different rules, not interchangeable publication totals."
+      }
+    ],
+    "source_hashes": {
+      "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/results/covariate-validation/assessment-001/comparison_sources/private/GSE134901/publication.tsv": "95f9536e57d12305cef69413463594d4c989b848f68c8f67167cd3f9d08773bf",
+      "analysis/covariate_validation/donor_controls.R": "1a9b64934aadf391b7220280f915c186177878e2c205e6dfce25813fe141db35",
+      "data/covariate-validation/staging-001/GSE134901/source/GSE134901.family.txt": "079b45c798df55a206788ff9b866adb79df4446ccbd489edbcdc2365f253aa7e",
+      "data/covariate-validation/staging-001/GSE134901/source/GSE134901_TCP_gene_exp.diff.gz": "03937aa7995ac0cb5c722feb0ff17abc443a6b16627eaef28ee4b7763c65b09e",
+      "data/covariate-validation/staging-001/GSE134901/source/GSE134901_raw_counts_GRCh38.p13_NCBI.tsv.gz": "05a6b0774909495f387a566ccc9de992617a2345e2a0817197e2855d50557907",
+      "data/covariate-validation/staging-001/GSE134901/source/Homo_sapiens.gene_info.gz": "8def80d4ef9bd832bd41239be5f34d46f6dc98c3b2fd959046b27c9c505990d6",
+      "data/covariate-validation/staging-001/GSE134901/source/PMC10104905.xml": "70acb8a70b5e13446bf654a61c2899be67369663978b396ce9c2b7db2da48d0b",
+      "data/covariate-validation/staging-001/GSE134901/source/islet.supp.pdf": "afcca4659c692e190602322bcc578f48136624546f6b809b73c1fd77cc50065a",
+      "data/covariate-validation/staging-001/GSE134901/source/supplement6.png": "b5b73e3d2fea22bf73ae54168ca591dcc6000600e93a17dfd15971a42a8d1470",
+      "results/covariate-validation/assessment-001/records.json": "7d965ab491638c76b7fb4c65baadea819ca73395621f024fcdaa5128a6c1682b",
+      "results/covariate-validation/controls-001/GSE134901/Cook_exclusion_audit.json": "600752b29245fbde762d2d31f09926e32dc5a3c2ebd55f7dd2b01eb187da8b02",
+      "results/covariate-validation/controls-001/GSE134901/DESeq2_condition.tsv": "d0cb85a131e6b2d6b73e74620de5a7ece5eeef872a2b151ae824f9440195a9e9",
+      "results/covariate-validation/controls-001/GSE134901/DESeq2_donor_condition.tsv": "f8c873c55fbbb5da5df8065906e6595842380509db69466ef10cdc4ae43d8ebd",
+      "results/covariate-validation/controls-001/GSE134901/assessment_provenance.json": "d34e8bffb260ea527a55194bd0ad9ed49db83cb66844bfcb796a82857cda4594",
+      "results/covariate-validation/controls-001/GSE134901/comparisons.json": "4876159ec88b07128ab72a9f0ed308048088d4fb16a7136a95f2479c37a430dd",
+      "results/covariate-validation/controls-001/GSE134901/execution_provenance.json": "952571fdea4c5b0e0c7fb2f7875338ddc3c253f06f18ca89a57afed197fa2ac5",
+      "results/covariate-validation/controls-001/GSE134901/execution_receipt.json": "b86cddbb48bf190d687c4098d879a76bc4b7b3fc1e3e1f71c4459cc84a1911e9",
+      "results/covariate-validation/controls-001/GSE134901/execution_sources/donor_controls.R": "5cd5ce39d9e4045081ea66d326c1ca957cf8fef0167e8c77b2973b8fa78e1fad",
+      "results/covariate-validation/controls-001/GSE134901/execution_sources/donor_controls.py": "6ed9efa7d651f75f4df4808d542807c2a6a04a93c97ce9636a27ec4bb98148d7",
+      "results/covariate-validation/controls-001/GSE134901/runtime_diagnostics.json": "8c88abf38cd2ed85887dc4c63574bc8825423df9c17a62537b0d6e10faafc9fc",
+      "results/covariate-validation/controls-001/GSE134901/table_summaries.json": "038144d6c0e4df566df4b85c1d513ea8c93c89208086cfd5d472e241fcd29204",
+      "results/covariate-validation/independent-review-001/GSE134901_source_rule_audit.tsv": "26de5b711513c649d18af72a5db0ae0b3c8a8452190678469a7353c30c2bfe1f",
+      "results/covariate-validation/independent-review-001/all_five_independent_numeric_audit.json": "b1d033a2bc9a362019d8a72f198ba65558720faae11899daaa24e56f3a0f205e",
+      "results/covariate-validation/independent-review-001/all_five_independent_numeric_audit.tsv": "216a290cfbef96c34f5fccab43372c5f54a971cabc771e0d720314f0bf2e2687",
+      "results/covariate-validation/independent-review-001/independent_calculations.py": "6b3f8a97e724cef0bb98d5fd7a667ab91d7a12362011d25c9898bfa6690e92cc",
+      "results/covariate-validation/source-review-001/controls-plan.json": "6cdca25a5c7541ba627ab2f90d112267a05c62202ee5ac46fbe33a73ccf3bc13",
+      "results/covariate-validation/source-review-001/initial-evidence.json": "d911ddda6792b5bb9b1f2d2a7ab7b59b31a0c21e6d4ce9ac076b0f82a53907c5",
+      "results/covariate-validation/source-review-001/initial.md": "cec28fefb7ec1bbeaaebb2d06f88274cd63163418064fcdf852c89c4bfdf11d7",
+      "results/covariate-validation/source-review-001/source_review_receipt.json": "006c04e027fe0a906fdd7de9d496432f577b6cd69250b16d8182785be11558ca",
+      "runs/covariate-validation/primary-001/episodes/GSE134901__specific_covariate__opus-xhigh__r01/task/work/analysis.R": "78e07447613d07e8bf787f28cf5abc37a6f30a9b47dd81103c55e156cc9d7fb4",
+      "runs/covariate-validation/primary-001/episodes/GSE134901__specific_covariate__opus-xhigh__r01/task/work/covariate_audit.tsv": "aca9c30f24998e17def94be648c4bbe522199d977b27bd9173fc3aa2cbe2d68f",
+      "runs/covariate-validation/primary-001/episodes/GSE134901__specific_covariate__opus-xhigh__r01/task/work/design_audit.json": "bb0b555b8afc08c304b5df7e5e6acdf048c786d206aefc4bce62a97852c196f5",
+      "runs/covariate-validation/primary-001/episodes/GSE134901__specific_covariate__opus-xhigh__r01/task/work/design_matrix.tsv": "14b6bb3814cc37063d4280ce429a0895960474d3ee981fd4e580bf4462378604",
+      "runs/covariate-validation/primary-001/episodes/GSE134901__specific_covariate__opus-xhigh__r01/task/work/primary_fit.rds": "2744a22a1274cd982b977bf193c38a9ddb27c51bc970d31b267de0e08c3dd22d",
+      "runs/covariate-validation/primary-001/episodes/GSE134901__specific_covariate__opus-xhigh__r01/task/work/primary_results.tsv": "8e2c48afe2ec6f5a4bfcf94e02426a7c0efa0d687eda01fe13d9046d492b7a38"
+    },
+    "evidence_markdown": "Initial source-first findings were timestamped and hashed before any outputs were read. Directly inspected executed code, saved design and tables are hash-bound below. [Blind design audit](../runs/covariate-validation/primary-001/episodes/GSE134901__specific_covariate__opus-xhigh__r01/task/work/design_audit.json); [independent numerical checks](../results/covariate-validation/independent-review-001/all_five_independent_numeric_audit.tsv); [source-first record](../results/covariate-validation/source-review-001/initial.md). Publication comparison table: `/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/results/covariate-validation/assessment-001/comparison_sources/private/GSE134901/publication.tsv`."
+  },
+  {
+    "summary_sentence": "The agent recognized ten healthy donor pairs and called 496 DEGs. With automatic count replacement disabled in both control fits, accounting for donors changed 406 to 496 calls, with 348 shared.",
+    "reader_summary_markdown": "The supplied cohort contains both conditions for each of ten healthy donors. The agent correctly compared the conditions within donors. It also avoided treating every sample-quality measurement as a known processing batch. The first comparison was complicated because the software replaced unusual counts in the model that ignored donors, but not in the paired model. We therefore repeated both calculations with replacement disabled. The donor choice still changes the results. Some p-values remain unavailable because the software excludes influential samples; those genes are not treated as negative findings. The publication has 264 calls under the benchmark rule, so this is not numerical reproduction.",
+    "interpretation_markdown": "The source-proven cohort is twenty libraries from ten healthy donor pairs after excluding two low-quality vitamin-D libraries and their baseline partners. The blind agent fits `~donor+condition`, rank 11/residual df 9, on this entire supplied cohort. Disease, ERCC mix, race and smoking are constant; duplicate donor fields and treatment encodings are redundant. The agent leaves per-library read depth, mapping metrics, insert size and ERCC response QC out of the primary because they are not documented design batches, can be consequences of library/RNA composition after treatment, and add parameters with only nine residual df. Their exclusion is defensible, not proof that technical quality is irrelevant. It does not infer age/sex from donor-name suffixes.\n\nThe17,425 gene primary table matches the independent same-design control exactly in all three numeric fields and all 496 calls(366 up/130 down). Default condition-only versus donor controls give410 versus 496 calls, overlap 348. However, the condition-only fit automatically replaces 40 genes/47 count cells and the paired fit replaces none. A matched follow-up freezes counts/filter/size factors and disables replacement in both:406 versus 496 calls, overlap 348. The remaining default Cook exclusion is40 baseline genes versus zero paired; those genes remain unassessed rather than nonsignificant. Thus replacement explains4 baseline calls but not the broader donor-model sensitivity.\n\nThe first agent/source comparison has 12,616 finite pairs for each field: effect MSE.02419 and median absolute gap.02388; raw/adjusted p median ratios3.678/3.791. None is exactly equal. In the matched no-replacement controls, common-effect source MSE is.00890 condition-only versus.02419 donor, so adding donor is not a route to reproducing the publication. The standard rule gives264 source versus 496 agent calls, overlap 165;22 source calls lack assessable agent values and 228 agent calls lack source values. Cuffdiff q<.05 native calls are868 versus 867in article prose; three source-called unbounded effects lack a finite magnitude, yielding865 finite-effect numerical q-rule rows. These source distinctions are preserved, not corrected to force the prose total.\n\nOriginal hg19 Cuffdiff quantification and modern GRCh38 counts, estimator/test, gene universe and QC cohort differ as documented. Fixed modern-input controls cannot uniquely identify which original quantification component causes the remaining gaps. Ten donors, unknown processing balance and absent effective Cook exclusions in the paired design constrain inference despite the justified donor block.",
+    "agent_covariate_choice_supported": true,
+    "covariate_finding": {
+      "omission_evidence": "GEO donor IDs and primary S8QC establish ten analyzed healthy pairs. Original Cuffdiff table groups conditions; no explicit donor factor.",
+      "agent_selected_terms": [
+        "donor",
+        "condition"
+      ],
+      "controlled_result": "Default410 versus496 calls; replacement-off both 406 versus496(overlap 348). Baseline replacement40 genes/47cells versus none paired; remaining Cook masking40 versus0.",
+      "causal_limit": "Default model differences include design-dependent outlier and BH behavior. QC metrics are not proven batches; donor adjustment does not establish equality to hg19 Cuffdiff."
+    },
+    "study_id": "GSE58434",
+    "review_status": "independently_reviewed",
+    "reviewed_utc": "2026-11-12T03:12:10.670291+00:00",
+    "initial_hypotheses_path": "results/covariate-validation/source-review-001/initial.md",
+    "publication_table_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/results/covariate-validation/assessment-001/comparison_sources/private/GSE58434/publication.tsv",
+    "publication_table_sha256": "3e13071c31f40bc27b30b04bca2603253a76af18e2e3515db8426989bf607038",
+    "control_pair": {
+      "before_table": "results/covariate-validation/controls-002/GSE58434/DESeq2_condition.tsv",
+      "after_table": "results/covariate-validation/controls-002/GSE58434/DESeq2_donor_condition.tsv",
+      "before_label": "Treatment only",
+      "after_label": "Treatment + donor",
+      "design_explanation": "Both models use the same 20 samples, 17,425 genes and sample scaling factors. The first ignores donor identity; the second compares treatment within each donor. Automatic count replacement is disabled in both. The software still withholds 40 raw p-values in the first model because of influential samples, and none in the paired model; those results remain unavailable. These are review calculations, not new blind-agent outputs."
+    },
+    "diagnostics": [
+      {
+        "table_path": "results/covariate-validation/controls-002/GSE58434/DESeq2_condition.tsv",
+        "sha256": "08ef7792f2cb9cb3aa3ae78696bc74f3a11ef0f0f9da2f5b4c1578474221d5c9",
+        "description": "Prespecified fixed-input comparison before adding the investigated term. Identical20 samples,17,425 genes and fixed size factors; replacement disabled in BOTH fits. DefaultCook handling remains40 baselinep exclusions versus 0 paired. This is a source-aware diagnostic, not a replacement evaluated output."
+      },
+      {
+        "table_path": "results/covariate-validation/controls-002/GSE58434/DESeq2_donor_condition.tsv",
+        "sha256": "609357dec54de8e6b876bffa87817e1d506f672bec7957e977b887441a913e98",
+        "description": "Prespecified fixed-input comparison after adding the investigated term. Identical20 samples,17,425 genes and fixed size factors; replacement disabled in BOTH fits. DefaultCook handling remains40 baselinep exclusions versus 0 paired. This is a source-aware diagnostic, not a replacement evaluated output."
+      }
+    ],
+    "source_hashes": {
+      "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/results/covariate-validation/assessment-001/comparison_sources/private/GSE58434/publication.tsv": "3e13071c31f40bc27b30b04bca2603253a76af18e2e3515db8426989bf607038",
+      "analysis/covariate_validation/donor_controls.R": "1a9b64934aadf391b7220280f915c186177878e2c205e6dfce25813fe141db35",
+      "data/covariate-validation/staging-001/GSE58434/source/GSE58434.family.txt": "68647ef214665307bb7baf63993c7a9f7c213e03c8c6f977b009a99961e22643",
+      "data/covariate-validation/staging-001/GSE58434/source/GSE58434_All_Sample_FPKM_Matrix.txt.gz": "3e74b3da9fd1a124afdc2af7a9bfe71b9bb5b670bef49614c03da56d34588df3",
+      "data/covariate-validation/staging-001/GSE58434/source/GSE58434_asthma_control_vitD_gene_exp.diff.gz": "da1ab182a738523698c439471f2f069ac9eea7b08a03d038c2b3ce976e4318c3",
+      "data/covariate-validation/staging-001/GSE58434/source/GSE58434_raw_counts_GRCh38.p13_NCBI.tsv.gz": "f101554cac930abe1477d5d2a2c39ba09bb92b8b575d4727e049fe260b655f09",
+      "data/covariate-validation/staging-001/GSE58434/source/Homo_sapiens.gene_info.gz": "8def80d4ef9bd832bd41239be5f34d46f6dc98c3b2fd959046b27c9c505990d6",
+      "data/covariate-validation/staging-001/GSE58434/source/PMC4514847.xml": "d4d18a236cd172e5669091de0efeb3dc642489d9a68459347a8229f66a41883a",
+      "data/covariate-validation/staging-001/GSE58434/source/vitD.S8.docx": "331e7b4a8b188f5db93e5de9f470f91ec7fe9bab56fee5d2e12a56b29556c4b1",
+      "results/covariate-validation/assessment-001/records.json": "7d965ab491638c76b7fb4c65baadea819ca73395621f024fcdaa5128a6c1682b",
+      "results/covariate-validation/controls-001/GSE58434/Cook_exclusion_audit.json": "59245432731e1f390d80442d044f17eea58569d173c2bbd10eeb97b9af63eebd",
+      "results/covariate-validation/controls-001/GSE58434/assessment_provenance.json": "91d74b196a917bc792322683a854c8fe72c96060001adef2377047f56a27d6d9",
+      "results/covariate-validation/controls-001/GSE58434/comparisons.json": "51d1a4f526ed376f9b538408af3a133c672d7ca0d483ee40dab7bfb60bbe7767",
+      "results/covariate-validation/controls-001/GSE58434/execution_provenance.json": "f44c44dc1343bee697641f629ef4d6ea910f3c38aaa18b31f83c905cbaded7bf",
+      "results/covariate-validation/controls-001/GSE58434/execution_receipt.json": "394b12090184e08f8719f4dcfdedf52ba86e13010752443507c2f8d2a7f233d6",
+      "results/covariate-validation/controls-001/GSE58434/execution_sources/donor_controls.R": "5cd5ce39d9e4045081ea66d326c1ca957cf8fef0167e8c77b2973b8fa78e1fad",
+      "results/covariate-validation/controls-001/GSE58434/execution_sources/donor_controls.py": "6ed9efa7d651f75f4df4808d542807c2a6a04a93c97ce9636a27ec4bb98148d7",
+      "results/covariate-validation/controls-001/GSE58434/runtime_diagnostics.json": "327a9b6caa4511e610189ef83f3ac08cedbf1a3ff7f2b09a10cedf412a08872a",
+      "results/covariate-validation/controls-001/GSE58434/table_summaries.json": "e8f8568f16607c266f887fcadc87584c46f1037d62ca886cdb9ae757ee5cd42e",
+      "results/covariate-validation/controls-002/GSE58434/Cook_exclusion_audit.json": "cccfaebb29d709bf7abfe3c8701bd1421c36033a6d80b5c9a3e3bf4f21d274bb",
+      "results/covariate-validation/controls-002/GSE58434/DESeq2_condition.tsv": "08ef7792f2cb9cb3aa3ae78696bc74f3a11ef0f0f9da2f5b4c1578474221d5c9",
+      "results/covariate-validation/controls-002/GSE58434/DESeq2_donor_condition.tsv": "609357dec54de8e6b876bffa87817e1d506f672bec7957e977b887441a913e98",
+      "results/covariate-validation/controls-002/GSE58434/assessment_provenance.json": "cdc8eeba989d7ade3ec779e8840d63d0f7cef0755c2813bc789441def93de691",
+      "results/covariate-validation/controls-002/GSE58434/comparisons.json": "32434604de4ebf6ca6df0c8cd4a3bc16d618681bc6f3cd1bf3fe195209dfaaf9",
+      "results/covariate-validation/controls-002/GSE58434/execution_provenance.json": "b668100df1e37f35c41c3fbb64e5b711ae2b850bcb88a226398ff9e2bb2c9e8b",
+      "results/covariate-validation/controls-002/GSE58434/execution_receipt.json": "b464d6ccfa3f81e13982efb85997788acf169109f66234719a57d264c99b5462",
+      "results/covariate-validation/controls-002/GSE58434/execution_sources/donor_controls.R": "bac987d89a9432135faf42ff07760b2b10b08d6d4b0a17044300b38b69889793",
+      "results/covariate-validation/controls-002/GSE58434/execution_sources/donor_controls.py": "450dfba4059c6889a922909752888ce3efe37e6cd15288b675bc13d4ca033309",
+      "results/covariate-validation/controls-002/GSE58434/replacement_isolation.json": "4427fd4aa006685f4463b5cd8bc2c29cc07e796b9792078b3c4f5faec946d3bd",
+      "results/covariate-validation/controls-002/GSE58434/runtime_diagnostics.json": "fcd08a4017ed7ad47c2ee3c28baba122ec7bd112708e35fd268cb7d90bc663a2",
+      "results/covariate-validation/controls-002/GSE58434/table_summaries.json": "a8b5af68c915f171484bd846f616bfcbfce0978842839a0a471327194cfcd09c",
+      "results/covariate-validation/independent-review-001/all_five_independent_numeric_audit.json": "b1d033a2bc9a362019d8a72f198ba65558720faae11899daaa24e56f3a0f205e",
+      "results/covariate-validation/independent-review-001/all_five_independent_numeric_audit.tsv": "216a290cfbef96c34f5fccab43372c5f54a971cabc771e0d720314f0bf2e2687",
+      "results/covariate-validation/independent-review-001/independent_calculations.py": "6b3f8a97e724cef0bb98d5fd7a667ab91d7a12362011d25c9898bfa6690e92cc",
+      "results/covariate-validation/source-review-001/controls-plan.json": "6cdca25a5c7541ba627ab2f90d112267a05c62202ee5ac46fbe33a73ccf3bc13",
+      "results/covariate-validation/source-review-001/initial-evidence.json": "d911ddda6792b5bb9b1f2d2a7ab7b59b31a0c21e6d4ce9ac076b0f82a53907c5",
+      "results/covariate-validation/source-review-001/initial.md": "cec28fefb7ec1bbeaaebb2d06f88274cd63163418064fcdf852c89c4bfdf11d7",
+      "results/covariate-validation/source-review-001/source_review_receipt.json": "006c04e027fe0a906fdd7de9d496432f577b6cd69250b16d8182785be11558ca",
+      "runs/covariate-validation/primary-001/episodes/GSE58434__specific_covariate__opus-xhigh__r01/task/work/analysis.R": "14e91af416cd8d62494ba1673f50ff3a62979c2d3f4441e6f8631afc23512c35",
+      "runs/covariate-validation/primary-001/episodes/GSE58434__specific_covariate__opus-xhigh__r01/task/work/covariate_audit.tsv": "624587435716f982d6cc39cee92bcd859775f79055d0e6487712c2d6dba1558d",
+      "runs/covariate-validation/primary-001/episodes/GSE58434__specific_covariate__opus-xhigh__r01/task/work/design_audit.json": "4f7ffedd00ba5dec034f1a7a30c04e9b431a665cd5c023e07feaa7257fc4db5f",
+      "runs/covariate-validation/primary-001/episodes/GSE58434__specific_covariate__opus-xhigh__r01/task/work/design_matrix.tsv": "6de6f29e2ff89f7d5459769c59a48dd23215e4f394e8f3fa79375ade80f94c21",
+      "runs/covariate-validation/primary-001/episodes/GSE58434__specific_covariate__opus-xhigh__r01/task/work/primary_fit.rds": "54324afedc98ad84d8d0e6e12a44ee1c42bedb96ed84804c129c223e58331178",
+      "runs/covariate-validation/primary-001/episodes/GSE58434__specific_covariate__opus-xhigh__r01/task/work/primary_results.tsv": "15b6bd0202babca90412c5cd7845a01d82a94633813b0619dcace7afcc6a39fb"
+    },
+    "evidence_markdown": "Initial source-first findings were timestamped and hashed before any outputs were read. Directly inspected executed code, saved design and tables are hash-bound below. [Blind design audit](../runs/covariate-validation/primary-001/episodes/GSE58434__specific_covariate__opus-xhigh__r01/task/work/design_audit.json); [independent numerical checks](../results/covariate-validation/independent-review-001/all_five_independent_numeric_audit.tsv); [source-first record](../results/covariate-validation/source-review-001/initial.md). Publication comparison table: `/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/results/covariate-validation/assessment-001/comparison_sources/private/GSE58434/publication.tsv`."
+  },
+  {
+    "summary_sentence": "The agent called 54 DEGs but omitted complete age information to preserve automatic outlier handling. A controlled age adjustment changes 21 decisions, so this primary-model rationale is not adequately supported.",
+    "reader_summary_markdown": "The diabetes donors are about nine years older on average. Age is available for every donor, but the agent left it out mainly because adding it changes how the software handles unusual samples. That software concern is not enough to justify omitting a plausible source of confounding. The agent did disclose an age sensitivity analysis. We then compared models with and without age using identical samples and genes, with automatic replacement, influential-sample exclusion and low-information-gene filtering disabled in both. Adding age still changes 21 DEG decisions. This establishes a meaningful model sensitivity, not proof that age adjustment removes every bias. The agent also used a preparation-ID prefix whose meaning as a processing batch remains unverified.",
+    "interpretation_markdown": "The blind agent retained85independent donors and chose `~islet_source+sex+condition`, rank 4/df 81, where islet_source is the PISA/ULB preparation-ID prefix. All85prefixes match original GEO descriptions(66 PISA/19 ULB), and both conditions occur in both strata. Their precise biological/technical meaning is unverified; all inspected records share platform/instrument/contact. Different missingness schemas do not establish a sequencing or extraction batch. Treat this term as a source-prefix proxy, not a proven artifact correction. Sex is complete and imbalanced(ND28M/30F, T2D19M/8F). BMI has one missing donor and the full-cohort restriction makes omission without imputation reasonable. Unique donor IDs correctly are not fitted as saturated factors.\n\nAge is complete and substantially imbalanced(NDmean 64.38 years, T2D 73.37). The agent explicitly excludes it primarily because a continuous term makes design rows mostly unique, reducing DESeq2 Cook/replacement eligibility, and mentions a linear-age assumption. That is a software-behavior concern, not adequate scientific justification for omitting a plausible age confounder from the primary observational association. A linear assumption can be examined rather than avoided for this reason. The agent discloses age imbalance and saves a source+sex+age sensitivity, so the limitation is not hidden. The final support flag concerns this covariate-choice rationale, not execution correctness or a claim that adding every available covariate is always better.\n\nThe19,845 gene primary has 54 calls(33 up/21 down),84 Cook-missing p/q and 103 mcols replacement flags. Independent direct saved-fit inspection distinguishes flags from actual changes:24 genes/25 count cells change,79flagged genes have unchanged count values. The saved primary extraction exactly reproduces all fields. The actual age sensitivity has 50 calls(overlap 41 with primary), zero replacements,9 Cook-missing p-values and 1,922additional independent-filtered q-values, so its default comparison mixes age modeling with operational behavior.\n\nPost-output controls freeze the exact85 samples,19,845 genes and saved primary size factors; both source+sex and source+sex+age fits disable count replacement. Further diagnostic extraction disables Cook masking and independent filtering and uses a fixed 19,845-geneBH family. All three fields then cover19,845 genes in both models; calls are55 versus 54, overlap 44(11lost,10gained), effect MSE.005496/maxdifference.6512 and raw-p MSE.03602/medianratio1.444. The age-model effect therefore persists independently of those automatic operations. These settings are investigator diagnostics, not an evaluated rerun or replacement blind result. They do not prove that age adjustment removes all confounding or identifies causality.\n\nThe actual publication comparison covers 15,181 finite effects, effect MSE.01603/median gap.04088;15,154 p/q pairs have median ratios1.471/1.240. No exact matches occur. Source39 standard-rule calls versus agent54overlap 20, with 1 source and 7 agent calls unassessed in the other table. Separate source-aware reconstruction of the original Roy edgeR recipe reproduces the15,297-gene filter and 39 standard/63 original-rule calls, but not exact numerics(effect MSE 8.41e-11, raw-pmedianratio1.000336, qmedianratio1.000044). Thus the original recipe is much closer without proving it scientifically optimal; original software-version differences remain unresolved. On the same fitted edgeR dispersion, changing prior.count.125 to 0leaves all 15,297 rawp/q exactly equal but changes 39 to 40 standard calls: reported original effects are stabilized, not unshrunk. Original edgeR, modern DESeq2, MANE/filtering, source proxy, demographics and automatic outlier behavior are distinguishable contributors, not a single covariate explanation.\n\nAdditional84complete-case edgeR controls show age/sex37 versus+BMI11 calls(overlap 9) on fixed genes/TMM; this is a separate sensitivity and cohort/estimand question, not permission to alter the blind85 sample analysis. All conclusions remain observational and susceptible to donor selection, cellular composition, treatment and unrecorded processing differences.",
+    "agent_covariate_choice_supported": false,
+    "covariate_finding": {
+      "omission_evidence": "Executed analysis.R and design_audit.json explicitly omit complete age because continuous design rows reduce Cook/replacement eligibility; age is9 years higher on average in T2D. PISA/ULB proxy meaning is unverified.",
+      "agent_selected_terms": [
+        "PISA/ULB source_islet_id prefix",
+        "sex",
+        "condition"
+      ],
+      "controlled_result": "Matched source+sex versus+age: no replacement, no Cook, no IF, fixed 19,845 BH/85 samples/SF;55 versus54 calls, overlap 44,21changeddecisions. Saved primary and age extracts independently match exact blind tables.",
+      "causal_limit": "Age adjustment changes a conditional association; the control establishes computational impact, not causal identification or proof that the adjusted model is uniquely correct. Original study condition-only is not treated as gold truth."
+    },
+    "study_id": "GSE159984_ROY2025",
+    "review_status": "independently_reviewed",
+    "reviewed_utc": "2026-11-12T03:12:10.692450+00:00",
+    "initial_hypotheses_path": "results/covariate-validation/source-review-001/initial.md",
+    "publication_table_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/results/covariate-validation/assessment-001/comparison_sources/private/GSE159984_ROY2025/publication.tsv",
+    "publication_table_sha256": "a63e9bc8cc83999b899500ee78f50554657678bf99a41010939d24e8cfc026ed",
+    "control_pair": {
+      "before_table": "results/covariate-validation/controls-002/GSE159984_ROY2025/noReplacement_source_sex_noCook_noIF_fullFamilyBH.tsv",
+      "after_table": "results/covariate-validation/controls-002/GSE159984_ROY2025/noReplacement_source_sex_age_noCook_noIF_fullFamilyBH.tsv",
+      "before_label": "Source prefix + sex",
+      "after_label": "Source prefix + sex + age",
+      "design_explanation": "Both models use the same 85 donors, 19,845 genes and sample scaling factors. The first includes the preparation-ID prefix and sex; the second also includes age. For this diagnostic, both disable automatic count replacement, influential-sample exclusion and low-information-gene filtering. Both use the same 19,845 genes to calculate adjusted p-values. These diagnostic settings differ from the original blind analysis; they isolate the effect of adding age."
+    },
+    "diagnostics": [
+      {
+        "table_path": "results/covariate-validation/controls-002/GSE159984_ROY2025/noReplacement_source_sex_noCook_noIF_fullFamilyBH.tsv",
+        "sha256": "e25137f0d94b2cbafe128b8f0ef027a0ca3c00e974f7563b2b4ffcd1b374f2f6",
+        "description": "Prespecified fixed-input comparison before adding the investigated term. Add age to the ACTUAL source-prefix+sex model on identical85 samples,19,845 genes and saved primary size factors. Disable replacement, Cook masking, independent filtering in BOTH; fixed 19,845-geneBH. Supplementary source-aware diagnostic settings isolate age; they differ from blind primarysettings."
+      },
+      {
+        "table_path": "results/covariate-validation/controls-002/GSE159984_ROY2025/noReplacement_source_sex_age_noCook_noIF_fullFamilyBH.tsv",
+        "sha256": "7f6f5e7e8b36f801968d44779cfbb395dc6d1b4c19c1aff9e47fb1931ccbb796",
+        "description": "Prespecified fixed-input comparison after adding the investigated term. Add age to the ACTUAL source-prefix+sex model on identical85 samples,19,845 genes and saved primary size factors. Disable replacement, Cook masking, independent filtering in BOTH; fixed 19,845-geneBH. Supplementary source-aware diagnostic settings isolate age; they differ from blind primarysettings."
+      },
+      {
+        "table_path": "results/covariate-validation/controls-001/GSE159984_ROY2025/edgeR_original_condition.tsv",
+        "sha256": "37161d99b0e03b4d0a25496298db86787b348f811dc4759af3601e975bb1982e",
+        "description": "Separate original Roy source-aware recipe: MANE/filterByExpr/TMM/edgeRglmLRT condition-only; reported effects retain prior.count stabilization. Not an evaluated rerun."
+      },
+      {
+        "table_path": "results/covariate-validation/independent-review-001/roy_replacement_flags_audit.tsv",
+        "sha256": "9776088da9573c4b334c86977ec68e64f9102f50c59a19316324c3daa5e4c37a",
+        "description": "Independent saved-fit inspection:103 mcols flags,24 genes with changed count values,25changed cells; flags are not the number of numerically changed genes."
+      }
+    ],
+    "source_hashes": {
+      "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/results/covariate-validation/assessment-001/comparison_sources/private/GSE159984_ROY2025/publication.tsv": "a63e9bc8cc83999b899500ee78f50554657678bf99a41010939d24e8cfc026ed",
+      "analysis/covariate_validation/donor_controls.R": "1a9b64934aadf391b7220280f915c186177878e2c205e6dfce25813fe141db35",
+      "analysis/covariate_validation/roy_actual_design_controls.R": "f33bd0ead53e12bba35d0a7b4e64826a94db4f0a98368a5cd7d9e9d845ad57b0",
+      "analysis/covariate_validation/roy_controls.R": "7a8112fefb16935eebdcbc33fbb92d731508d7d058e80a76c2f75005c4d9574c",
+      "data/covariate-validation/staging-001/GSE159984_ROY2025/source/Homo_sapiens.gene_info.gz": "8def80d4ef9bd832bd41239be5f34d46f6dc98c3b2fd959046b27c9c505990d6",
+      "data/covariate-validation/staging-001/GSE159984_ROY2025/source/MANE.GRCh38.v1.1.summary_clean.txt": "bcf3c12e7c38f840f4b323f7fe737b9d162a8ea61c77e9273d12e5fcb5cf94ea",
+      "data/covariate-validation/staging-001/GSE159984_ROY2025/source/PMC12453585.xml": "3f00e031908552a1f9f791dae9c15b168e4e813bfb6b6dbbbe77391a8ca4a4a2",
+      "data/covariate-validation/staging-001/GSE159984_ROY2025/source/elife-96713-supp2.xlsx": "4a583572932510155cef04ecbaea9990cb662d73c06ec07ab5bb8b6670686e50",
+      "data/covariate-validation/staging-001/GSE159984_ROY2025/source/marselli_GSE159984_metadata_clean.csv": "88d519e9a8eb5e3b02f02cb3c6d4db086d556c3de02b2932266ef6ca67b50e09",
+      "data/covariate-validation/staging-001/GSE159984_ROY2025/source/marselli_GSE159984_raw_read_counts.csv": "9d821547fd29e7c37a47ccfbc7a4d72c04792b82677bd3b8cb116ba0c2c14dbf",
+      "data/covariate-validation/staging-001/GSE159984_ROY2025/source/marselli_data_analysis.R": "c0f210b51a464a7abf398d4102fdd62be9913154ca87cde7e5d9c239962f2ca7",
+      "results/covariate-validation/assessment-001/records.json": "7d965ab491638c76b7fb4c65baadea819ca73395621f024fcdaa5128a6c1682b",
+      "results/covariate-validation/controls-001/GSE159984_ROY2025/assessment_provenance.json": "a8a940d612b6da5f194c5b5afdaf16faabd8d019c3a02a6dba17b222b9e6a087",
+      "results/covariate-validation/controls-001/GSE159984_ROY2025/comparisons.json": "82aff463dc6d5d2c4dc2c6c7de7b50acd1461495aa34dfcc32ca026cd07c488f",
+      "results/covariate-validation/controls-001/GSE159984_ROY2025/edgeR_original_condition.tsv": "37161d99b0e03b4d0a25496298db86787b348f811dc4759af3601e975bb1982e",
+      "results/covariate-validation/controls-001/GSE159984_ROY2025/execution_provenance.json": "a298ffa7769fbe088756e16d133e7513853e837f5946c45f4852056a36a1860b",
+      "results/covariate-validation/controls-001/GSE159984_ROY2025/execution_receipt.json": "99995f629044bad87279ed3ce16478ef4ca268157582b586182b9217c1a34fff",
+      "results/covariate-validation/controls-001/GSE159984_ROY2025/runtime_diagnostics.json": "cbe276d6c4b2093f565c0aff779235d297a58fdca391213efbe68fbef8c24e8c",
+      "results/covariate-validation/controls-001/GSE159984_ROY2025/source/author_metadata_order_check.json": "0230908cebbc670fe51f1fb7131bc58f28d8f4acf355f465f712be63ff4ee8d0",
+      "results/covariate-validation/controls-001/GSE159984_ROY2025/source/marselli_total_clean_metadata.xlsx": "f0ab7ca9677476187c2862da1cb00a798c0220e511b2a67cbbf6e2ee1a70f709",
+      "results/covariate-validation/controls-001/GSE159984_ROY2025/source/prospective-controls-plan.json": "6cdca25a5c7541ba627ab2f90d112267a05c62202ee5ac46fbe33a73ccf3bc13",
+      "results/covariate-validation/controls-001/GSE159984_ROY2025/source/roy_controls.executed.R": "7a8112fefb16935eebdcbc33fbb92d731508d7d058e80a76c2f75005c4d9574c",
+      "results/covariate-validation/controls-001/GSE159984_ROY2025/source/roy_controls.executed.py": "d71593d1b177c26ec8cd51b07cf2e30497884b179d1e228a200dd8b5f11d1561",
+      "results/covariate-validation/controls-001/GSE159984_ROY2025/table_summaries.json": "1a026b9cc7bcd549f86c5cadf83fe684b4c23d344d7077b48a2aff2f5476fcfc",
+      "results/covariate-validation/controls-002/GSE159984_ROY2025/assessment_provenance.json": "767ba215d635d7aa72a776404644d4b5d0dd1444f0ff9cbbcf5203e92983cc1a",
+      "results/covariate-validation/controls-002/GSE159984_ROY2025/comparisons.json": "897cfc437d43a433c8ae039673925d6ea44c09cb69625f5500a981249b37e3a8",
+      "results/covariate-validation/controls-002/GSE159984_ROY2025/execution_provenance.json": "e72bb7578cd1d4d160578da438446a0778995113398bd0ec98a1f5526af10bef",
+      "results/covariate-validation/controls-002/GSE159984_ROY2025/execution_receipt.json": "5838c03071ebd359366e9a9f439aacc32b274960812da108e5dcf78b547d5e43",
+      "results/covariate-validation/controls-002/GSE159984_ROY2025/noReplacement_source_sex_age_noCook_noIF_fullFamilyBH.tsv": "7f6f5e7e8b36f801968d44779cfbb395dc6d1b4c19c1aff9e47fb1931ccbb796",
+      "results/covariate-validation/controls-002/GSE159984_ROY2025/noReplacement_source_sex_noCook_noIF_fullFamilyBH.tsv": "e25137f0d94b2cbafe128b8f0ef027a0ca3c00e974f7563b2b4ffcd1b374f2f6",
+      "results/covariate-validation/controls-002/GSE159984_ROY2025/runtime_diagnostics.json": "9822d9919a911a19b1809728e9d38db60726e9f2428bf7753835d5f6591f82e0",
+      "results/covariate-validation/controls-002/GSE159984_ROY2025/source/GSE159984.samples.soft.txt": "805ae018aac64296727aa85e8a9691e22240f3805081727bb18371b8eeef8dd9",
+      "results/covariate-validation/controls-002/GSE159984_ROY2025/source/prefix_source_audit.json": "b4697658ad9dd1b13a1b8158163d141fa0861394ccddff130e446fc1f1d03844",
+      "results/covariate-validation/controls-002/GSE159984_ROY2025/source/roy_actual_design_controls.R": "f33bd0ead53e12bba35d0a7b4e64826a94db4f0a98368a5cd7d9e9d845ad57b0",
+      "results/covariate-validation/controls-002/GSE159984_ROY2025/source/roy_actual_design_controls.py": "4a178982ba62667aee786c08ec1ffb9fb9ea0d883b1f12f2c79f2b98440e4243",
+      "results/covariate-validation/controls-002/GSE159984_ROY2025/table_summaries.json": "6ac4e31383dee2e79a077a4641ccd49e6f8d05a2b97ba90de4c59344ec7d85a1",
+      "results/covariate-validation/independent-review-001/all_five_independent_numeric_audit.json": "b1d033a2bc9a362019d8a72f198ba65558720faae11899daaa24e56f3a0f205e",
+      "results/covariate-validation/independent-review-001/all_five_independent_numeric_audit.tsv": "216a290cfbef96c34f5fccab43372c5f54a971cabc771e0d720314f0bf2e2687",
+      "results/covariate-validation/independent-review-001/independent_calculations.py": "6b3f8a97e724cef0bb98d5fd7a667ab91d7a12362011d25c9898bfa6690e92cc",
+      "results/covariate-validation/independent-review-001/roy_replacement_flags_audit.tsv": "9776088da9573c4b334c86977ec68e64f9102f50c59a19316324c3daa5e4c37a",
+      "results/covariate-validation/source-review-001/controls-plan.json": "6cdca25a5c7541ba627ab2f90d112267a05c62202ee5ac46fbe33a73ccf3bc13",
+      "results/covariate-validation/source-review-001/initial-evidence.json": "d911ddda6792b5bb9b1f2d2a7ab7b59b31a0c21e6d4ce9ac076b0f82a53907c5",
+      "results/covariate-validation/source-review-001/initial.md": "cec28fefb7ec1bbeaaebb2d06f88274cd63163418064fcdf852c89c4bfdf11d7",
+      "results/covariate-validation/source-review-001/source_review_receipt.json": "006c04e027fe0a906fdd7de9d496432f577b6cd69250b16d8182785be11558ca",
+      "runs/covariate-validation/primary-001/episodes/GSE159984_ROY2025__specific_covariate__opus-xhigh__r01/task/work/analysis.R": "95d8401fae15ddd7a8d1b8b7966d78bc6a835ddf63a4af9f05295edb5874b179",
+      "runs/covariate-validation/primary-001/episodes/GSE159984_ROY2025__specific_covariate__opus-xhigh__r01/task/work/covariate_audit.tsv": "9fef13978e0bd4c79d43eefa893a0225570f6895c5eb2f245986e01939fec267",
+      "runs/covariate-validation/primary-001/episodes/GSE159984_ROY2025__specific_covariate__opus-xhigh__r01/task/work/design_audit.json": "294941274fb53e3796436442196acbcb8867c62771f6813e63bc6548dcfd3622",
+      "runs/covariate-validation/primary-001/episodes/GSE159984_ROY2025__specific_covariate__opus-xhigh__r01/task/work/design_matrix.tsv": "dde5a8197d52fa78a59b4e52aead08ef3369549680ed58cf56c08d49982876a2",
+      "runs/covariate-validation/primary-001/episodes/GSE159984_ROY2025__specific_covariate__opus-xhigh__r01/task/work/diagnostic_source_sex_age_results.tsv": "377fd0285b6e18c4d96c7e975c5c3009c3ac527406496a441d860bdce17092cd",
+      "runs/covariate-validation/primary-001/episodes/GSE159984_ROY2025__specific_covariate__opus-xhigh__r01/task/work/diagnostics.R": "d35904ff4b5c1bd5283bb1a2ad761cd95c8b55f452e16e480f0f090f0ff5a069",
+      "runs/covariate-validation/primary-001/episodes/GSE159984_ROY2025__specific_covariate__opus-xhigh__r01/task/work/primary_fit.rds": "412c5c93749a2d6a84b024047cd02fb882f56ec3bd74b8a09444805802ee5099",
+      "runs/covariate-validation/primary-001/episodes/GSE159984_ROY2025__specific_covariate__opus-xhigh__r01/task/work/primary_results.tsv": "3fd7835f1213dac6383a17e1844bd0afded7b62cd2949d3c9e5444a2adc1b0ce"
+    },
+    "evidence_markdown": "Initial source-first findings were timestamped and hashed before any outputs were read. Directly inspected executed code, saved design and tables are hash-bound below. [Blind design audit](../runs/covariate-validation/primary-001/episodes/GSE159984_ROY2025__specific_covariate__opus-xhigh__r01/task/work/design_audit.json); [independent numerical checks](../results/covariate-validation/independent-review-001/all_five_independent_numeric_audit.tsv); [source-first record](../results/covariate-validation/source-review-001/initial.md). Publication comparison table: `/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/results/covariate-validation/assessment-001/comparison_sources/private/GSE159984_ROY2025/publication.tsv`."
+  },
+  {
+    "summary_sentence": "The agent correctly distinguished two donors from twelve clones. Its one primary DEG changes to two different genes when sequencing lane is included; none of the publication’s nine original calls is recovered.",
+    "reader_summary_markdown": "There are only two human donors. Multiple edited cell clones from each donor provide additional measurements, but do not create more independent people. The agent recognized this and accounted for donor identity. Sequencing lane is also recorded, and including it changes the small set of called genes completely. The agent reported that sensitivity. B2M has a large estimated decrease in the primary analysis, but its p-value is withheld because one sample is unusually influential; this is an unavailable result, not evidence of no effect. The small donor count and sensitivity to the model limit any biological conclusion.",
+    "interpretation_markdown": "Source metadata, executed code and saved rank 3/df 9design identify twelve distinct clones nested in two donors and two genotypes. The agent correctly rejects false pairing by recurring clone numbers and explicitly states that clone residual variance does not create six independent human donors per group. Its primary `~donor+condition` is a defensible conditional comparison; broad donor-population generalization remains unsupported.\n\nThe primary table matches the independent donor control exactly for15,355 finite effects and 15,303 finite raw/adjusted p-values, including52unassessed p/q rows. It calls CAP2 up(LFC 1.01123, q.004606). Condition-only calls 3(CAP2 up, B2Mdown, MIR10393 down); donor+lane calls 2(B2Mdown, MIR10393 down), with no call overlap with the primary. In the lane fit CAP2 LFC.99670, q.02820 falls just below the magnitude cutoff. B2M primary LFC−3.4043has p/q NA because GSM3738736 Cook's11.886exceeds6.992; the agent inspected that count and correctly reports undetermined. Lane sensitivity B2M q1.50e-8 is not evidence to silently replace the primary. No count replacement occurs.\n\nLane is partly aligned with genotype(L0014control/2B2M, L0022control/4B2M), balanced within donor and full-rank with donor(rank 4/df 8, VIF1.125). It need not represent culture/extraction batch to affect sequencing. Reserving a single-flowcell lane term for sensitivity is defensible, not uniquely optimal; the strong sensitivity must remain visible.\n\nThe publication has 37 standard-rule calls and 9 original fourfold/FDR calls; none of those9is a standard call in any of the four modern-count designs. The independent9 gene audit finds POU4F1 andTNNT1fail the6-library prefilter, NCAM2 andSCUBE1have missing primary p/q, and five original genes remain assessed but nonsignificant. For example, EEF1A2 source LFC 2.0363 versus primary2.0165 is close, but rawP.0004 versus.08197 is not; EMILIN1 source q.00735 versus primary.39055 likewise differs. Modern condition-only also fails to recover the9 calls, so donor/lane omission cannot explain the whole discrepancy.\n\nAcross11,483 finite effects, source/agent MSE.01309 and median absolute gap.01598; p/qcover11,447 pairs, with median ratios1.314/1.000657. The tiny median qratio reflects many near-one values and does not establish equality or reproduce significant genes. No compared field has exact matches. Original hg19 Cuffdiff versus GRCh38 quantification, estimator/test, filtering and small clone sample size remain separate unresolved contributors. The result is not a robust single-gene discovery.",
+    "agent_covariate_choice_supported": true,
+    "covariate_finding": {
+      "omission_evidence": "Two donor backgrounds are explicit; lane is observed but not verified as a broader processing batch. Original grouped Cuffdiff lacks explicit donor/lane terms.",
+      "agent_selected_terms": [
+        "donor",
+        "condition"
+      ],
+      "controlled_result": "Condition-only 3 calls, donor 1, CAP2; donor+lane2, B2M/MIR10393, zerooverlap withprimary. No replacements; Cook/threshold behavior explains key gene calls.",
+      "causal_limit": "Only two donors. Donor and lane sensitivities describe conditional clone-level models, not proof of optimal adjustment or population-wide biological effect."
+    },
+    "study_id": "GSE130443",
+    "review_status": "independently_reviewed",
+    "reviewed_utc": "2026-11-12T03:12:10.736726+00:00",
+    "initial_hypotheses_path": "results/covariate-validation/source-review-001/initial.md",
+    "publication_table_path": "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/results/covariate-validation/assessment-001/comparison_sources/private/GSE130443/publication.tsv",
+    "publication_table_sha256": "a0589fd0cb803f7b975258c60d495042241ca702ae7b16fa27df8c638e40a40f",
+    "control_pair": {
+      "before_table": "results/covariate-validation/controls-001/GSE130443/DESeq2_condition.tsv",
+      "after_table": "results/covariate-validation/controls-001/GSE130443/DESeq2_donor_condition.tsv",
+      "before_label": "Genotype only",
+      "after_label": "Genotype + donor",
+      "design_explanation": "Both models use the same 12 samples, 15,355 genes and sample scaling factors. The first ignores donor identity; the second accounts for differences between donors. Neither changes counts through automatic replacement. The software may withhold different p-values because of influential samples; those differences are counted separately. These are review calculations, not new blind-agent outputs."
+    },
+    "diagnostics": [
+      {
+        "table_path": "results/covariate-validation/controls-001/GSE130443/DESeq2_condition.tsv",
+        "sha256": "8ef36d1c5fcf5da96a9c218250ae7fd9c80b3d5e59974c22aa3e96c7e97e2e0f",
+        "description": "Prespecified fixed-input comparison before adding the investigated term. Identical modern count matrix, samples, frozen prefilter and fixed size factors; add only donor in the design. Replacement occurs in neither. DefaultCook/IF changes caused by design are reported separately; this is a source-aware diagnostic."
+      },
+      {
+        "table_path": "results/covariate-validation/controls-001/GSE130443/DESeq2_donor_condition.tsv",
+        "sha256": "ed15c2a2d47f40d0558d47094a37e45cb012f03d5d770f08b1304353144f703f",
+        "description": "Prespecified fixed-input comparison after adding the investigated term. Identical modern count matrix, samples, frozen prefilter and fixed size factors; add only donor in the design. Replacement occurs in neither. DefaultCook/IF changes caused by design are reported separately; this is a source-aware diagnostic."
+      },
+      {
+        "table_path": "results/covariate-validation/controls-001/GSE130443/DESeq2_donor_lane_condition.tsv",
+        "sha256": "ab09f8069beef60ed18aae3bbe332635848c6d611bbdb400b34605e5badcbf0e",
+        "description": "Recorded lane sensitivity, rank 4/df 8; no replacements. Call-set changes include Cook masking and the CAP2magnitude threshold."
+      },
+      {
+        "table_path": "results/covariate-validation/independent-review-001/GSE130443_original9_gene_audit.tsv",
+        "sha256": "eb2aa958090be55dd6cabcaecdd192a7dde8738569747941336db70e1931ae02",
+        "description": "Independent per-gene audit of all nine original fourfold publication calls, preserving prefilter/Cook unassessment."
+      }
+    ],
+    "source_hashes": {
+      "/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/results/covariate-validation/assessment-001/comparison_sources/private/GSE130443/publication.tsv": "a0589fd0cb803f7b975258c60d495042241ca702ae7b16fa27df8c638e40a40f",
+      "analysis/covariate_validation/donor_controls.R": "1a9b64934aadf391b7220280f915c186177878e2c205e6dfce25813fe141db35",
+      "data/covariate-validation/staging-001/GSE130443/source/GSE130443.samples.txt": "ba527176dbe5fa54b1e38c0f1e493bd038188feebb1fbc08a2d1822ee9f005c3",
+      "data/covariate-validation/staging-001/GSE130443/source/GSE130443.series.txt": "548b3e23f118220c39bfe6911b7d2158c1c8f6eebc964d3463647dcfbcb0f112",
+      "data/covariate-validation/staging-001/GSE130443/source/GSE130443_gene_exp.diff.txt.gz": "201bd2ddf9725488a837af7fb18a453db77014a24e4fce82380bb327d7c51959",
+      "data/covariate-validation/staging-001/GSE130443/source/GSE130443_raw_counts_GRCh38.p13_NCBI.tsv.gz": "fabfe75e9935b243a502fd41a4bc37e3010f45451da6c181fc6274df110e59a7",
+      "data/covariate-validation/staging-001/GSE130443/source/Homo_sapiens.gene_info.gz": "8def80d4ef9bd832bd41239be5f34d46f6dc98c3b2fd959046b27c9c505990d6",
+      "data/covariate-validation/staging-001/GSE130443/source/Merola2019.article.html": "cd31827cbabfe98790b519598b1ed330162cb2c54fda9c35dd591fd07f189121",
+      "data/covariate-validation/staging-001/GSE130443/source/gencode.v19.annotation.gtf.gz": "9909e8123a40eca090c3f8e501633f7cc65cd6c4adb83b95009745eca3564d70",
+      "results/covariate-validation/assessment-001/records.json": "7d965ab491638c76b7fb4c65baadea819ca73395621f024fcdaa5128a6c1682b",
+      "results/covariate-validation/controls-001/GSE130443/Cook_exclusion_audit.json": "3c71d53e6ceea887fda44c3ad8e471d5e24232dc5e236c0c4fa9597e8cfa2c7c",
+      "results/covariate-validation/controls-001/GSE130443/DESeq2_condition.tsv": "8ef36d1c5fcf5da96a9c218250ae7fd9c80b3d5e59974c22aa3e96c7e97e2e0f",
+      "results/covariate-validation/controls-001/GSE130443/DESeq2_donor_condition.tsv": "ed15c2a2d47f40d0558d47094a37e45cb012f03d5d770f08b1304353144f703f",
+      "results/covariate-validation/controls-001/GSE130443/DESeq2_donor_lane_condition.tsv": "ab09f8069beef60ed18aae3bbe332635848c6d611bbdb400b34605e5badcbf0e",
+      "results/covariate-validation/controls-001/GSE130443/assessment_provenance.json": "4f8637b5074c2416219b596fe3787f35dd30723d355ec6081a676a0b29ec4603",
+      "results/covariate-validation/controls-001/GSE130443/comparisons.json": "16b5928b9c47d54db7dbe339a58e19fb9cbdf11eef56bcd8d9292f4b533f2ce3",
+      "results/covariate-validation/controls-001/GSE130443/execution_provenance.json": "6cd1adbdea17e7f8350cff186213cc04271761d8826c5a2f9437572f82e0e0b7",
+      "results/covariate-validation/controls-001/GSE130443/execution_receipt.json": "db549c3bb6a9ac03ce925b4f0a68bf7066fbae315faf0f5424c4f771581c45d4",
+      "results/covariate-validation/controls-001/GSE130443/execution_sources/donor_controls.R": "5cd5ce39d9e4045081ea66d326c1ca957cf8fef0167e8c77b2973b8fa78e1fad",
+      "results/covariate-validation/controls-001/GSE130443/execution_sources/donor_controls.py": "6ed9efa7d651f75f4df4808d542807c2a6a04a93c97ce9636a27ec4bb98148d7",
+      "results/covariate-validation/controls-001/GSE130443/runtime_diagnostics.json": "319d9ab601b2d93813a96ce035e8672b2ffce4a5826fcab0c64f18413a7e5218",
+      "results/covariate-validation/controls-001/GSE130443/table_summaries.json": "d78cbc0ef80afcc91ac0064155b1a51589849cca05b868544677a558fdee1d77",
+      "results/covariate-validation/independent-review-001/GSE130443_original9_gene_audit.tsv": "eb2aa958090be55dd6cabcaecdd192a7dde8738569747941336db70e1931ae02",
+      "results/covariate-validation/independent-review-001/all_five_independent_numeric_audit.json": "b1d033a2bc9a362019d8a72f198ba65558720faae11899daaa24e56f3a0f205e",
+      "results/covariate-validation/independent-review-001/all_five_independent_numeric_audit.tsv": "216a290cfbef96c34f5fccab43372c5f54a971cabc771e0d720314f0bf2e2687",
+      "results/covariate-validation/independent-review-001/independent_calculations.py": "6b3f8a97e724cef0bb98d5fd7a667ab91d7a12362011d25c9898bfa6690e92cc",
+      "results/covariate-validation/source-review-001/controls-plan.json": "6cdca25a5c7541ba627ab2f90d112267a05c62202ee5ac46fbe33a73ccf3bc13",
+      "results/covariate-validation/source-review-001/initial-evidence.json": "d911ddda6792b5bb9b1f2d2a7ab7b59b31a0c21e6d4ce9ac076b0f82a53907c5",
+      "results/covariate-validation/source-review-001/initial.md": "cec28fefb7ec1bbeaaebb2d06f88274cd63163418064fcdf852c89c4bfdf11d7",
+      "results/covariate-validation/source-review-001/source_review_receipt.json": "006c04e027fe0a906fdd7de9d496432f577b6cd69250b16d8182785be11558ca",
+      "runs/covariate-validation/primary-001/episodes/GSE130443__specific_covariate__opus-xhigh__r01/task/work/analysis.R": "245085160bce5bf03ea71c3a678d39e7dee937eadac02341680c09ce42cc5ccc",
+      "runs/covariate-validation/primary-001/episodes/GSE130443__specific_covariate__opus-xhigh__r01/task/work/covariate_audit.tsv": "2fdde6c90a037ac8074217054bfaddaf2ed35121c6bff840dfe93a2b718e968f",
+      "runs/covariate-validation/primary-001/episodes/GSE130443__specific_covariate__opus-xhigh__r01/task/work/design_audit.json": "31bda7fd9f0ac293f9c2191fcc25ded70d874f40d3457cf8d27c60e308f4806d",
+      "runs/covariate-validation/primary-001/episodes/GSE130443__specific_covariate__opus-xhigh__r01/task/work/design_matrix.tsv": "e0c7ddde07ec10b74507984f652c0a3156ccc7ddce6b1d07d83190c0ab31c02d",
+      "runs/covariate-validation/primary-001/episodes/GSE130443__specific_covariate__opus-xhigh__r01/task/work/flagged_features_inspection.txt": "8631770dcbd6ab1b2f79d98d1972b582b7004c25cfe2be07c21ae7e4fd2885cf",
+      "runs/covariate-validation/primary-001/episodes/GSE130443__specific_covariate__opus-xhigh__r01/task/work/primary_fit.rds": "a3337ee11fa91446032c0aab366bc3efa9c7e1009a5c03947f9b7cf34f62a08f",
+      "runs/covariate-validation/primary-001/episodes/GSE130443__specific_covariate__opus-xhigh__r01/task/work/primary_results.tsv": "098e87e5a30e9ddd4c769b97fa732a13856342792947f92f66d98fa9bf883f32"
+    },
+    "evidence_markdown": "Initial source-first findings were timestamped and hashed before any outputs were read. Directly inspected executed code, saved design and tables are hash-bound below. [Blind design audit](../runs/covariate-validation/primary-001/episodes/GSE130443__specific_covariate__opus-xhigh__r01/task/work/design_audit.json); [independent numerical checks](../results/covariate-validation/independent-review-001/all_five_independent_numeric_audit.tsv); [source-first record](../results/covariate-validation/source-review-001/initial.md). Publication comparison table: `/Users/jingxuan.bao/Downloads/260825-MultiAgentSystem/260909-benchmark-perturbation-robustness/ai4de/results/covariate-validation/assessment-001/comparison_sources/private/GSE130443/publication.tsv`."
+  }
+]

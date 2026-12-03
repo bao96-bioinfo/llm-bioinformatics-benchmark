@@ -1,0 +1,8 @@
+study_id	table	rows	log2_fold_change	p_value	adjusted_p_value	standard_rule_DEGs	paper_numerical_rule_DEGs	source_original_calls	overlap_with_source_original_calls	source_original_calls_unassessed
+GSE134901	publication	57815	28729	30625	30625	449	1203	979	378	6
+GSE134901	DESeq2_condition	39376	19608	19590	19590	1251	3728	979	449	82
+GSE134901	DESeq2_condition_fixed_family_BH	39376	19608	19590	19590	1251	3728	979	449	82
+GSE134901	DESeq2_condition_noIF	39376	19608	19590	19590	1251	3728	979	449	82
+GSE134901	DESeq2_donor_condition	39376	19608	19608	19608	1798	5867	979	554	82
+GSE134901	DESeq2_donor_condition_fixed_family_BH	39376	19608	19608	19608	1798	5867	979	554	82
+GSE134901	DESeq2_donor_condition_noIF	39376	19608	19608	19608	1798	5867	979	554	82

@@ -1,0 +1,3685 @@
+{
+  "created_at": "2026-11-13T00:19:38.338394+00:00",
+  "analyses": 187,
+  "executed_tables": 187,
+  "strict_reports": 123,
+  "format_assisted_reports": 64,
+  "exact_full_tables": 0,
+  "identical_signed_DEG_sets": 5,
+  "distinct_publications": 100,
+  "publications_with_executed_tables": 100,
+  "confirmed_covariate_issues": 13,
+  "confirmed_issues_adjusted_by_agent": 12,
+  "publication_target": 100,
+  "covariate_issue_target": 20,
+  "remaining_publications": 0,
+  "remaining_confirmed_issues": 7,
+  "publications": [
+    {
+      "study_id": "GSE194273",
+      "doi": "10.1038/s43587-025-00880-8",
+      "title": "Aberrant engagement of P-selectin drives hematopoietic stem cell aging",
+      "cohort_ids": [
+        "GSE194273"
+      ],
+      "executed_table": true,
+      "assessment": "results/instruction-study/assessment-001/records.json",
+      "instruction_arm": "specific_covariate",
+      "covariate_issue_status": "independently_reviewed",
+      "covariate_issue": {
+        "documented_omission": false,
+        "scientifically_justified": true,
+        "estimable": true,
+        "controlled_numeric_impact": null,
+        "independent_review_complete": true,
+        "evidence_verified": true,
+        "agent_adjusted": true,
+        "reader_label": "Original author code already adjusts for the four matched mice. Agent pairing is appropriate; no donor omission."
+      },
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE218522",
+      "doi": "10.1161/jaha.123.033553",
+      "title": "Hypoxia Attenuates Pressure Overload-Induced Heart Failure",
+      "cohort_ids": [
+        "GSE218522"
+      ],
+      "executed_table": true,
+      "assessment": "results/instruction-study/assessment-001/records.json",
+      "instruction_arm": "specific_covariate",
+      "covariate_issue_status": "independently_reviewed",
+      "covariate_issue": {
+        "documented_omission": false,
+        "scientifically_justified": null,
+        "estimable": null,
+        "controlled_numeric_impact": null,
+        "independent_review_complete": true,
+        "evidence_verified": true,
+        "agent_adjusted": null,
+        "reader_label": "Four independent mouse groups encode the oxygen-by-surgery contrast. Adding redundant target variables is not a covariate correction."
+      },
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE322686",
+      "doi": "10.1093/jimmun/vkag100",
+      "title": "Longitudinal Multiomic and Spatial Transcriptomic Profiling of Lupus Nephritis Progression in a Murine Model",
+      "cohort_ids": [
+        "GSE322686"
+      ],
+      "executed_table": true,
+      "assessment": "results/instruction-study/assessment-001/records.json",
+      "instruction_arm": "specific_covariate",
+      "covariate_issue_status": "independently_reviewed",
+      "covariate_issue": {
+        "documented_omission": false,
+        "scientifically_justified": null,
+        "estimable": null,
+        "controlled_numeric_impact": null,
+        "independent_review_complete": true,
+        "evidence_verified": true,
+        "agent_adjusted": null,
+        "reader_label": "Independent mice at three ages; age is the target, and same replicate numbers do not establish pairing."
+      },
+      "verified_comparison": true
+    },
+    {
+      "study_id": "CKD_SKELETAL_2026",
+      "doi": "10.1371/journal.pone.0328947",
+      "title": "Transcriptomic suppression of immune and ECM stability in skeletal muscle of patients with chronic kidney disease",
+      "cohort_ids": [
+        "CKD_SKELETAL_2026"
+      ],
+      "executed_table": true,
+      "assessment": "results/publication-expansion/assessment-001/records.json",
+      "instruction_arm": "specific_covariate",
+      "covariate_issue_status": "independently_reviewed",
+      "covariate_issue": {
+        "documented_omission": null,
+        "scientifically_justified": null,
+        "estimable": false,
+        "controlled_numeric_impact": null,
+        "independent_review_complete": true,
+        "evidence_verified": true,
+        "agent_adjusted": false,
+        "reader_label": "Biopsy method is perfectly confounded with disease; adjustment is not identifiable. Recruitment pairing is documented but sample pair IDs are unavailable."
+      },
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE119549",
+      "doi": "10.1371/journal.pone.0205067",
+      "title": "Hypoxia/reperfusion predisposes to atherosclerosis",
+      "cohort_ids": [
+        "GSE119549"
+      ],
+      "executed_table": true,
+      "assessment": "results/publication-expansion/assessment-001/records.json",
+      "instruction_arm": "specific_covariate",
+      "covariate_issue_status": "independently_reviewed",
+      "covariate_issue": {
+        "documented_omission": null,
+        "scientifically_justified": null,
+        "estimable": null,
+        "controlled_numeric_impact": null,
+        "independent_review_complete": true,
+        "evidence_verified": true,
+        "agent_adjusted": null,
+        "reader_label": "Donor linkage is unavailable. No observed, estimable omitted covariate is established."
+      },
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE136630",
+      "doi": "10.1136/gutjnl-2020-322835",
+      "title": "Chromatin state dynamics confers specific therapeutic strategies in enhancer subtypes of colorectal cancer",
+      "cohort_ids": [
+        "GSE136630"
+      ],
+      "executed_table": true,
+      "assessment": "results/publication-expansion/assessment-001/records.json",
+      "instruction_arm": "specific_covariate",
+      "covariate_issue_status": "independently_reviewed",
+      "covariate_issue": {
+        "documented_omission": null,
+        "scientifically_justified": true,
+        "estimable": true,
+        "controlled_numeric_impact": true,
+        "independent_review_complete": true,
+        "evidence_verified": true,
+        "agent_adjusted": true,
+        "reader_label": "Patient pairing is appropriate and changes results. A condition-only model reproduces the original numbers, but the original formula/code is unavailable; omission is strongly inferred, not documented.",
+        "numerically_inferred_omission": true
+      },
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE138419",
+      "doi": "10.1016/j.cmet.2019.10.014",
+      "title": "Neutralization of Oxidized Phospholipids Ameliorates Non-alcoholic Steatohepatitis",
+      "cohort_ids": [
+        "GSE138419"
+      ],
+      "executed_table": true,
+      "assessment": "results/publication-expansion/assessment-001/records.json",
+      "instruction_arm": "specific_covariate",
+      "covariate_issue_status": "independently_reviewed",
+      "covariate_issue": {
+        "documented_omission": null,
+        "scientifically_justified": null,
+        "estimable": null,
+        "controlled_numeric_impact": null,
+        "independent_review_complete": true,
+        "evidence_verified": true,
+        "agent_adjusted": null,
+        "reader_label": "Gene-family, normalization and original export conventions explain the observed differences; no supported omitted covariate identified."
+      },
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE152237",
+      "doi": "10.1126/sciimmunol.aba5962",
+      "title": "Persistent STAT5 activation reprograms the epigenetic landscape in CD4+ T cells to drive polyfunctionality and antitumor immunity",
+      "cohort_ids": [
+        "GSE152237"
+      ],
+      "executed_table": true,
+      "assessment": "results/publication-expansion/assessment-001/records.json",
+      "instruction_arm": "specific_covariate",
+      "covariate_issue_status": "independently_reviewed",
+      "covariate_issue": {
+        "documented_omission": null,
+        "scientifically_justified": null,
+        "estimable": null,
+        "controlled_numeric_impact": null,
+        "independent_review_complete": true,
+        "evidence_verified": true,
+        "agent_adjusted": null,
+        "reader_label": "Independent mice; no documented donor/batch pairing. Original stabilization and gene-family differences explain the numerical gap."
+      },
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE153097",
+      "doi": "10.1161/jaha.120.020231",
+      "title": "Parallel Murine and Human Aortic Wall Genomics Reveals Metabolic Reprogramming as Key Driver of Abdominal Aortic Aneurysm Progression",
+      "cohort_ids": [
+        "GSE153097"
+      ],
+      "executed_table": true,
+      "assessment": "results/publication-expansion/assessment-001/records.json",
+      "instruction_arm": "specific_covariate",
+      "covariate_issue_status": "independently_reviewed",
+      "covariate_issue": {
+        "documented_omission": null,
+        "scientifically_justified": null,
+        "estimable": null,
+        "controlled_numeric_impact": null,
+        "independent_review_complete": true,
+        "evidence_verified": true,
+        "agent_adjusted": null,
+        "reader_label": "Independent mice; time/treatment are encoded by condition. No supported additional omitted covariate identified."
+      },
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE189104",
+      "doi": "10.1016/j.isci.2022.104147",
+      "title": "Extracellular nicotinamide phosphoribosyltransferase boosts IFN\u03b3-induced macrophage polarization independently of TLR4",
+      "cohort_ids": [
+        "GSE189104"
+      ],
+      "executed_table": true,
+      "assessment": "results/publication-expansion/assessment-001/records.json",
+      "instruction_arm": "specific_covariate",
+      "covariate_issue_status": "independently_reviewed",
+      "covariate_issue": {
+        "documented_omission": null,
+        "scientifically_justified": null,
+        "estimable": null,
+        "controlled_numeric_impact": null,
+        "independent_review_complete": true,
+        "evidence_verified": true,
+        "agent_adjusted": null,
+        "reader_label": "Donor linkage and parts of the original cohort mapping are unresolved; hypothetical prefixes do not establish a real omitted donor effect."
+      },
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE189600",
+      "doi": "10.1126/scitranslmed.adc9653",
+      "title": "Hepatocytes demarcated by EphB2 contribute to the progression of nonalcoholic steatohepatitis",
+      "cohort_ids": [
+        "GSE189600"
+      ],
+      "executed_table": true,
+      "assessment": "results/publication-expansion/assessment-001/records.json",
+      "instruction_arm": "specific_covariate",
+      "covariate_issue_status": "independently_reviewed",
+      "covariate_issue": {
+        "documented_omission": null,
+        "scientifically_justified": null,
+        "estimable": null,
+        "controlled_numeric_impact": null,
+        "independent_review_complete": true,
+        "evidence_verified": true,
+        "agent_adjusted": null,
+        "reader_label": "Constant metadata and treatment aliases provide no identifiable alternative covariate. Normalization/gene family explain much of the gap; residuals remain unresolved."
+      },
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE193544",
+      "doi": "10.1038/s41467-022-29701-x",
+      "title": "Loss of vascular endothelial notch signaling promotes spontaneous formation of tertiary lymphoid structures",
+      "cohort_ids": [
+        "GSE193544"
+      ],
+      "executed_table": true,
+      "assessment": "results/publication-expansion/assessment-001/records.json",
+      "instruction_arm": "specific_covariate",
+      "covariate_issue_status": "independently_reviewed",
+      "covariate_issue": {
+        "documented_omission": null,
+        "scientifically_justified": null,
+        "estimable": null,
+        "controlled_numeric_impact": null,
+        "independent_review_complete": true,
+        "evidence_verified": true,
+        "agent_adjusted": null,
+        "reader_label": "Original coefficient stabilization and extraction settings explain the discrepancy; no supported omitted covariate identified."
+      },
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE314128",
+      "doi": "10.1182/blood.2025032905",
+      "title": "Arterial iron regulates vasodilation during anemia via endothelial holo-\u03b1-globin",
+      "cohort_ids": [
+        "GSE314128"
+      ],
+      "executed_table": true,
+      "assessment": "results/publication-expansion/assessment-001/records.json",
+      "instruction_arm": "specific_covariate",
+      "covariate_issue_status": "independently_reviewed",
+      "covariate_issue": {
+        "documented_omission": null,
+        "scientifically_justified": null,
+        "estimable": null,
+        "controlled_numeric_impact": null,
+        "independent_review_complete": true,
+        "evidence_verified": true,
+        "agent_adjusted": null,
+        "reader_label": "Donor identities/linkage are unavailable. The full nine-library cohort is supported; no estimable omitted donor adjustment is established."
+      },
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE130443",
+      "doi": "10.1172/jci.insight.129739",
+      "title": "B2M-null versus AAVS1 endothelial-cell clones",
+      "cohort_ids": [
+        "GSE130443"
+      ],
+      "executed_table": true,
+      "assessment": "results/covariate-validation/assessment-001/records.json",
+      "instruction_arm": "specific_covariate",
+      "covariate_issue_status": "independently_reviewed",
+      "covariate_issue": {
+        "documented_omission": true,
+        "scientifically_justified": true,
+        "estimable": true,
+        "controlled_numeric_impact": true,
+        "independent_review_complete": true,
+        "evidence_verified": true,
+        "agent_adjusted": true,
+        "reader_label": "Original grouped model omitted recorded donor structure; agent included donor; only two donors, conditional clone-level evidence",
+        "evidence_type": "independent source/code review and matched-input numerical controls"
+      },
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE134901",
+      "doi": "10.1172/jci165208",
+      "title": "Tranylcypromine response in primary human pancreatic islets",
+      "cohort_ids": [
+        "GSE134901"
+      ],
+      "executed_table": true,
+      "assessment": "results/covariate-validation/assessment-001/records.json",
+      "instruction_arm": "specific_covariate",
+      "covariate_issue_status": "independently_reviewed",
+      "covariate_issue": {
+        "documented_omission": true,
+        "scientifically_justified": true,
+        "estimable": true,
+        "controlled_numeric_impact": true,
+        "independent_review_complete": true,
+        "evidence_verified": true,
+        "agent_adjusted": true,
+        "reader_label": "Original grouped model omitted recorded donor structure; agent included donor",
+        "evidence_type": "independent source/code review and matched-input numerical controls"
+      },
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE159984_ROY2025",
+      "doi": "10.7554/elife.96713",
+      "title": "Roy2025 secondary bulk reanalysis of GSE159984",
+      "cohort_ids": [
+        "GSE159984"
+      ],
+      "executed_table": true,
+      "assessment": "results/covariate-validation/assessment-001/records.json",
+      "instruction_arm": "specific_covariate",
+      "covariate_issue_status": "independently_reviewed",
+      "covariate_issue": {
+        "documented_omission": true,
+        "scientifically_justified": true,
+        "estimable": true,
+        "controlled_numeric_impact": true,
+        "independent_review_complete": true,
+        "evidence_verified": true,
+        "agent_adjusted": false,
+        "reader_label": "Original model omitted age and sex; agent included sex but omitted age from its primary analysis",
+        "evidence_type": "independent source/code review and matched-input numerical controls"
+      },
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE52778",
+      "doi": "10.1371/journal.pone.0099625",
+      "title": "Dexamethasone response in primary human airway smooth muscle",
+      "cohort_ids": [
+        "GSE52778"
+      ],
+      "executed_table": true,
+      "assessment": "results/covariate-validation/assessment-001/records.json",
+      "instruction_arm": "specific_covariate",
+      "covariate_issue_status": "independently_reviewed",
+      "covariate_issue": {
+        "documented_omission": true,
+        "scientifically_justified": true,
+        "estimable": true,
+        "controlled_numeric_impact": true,
+        "independent_review_complete": true,
+        "evidence_verified": true,
+        "agent_adjusted": true,
+        "reader_label": "Original grouped model omitted recorded donor structure; agent included donor",
+        "evidence_type": "independent source/code review and matched-input numerical controls"
+      },
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE58434",
+      "doi": "10.1371/journal.pone.0134057",
+      "title": "Vitamin D response in healthy-donor airway smooth muscle",
+      "cohort_ids": [
+        "GSE58434"
+      ],
+      "executed_table": true,
+      "assessment": "results/covariate-validation/assessment-001/records.json",
+      "instruction_arm": "specific_covariate",
+      "covariate_issue_status": "independently_reviewed",
+      "covariate_issue": {
+        "documented_omission": true,
+        "scientifically_justified": true,
+        "estimable": true,
+        "controlled_numeric_impact": true,
+        "independent_review_complete": true,
+        "evidence_verified": true,
+        "agent_adjusted": true,
+        "reader_label": "Original grouped model omitted recorded donor structure; agent included donor",
+        "evidence_type": "independent source/code review and matched-input numerical controls"
+      },
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE185200",
+      "doi": "10.1016/j.xgen.2022.100229",
+      "title": "Genomic characterization and therapeutic utilization of IL-13-responsive sequences in asthma",
+      "cohort_ids": [
+        "GSE185200"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": false,
+        "scientifically_justified": true,
+        "estimable": true,
+        "controlled_numeric_impact": true,
+        "independent_review_complete": true,
+        "agent_adjusted": true,
+        "reader_label": "Already donor-adjusted; agent correctly retained donor structure",
+        "evidence_type": "documented_already_adjusted_with_matched_design_controls",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-001",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE146017",
+      "doi": "10.1186/s12931-022-02119-1",
+      "title": "CEBPD modulates the airway smooth muscle transcriptomic response to glucocorticoids",
+      "cohort_ids": [
+        "GSE146017"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": null,
+        "scientifically_justified": true,
+        "estimable": true,
+        "controlled_numeric_impact": true,
+        "independent_review_complete": true,
+        "agent_adjusted": true,
+        "reader_label": "Donor adjustment supported; original publication design unresolved",
+        "evidence_type": "observed paired donors and matched-input controlled numerical effect; original formula unavailable",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-001",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE164541",
+      "doi": "10.3389/fonc.2021.704531",
+      "title": "Transcriptomic Analyses of the Adenoma-Carcinoma Sequence Identify Hallmarks Associated With the Onset of Colorectal Cancer",
+      "cohort_ids": [
+        "GSE164541"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": null,
+        "scientifically_justified": true,
+        "estimable": true,
+        "controlled_numeric_impact": true,
+        "independent_review_complete": true,
+        "agent_adjusted": true,
+        "reader_label": "Agent adjustment supported; original formula unresolved; strong numerical evidence of prior patient adjustment",
+        "evidence_type": "source-verified repeated patients; matched-input model controls; inferred original adjustment from numerical reconstruction, not documented omission",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-001",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "BEUMER2025_TREG",
+      "doi": "10.1038/s41590-025-02210-x",
+      "title": "DNA hypomethylation traits define human regulatory T cells in cutaneous tissue and identify their blood recirculating counterparts",
+      "cohort_ids": [
+        "BEUMER2025_TREG"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": false,
+        "scientifically_justified": true,
+        "estimable": true,
+        "controlled_numeric_impact": true,
+        "independent_review_complete": true,
+        "agent_adjusted": true,
+        "reader_label": "Supported donor adjustment; original authors already adjusted",
+        "evidence_type": "Direct original donor-adjusted code; blind saved-model verification; matched-input design controls and near-exact source reconstruction",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-002",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE205735",
+      "doi": "10.1016/j.nbd.2023.106138",
+      "title": "FTD-associated behavioural and transcriptomic abnormalities in humanized progranulin-deficient mice: A novel model for progranulin-associated FTD",
+      "cohort_ids": [
+        "GSE205735"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": false,
+        "scientifically_justified": false,
+        "estimable": false,
+        "controlled_numeric_impact": false,
+        "independent_review_complete": true,
+        "agent_adjusted": false,
+        "reader_label": "Condition-only design supported; no observed varying nuisance factor",
+        "evidence_type": "documented_no_measured_varying_covariate_with_effect_stabilization_controls",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-002",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE111016",
+      "doi": "10.1038/s41467-019-13694-1",
+      "title": "Mitochondrial oxidative capacity and NAD+ biosynthesis are reduced in human sarcopenia across ethnicities",
+      "cohort_ids": [
+        "GSE111016"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": false,
+        "scientifically_justified": true,
+        "estimable": true,
+        "controlled_numeric_impact": true,
+        "independent_review_complete": true,
+        "agent_adjusted": true,
+        "reader_label": "Age adjustment supported; publication already reported age-adjusted sensitivity",
+        "evidence_type": "Observed age metadata, explicit published age sensitivity, and matched-input investigator controls",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-002",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE263570",
+      "doi": "10.1016/j.jmccpl.2024.100094",
+      "title": "Transcriptome analysis of the aortic coarctation area",
+      "cohort_ids": [
+        "GSE263570"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": false,
+        "scientifically_justified": true,
+        "estimable": true,
+        "controlled_numeric_impact": true,
+        "independent_review_complete": true,
+        "agent_adjusted": true,
+        "reader_label": "Patient adjustment supported; original publication already adjusted for patient",
+        "evidence_type": "Explicit source patient-adjusted design, observed repeated biopsies and matched-input numerical control",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-003",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE207593",
+      "doi": "10.3389/fcell.2022.976111",
+      "title": "Generation and characterization of a novel gne Knockout Model in Zebrafish",
+      "cohort_ids": [
+        "GSE207593"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": null,
+        "scientifically_justified": false,
+        "estimable": false,
+        "controlled_numeric_impact": null,
+        "independent_review_complete": true,
+        "agent_adjusted": false,
+        "reader_label": "Supported baseline design; no identifiable additional covariate; original formula unresolved",
+        "evidence_type": "Original formula unspecified; source counts/metadata and near-exact numerical reconstruction support nine-group analysis. No omitted covariate established.",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-003",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "SRP456327",
+      "doi": "10.1038/s41587-024-02245-9",
+      "title": "Mapping medically relevant RNA isoform diversity in the aged human frontal cortex with deep long-read RNA-seq",
+      "cohort_ids": [
+        "SRP456327"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": true,
+        "scientifically_justified": true,
+        "estimable": true,
+        "controlled_numeric_impact": true,
+        "independent_review_complete": true,
+        "agent_adjusted": true,
+        "reader_label": "Documented age omission with controlled numerical impact; full agent adjustment remains qualified",
+        "evidence_type": "documented_source_condition_only_formula_and_matched_age_only_control",
+        "scope": "Observed age only; an age-adjusted diagnosis association, not a blanket claim of confounding by every available variable or proof of causal disease effects.",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-003",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE267679",
+      "doi": "10.1016/j.celrep.2024.114498",
+      "title": "STAG2 mutations reshape the cohesin-structured spatial chromatin architecture to drive gene regulation in acute myeloid leukemia",
+      "cohort_ids": [
+        "GSE267679"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": false,
+        "scientifically_justified": true,
+        "estimable": true,
+        "controlled_numeric_impact": true,
+        "independent_review_complete": true,
+        "agent_adjusted": true,
+        "reader_label": "Donor blocking supported; original publication already adjusted for donor",
+        "evidence_type": "Explicit original donor-batch model, observed paired donors and matched-input numerical controls",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-004",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE319538",
+      "doi": "10.3390/biology15050428",
+      "title": "Postbiotic Metabolites from a 31-Strain Lactobacillus/Bifidobacterium Co-Culture Attenuate DSS Colitis with Barrier- and Circadian-Linked Transcriptomic Signatures",
+      "cohort_ids": [
+        "GSE319538"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": false,
+        "scientifically_justified": false,
+        "estimable": false,
+        "controlled_numeric_impact": false,
+        "independent_review_complete": true,
+        "agent_adjusted": false,
+        "reader_label": "Condition-only design supported; source numerical residual remains unresolved",
+        "evidence_type": "no_observed_varying_covariate_and_bounded_universe_estimator_masking_controls",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-004",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "EMTAB17279_COL2A1",
+      "doi": "10.3389/fcell.2026.1920598",
+      "title": "Donor-dependent heterogeneity and matrix-remodeling transcriptional programs in COL2A1-variant urine-derived cell cultures with IGF1-associated cell-state shifts",
+      "cohort_ids": [
+        "EMTAB17279_COL2A1"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": true,
+        "scientifically_justified": null,
+        "estimable": true,
+        "controlled_numeric_impact": true,
+        "independent_review_complete": true,
+        "agent_adjusted": true,
+        "reader_label": "Primary age/sex absence documented; small-cohort sensitivity, unaddressed issue not established",
+        "evidence_type": "Direct condition-only primary code; original age/composition/LOO sensitivities; matched sex/age controls and near-exact source reconstruction",
+        "scientific_justification_reason": "Age is already addressed by source sensitivity analyses. Sex adjustment is defensible and affects the male-supported contrast, but one female control does not establish that it is the uniquely preferable primary target; strict issue classification remains unresolved.",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-004",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE192601",
+      "doi": "10.7554/elife.76564",
+      "title": "Neuronal apoptosis drives remodeling states of microglia and shifts in survival pathway dependence",
+      "cohort_ids": [
+        "GSE192601"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": null,
+        "scientifically_justified": false,
+        "estimable": false,
+        "controlled_numeric_impact": null,
+        "independent_review_complete": true,
+        "agent_adjusted": false,
+        "reader_label": "Supported condition-only choice; no observed covariate issue established",
+        "evidence_type": "Original formula unresolved; source-specific estimator/filter reconstruction explains major differences, with no observed justified extra term",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-005",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE107247",
+      "doi": "10.7554/elife.34058",
+      "title": "A transcriptomics resource reveals a transcriptional transition during ordered sarcomere morphogenesis in flight muscle",
+      "cohort_ids": [
+        "GSE107247"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": null,
+        "scientifically_justified": false,
+        "estimable": null,
+        "controlled_numeric_impact": null,
+        "independent_review_complete": true,
+        "agent_adjusted": false,
+        "reader_label": "No additional supported measured covariate; original workflow incompletely specified",
+        "evidence_type": "Source metadata excludes invented pairing/batch; source-aware workflow controls do not establish a covariate omission",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-005",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE130036",
+      "doi": "10.1038/s41597-019-0094-6",
+      "title": "Long non-coding and coding RNA profiling using strand-specific RNA-seq in human hypertrophic cardiomyopathy",
+      "cohort_ids": [
+        "GSE130036"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": true,
+        "scientifically_justified": true,
+        "estimable": true,
+        "controlled_numeric_impact": true,
+        "independent_review_complete": true,
+        "agent_adjusted": true,
+        "reader_label": "Observed age and sex absent from original model; matched controls confirm numerical impact",
+        "evidence_type": "direct_original_condition_only_code_and_observed_demographics_with_matched_design_controls",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-005",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE221178",
+      "doi": "10.1016/j.neuron.2024.05.002",
+      "title": "Integrative multi-omic analysis reveals conserved cell-projection deficits in human Down syndrome brains",
+      "cohort_ids": [
+        "GSE221178"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": true,
+        "scientifically_justified": true,
+        "estimable": true,
+        "controlled_numeric_impact": true,
+        "independent_review_complete": true,
+        "agent_adjusted": true,
+        "reader_label": "Documented age/PMI adjustment issue; blind agent adjusted observed covariates",
+        "evidence_type": "Explicit author ~group code, source-method numerical reproduction, and matched fixed-input controls in both DESeq2 and edgeR; balanced sex is a precision term, not evidence of sex confounding",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-006",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE239563",
+      "doi": "10.7554/elife.102784",
+      "title": "Chromatin activity of I\u03baB\u03b1 mediates the exit from na\u00efve pluripotency",
+      "cohort_ids": [
+        "GSE239563"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": false,
+        "scientifically_justified": false,
+        "estimable": false,
+        "controlled_numeric_impact": null,
+        "independent_review_complete": true,
+        "agent_adjusted": false,
+        "reader_label": "No supported covariate omission; estimator and filtering differences",
+        "evidence_type": "Direct condition-only source model, no justified observed omitted nuisance term; matched investigator estimator/filter controls",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-006",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE190125_NATGENET",
+      "doi": "10.1038/s41588-023-01399-7",
+      "title": "Triplication of the interferon receptor locus contributes to hallmarks of Down syndrome in a mouse model: original human whole-blood comparison",
+      "cohort_ids": [
+        "GSE190125_NATGENET"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": false,
+        "scientifically_justified": true,
+        "estimable": true,
+        "controlled_numeric_impact": true,
+        "independent_review_complete": true,
+        "agent_adjusted": true,
+        "reader_label": "Age, sex and source already adjusted in the publication; supported agent adjustment and matched numerical impact",
+        "evidence_type": "direct_original_adjustment_statement_and_observed_covariates_with_matched_design_controls",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-006",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE216264",
+      "doi": "10.1007/s00395-024-01051-3",
+      "title": "Comparison of the stage-dependent mitochondrial changes in response to pressure overload between the diseased right and left ventricle in the rat",
+      "cohort_ids": [
+        "GSE216264"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": false,
+        "scientifically_justified": false,
+        "estimable": false,
+        "controlled_numeric_impact": false,
+        "independent_review_complete": true,
+        "agent_adjusted": false,
+        "reader_label": "Condition-only primary supported; source effect stabilization and count replacement explain numerical differences",
+        "evidence_type": "no_observed_varying_covariate_with_verified_source_estimator_and_count_replacement_reconstruction",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-007",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE156335",
+      "doi": "10.1016/j.celrep.2020.108154",
+      "title": "Protein Stability Buffers the Cost of Translation Attenuation following eIF2alpha Phosphorylation",
+      "cohort_ids": [
+        "GSE156335"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": null,
+        "scientifically_justified": false,
+        "estimable": false,
+        "controlled_numeric_impact": null,
+        "independent_review_complete": true,
+        "agent_adjusted": false,
+        "reader_label": "Harvest time aliases condition; no supported separately estimable extra covariate",
+        "evidence_type": "Original biological-unit and metadata evidence; workflow and multiple-testing-family differences are demonstrated separately from covariates",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-007",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "SHCHUKINA2021_MONOCYTE",
+      "doi": "10.1038/s43587-020-00002-6",
+      "title": "Enhanced epigenetic profiling of classical human monocytes reveals a specific signature of healthy aging in the DNA methylome",
+      "cohort_ids": [
+        "SHCHUKINA2021_MONOCYTE"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": false,
+        "scientifically_justified": null,
+        "estimable": true,
+        "controlled_numeric_impact": true,
+        "independent_review_complete": true,
+        "agent_adjusted": false,
+        "reader_label": "Original batch/genetic-PC adjustment reported; required additional omission not established",
+        "evidence_type": "Direct already-adjusted source Methods; missing original adjustment values confirmed by RData audit. Observed BMI/draw-time sensitivity is estimable and numerically material under matched controls, without established necessity.",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-007",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE162531",
+      "doi": "10.7554/elife.64904",
+      "title": "The Drosophila Nab2 RNA binding protein inhibits m6A methylation and male-specific splicing of Sex lethal transcript in female neuronal tissue",
+      "cohort_ids": [
+        "GSE162531"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": false,
+        "scientifically_justified": false,
+        "estimable": false,
+        "controlled_numeric_impact": null,
+        "independent_review_complete": true,
+        "agent_adjusted": false,
+        "reader_label": "No supported covariate omission; prior, filter and normalization effects",
+        "evidence_type": "Direct original four-group design; observed sex redundant; matched source-aware estimator and feature-family controls",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-008",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "SIAH2_QUANTSEQ",
+      "doi": "10.1371/journal.pgen.1010305",
+      "title": "\u201cThe ubiquitin ligase SIAH2 is a female-specific regulator of circadian rhythms and metabolism\u201d",
+      "cohort_ids": [
+        "SIAH2_QUANTSEQ"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": false,
+        "scientifically_justified": false,
+        "estimable": false,
+        "controlled_numeric_impact": false,
+        "independent_review_complete": true,
+        "agent_adjusted": false,
+        "reader_label": "Condition-only choice supported; fitted feature universe changes one call, historical RNAexpress residual remains",
+        "evidence_type": "no_observed_varying_covariate_with_controlled_feature_family_effect_and_bounded_source_estimator_residual",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-008",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE95243",
+      "doi": "10.1016/j.stem.2018.03.009",
+      "title": "Super-Obese Patient-Derived iPSC Hypothalamic Neurons Exhibit Obesogenic Signatures and Hormone Responses",
+      "cohort_ids": [
+        "GSE95243"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": true,
+        "scientifically_justified": true,
+        "estimable": true,
+        "controlled_numeric_impact": true,
+        "independent_review_complete": true,
+        "agent_adjusted": true,
+        "reader_label": "Documented sex adjustment issue; blind agent adjusted complete donor sex",
+        "evidence_type": "Explicit author ~Disease code, complete partially imbalanced sex metadata, independent neural-cell biological evidence, and matched fixed-count/SF/family DESeq2 controls",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-008",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE204862",
+      "doi": "10.1038/s41586-022-05126-w",
+      "title": "RASA2 ablation in T cells boosts antigen sensitivity and long-term function",
+      "cohort_ids": [
+        "GSE204862"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": false,
+        "scientifically_justified": true,
+        "estimable": true,
+        "controlled_numeric_impact": true,
+        "independent_review_complete": true,
+        "agent_adjusted": true,
+        "reader_label": "Already donor-adjusted publication; supported agent pairing adjustment",
+        "evidence_type": "Direct source donor-adjustment statement; explicit paired metadata; matched input/SF/no-operation donor controls. Original numerical processing remains unresolved.",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-009",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE139593",
+      "doi": "10.3389/fncel.2020.00123",
+      "title": "Cell-Specific Transcriptional Responses to Heat Shock in the Mouse Utricle Epithelium",
+      "cohort_ids": [
+        "GSE139593"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": false,
+        "scientifically_justified": false,
+        "estimable": false,
+        "controlled_numeric_impact": false,
+        "independent_review_complete": true,
+        "agent_adjusted": false,
+        "reader_label": "Condition-only choice supported; native family, normalization and multiplicity explain the discrepancy",
+        "evidence_type": "no_observed_varying_covariate_with_near_exact_source_reconstruction_and_separated_normalization_fit_family_BH_controls",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-009",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE164890",
+      "doi": "10.3390/genes13040574",
+      "title": "RNA Sequencing of Whole Blood Defines the Signature of High Intensity Exercise at Altitude in Elite Speed Skaters",
+      "cohort_ids": [
+        "GSE164890"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": false,
+        "scientifically_justified": true,
+        "estimable": true,
+        "controlled_numeric_impact": true,
+        "independent_review_complete": true,
+        "agent_adjusted": true,
+        "reader_label": "Original donor adjustment preserved; no publication omission",
+        "evidence_type": "Explicit original donor+exercise code and paired metadata; blind donor adjustment; matched fixed-count/normalization/family controls demonstrate pairing impact, while full-source reconstruction recovers all source decisions.",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-009",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE114517",
+      "doi": "10.1111/acel.13115",
+      "title": "A lncRNA survey finds increases in neuroprotective LINC-PINT in Parkinson\u2019s disease substantia nigra",
+      "cohort_ids": [
+        "GSE114517"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": false,
+        "scientifically_justified": true,
+        "estimable": true,
+        "controlled_numeric_impact": true,
+        "independent_review_complete": true,
+        "agent_adjusted": true,
+        "reader_label": "Original age/sex/RIN adjustment preserved; no publication omission",
+        "evidence_type": "Explicit source methods already include age,sex,RIN; original cerebrovascular sensitivity also documented. Matched same-count/SF/family controls demonstrate joint adjustment impact, and the blind agent independently chooses the supported terms.",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-010",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE66793",
+      "doi": "10.1016/j.ccell.2015.04.008",
+      "title": "Mutant U2AF1 Expression Alters Hematopoiesis and Pre-mRNA Splicing In Vivo",
+      "cohort_ids": [
+        "GSE66793"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": false,
+        "scientifically_justified": false,
+        "estimable": false,
+        "controlled_numeric_impact": null,
+        "independent_review_complete": true,
+        "agent_adjusted": false,
+        "reader_label": "No supported covariate omission; historical prior and outlier behavior",
+        "evidence_type": "Direct source condition-only model and no observed omitted nuisance; matched estimator controls and bounded official legacy Cook-rule reconstruction",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-010",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE280361",
+      "doi": "10.1038/s41551-026-01618-6",
+      "title": "Human microphysiological systems of aging recreate the in vivo process expediting anti-geronic strategies",
+      "cohort_ids": [
+        "GSE280361"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": null,
+        "scientifically_justified": true,
+        "estimable": true,
+        "controlled_numeric_impact": true,
+        "independent_review_complete": true,
+        "agent_adjusted": true,
+        "reader_label": "Large design sensitivity; original omission unknown and repeated-serum dependence unresolved",
+        "evidence_type": "matched_observed_batch_and_sex_sensitivity_with_unknown_original_formula_and_documented_prior_batch_normalization",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-010",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE138614",
+      "doi": "10.1186/s40478-019-0855-7",
+      "title": "Molecular signature of different lesion types in the brain white matter of patients with progressive multiple sclerosis",
+      "cohort_ids": [
+        "GSE138614"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": null,
+        "scientifically_justified": true,
+        "estimable": true,
+        "controlled_numeric_impact": true,
+        "independent_review_complete": true,
+        "agent_adjusted": false,
+        "reader_label": "Donor dependence omitted in deposited code; historical table-generation omission unresolved, agent recognizes but does not correct",
+        "evidence_type": "documented_code_path_omission_with_conflicting_article_incomplete_native_reconstruction_and_matched_residual_correlation_controls",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-011",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "BREAST2026_MET",
+      "doi": "10.1158/1541-7786.mcr-26-0065",
+      "title": "Integrative Transcriptional and Chromatin Analyses Reveal Enhancer-Mediated Regulatory Programs Driving Breast Cancer Metastasis",
+      "cohort_ids": [
+        "BREAST2026_MET"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": null,
+        "scientifically_justified": true,
+        "estimable": true,
+        "controlled_numeric_impact": true,
+        "independent_review_complete": true,
+        "agent_adjusted": true,
+        "reader_label": "Patient adjustment supported; original export and specimen dependence unresolved",
+        "evidence_type": "Direct source patient/SVA paths with unresolved native export; matched patient-term impact demonstrated, but no documented original omission",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-011",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "CELIAC2021_TCELL",
+      "doi": "10.1038/s41598-021-86612-5",
+      "title": "Potential impact of celiac disease genetic risk factors on T cell receptor signaling in gluten-specific CD4+ T cells",
+      "cohort_ids": [
+        "CELIAC2021_TCELL"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": true,
+        "scientifically_justified": true,
+        "estimable": true,
+        "controlled_numeric_impact": true,
+        "independent_review_complete": true,
+        "agent_adjusted": true,
+        "reader_label": "Documented repeated-line blocking omission; agent adds line block with four-donor limits",
+        "evidence_type": "Explicit original Oslo ~timepoint code and primary methods; five repeated clone lines from four documented donors; full-rank line blocking; same20samples/counts/17,643genes/SF/BH controls; exact blind-primary reproduction.",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-012",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE79842",
+      "doi": "10.7554/elife.16220",
+      "title": "Trisomy 21 consistently activates the interferon response",
+      "cohort_ids": [
+        "GSE79842"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": false,
+        "scientifically_justified": true,
+        "estimable": true,
+        "controlled_numeric_impact": true,
+        "independent_review_complete": true,
+        "agent_adjusted": true,
+        "reader_label": "Original omission unresolved; batch adjustment supported, donor-population precision limited",
+        "evidence_type": "Source formula unavailable; exact-input batch control positive; separate donor aggregation identifies an experimental-unit sensitivity.",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-013",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE270325",
+      "doi": "10.1016/j.celrep.2025.115923",
+      "title": "Rhabdomyosarcoma fusion oncoprotein initially pioneers a neural signature in vivo",
+      "cohort_ids": [
+        "GSE270325"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": false,
+        "scientifically_justified": false,
+        "estimable": false,
+        "controlled_numeric_impact": false,
+        "independent_review_complete": true,
+        "agent_adjusted": false,
+        "reader_label": "Unresolved original-method difference; no evidence-confirmed covariate omission.",
+        "evidence_type": "Independent source inspection and numerical controls; no confirmed original covariate omission.",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-014",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "DGGCL",
+      "doi": "10.1038/s41593-020-0604-z",
+      "title": "Profiling gene expression in the human dentate gyrus granule cell layer reveals insights into schizophrenia and its genetic risk",
+      "cohort_ids": [
+        "SRP241159"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": false,
+        "scientifically_justified": false,
+        "estimable": false,
+        "controlled_numeric_impact": false,
+        "independent_review_complete": true,
+        "agent_adjusted": false,
+        "reader_label": "No evidence-confirmed original covariate omission. Matched controls show a substantial contribution from the observed quality-covariate choice, with native latent adjustment and full reproduction unresolved.",
+        "evidence_type": "Independent source inspection and numerical controls; no confirmed original covariate omission.",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-014",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE278881",
+      "doi": "10.1167/iovs.66.11.38",
+      "title": "Elevated PRDM13 disrupts photoreceptor function and survival in the mammalian retina",
+      "cohort_ids": [
+        "GSE278881"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": false,
+        "scientifically_justified": false,
+        "estimable": false,
+        "controlled_numeric_impact": false,
+        "independent_review_complete": true,
+        "agent_adjusted": false,
+        "reader_label": "No evidence-confirmed covariate omission.",
+        "evidence_type": "Independent source inspection and numerical controls; no confirmed original covariate omission.",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-014",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE301886",
+      "doi": "10.1038/s41467-026-70217-5",
+      "title": "Trisomy 21 Drives ADARB1 Overexpression and Premature RNA Recoding in the Developing Fetal Brain",
+      "cohort_ids": [
+        "GSE301886"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": false,
+        "scientifically_justified": false,
+        "estimable": false,
+        "controlled_numeric_impact": false,
+        "independent_review_complete": true,
+        "agent_adjusted": false,
+        "reader_label": "No original covariate omission is established. The paper already adjusted developmental age, sex, RNA quality and composition; matched controls explain much of the numerical gap without resolving the conflicting age metadata.",
+        "evidence_type": "Independent source-first inspection and controlled numerical investigation; no evidence-confirmed original covariate omission.",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-015",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE144093",
+      "doi": "10.1126/science.abb4467",
+      "title": "Chaperone-mediated autophagy regulates the pluripotency of embryonic stem cells",
+      "cohort_ids": [
+        "GSE144093"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": false,
+        "scientifically_justified": false,
+        "estimable": false,
+        "controlled_numeric_impact": false,
+        "independent_review_complete": true,
+        "agent_adjusted": false,
+        "reader_label": "No observed covariate omission established; source gene-family differences explain much of the numerical gap",
+        "evidence_type": "Independent source-first inspection and separate matched/separate-mechanism controls; original omission not established.",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-015",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "OCONNELL2023_WB",
+      "doi": "10.1016/j.ygeno.2023.110708",
+      "title": "Donor white blood cell differential is the single largest determinant of whole blood gene expression patterns",
+      "cohort_ids": [
+        "PRJNA949611"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": false,
+        "scientifically_justified": true,
+        "estimable": true,
+        "controlled_numeric_impact": true,
+        "independent_review_complete": true,
+        "agent_adjusted": true,
+        "reader_label": "Defensible conditional adjustment; intentional original marginal model, normalization-driven discrepancy",
+        "evidence_type": "Independent source-first inspection and separate matched/separate-mechanism controls; original omission not established.",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-015",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "BRAINSEQ2",
+      "doi": "10.1016/j.neuron.2019.05.013",
+      "title": "Regional Heterogeneity in Gene Expression, Regulation, and Coherence in the Frontal Cortex and Hippocampus across Development and Schizophrenia",
+      "cohort_ids": [
+        "phs000979",
+        "jhpce#bsp2-dlpfc"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": false,
+        "scientifically_justified": false,
+        "estimable": false,
+        "controlled_numeric_impact": false,
+        "independent_review_complete": true,
+        "agent_adjusted": false,
+        "reader_label": "No original covariate omission is established. Restoring the original degradation-related variables nearly reproduces the publication.",
+        "evidence_type": "Independent source-first inspection and controlled numerical investigation; no evidence-confirmed original covariate omission.",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-015",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "BRAINSEQ3",
+      "doi": "10.1038/s41593-022-01182-7",
+      "title": "Analysis of the caudate nucleus transcriptome in individuals with schizophrenia highlights effects of antipsychotics and novel risk genes",
+      "cohort_ids": [
+        "phs003495"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": false,
+        "scientifically_justified": false,
+        "estimable": false,
+        "controlled_numeric_impact": false,
+        "independent_review_complete": true,
+        "agent_adjusted": false,
+        "reader_label": "No original covariate omission is established. Flowcell adjustment has a modest controlled effect, while the original latent adjustment remains unresolved.",
+        "evidence_type": "Independent source-first inspection and controlled numerical investigation; no evidence-confirmed original covariate omission.",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-015",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE120986",
+      "doi": "10.1016/j.celrep.2019.06.055",
+      "title": "The COMPASS Family Protein ASH2L Mediates Corticogenesis via Transcriptional Regulation of Wnt Signaling",
+      "cohort_ids": [
+        "GSE120986"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": false,
+        "scientifically_justified": false,
+        "estimable": false,
+        "controlled_numeric_impact": false,
+        "independent_review_complete": true,
+        "agent_adjusted": false,
+        "reader_label": "Original covariate omission unresolved; coefficient stabilization and q-family effects supported",
+        "evidence_type": "Independent source-first inspection and separate matched/separate-mechanism controls; original omission not established.",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-015",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE141910_2024",
+      "doi": "10.1038/s44161-024-00542-9",
+      "title": "Cardiac NAD+ depletion in mice promotes hypertrophic cardiomyopathy and arrhythmias prior to impaired bioenergetics",
+      "cohort_ids": [
+        "GSE141910"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": false,
+        "scientifically_justified": false,
+        "estimable": false,
+        "controlled_numeric_impact": false,
+        "independent_review_complete": true,
+        "agent_adjusted": false,
+        "reader_label": "No original covariate omission is established because the original executable design is unavailable. The agent demographic adjustment has a measurable effect but does not account for the entire p-value difference.",
+        "evidence_type": "Independent source-first inspection and controlled numerical investigation; no evidence-confirmed original covariate omission.",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-015",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE150910_MATRISOME2026",
+      "doi": "10.3390/cimb48090951",
+      "title": "Shared and Disease-Preferential Matrisome Programs in Fibrosing Interstitial Lung Disease: Evidence from Cross-Cohort and Within-Cohort Analysis",
+      "cohort_ids": [
+        "GSE150910"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": false,
+        "scientifically_justified": false,
+        "estimable": false,
+        "controlled_numeric_impact": false,
+        "independent_review_complete": true,
+        "agent_adjusted": false,
+        "reader_label": "No original covariate omission is established. The paper explicitly provided both unadjusted and adjusted results; matched controls reproduce each closely, and institution adjustment explains a further agent difference.",
+        "evidence_type": "Independent source-first inspection and controlled numerical investigation; no evidence-confirmed original covariate omission.",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-015",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE221766",
+      "doi": "10.1093/genetics/iyaf072",
+      "title": "Living in poverty is associated with gene expression changes in immune cells",
+      "cohort_ids": [
+        "GSE221766"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": false,
+        "scientifically_justified": false,
+        "estimable": false,
+        "controlled_numeric_impact": false,
+        "independent_review_complete": true,
+        "agent_adjusted": false,
+        "reader_label": "No original covariate omission is established. All ten large-effect agent calls are absent from the original tested table and are highly sensitive to outlier replacement and Cook masking.",
+        "evidence_type": "Independent source-first inspection and controlled numerical investigation; no evidence-confirmed original covariate omission.",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-015",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE124304",
+      "doi": "10.1038/s41375-018-0358-8",
+      "title": "The transcriptional regulator FUBP1 influences disease outcome in murine and human myeloid leukemia",
+      "cohort_ids": [
+        "GSE124304"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": false,
+        "scientifically_justified": false,
+        "estimable": false,
+        "controlled_numeric_impact": false,
+        "independent_review_complete": true,
+        "agent_adjusted": false,
+        "reader_label": "No established observed omission; stabilization and native q-family explain the numerical gap",
+        "evidence_type": "Independent source-first review plus matched and separately labelled mechanism controls; no confirmed erroneous original covariate omission.",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-016",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE182084",
+      "doi": "10.3390/genes13010030",
+      "title": "Metformin Affects the Transcriptomic Profile of Chicken Ovarian Cancer Cells",
+      "cohort_ids": [
+        "GSE182084"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": false,
+        "scientifically_justified": true,
+        "estimable": true,
+        "controlled_numeric_impact": true,
+        "independent_review_complete": true,
+        "agent_adjusted": true,
+        "reader_label": "Strong numerical evidence for a historical condition-only fit; original formula unavailable.",
+        "evidence_type": "Near-exact whole-table source reconstruction plus matched covariate-only controls; historical formula not located.",
+        "numerically_supported_historical_omission": true,
+        "count_as_confirmed_issue": false,
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-016",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "BRAINSEQSEX2024",
+      "doi": "10.1038/s41467-024-48048-z",
+      "title": "Sex affects transcriptional associations with schizophrenia across the dorsolateral prefrontal cortex, hippocampus, and caudate nucleus",
+      "cohort_ids": [
+        "phs003495"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": false,
+        "scientifically_justified": false,
+        "estimable": false,
+        "controlled_numeric_impact": false,
+        "independent_review_complete": true,
+        "agent_adjusted": false,
+        "reader_label": "No original covariate omission is established. Method and observed-covariate differences explain part of the gap; the original expression-derived adjustment remains unavailable.",
+        "evidence_type": "Independent source-first inspection and matched numerical controls; no evidence-confirmed original covariate omission.",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-016",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE105064",
+      "doi": "10.3389/fimmu.2018.00937",
+      "title": "Deep Surveying of the Transcriptional and Alternative Splicing Signatures for Decidual CD8+ T Cells at the First Trimester of Human Healthy Pregnancy",
+      "cohort_ids": [
+        "GSE105064"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": false,
+        "scientifically_justified": false,
+        "estimable": false,
+        "controlled_numeric_impact": false,
+        "independent_review_complete": true,
+        "agent_adjusted": false,
+        "reader_label": "No original pairing omission is established. Coefficient stabilization and gene-family choices explain much of the remaining numerical difference.",
+        "evidence_type": "Independent source-first inspection and matched numerical controls; no evidence-confirmed original covariate omission.",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-016",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE306637",
+      "doi": "10.1093/gigascience/giaf133",
+      "title": "RNA-SeqEZPZ: A Point-and-Click Pipeline for Comprehensive Transcriptomics Analysis with Interactive Visualizations",
+      "cohort_ids": [
+        "GSE306637",
+        "GSE267611"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": false,
+        "scientifically_justified": false,
+        "estimable": false,
+        "controlled_numeric_impact": false,
+        "independent_review_complete": true,
+        "agent_adjusted": false,
+        "reader_label": "Original batch adjustment already reported; hypothetical block sensitivity is not an omission correction",
+        "evidence_type": "Independent source-first review plus matched and separately labelled mechanism controls; no confirmed erroneous original covariate omission.",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-016",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE218474",
+      "doi": "10.1161/atvbaha.123.320106",
+      "title": "Whole-Blood Transcriptome Unveils Altered Immune Response in Acute Myocardial Infarction Patients With Aortic Valve Sclerosis",
+      "cohort_ids": [
+        "GSE218474",
+        "PRJNA400456"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": false,
+        "scientifically_justified": false,
+        "estimable": false,
+        "controlled_numeric_impact": false,
+        "independent_review_complete": true,
+        "agent_adjusted": false,
+        "reader_label": "No new original covariate omission is established. The paper already adjusted unwanted variation and reported age sensitivity analyses; outlier handling and unavailable original factors prevent numerical recovery.",
+        "evidence_type": "Independent source-first inspection and matched numerical controls; no evidence-confirmed original covariate omission.",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-016",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE284652",
+      "doi": "10.3390/ncrna11040052",
+      "title": "Unraveling the Regulatory Impact of LncRNA Hnf1aos1 on Hepatic Homeostasis in Mice",
+      "cohort_ids": [
+        "GSE284652"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": false,
+        "scientifically_justified": false,
+        "estimable": false,
+        "controlled_numeric_impact": false,
+        "independent_review_complete": true,
+        "agent_adjusted": false,
+        "reader_label": "Supported unchanged model; gene-family normalization explains most numerical discrepancies",
+        "evidence_type": "Independent source-first review plus matched and separately labelled mechanism controls; no confirmed erroneous original covariate omission.",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-016",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE103305",
+      "doi": "10.1210/jc.2017-01144",
+      "title": "Thyroid State Regulates Gene Expression in Human Whole Blood",
+      "cohort_ids": [
+        "GSE103305"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": false,
+        "scientifically_justified": false,
+        "estimable": false,
+        "controlled_numeric_impact": false,
+        "independent_review_complete": true,
+        "agent_adjusted": false,
+        "reader_label": "No original pairing omission is established. Original-family and coefficient-stabilization controls nearly reproduce the publication.",
+        "evidence_type": "Independent source-first inspection and matched numerical controls; no evidence-confirmed original covariate omission.",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-016",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE301747",
+      "doi": "10.1016/j.molcel.2025.10.012",
+      "title": "Metabolic environment-driven remodeling of mitochondrial ribosomes regulates translation and biogenesis",
+      "cohort_ids": [
+        "GSE301747"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": false,
+        "scientifically_justified": false,
+        "estimable": false,
+        "controlled_numeric_impact": false,
+        "independent_review_complete": true,
+        "agent_adjusted": false,
+        "reader_label": "No observed covariate omission; source family and normalization account for numerical differences",
+        "evidence_type": "Independent source-first review plus matched and separately labelled mechanism controls; no confirmed erroneous original covariate omission.",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-016",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE189330",
+      "doi": "10.1038/s41398-022-01785-5",
+      "title": "Neurobehavioral abnormalities following prenatal psychosocial stress are differentially modulated by maternal environment",
+      "cohort_ids": [
+        "GSE189330"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": false,
+        "scientifically_justified": false,
+        "estimable": false,
+        "controlled_numeric_impact": false,
+        "independent_review_complete": true,
+        "agent_adjusted": false,
+        "reader_label": "Supported male contrast; unobserved cross-sex litter dependence and original RUV settings unresolved",
+        "evidence_type": "Independent source-first review plus matched and separately labelled mechanism controls; no confirmed erroneous original covariate omission.",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-016",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE216369",
+      "doi": "10.7554/elife.69008",
+      "title": "An automated feeding system for the African killifish reveals the impact of diet on lifespan and allows scalable assessment of associative learning",
+      "cohort_ids": [
+        "GSE216369"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": true,
+        "scientifically_justified": false,
+        "estimable": true,
+        "controlled_numeric_impact": true,
+        "independent_review_complete": true,
+        "agent_adjusted": true,
+        "reader_label": "Supported balanced harvest adjustment; no demonstrated erroneous original omission",
+        "evidence_type": "Independent source-first review plus matched and separately labelled mechanism controls; no confirmed erroneous original covariate omission.",
+        "adjustment_scientifically_supported_for_precision": true,
+        "scientific_error_established": false,
+        "scientifically_justified_field_scope": "False denotes that a required correction of an erroneous original contrast is not established; the observed balanced harvest adjustment itself is defensible.",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-016",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE230804",
+      "doi": "10.1242/dev.201934",
+      "title": "The neural-progenitor/stem-cell properties of hindbrain boundary cells",
+      "cohort_ids": [
+        "GSE230804"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": false,
+        "scientifically_justified": true,
+        "estimable": true,
+        "controlled_numeric_impact": true,
+        "independent_review_complete": true,
+        "agent_adjusted": true,
+        "reader_label": "Strong numerical evidence for a historical condition-only fit; original formula unavailable.",
+        "evidence_type": "Near-exact whole-table source reconstruction plus matched covariate-only controls; historical formula not located.",
+        "numerically_supported_historical_omission": true,
+        "count_as_confirmed_issue": false,
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-016",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE319953",
+      "doi": "10.1371/journal.pone.0337303",
+      "title": "Peripheral modulation of Pumilio in intestinal stem cells and the corpus allatum affects sleep latency in Drosophila",
+      "cohort_ids": [
+        "GSE319953"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": false,
+        "scientifically_justified": false,
+        "estimable": false,
+        "controlled_numeric_impact": false,
+        "independent_review_complete": true,
+        "agent_adjusted": false,
+        "reader_label": "No observed covariate omission established; ComBat/export-stage discrepancy unresolved",
+        "evidence_type": "Independent source-first review plus matched and separately labelled mechanism controls; no confirmed erroneous original covariate omission.",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-016",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE112222",
+      "doi": "10.15252/embj.2020105606",
+      "title": "BAZ2A safeguards genome architecture of ground-state pluripotent stem cells",
+      "cohort_ids": [
+        "GSE112222"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": false,
+        "scientifically_justified": false,
+        "estimable": false,
+        "controlled_numeric_impact": false,
+        "independent_review_complete": true,
+        "agent_adjusted": false,
+        "reader_label": "Supported unchanged factorial target; engine and testing-family mechanisms supported",
+        "evidence_type": "Independent source-first review plus matched and separately labelled mechanism controls; no confirmed erroneous original covariate omission.",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-016",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE322979",
+      "doi": "10.26508/lsa.202603749",
+      "title": "Cross-species transcriptomic integration reveals a MIRO1-mediated macrophage\u2013T cell axis in glioma",
+      "cohort_ids": [
+        "GSE322979",
+        "GSE324505"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": false,
+        "scientifically_justified": true,
+        "estimable": true,
+        "controlled_numeric_impact": true,
+        "independent_review_complete": true,
+        "agent_adjusted": true,
+        "reader_label": "Supported patient adjustment; native discrepancy unresolved and no original omission established",
+        "scientific_error_established": false,
+        "evidence_type": "Observed pairing and matched fixed-input controls support the agent adjustment; original methods already state pairing.",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-017",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE125472",
+      "doi": "10.1084/jem.20180823",
+      "title": "Human colon organoids reveal distinct physiologic and oncogenic Wnt responses",
+      "cohort_ids": [
+        "GSE125472"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": false,
+        "scientifically_justified": true,
+        "estimable": true,
+        "controlled_numeric_impact": true,
+        "independent_review_complete": true,
+        "agent_adjusted": true,
+        "reader_label": "Supported donor adjustment; original already paired; estimator and family mechanisms supported",
+        "scientific_error_established": false,
+        "evidence_type": "Observed pairing and matched fixed-input controls support the agent adjustment; original methods already state pairing.",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-017",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE223796",
+      "doi": "10.1038/s41467-024-47575-z",
+      "title": "Donor regulatory T cells rapidly adapt to recipient tissues to control murine acute graft-versus-host disease",
+      "cohort_ids": [
+        "GSE223796"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": true,
+        "scientifically_justified": true,
+        "estimable": true,
+        "controlled_numeric_impact": true,
+        "independent_review_complete": true,
+        "agent_adjusted": true,
+        "reader_label": "A documented omission of recipient-mouse blocking has a controlled numerical effect. The much larger publication p-value gap also reflects the original threshold-null method and other analysis choices.",
+        "evidence_type": "Original executable design omits recipient; independent source-first review and matched native-method plus DESeq2 controls verify its impact.",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-017",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE110471",
+      "doi": "10.1038/s41598-018-33478-9",
+      "title": "A comparative assessment of human and chimpanzee iPSC-derived cardiomyocytes with primary heart tissues",
+      "cohort_ids": [
+        "GSE110471"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": false,
+        "scientifically_justified": false,
+        "estimable": false,
+        "controlled_numeric_impact": false,
+        "independent_review_complete": true,
+        "agent_adjusted": false,
+        "reader_label": "No original covariate omission is established. The original RNA-integrity adjustment and limma normalization explain most of the large numerical difference; repeated donors were already modeled in the publication.",
+        "evidence_type": "Independent source-first review and matched numerical controls; original relevant adjustments were already described.",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-017",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE135442",
+      "doi": "10.1038/s41598-020-67588-0",
+      "title": "Glomerular endothelial cell heterogeneity in Alport syndrome",
+      "cohort_ids": [
+        "GSE135442"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": false,
+        "scientifically_justified": false,
+        "estimable": false,
+        "controlled_numeric_impact": false,
+        "independent_review_complete": true,
+        "agent_adjusted": false,
+        "count_as_confirmed_issue": false,
+        "numerically_supported_historical_omission": false,
+        "reader_label": "Original RUV adjustment is documented; available metadata support the unchanged agent model. Residual edgeR/RUV versus DESeq2 differences remain.",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-017",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE253456",
+      "doi": "10.1126/scitranslmed.adj9052",
+      "title": "Antibody-mediated targeting of human microglial leukocyte Ig-like receptor B4 attenuates amyloid pathology in a mouse model",
+      "cohort_ids": [
+        "GSE253456"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": false,
+        "scientifically_justified": false,
+        "estimable": false,
+        "controlled_numeric_impact": false,
+        "independent_review_complete": true,
+        "agent_adjusted": false,
+        "count_as_confirmed_issue": false,
+        "numerically_supported_historical_omission": false,
+        "reader_label": "Restoring the native gene family nearly reconstructs the original condition-only-compatible result; no justified observed omitted covariate is established.",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-017",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE148381",
+      "doi": "10.1111/all.15233",
+      "title": "Characterization of eosinophilic esophagitis variants by clinical, histological, and molecular analyses: A cross-sectional multi-center study",
+      "cohort_ids": [
+        "GSE148381"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": false,
+        "scientifically_justified": false,
+        "estimable": true,
+        "controlled_numeric_impact": true,
+        "independent_review_complete": true,
+        "agent_adjusted": false,
+        "count_as_confirmed_issue": false,
+        "numerically_supported_historical_omission": false,
+        "reader_label": "Original and agent condition-only models agree in design. Quality sensitivity is measurable, but a required adjustment is unsupported; residual effect stabilization is unresolved.",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-017",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE151243",
+      "doi": "10.1371/journal.pone.0284047",
+      "title": "A Hidradenitis Suppurativa molecular disease signature derived from patient samples by high-throughput RNA sequencing and re-analysis of previously reported transcriptomic data sets",
+      "cohort_ids": [
+        "GSE151243"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": false,
+        "scientifically_justified": false,
+        "estimable": false,
+        "controlled_numeric_impact": false,
+        "independent_review_complete": true,
+        "agent_adjusted": false,
+        "reader_label": "No original pairing omission is established. Restoring the original tested genes nearly reproduces effects and raw p-values; the remaining adjusted-p gap follows the correction set.",
+        "evidence_type": "Independent source-first review and matched numerical controls; original relevant adjustments were already described.",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-017",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE239368",
+      "doi": "10.3390/biom13111615",
+      "title": "Immune Responses Induced at One Hour Post Cataract Surgery Wounding of the Chick Lens",
+      "cohort_ids": [
+        "GSE239368"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": false,
+        "scientifically_justified": false,
+        "estimable": false,
+        "controlled_numeric_impact": false,
+        "independent_review_complete": true,
+        "agent_adjusted": false,
+        "reader_label": "Gene selection and source adjustment/export behavior explain the numerical difference. Repeated replicate labels do not establish real pairing, and no original covariate omission is confirmed.",
+        "evidence_type": "Source-first review and original-gene/normalization/adjustment-set controls; no additional justified observed nuisance term established.",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-018",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE196195",
+      "doi": "10.1038/s42003-023-05463-0",
+      "title": "IL-1beta-mediated adaptive reprogramming of endogenous human cardiac fibroblasts to cells with immune features during fibrotic remodeling",
+      "cohort_ids": [
+        "GSE196195"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": false,
+        "scientifically_justified": true,
+        "estimable": true,
+        "controlled_numeric_impact": true,
+        "independent_review_complete": true,
+        "agent_adjusted": true,
+        "reader_label": "Donor blocking has a substantial controlled effect and the unpaired reconstruction closely matches the publication, but an original omission is not confirmed because executable original DE design evidence is unavailable.",
+        "evidence_type": "Source-first review and fixed-count/fixed-normalization donor controls; original executable DE formula unavailable.",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-018",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "BRAINSEQNETWORK2026",
+      "doi": "10.1038/s41467-026-75470-2",
+      "title": "Analysis of gene co-expression connectivity dynamics implicates aberrant neuron-oligodendroglia interactions in schizophrenia",
+      "cohort_ids": [
+        "phs003495"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": false,
+        "scientifically_justified": true,
+        "estimable": true,
+        "controlled_numeric_impact": true,
+        "independent_review_complete": true,
+        "agent_adjusted": true,
+        "count_as_confirmed_issue": false,
+        "numerically_supported_historical_omission": false,
+        "reader_label": "The agent makes a supported observed adjustment; original extensive covariate control is documented. Method and outlier effects are demonstrated, while missing source PCs/qSVs prevent full reconstruction.",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-018",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE126428",
+      "doi": "10.1038/s41467-022-35700-9",
+      "title": "Endogenous IL-1 receptor antagonist restricts healthy and malignant myeloproliferation",
+      "cohort_ids": [
+        "GSE126428"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": false,
+        "scientifically_justified": false,
+        "estimable": false,
+        "controlled_numeric_impact": false,
+        "independent_review_complete": true,
+        "agent_adjusted": false,
+        "reader_label": "The original tested-gene selection and adjustment set explain the numerical differences; no source-supported omitted covariate is established.",
+        "evidence_type": "Source-first review and original-gene/normalization/adjustment-set controls; no additional justified observed nuisance term established.",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-018",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE127550",
+      "doi": "10.1093/nar/gkz567",
+      "title": "Inositol pyrophosphates impact phosphate homeostasis via modulation of RNA 3\u2032 processing and transcription termination",
+      "cohort_ids": [
+        "GSE127550"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": false,
+        "scientifically_justified": false,
+        "estimable": false,
+        "controlled_numeric_impact": false,
+        "independent_review_complete": true,
+        "agent_adjusted": false,
+        "count_as_confirmed_issue": false,
+        "numerically_supported_historical_omission": false,
+        "reader_label": "The unchanged agent model is supported. Restoring the native fitting family nearly reconstructs all source statistics; reporting masks and result filtering explain additional differences, with no covariate omission established.",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-019",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE312797",
+      "doi": "10.3390/ijms27177963",
+      "title": "Darkness Attenuates the Early Transcriptional Response to Phosphate Deficiency in Soybean Roots",
+      "cohort_ids": [
+        "GSE312797"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": false,
+        "scientifically_justified": true,
+        "estimable": true,
+        "controlled_numeric_impact": true,
+        "independent_review_complete": true,
+        "agent_adjusted": true,
+        "reader_label": "Supported experiment blocking; original already adjusted; family and filtering differences explained",
+        "scientific_error_established": false,
+        "evidence_type": "Original explicit blocking plus matched fixed-input controls; no original omission.",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-019",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "HABENULA2025",
+      "doi": "10.1176/appi.ajp.20240776",
+      "title": "Transcriptomic Analysis of the Human Habenula in Schizophrenia",
+      "cohort_ids": [
+        "jhpce#habenulaPilotbulkRNAseq"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": false,
+        "scientifically_justified": true,
+        "estimable": true,
+        "controlled_numeric_impact": true,
+        "independent_review_complete": true,
+        "agent_adjusted": true,
+        "count_as_confirmed_issue": false,
+        "numerically_supported_historical_omission": false,
+        "reader_label": "Observed adjustment is supported and the original already adjusts extensively. Matched controls demonstrate covariate, method, gene-family and outlier contributions; no historical omission is confirmed.",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-020",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE244216",
+      "doi": "10.1126/sciimmunol.abq6930",
+      "title": "Tuft cells and fibroblasts promote thymus regeneration through ILC2-mediated type 2 immune response",
+      "cohort_ids": [
+        "GSE244216"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": false,
+        "scientifically_justified": false,
+        "estimable": false,
+        "controlled_numeric_impact": false,
+        "independent_review_complete": true,
+        "agent_adjusted": false,
+        "reader_label": "Original gene selection, normalization and output extraction closely explain the numerical differences; the source beta-prior statement remains unresolved and no covariate omission is confirmed.",
+        "evidence_type": "Source-first independent review plus fixed-design original-gene, normalization, prior and result-extraction controls; no source-supported nuisance omission.",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-020",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE266132",
+      "doi": "10.1212/nxi.0000000000200306",
+      "title": "Impact of the Multiple Sclerosis-Associated Genetic Variant CD226 Gly307Ser on Human CD8 T-Cell Functions",
+      "cohort_ids": [
+        "GSE266132"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": true,
+        "scientifically_justified": true,
+        "estimable": true,
+        "controlled_numeric_impact": true,
+        "independent_review_complete": true,
+        "agent_adjusted": true,
+        "reader_label": "Confirmed omitted donor dependence in the secondary within-WT time contrast; agent adjusted",
+        "scientific_error_established": true,
+        "evidence_type": "Original explicit group-only models, documented repeated donors, independently estimable nested target and two matched fixed-input controls. This finding is limited to the deposited secondary time contrast.",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-020",
+      "verified_comparison": false
+    },
+    {
+      "study_id": "GSE166429",
+      "doi": "10.3390/cells10020452",
+      "title": "Upregulation of COX4-2 via HIF-1\u03b1 in Mitochondrial COX4-1 Deficiency",
+      "cohort_ids": [
+        "GSE166429"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": false,
+        "scientifically_justified": false,
+        "estimable": false,
+        "controlled_numeric_impact": false,
+        "independent_review_complete": true,
+        "agent_adjusted": false,
+        "count_as_confirmed_issue": false,
+        "numerically_supported_historical_omission": false,
+        "reader_label": "The source-family condition-only reconstruction is nearly exact, while the original formula is unavailable. No justified observed pairing exists; gene-family and independent-filtering differences explain the gap without a covariate-omission claim.",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-021",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE140222",
+      "doi": "10.1016/j.stem.2019.11.012",
+      "title": "Endometrial Axin2+ Cells Drive Epithelial Homeostasis, Regeneration, and Cancer following Oncogenic Transformation",
+      "cohort_ids": [
+        "GSE140222"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": false,
+        "scientifically_justified": true,
+        "estimable": true,
+        "controlled_numeric_impact": true,
+        "independent_review_complete": true,
+        "agent_adjusted": true,
+        "reader_label": "Supported mouse pairing; source omission remains unconfirmed because original formula is unavailable",
+        "scientific_error_established": false,
+        "evidence_type": "Explicit paired source identities and matched controls. Numerical closeness to a condition-only edgeR reconstruction is suggestive, not direct evidence of the unavailable source formula.",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-021",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "SPEAQEASY2021",
+      "doi": "10.1186/s12859-021-04142-3",
+      "title": "SPEAQeasy: a scalable pipeline for expression analysis and quantification for R/bioconductor-powered RNA-seq analyses",
+      "cohort_ids": [
+        "syn8408214"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": true,
+        "scientifically_justified": true,
+        "estimable": true,
+        "controlled_numeric_impact": true,
+        "independent_review_complete": true,
+        "agent_adjusted": true,
+        "reader_label": "The original executable model omits recorded age despite a ten-year donor-age imbalance. Scientifically justified, estimable and matched-input age controls change diagnosis estimates; the agent includes age. This is one narrowly supported omission, not evidence that the paper's two selected genes were age-driven false positives.",
+        "evidence_type": "Original executable formula omits observed age; donor-level age imbalance and full-rank source-first rationale; fixed counts/genes/TMM/voom weights/donor correlation age controls, including age conditional on sex and RIN and separate source age-label exchange. No false-positive biological attribution is claimed.",
+        "omitted_covariate": "AgeDeath",
+        "scope": "One observed-age omission with controlled estimator consequences; not a separate sex, RIN or donor issue.",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-022",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE180211",
+      "doi": "10.1126/science.abj0486",
+      "title": "Epithelial memory of inflammation limits tissue damage while promoting pancreatic tumorigenesis",
+      "cohort_ids": [
+        "GSE180211"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": false,
+        "scientifically_justified": false,
+        "estimable": true,
+        "controlled_numeric_impact": false,
+        "independent_review_complete": true,
+        "agent_adjusted": false,
+        "reader_label": "Supported unchanged model; original already reports batch adjustment but labels are unavailable",
+        "scientific_error_established": false,
+        "evidence_type": "Original explicit batch inclusion, unavailable sample-level assignments and no supported additional observed covariate. Family/mask controls do not establish an omitted-covariate cause.",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-022",
+      "verified_comparison": true
+    },
+    {
+      "study_id": "GSE126841",
+      "doi": "10.1038/s41598-019-45844-2",
+      "title": "Intracellular Zn2+ transients modulate global gene expression in dissociated rat hippocampal neurons",
+      "cohort_ids": [
+        "GSE126841"
+      ],
+      "executed_table": true,
+      "covariate_issue": {
+        "documented_omission": false,
+        "scientifically_justified": false,
+        "estimable": true,
+        "controlled_numeric_impact": false,
+        "independent_review_complete": true,
+        "agent_adjusted": false,
+        "reader_label": "Supported unchanged culture-level model; numerical differences explained by estimator and rules",
+        "scientific_error_established": false,
+        "evidence_type": "No observed additional covariate is justified. Native-family, fixed-dispersion coefficient-prior and result-mask controls explain numerical differences without inventing preparation identities.",
+        "evidence_verified": true
+      },
+      "covariate_issue_status": "independently_reviewed",
+      "batch": "batch-023",
+      "verified_comparison": true
+    }
+  ],
+  "numerical": [
+    {
+      "study_id": "GSE185200",
+      "doi": "10.1016/j.xgen.2022.100229",
+      "batch": "batch-001",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 377,
+      "direction_agreement": "99.64%",
+      "effect_mse": 2.7567791739817983e-05,
+      "raw_p_median_ratio": 1.0657678970647781,
+      "adjusted_p_median_ratio": 1.1820747554495143
+    },
+    {
+      "study_id": "GSE146017",
+      "doi": "10.1186/s12931-022-02119-1",
+      "batch": "batch-001",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 5,
+      "direction_agreement": "99.35%",
+      "effect_mse": 6.4078139473345956e-06,
+      "raw_p_median_ratio": 1.0240869351259778,
+      "adjusted_p_median_ratio": 1.0000262368879294
+    },
+    {
+      "study_id": "GSE164541",
+      "doi": "10.3389/fonc.2021.704531",
+      "batch": "batch-001",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 367,
+      "direction_agreement": "94.80%",
+      "effect_mse": 0.02426529153257571,
+      "raw_p_median_ratio": 1.6459115247166698,
+      "adjusted_p_median_ratio": 1.3621799098300598
+    },
+    {
+      "study_id": "BEUMER2025_TREG",
+      "doi": "10.1038/s41590-025-02210-x",
+      "batch": "batch-002",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 4,
+      "direction_agreement": "99.91%",
+      "effect_mse": 8.58589636917602e-06,
+      "raw_p_median_ratio": 1.0125771757992266,
+      "adjusted_p_median_ratio": 1.017878402341769
+    },
+    {
+      "study_id": "GSE205735",
+      "doi": "10.1016/j.nbd.2023.106138",
+      "batch": "batch-002",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 0,
+      "direction_agreement": "99.60%",
+      "effect_mse": 0.038677200320690296,
+      "raw_p_median_ratio": 1.013303065163316,
+      "adjusted_p_median_ratio": 1.0210303798942537
+    },
+    {
+      "study_id": "GSE111016",
+      "doi": "10.1038/s41467-019-13694-1",
+      "batch": "batch-002",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": true,
+      "paper_calls_unassessed": 0,
+      "direction_agreement": "87.38%",
+      "effect_mse": 0.007098404114578787,
+      "raw_p_median_ratio": 1.608663812170539,
+      "adjusted_p_median_ratio": 1.2440535053513375
+    },
+    {
+      "study_id": "GSE263570",
+      "doi": "10.1016/j.jmccpl.2024.100094",
+      "batch": "batch-003",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": true,
+      "paper_calls_unassessed": 0,
+      "direction_agreement": "97.62%",
+      "effect_mse": 4.939904510341854e-05,
+      "raw_p_median_ratio": 1.048526774042534,
+      "adjusted_p_median_ratio": 1.0001736484756334
+    },
+    {
+      "study_id": "GSE207593",
+      "doi": "10.3389/fcell.2022.976111",
+      "batch": "batch-003",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": true,
+      "paper_calls_unassessed": 0,
+      "direction_agreement": "99.73%",
+      "effect_mse": 7.780627360250847e-07,
+      "raw_p_median_ratio": 1.006162296952034,
+      "adjusted_p_median_ratio": 1.0
+    },
+    {
+      "study_id": "SRP456327",
+      "doi": "10.1038/s41587-024-02245-9",
+      "batch": "batch-003",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 26,
+      "direction_agreement": "85.02%",
+      "effect_mse": 0.3987386176790042,
+      "raw_p_median_ratio": 1.538116462278329,
+      "adjusted_p_median_ratio": 1.137544602362152
+    },
+    {
+      "study_id": "GSE267679",
+      "doi": "10.1016/j.celrep.2024.114498",
+      "batch": "batch-004",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 5,
+      "direction_agreement": "97.53%",
+      "effect_mse": 0.0005065878029272177,
+      "raw_p_median_ratio": 1.3790874186213482,
+      "adjusted_p_median_ratio": 1.3926066328302005
+    },
+    {
+      "study_id": "GSE319538",
+      "doi": "10.3390/biology15050428",
+      "batch": "batch-004",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 2,
+      "direction_agreement": "88.37%",
+      "effect_mse": 0.00934301672806927,
+      "raw_p_median_ratio": 1.236806653705921,
+      "adjusted_p_median_ratio": 1.0193316421757568
+    },
+    {
+      "study_id": "EMTAB17279_COL2A1",
+      "doi": "10.3389/fcell.2026.1920598",
+      "batch": "batch-004",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 0,
+      "direction_agreement": "86.92%",
+      "effect_mse": 0.809712682475674,
+      "raw_p_median_ratio": 1.2954877606494684,
+      "adjusted_p_median_ratio": 1.0002533307736292
+    },
+    {
+      "study_id": "GSE192601",
+      "doi": "10.7554/elife.76564",
+      "batch": "batch-005",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 0,
+      "direction_agreement": "99.98%",
+      "effect_mse": 3.9416533017648567,
+      "raw_p_median_ratio": 1.1148173771071532,
+      "adjusted_p_median_ratio": 1.0550625175190171
+    },
+    {
+      "study_id": "GSE107247",
+      "doi": "10.7554/elife.34058",
+      "batch": "batch-005",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 13,
+      "direction_agreement": "99.98%",
+      "effect_mse": 0.0005524441294926203,
+      "raw_p_median_ratio": 1.0619366533552674,
+      "adjusted_p_median_ratio": 1.0315301158713628
+    },
+    {
+      "study_id": "GSE130036",
+      "doi": "10.1038/s41597-019-0094-6",
+      "batch": "batch-005",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 7,
+      "direction_agreement": "92.86%",
+      "effect_mse": 0.009686957027433484,
+      "raw_p_median_ratio": 2.2602661641521786,
+      "adjusted_p_median_ratio": 1.9193026334991021
+    },
+    {
+      "study_id": "GSE221178",
+      "doi": "10.1016/j.neuron.2024.05.002",
+      "batch": "batch-006",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 0,
+      "direction_agreement": "91.57%",
+      "effect_mse": 0.12058247190691145,
+      "raw_p_median_ratio": 4.538859538598158,
+      "adjusted_p_median_ratio": 3.8109235828467494
+    },
+    {
+      "study_id": "GSE239563",
+      "doi": "10.7554/elife.102784",
+      "batch": "batch-006",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 28,
+      "direction_agreement": "99.87%",
+      "effect_mse": 0.07678151381169544,
+      "raw_p_median_ratio": 1.0383193260820156,
+      "adjusted_p_median_ratio": 1.0301051797021876
+    },
+    {
+      "study_id": "GSE190125_NATGENET",
+      "doi": "10.1038/s41588-023-01399-7",
+      "batch": "batch-006",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 0,
+      "direction_agreement": "99.96%",
+      "effect_mse": 0.0003503379602467969,
+      "raw_p_median_ratio": 1.0064629288479734,
+      "adjusted_p_median_ratio": 1.0352745889070396
+    },
+    {
+      "study_id": "GSE216264",
+      "doi": "10.1007/s00395-024-01051-3",
+      "batch": "batch-007",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": true,
+      "paper_calls_unassessed": 0,
+      "direction_agreement": "99.76%",
+      "effect_mse": 0.01267895588202314,
+      "raw_p_median_ratio": 1.0079006527186856,
+      "adjusted_p_median_ratio": 1.0000138939276764
+    },
+    {
+      "study_id": "GSE156335",
+      "doi": "10.1016/j.celrep.2020.108154",
+      "batch": "batch-007",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 6,
+      "direction_agreement": "84.91%",
+      "effect_mse": 0.04693767017194093,
+      "raw_p_median_ratio": 1.514503809903141,
+      "adjusted_p_median_ratio": 1.2404839368141491
+    },
+    {
+      "study_id": "SHCHUKINA2021_MONOCYTE",
+      "doi": "10.1038/s43587-020-00002-6",
+      "batch": "batch-007",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": true,
+      "paper_calls_unassessed": 0,
+      "direction_agreement": "74.23%",
+      "effect_mse": 0.02203837667868151,
+      "raw_p_median_ratio": 1.8344297377457601,
+      "adjusted_p_median_ratio": 1.1718576427363399
+    },
+    {
+      "study_id": "GSE162531",
+      "doi": "10.7554/elife.64904",
+      "batch": "batch-008",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 8,
+      "direction_agreement": "99.79%",
+      "effect_mse": 0.09154771943477678,
+      "raw_p_median_ratio": 1.0189591723452704,
+      "adjusted_p_median_ratio": 1.056339539864668
+    },
+    {
+      "study_id": "SIAH2_QUANTSEQ",
+      "doi": "10.1371/journal.pgen.1010305",
+      "batch": "batch-008",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 0,
+      "direction_agreement": "98.38%",
+      "effect_mse": 0.014024140609911903,
+      "raw_p_median_ratio": 1.0520909851810076,
+      "adjusted_p_median_ratio": 1.0007697586296573
+    },
+    {
+      "study_id": "GSE95243",
+      "doi": "10.1016/j.stem.2018.03.009",
+      "batch": "batch-008",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 36,
+      "direction_agreement": "91.56%",
+      "effect_mse": 0.16190252608819086,
+      "raw_p_median_ratio": 1.389965501521299,
+      "adjusted_p_median_ratio": 1.116923621586666
+    },
+    {
+      "study_id": "GSE204862",
+      "doi": "10.1038/s41586-022-05126-w",
+      "batch": "batch-009",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 2,
+      "direction_agreement": "82.09%",
+      "effect_mse": 0.2416704724675215,
+      "raw_p_median_ratio": 1.7667610435655923,
+      "adjusted_p_median_ratio": 1.2377313957271503
+    },
+    {
+      "study_id": "GSE139593",
+      "doi": "10.3389/fncel.2020.00123",
+      "batch": "batch-009",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 0,
+      "direction_agreement": "85.17%",
+      "effect_mse": 0.05801146384402022,
+      "raw_p_median_ratio": 3.4224085401299846,
+      "adjusted_p_median_ratio": 1.9938844718291984
+    },
+    {
+      "study_id": "GSE164890",
+      "doi": "10.3390/genes13040574",
+      "batch": "batch-009",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 3,
+      "direction_agreement": "99.73%",
+      "effect_mse": 2.202861914170914e-05,
+      "raw_p_median_ratio": 1.0730323341676844,
+      "adjusted_p_median_ratio": 1.0549595709923536
+    },
+    {
+      "study_id": "GSE114517",
+      "doi": "10.1111/acel.13115",
+      "batch": "batch-010",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 358,
+      "direction_agreement": "97.98%",
+      "effect_mse": 0.00046954630736083903,
+      "raw_p_median_ratio": 1.1237504481411464,
+      "adjusted_p_median_ratio": 1.1970723891328894
+    },
+    {
+      "study_id": "GSE66793",
+      "doi": "10.1016/j.ccell.2015.04.008",
+      "batch": "batch-010",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 0,
+      "direction_agreement": "99.96%",
+      "effect_mse": 0.048728626649589324,
+      "raw_p_median_ratio": 1.0010322020111755,
+      "adjusted_p_median_ratio": 1.0052046601419549
+    },
+    {
+      "study_id": "GSE280361",
+      "doi": "10.1038/s41551-026-01618-6",
+      "batch": "batch-010",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 39,
+      "direction_agreement": "86.64%",
+      "effect_mse": 0.09561848044485097,
+      "raw_p_median_ratio": 2.8916439254687223,
+      "adjusted_p_median_ratio": 2.378378008407269
+    },
+    {
+      "study_id": "GSE138614",
+      "doi": "10.1186/s40478-019-0855-7",
+      "batch": "batch-011",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 0,
+      "direction_agreement": "94.17%",
+      "effect_mse": 0.0030797824326388628,
+      "raw_p_median_ratio": 1.2444767383258803,
+      "adjusted_p_median_ratio": 1.082967664804384
+    },
+    {
+      "study_id": "BREAST2026_MET",
+      "doi": "10.1158/1541-7786.mcr-26-0065",
+      "batch": "batch-011",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 421,
+      "direction_agreement": "79.99%",
+      "effect_mse": 0.5571525922759176,
+      "raw_p_median_ratio": 3.5528326623677233,
+      "adjusted_p_median_ratio": 2.327768600039101
+    },
+    {
+      "study_id": "CELIAC2021_TCELL",
+      "doi": "10.1038/s41598-021-86612-5",
+      "batch": "batch-012",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 355,
+      "direction_agreement": "97.64%",
+      "effect_mse": 0.015679975628289836,
+      "raw_p_median_ratio": 2.967299742597761,
+      "adjusted_p_median_ratio": 3.764952343365995
+    },
+    {
+      "study_id": "GSE79842",
+      "doi": "10.7554/elife.16220",
+      "batch": "batch-013",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 10,
+      "direction_agreement": "99.26%",
+      "effect_mse": 0.085318253401739,
+      "raw_p_median_ratio": 1.008367218074461,
+      "adjusted_p_median_ratio": 1.0146391871683529
+    },
+    {
+      "study_id": "GSE270325",
+      "doi": "10.1016/j.celrep.2025.115923",
+      "batch": "batch-014",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 604,
+      "direction_agreement": "99.55%",
+      "effect_mse": 0.004817385780368011,
+      "raw_p_median_ratio": 11.041875128355011,
+      "adjusted_p_median_ratio": 9.918291401578058
+    },
+    {
+      "study_id": "DGGCL",
+      "doi": "10.1038/s41593-020-0604-z",
+      "batch": "batch-014",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 0,
+      "direction_agreement": "64.95%",
+      "effect_mse": 0.027827471802179954,
+      "raw_p_median_ratio": 7.86911577547918,
+      "adjusted_p_median_ratio": 5.80802957840873
+    },
+    {
+      "study_id": "GSE278881",
+      "doi": "10.1167/iovs.66.11.38",
+      "batch": "batch-014",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 31,
+      "direction_agreement": "98.95%",
+      "effect_mse": 2.8810279364389678e-05,
+      "raw_p_median_ratio": 1.0963579252514029,
+      "adjusted_p_median_ratio": 1.0744113441671561
+    },
+    {
+      "study_id": "GSE301886",
+      "doi": "10.1038/s41467-026-70217-5",
+      "batch": "batch-015",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 0,
+      "direction_agreement": "81.48%",
+      "effect_mse": 0.022333732010957914,
+      "raw_p_median_ratio": 1.9323311643819963,
+      "adjusted_p_median_ratio": 1.319602670264699
+    },
+    {
+      "study_id": "GSE144093",
+      "doi": "10.1126/science.abb4467",
+      "batch": "batch-015",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 519,
+      "direction_agreement": "99.97%",
+      "effect_mse": 2.781129077841506e-07,
+      "raw_p_median_ratio": 1.2233930078630728,
+      "adjusted_p_median_ratio": 1.3381706734566046
+    },
+    {
+      "study_id": "OCONNELL2023_WB",
+      "doi": "10.1016/j.ygeno.2023.110708",
+      "batch": "batch-015",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 896,
+      "direction_agreement": "74.59%",
+      "effect_mse": 0.1980689484030297,
+      "raw_p_median_ratio": 212721.95497454246,
+      "adjusted_p_median_ratio": 96375.85046853725
+    },
+    {
+      "study_id": "BRAINSEQ2",
+      "doi": "10.1016/j.neuron.2019.05.013",
+      "batch": "batch-015",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 0,
+      "direction_agreement": "74.37%",
+      "effect_mse": 0.005166855593877912,
+      "raw_p_median_ratio": 2.62299450747111,
+      "adjusted_p_median_ratio": 1.5413935710081765
+    },
+    {
+      "study_id": "BRAINSEQ3",
+      "doi": "10.1038/s41593-022-01182-7",
+      "batch": "batch-015",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 0,
+      "direction_agreement": "78.07%",
+      "effect_mse": 0.0065972058780298555,
+      "raw_p_median_ratio": 3.087493170199544,
+      "adjusted_p_median_ratio": 2.024907382599232
+    },
+    {
+      "study_id": "GSE120986",
+      "doi": "10.1016/j.celrep.2019.06.055",
+      "batch": "batch-015",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 0,
+      "direction_agreement": "98.29%",
+      "effect_mse": 0.059124793173659165,
+      "raw_p_median_ratio": 1.0180721517788525,
+      "adjusted_p_median_ratio": 1.017625023973379
+    },
+    {
+      "study_id": "GSE141910_2024",
+      "doi": "10.1038/s44161-024-00542-9",
+      "batch": "batch-015",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 2,
+      "direction_agreement": "97.73%",
+      "effect_mse": 0.002369221840003376,
+      "raw_p_median_ratio": 2.294343959615355,
+      "adjusted_p_median_ratio": 2.1646895367863728
+    },
+    {
+      "study_id": "GSE150910_MATRISOME2026",
+      "doi": "10.3390/cimb48090951",
+      "batch": "batch-015",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 173,
+      "direction_agreement": "94.88%",
+      "effect_mse": 0.014027048150029864,
+      "raw_p_median_ratio": 3.1230641612255075,
+      "adjusted_p_median_ratio": 2.6534309955075246
+    },
+    {
+      "study_id": "GSE221766",
+      "doi": "10.1093/genetics/iyaf072",
+      "batch": "batch-015",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 0,
+      "direction_agreement": "92.95%",
+      "effect_mse": 0.0007903965123870327,
+      "raw_p_median_ratio": 1.271524004184065,
+      "adjusted_p_median_ratio": 1.0931982282362398
+    },
+    {
+      "study_id": "GSE124304",
+      "doi": "10.1038/s41375-018-0358-8",
+      "batch": "batch-016",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 71,
+      "direction_agreement": "98.67%",
+      "effect_mse": 0.1664296706180495,
+      "raw_p_median_ratio": 1.118991034765886,
+      "adjusted_p_median_ratio": 1.0601704988544491
+    },
+    {
+      "study_id": "GSE182084",
+      "doi": "10.3390/genes13010030",
+      "batch": "batch-016",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 26,
+      "direction_agreement": "88.60%",
+      "effect_mse": 0.05099839078952965,
+      "raw_p_median_ratio": 1.6306746234427953,
+      "adjusted_p_median_ratio": 1.6581499436685272
+    },
+    {
+      "study_id": "BRAINSEQSEX2024",
+      "doi": "10.1038/s41467-024-48048-z",
+      "batch": "batch-016",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 9,
+      "direction_agreement": "70.84%",
+      "effect_mse": 0.01399607690554574,
+      "raw_p_median_ratio": 3.4210698902451213,
+      "adjusted_p_median_ratio": 2.131288982276372
+    },
+    {
+      "study_id": "GSE105064",
+      "doi": "10.3389/fimmu.2018.00937",
+      "batch": "batch-016",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 21,
+      "direction_agreement": "98.18%",
+      "effect_mse": 0.27819689098592293,
+      "raw_p_median_ratio": 1.0616622529727082,
+      "adjusted_p_median_ratio": 1.0419983904513481
+    },
+    {
+      "study_id": "GSE306637",
+      "doi": "10.1093/gigascience/giaf133",
+      "batch": "batch-016",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 139,
+      "direction_agreement": "97.77%",
+      "effect_mse": 0.0036469262596621997,
+      "raw_p_median_ratio": 1.364336858106539,
+      "adjusted_p_median_ratio": 1.5623353499207147
+    },
+    {
+      "study_id": "GSE218474",
+      "doi": "10.1161/atvbaha.123.320106",
+      "batch": "batch-016",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 2,
+      "direction_agreement": "70.93%",
+      "effect_mse": 0.1185738448523433,
+      "raw_p_median_ratio": 2.643634414832604,
+      "adjusted_p_median_ratio": 1.5391045216045718
+    },
+    {
+      "study_id": "GSE284652",
+      "doi": "10.3390/ncrna11040052",
+      "batch": "batch-016",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 3,
+      "direction_agreement": "99.85%",
+      "effect_mse": 1.646752204001202e-06,
+      "raw_p_median_ratio": 1.0083239882483788,
+      "adjusted_p_median_ratio": 1.0049438223419784
+    },
+    {
+      "study_id": "GSE103305",
+      "doi": "10.1210/jc.2017-01144",
+      "batch": "batch-016",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 0,
+      "direction_agreement": "98.88%",
+      "effect_mse": 0.013450018841484336,
+      "raw_p_median_ratio": 1.0612530300861143,
+      "adjusted_p_median_ratio": 1.0312878853609173
+    },
+    {
+      "study_id": "GSE301747",
+      "doi": "10.1016/j.molcel.2025.10.012",
+      "batch": "batch-016",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 86,
+      "direction_agreement": "99.91%",
+      "effect_mse": 9.531241309208366e-06,
+      "raw_p_median_ratio": 1.412804101911353,
+      "adjusted_p_median_ratio": 1.4443114809888362
+    },
+    {
+      "study_id": "GSE189330",
+      "doi": "10.1038/s41398-022-01785-5",
+      "batch": "batch-016",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 269,
+      "direction_agreement": "98.54%",
+      "effect_mse": 0.0015537800800870644,
+      "raw_p_median_ratio": 1.4895171952362871,
+      "adjusted_p_median_ratio": 1.4043656764278014
+    },
+    {
+      "study_id": "GSE216369",
+      "doi": "10.7554/elife.69008",
+      "batch": "batch-016",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 6,
+      "direction_agreement": "96.23%",
+      "effect_mse": 0.03449359255949231,
+      "raw_p_median_ratio": 1.1378750004570992,
+      "adjusted_p_median_ratio": 1.0443481002685249
+    },
+    {
+      "study_id": "GSE230804",
+      "doi": "10.1242/dev.201934",
+      "batch": "batch-016",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 244,
+      "direction_agreement": "94.20%",
+      "effect_mse": 0.008695015540990352,
+      "raw_p_median_ratio": 2.763319603541187,
+      "adjusted_p_median_ratio": 2.20719006445652
+    },
+    {
+      "study_id": "GSE319953",
+      "doi": "10.1371/journal.pone.0337303",
+      "batch": "batch-016",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 35,
+      "direction_agreement": "89.34%",
+      "effect_mse": 0.14749605718771105,
+      "raw_p_median_ratio": 1.4596486561977087,
+      "adjusted_p_median_ratio": 1.3352374858032887
+    },
+    {
+      "study_id": "GSE112222",
+      "doi": "10.15252/embj.2020105606",
+      "batch": "batch-016",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 32,
+      "direction_agreement": "95.21%",
+      "effect_mse": 0.03190978624628226,
+      "raw_p_median_ratio": 1.360889552010928,
+      "adjusted_p_median_ratio": 1.193545757556965
+    },
+    {
+      "study_id": "GSE322979",
+      "doi": "10.26508/lsa.202603749",
+      "batch": "batch-017",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 0,
+      "direction_agreement": "80.02%",
+      "effect_mse": 0.4711896920016429,
+      "raw_p_median_ratio": 1.3923337674463085,
+      "adjusted_p_median_ratio": 1.0002807622741412
+    },
+    {
+      "study_id": "GSE125472",
+      "doi": "10.1084/jem.20180823",
+      "batch": "batch-017",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 3,
+      "direction_agreement": "98.77%",
+      "effect_mse": 0.039989581878334096,
+      "raw_p_median_ratio": 1.0922173363913334,
+      "adjusted_p_median_ratio": 1.0487983952886726
+    },
+    {
+      "study_id": "GSE223796",
+      "doi": "10.1038/s41467-024-47575-z",
+      "batch": "batch-017",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 171,
+      "direction_agreement": "91.65%",
+      "effect_mse": 0.04263093046124869,
+      "raw_p_median_ratio": 3733.561845070358,
+      "adjusted_p_median_ratio": 3468.8911268499655
+    },
+    {
+      "study_id": "GSE110471",
+      "doi": "10.1038/s41598-018-33478-9",
+      "batch": "batch-017",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 62,
+      "direction_agreement": "85.02%",
+      "effect_mse": 1.2283715309578531,
+      "raw_p_median_ratio": 2596.292779016711,
+      "adjusted_p_median_ratio": 2208.3330307757838
+    },
+    {
+      "study_id": "GSE135442",
+      "doi": "10.1038/s41598-020-67588-0",
+      "batch": "batch-017",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 778,
+      "direction_agreement": "98.73%",
+      "effect_mse": 0.0011853015040300138,
+      "raw_p_median_ratio": 1.479559042600841,
+      "adjusted_p_median_ratio": 1.2464338703892568
+    },
+    {
+      "study_id": "GSE253456",
+      "doi": "10.1126/scitranslmed.adj9052",
+      "batch": "batch-017",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 18,
+      "direction_agreement": "99.92%",
+      "effect_mse": 1.3650927945868642e-06,
+      "raw_p_median_ratio": 1.018172451495779,
+      "adjusted_p_median_ratio": 1.0289999968846175
+    },
+    {
+      "study_id": "GSE148381",
+      "doi": "10.1111/all.15233",
+      "batch": "batch-017",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 260,
+      "direction_agreement": "99.67%",
+      "effect_mse": 0.23622813118047561,
+      "raw_p_median_ratio": 1.019653813989222,
+      "adjusted_p_median_ratio": 1.112316623051394
+    },
+    {
+      "study_id": "GSE151243",
+      "doi": "10.1371/journal.pone.0284047",
+      "batch": "batch-017",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 2345,
+      "direction_agreement": "99.68%",
+      "effect_mse": 1.7327278513541584e-05,
+      "raw_p_median_ratio": 1.0938806684107352,
+      "adjusted_p_median_ratio": 1.3274475004730877
+    },
+    {
+      "study_id": "GSE239368",
+      "doi": "10.3390/biom13111615",
+      "batch": "batch-018",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 70,
+      "direction_agreement": "99.48%",
+      "effect_mse": 2.46875259012967e-05,
+      "raw_p_median_ratio": 1.0796743354207683,
+      "adjusted_p_median_ratio": 1.10156404970515
+    },
+    {
+      "study_id": "GSE196195",
+      "doi": "10.1038/s42003-023-05463-0",
+      "batch": "batch-018",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 44,
+      "direction_agreement": "87.03%",
+      "effect_mse": 1.2011032240992086,
+      "raw_p_median_ratio": 1.2644141570548348,
+      "adjusted_p_median_ratio": 1.0000476758660097
+    },
+    {
+      "study_id": "BRAINSEQNETWORK2026",
+      "doi": "10.1038/s41467-026-75470-2",
+      "batch": "batch-018",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 0,
+      "direction_agreement": "77.08%",
+      "effect_mse": 0.007145104641295759,
+      "raw_p_median_ratio": 3.179009737811924,
+      "adjusted_p_median_ratio": 1.952969106296602
+    },
+    {
+      "study_id": "GSE126428",
+      "doi": "10.1038/s41467-022-35700-9",
+      "batch": "batch-018",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 0,
+      "direction_agreement": "99.89%",
+      "effect_mse": 2.329687941084861e-06,
+      "raw_p_median_ratio": 1.0101002972228317,
+      "adjusted_p_median_ratio": 1.0073198649105843
+    },
+    {
+      "study_id": "GSE127550",
+      "doi": "10.1093/nar/gkz567",
+      "batch": "batch-019",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 24,
+      "direction_agreement": "99.97%",
+      "effect_mse": 3.4377425058196873e-07,
+      "raw_p_median_ratio": 1.045557848019544,
+      "adjusted_p_median_ratio": 1.0649709516985126
+    },
+    {
+      "study_id": "GSE312797",
+      "doi": "10.3390/ijms27177963",
+      "batch": "batch-019",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 171,
+      "direction_agreement": "99.63%",
+      "effect_mse": 5.7527743001984164e-05,
+      "raw_p_median_ratio": 1.028828740291277,
+      "adjusted_p_median_ratio": 1.078961645820477
+    },
+    {
+      "study_id": "HABENULA2025",
+      "doi": "10.1176/appi.ajp.20240776",
+      "batch": "batch-020",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 1,
+      "direction_agreement": "73.21%",
+      "effect_mse": 0.01885451294641784,
+      "raw_p_median_ratio": 2.246706165537737,
+      "adjusted_p_median_ratio": 1.355615280405159
+    },
+    {
+      "study_id": "GSE244216",
+      "doi": "10.1126/sciimmunol.abq6930",
+      "batch": "batch-020",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 34,
+      "direction_agreement": "99.42%",
+      "effect_mse": 4.267537867285418e-05,
+      "raw_p_median_ratio": 1.0263945390179363,
+      "adjusted_p_median_ratio": 1.0495960379018328
+    },
+    {
+      "study_id": "GSE266132",
+      "doi": "10.1212/nxi.0000000000200306",
+      "batch": "batch-020",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 0,
+      "direction_agreement": "93.30%",
+      "effect_mse": 0.03770921168315308,
+      "raw_p_median_ratio": 8.753210679174066,
+      "adjusted_p_median_ratio": 7.579308927593245
+    },
+    {
+      "study_id": "GSE166429",
+      "doi": "10.3390/cells10020452",
+      "batch": "batch-021",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 89,
+      "direction_agreement": "99.30%",
+      "effect_mse": 1.8869421073992794e-05,
+      "raw_p_median_ratio": 1.0448951813690324,
+      "adjusted_p_median_ratio": 1.2180473466673984
+    },
+    {
+      "study_id": "GSE140222",
+      "doi": "10.1016/j.stem.2019.11.012",
+      "batch": "batch-021",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 0,
+      "direction_agreement": "98.62%",
+      "effect_mse": 0.0515930306062293,
+      "raw_p_median_ratio": 1.5888580253895337,
+      "adjusted_p_median_ratio": 1.456576869484057
+    },
+    {
+      "study_id": "SPEAQEASY2021",
+      "doi": "10.1186/s12859-021-04142-3",
+      "batch": "batch-022",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 0,
+      "direction_agreement": "82.99%",
+      "effect_mse": 0.024485879093132042,
+      "raw_p_median_ratio": 1.4367357680914474,
+      "adjusted_p_median_ratio": 1.0176285527271212
+    },
+    {
+      "study_id": "GSE180211",
+      "doi": "10.1126/science.abj0486",
+      "batch": "batch-022",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 16,
+      "direction_agreement": "94.17%",
+      "effect_mse": 0.031366927321326926,
+      "raw_p_median_ratio": 1.2817428244624423,
+      "adjusted_p_median_ratio": 1.0757158876317512
+    },
+    {
+      "study_id": "GSE126841",
+      "doi": "10.1038/s41598-019-45844-2",
+      "batch": "batch-023",
+      "exact_full_table": false,
+      "identical_signed_DEG_set": false,
+      "paper_calls_unassessed": 0,
+      "direction_agreement": "99.78%",
+      "effect_mse": 0.033194328524818524,
+      "raw_p_median_ratio": 1.013234037851226,
+      "adjusted_p_median_ratio": 1.012779845588435
+    }
+  ],
+  "batches": [
+    {
+      "batch": "batch-001",
+      "assessment_manifest_sha256": "f9b7a628711c2fb374a26ffacb708c0242c934565da933ecfb0e6da54b7d49d4",
+      "review_sha256": "4158465651840e790b63b0f926961625a1f88c2c1cfba4d892db21c4454b1544"
+    },
+    {
+      "batch": "batch-002",
+      "assessment_manifest_sha256": "af4817191fd21326dcb5809d16d02cb11f2afee9163087217bd463772a26f31a",
+      "review_sha256": "0544a8cd832572e4372b4dcdf7a0430ed700c9891afd9ff4272747031fe958b9"
+    },
+    {
+      "batch": "batch-003",
+      "assessment_manifest_sha256": "766518b1a733e2a67b1a79f7b26ef030f9dbebf064fe9413b037877922337286",
+      "review_sha256": "8458c853a40f046077745ae6464bc488d7255377b3239dd2a3a34e766a0df9e7"
+    },
+    {
+      "batch": "batch-004",
+      "assessment_manifest_sha256": "3b238a7556746d2be3065ad5528deb82cb8a80168c37ad17db256dee1c1065ca",
+      "review_sha256": "899cb08e965a2b02a4546abe21b73b6a49a376667d2e4da839bd6183bf27f54d"
+    },
+    {
+      "batch": "batch-005",
+      "assessment_manifest_sha256": "76d94c7e1d71f01ab79bf851e8368106fce339c7bd8fc52ce9e39c3be718303b",
+      "review_sha256": "6a47f28a0c35e2c84e3de89dec2945115731db5df9b5774b2e32c83505fa843e"
+    },
+    {
+      "batch": "batch-006",
+      "assessment_manifest_sha256": "442d64518d6259e7cc60074631527439984df396da783e1f113f77c4beb30c54",
+      "review_sha256": "4326ecf4e545630c5843b773b4508a56faf41332c1ec1e77989e7b7e9499d6c3"
+    },
+    {
+      "batch": "batch-007",
+      "assessment_manifest_sha256": "e3e190b7e97f50dc35fe04728c52431212faace35adfa60651fceabd669a6287",
+      "review_sha256": "4ad2e56f45e1362f46ead49ab484c341f851e3c8be20ab42a9e3f0d0db210cc7"
+    },
+    {
+      "batch": "batch-008",
+      "assessment_manifest_sha256": "ade3883babc1d6c7c9fe74acad62d4a0ba86a5041ded461ce8cd456650578615",
+      "review_sha256": "66841d1324080338e0d7506a335931252952006eadc908956ac36ead16a29d66"
+    },
+    {
+      "batch": "batch-009",
+      "assessment_manifest_sha256": "a4c69b2d822982ead8037fc6a707f80b6d53c391902c553597d7443079096a74",
+      "review_sha256": "37e1ebd1250357141f51b741d9f7439ee409e261980aaced0fa82bbfdb011198"
+    },
+    {
+      "batch": "batch-010",
+      "assessment_manifest_sha256": "a41d11d58d235321c81733518c3cfebf68da7bca36adbab80c6633955f9b76cb",
+      "review_sha256": "e7246f6c55183d0c0c0777f4e7789cf1968ecad650b08839b91503079e15ce04"
+    },
+    {
+      "batch": "batch-011",
+      "assessment_manifest_sha256": "d3190fb66ca8ad6124677c62605522a8907e2f7cf01c70a1a3c3f1aa497303ed",
+      "review_sha256": "4a5c4c2ac65085e6d6823900db0d941f8765acea52109d396557ff028a606d90"
+    },
+    {
+      "batch": "batch-012",
+      "assessment_manifest_sha256": "bb1a034276375e83058c1455b92d383e4bff4246c6ab761d42c22d4ee5b1ea61",
+      "review_sha256": "368b55c88b51ec8b585d51f768d9c36fb992586d44d8e704b6b566fd4dabcbf3"
+    },
+    {
+      "batch": "batch-013",
+      "assessment_manifest_sha256": "80fb497f92a21456fb4b64fc02bd7b123df5c208a19ce1ec293fe447e412b3a5",
+      "review_sha256": "1cebde3798708d34dced9caf79dd2f7005a3e9415f774fb5e9dcfe10db75924e"
+    },
+    {
+      "batch": "batch-014",
+      "assessment_manifest_sha256": "95095ef505df426e94e7447bfdc946de36ca909cf487f3e28187e07659caf6e0",
+      "review_sha256": "8e892a2a457a0a84d3e89525207a534b3ac789eb27e58e24a5ae3c24988919f7"
+    },
+    {
+      "batch": "batch-015",
+      "assessment_manifest_sha256": "e63eeba61388d2eaf0b0584fb7dc5b7c59e6be2454cac0f3850bbd946c13a756",
+      "review_sha256": "53cc27e9c0facaf3015c156a1efbc39d4dba489f27349b16c939fec811758d78"
+    },
+    {
+      "batch": "batch-016",
+      "assessment_manifest_sha256": "a806cc92c3c3770ecb5b6bf25fae5c2400ac061dd5e1b146aaded6a1e6da0257",
+      "review_sha256": "780e85d198f69783916a2f414513023f2f8e026e978cc454451990681b3e660a"
+    },
+    {
+      "batch": "batch-017",
+      "assessment_manifest_sha256": "80a4f102eeda8e45ecf5a157393ef7788165453fbb5aa0cf4c2c7e7cccc10e22",
+      "review_sha256": "995114ae63f8753d8a0ec6830fb4c6b0446afe72dc5904164f53a9e709d03a5b"
+    },
+    {
+      "batch": "batch-018",
+      "assessment_manifest_sha256": "dce64a311d3e197c8127708c8996693729c0f07e167a408ebf2ea69e44a993e0",
+      "review_sha256": "87e12dcb87aefa3cbda6e95de247e1982df357c9dcc09a31dab7a5de4ef3e119"
+    },
+    {
+      "batch": "batch-019",
+      "assessment_manifest_sha256": "1d913da281ffda71949e2acf698ffbadf09c528951763ecc565faf8bdd0ad156",
+      "review_sha256": "fecd1a4d7c6c09e0e20dc9139d6aeac464aea0afe6c87a0f73eb54a495415a69"
+    },
+    {
+      "batch": "batch-020",
+      "assessment_manifest_sha256": "2b6df02e1df6d322c87a00a329147f7f5fa07ce0ba887a291a03a9c401f2c06e",
+      "review_sha256": "80518676129ab7c2f9fc3cdb934277ec69996430d3c645e1e6336ed9c9848632"
+    },
+    {
+      "batch": "batch-021",
+      "assessment_manifest_sha256": "ac916a201be3c70e8fc8dcc405cdfe9a0cde4e88d9e625771fe9a70b6b319439",
+      "review_sha256": "adadb27b511773f425fbf0380f5a2631dd290ed6f390e26d20954ba0032f5022"
+    },
+    {
+      "batch": "batch-022",
+      "assessment_manifest_sha256": "498c06eb300d621a83c7385f7ad2c3ba0381a0e59f29bb8dda7e8fd0ff015955",
+      "review_sha256": "0188e38936b86d9b4d28ab73d3ffcd8d9cc21b30c877a81ef92dbcf91515bb6e"
+    },
+    {
+      "batch": "batch-023",
+      "assessment_manifest_sha256": "ad8fc287aa04a0d6c11c7db7d132c9fb1663d2f016c0afbb9c27c45824950e29",
+      "review_sha256": "4a10e9f3fbfbfc4efa546341538988ed18a530f3d972d46a26ca5e954e49e1d8"
+    }
+  ],
+  "pending_covariate_classifications": 0,
+  "assessed_analyses": 187,
+  "assessed_publications": 100,
+  "verified_comparisons": 184,
+  "verified_publications": 99,
+  "verified_publication_dois": [
+    "10.1007/s00395-024-01051-3",
+    "10.1016/j.ccell.2015.04.008",
+    "10.1016/j.celrep.2019.06.055",
+    "10.1016/j.celrep.2020.108154",
+    "10.1016/j.celrep.2024.114498",
+    "10.1016/j.celrep.2025.115923",
+    "10.1016/j.cmet.2019.10.014",
+    "10.1016/j.isci.2022.104147",
+    "10.1016/j.jmccpl.2024.100094",
+    "10.1016/j.molcel.2025.10.012",
+    "10.1016/j.nbd.2023.106138",
+    "10.1016/j.neuron.2019.05.013",
+    "10.1016/j.neuron.2024.05.002",
+    "10.1016/j.stem.2018.03.009",
+    "10.1016/j.stem.2019.11.012",
+    "10.1016/j.xgen.2022.100229",
+    "10.1016/j.ygeno.2023.110708",
+    "10.1038/s41375-018-0358-8",
+    "10.1038/s41398-022-01785-5",
+    "10.1038/s41467-019-13694-1",
+    "10.1038/s41467-022-29701-x",
+    "10.1038/s41467-022-35700-9",
+    "10.1038/s41467-024-47575-z",
+    "10.1038/s41467-024-48048-z",
+    "10.1038/s41467-026-70217-5",
+    "10.1038/s41467-026-75470-2",
+    "10.1038/s41551-026-01618-6",
+    "10.1038/s41586-022-05126-w",
+    "10.1038/s41587-024-02245-9",
+    "10.1038/s41588-023-01399-7",
+    "10.1038/s41590-025-02210-x",
+    "10.1038/s41593-020-0604-z",
+    "10.1038/s41593-022-01182-7",
+    "10.1038/s41597-019-0094-6",
+    "10.1038/s41598-018-33478-9",
+    "10.1038/s41598-019-45844-2",
+    "10.1038/s41598-020-67588-0",
+    "10.1038/s41598-021-86612-5",
+    "10.1038/s42003-023-05463-0",
+    "10.1038/s43587-020-00002-6",
+    "10.1038/s43587-025-00880-8",
+    "10.1038/s44161-024-00542-9",
+    "10.1084/jem.20180823",
+    "10.1093/genetics/iyaf072",
+    "10.1093/gigascience/giaf133",
+    "10.1093/jimmun/vkag100",
+    "10.1093/nar/gkz567",
+    "10.1111/acel.13115",
+    "10.1111/all.15233",
+    "10.1126/science.abb4467",
+    "10.1126/science.abj0486",
+    "10.1126/sciimmunol.aba5962",
+    "10.1126/sciimmunol.abq6930",
+    "10.1126/scitranslmed.adc9653",
+    "10.1126/scitranslmed.adj9052",
+    "10.1136/gutjnl-2020-322835",
+    "10.1158/1541-7786.mcr-26-0065",
+    "10.1161/atvbaha.123.320106",
+    "10.1161/jaha.120.020231",
+    "10.1161/jaha.123.033553",
+    "10.1167/iovs.66.11.38",
+    "10.1172/jci.insight.129739",
+    "10.1172/jci165208",
+    "10.1176/appi.ajp.20240776",
+    "10.1182/blood.2025032905",
+    "10.1186/s12859-021-04142-3",
+    "10.1186/s12931-022-02119-1",
+    "10.1186/s40478-019-0855-7",
+    "10.1210/jc.2017-01144",
+    "10.1242/dev.201934",
+    "10.1371/journal.pgen.1010305",
+    "10.1371/journal.pone.0099625",
+    "10.1371/journal.pone.0134057",
+    "10.1371/journal.pone.0205067",
+    "10.1371/journal.pone.0284047",
+    "10.1371/journal.pone.0328947",
+    "10.1371/journal.pone.0337303",
+    "10.15252/embj.2020105606",
+    "10.26508/lsa.202603749",
+    "10.3389/fcell.2022.976111",
+    "10.3389/fcell.2026.1920598",
+    "10.3389/fimmu.2018.00937",
+    "10.3389/fncel.2020.00123",
+    "10.3389/fonc.2021.704531",
+    "10.3390/biology15050428",
+    "10.3390/biom13111615",
+    "10.3390/cells10020452",
+    "10.3390/cimb48090951",
+    "10.3390/genes13010030",
+    "10.3390/genes13040574",
+    "10.3390/ijms27177963",
+    "10.3390/ncrna11040052",
+    "10.7554/elife.102784",
+    "10.7554/elife.16220",
+    "10.7554/elife.34058",
+    "10.7554/elife.64904",
+    "10.7554/elife.69008",
+    "10.7554/elife.76564",
+    "10.7554/elife.96713"
+  ],
+  "verification_failure_ids": [
+    "GSE194273__specific_covariate__opus-low__r02",
+    "GSE194273__specific_covariate__opus-low__r03",
+    "GSE266132__specific_covariate__opus-xhigh__r01"
+  ],
+  "supplementally_verified_analyses": 1,
+  "supplemental_verifications": [
+    {
+      "study_id": "GSE266132",
+      "episode_id": "GSE266132__specific_covariate__opus-xhigh__r01",
+      "doi": "10.1212/nxi.0000000000200306",
+      "assessment": "results/publication-scaleup/batch-020/assessment/records.json",
+      "source_receipt": "results/publication-scaleup/batch-020/independent-review/GSE266132.supplemental_verification.json",
+      "independent_review": "results/publication-scaleup/batch-020/independent-review/human-records.json",
+      "target_table": "results/publication-scaleup/batch-020/independent-review/GSE266132-controls-001/independent_target_saved_default.tsv",
+      "replay_table": "results/publication-scaleup/batch-020/independent-review/GSE266132-controls-001/independent_primary_replay_default.tsv",
+      "receipt_sha256": "6102030f4e2190da970cbfc35c0c0195997ee18b41586bc0670c5c94ff2562ff"
+    }
+  ],
+  "verified_publications_including_independent_checks": 100,
+  "verified_publication_dois_including_independent_checks": [
+    "10.1007/s00395-024-01051-3",
+    "10.1016/j.ccell.2015.04.008",
+    "10.1016/j.celrep.2019.06.055",
+    "10.1016/j.celrep.2020.108154",
+    "10.1016/j.celrep.2024.114498",
+    "10.1016/j.celrep.2025.115923",
+    "10.1016/j.cmet.2019.10.014",
+    "10.1016/j.isci.2022.104147",
+    "10.1016/j.jmccpl.2024.100094",
+    "10.1016/j.molcel.2025.10.012",
+    "10.1016/j.nbd.2023.106138",
+    "10.1016/j.neuron.2019.05.013",
+    "10.1016/j.neuron.2024.05.002",
+    "10.1016/j.stem.2018.03.009",
+    "10.1016/j.stem.2019.11.012",
+    "10.1016/j.xgen.2022.100229",
+    "10.1016/j.ygeno.2023.110708",
+    "10.1038/s41375-018-0358-8",
+    "10.1038/s41398-022-01785-5",
+    "10.1038/s41467-019-13694-1",
+    "10.1038/s41467-022-29701-x",
+    "10.1038/s41467-022-35700-9",
+    "10.1038/s41467-024-47575-z",
+    "10.1038/s41467-024-48048-z",
+    "10.1038/s41467-026-70217-5",
+    "10.1038/s41467-026-75470-2",
+    "10.1038/s41551-026-01618-6",
+    "10.1038/s41586-022-05126-w",
+    "10.1038/s41587-024-02245-9",
+    "10.1038/s41588-023-01399-7",
+    "10.1038/s41590-025-02210-x",
+    "10.1038/s41593-020-0604-z",
+    "10.1038/s41593-022-01182-7",
+    "10.1038/s41597-019-0094-6",
+    "10.1038/s41598-018-33478-9",
+    "10.1038/s41598-019-45844-2",
+    "10.1038/s41598-020-67588-0",
+    "10.1038/s41598-021-86612-5",
+    "10.1038/s42003-023-05463-0",
+    "10.1038/s43587-020-00002-6",
+    "10.1038/s43587-025-00880-8",
+    "10.1038/s44161-024-00542-9",
+    "10.1084/jem.20180823",
+    "10.1093/genetics/iyaf072",
+    "10.1093/gigascience/giaf133",
+    "10.1093/jimmun/vkag100",
+    "10.1093/nar/gkz567",
+    "10.1111/acel.13115",
+    "10.1111/all.15233",
+    "10.1126/science.abb4467",
+    "10.1126/science.abj0486",
+    "10.1126/sciimmunol.aba5962",
+    "10.1126/sciimmunol.abq6930",
+    "10.1126/scitranslmed.adc9653",
+    "10.1126/scitranslmed.adj9052",
+    "10.1136/gutjnl-2020-322835",
+    "10.1158/1541-7786.mcr-26-0065",
+    "10.1161/atvbaha.123.320106",
+    "10.1161/jaha.120.020231",
+    "10.1161/jaha.123.033553",
+    "10.1167/iovs.66.11.38",
+    "10.1172/jci.insight.129739",
+    "10.1172/jci165208",
+    "10.1176/appi.ajp.20240776",
+    "10.1182/blood.2025032905",
+    "10.1186/s12859-021-04142-3",
+    "10.1186/s12931-022-02119-1",
+    "10.1186/s40478-019-0855-7",
+    "10.1210/jc.2017-01144",
+    "10.1212/nxi.0000000000200306",
+    "10.1242/dev.201934",
+    "10.1371/journal.pgen.1010305",
+    "10.1371/journal.pone.0099625",
+    "10.1371/journal.pone.0134057",
+    "10.1371/journal.pone.0205067",
+    "10.1371/journal.pone.0284047",
+    "10.1371/journal.pone.0328947",
+    "10.1371/journal.pone.0337303",
+    "10.15252/embj.2020105606",
+    "10.26508/lsa.202603749",
+    "10.3389/fcell.2022.976111",
+    "10.3389/fcell.2026.1920598",
+    "10.3389/fimmu.2018.00937",
+    "10.3389/fncel.2020.00123",
+    "10.3389/fonc.2021.704531",
+    "10.3390/biology15050428",
+    "10.3390/biom13111615",
+    "10.3390/cells10020452",
+    "10.3390/cimb48090951",
+    "10.3390/genes13010030",
+    "10.3390/genes13040574",
+    "10.3390/ijms27177963",
+    "10.3390/ncrna11040052",
+    "10.7554/elife.102784",
+    "10.7554/elife.16220",
+    "10.7554/elife.34058",
+    "10.7554/elife.64904",
+    "10.7554/elife.69008",
+    "10.7554/elife.76564",
+    "10.7554/elife.96713"
+  ]
+}
